@@ -1,0 +1,1075 @@
+[
+  {
+    "id": "2.01",
+    "nazev": "Dělitelnost: násobek, dělitel, znaky dělitelnosti, prvočísla, rozklad na prvočinitele",
+    "okruh": "cislo",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-002"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.02",
+    "nazev": "Nejmenší společný násobek a největší společný dělitel, čísla soudělná/nesoudělná",
+    "okruh": "cislo",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-002"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.03",
+    "nazev": "Desetinná čísla: zápis, porovnávání, zaokrouhlování, sčítání a odčítání",
+    "okruh": "cislo",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-003"
+    ],
+    "nastroje": [
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.04",
+    "nazev": "Násobení a dělení desetinných čísel",
+    "okruh": "cislo",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-003"
+    ],
+    "nastroje": [
+      "G",
+      "K"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.05",
+    "nazev": "Zlomky: význam, rozšiřování a krácení, základní tvar, číselná osa, porovnávání",
+    "okruh": "cislo",
+    "rocnik": "6.–7.",
+    "rocniky": [
+      6,
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-001"
+    ],
+    "nastroje": [
+      "K",
+      "G",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.06",
+    "nazev": "Sčítání a odčítání zlomků",
+    "okruh": "cislo",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-001"
+    ],
+    "nastroje": [
+      "K",
+      "G",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.07",
+    "nazev": "Násobení a dělení zlomků, převrácené číslo, složený zlomek",
+    "okruh": "cislo",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-001"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.08",
+    "nazev": "Smíšená čísla; převody zlomek ↔ desetinné číslo",
+    "okruh": "cislo",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-001"
+    ],
+    "nastroje": [
+      "K"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.09",
+    "nazev": "Slovní úlohy se zlomky",
+    "okruh": "cislo",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-001"
+    ],
+    "nastroje": [
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.10",
+    "nazev": "Celá čísla: číselná osa, porovnávání, opačné číslo, absolutní hodnota",
+    "okruh": "cislo",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-002"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.11",
+    "nazev": "Počítání s celými čísly (+, −, ·, :) a slovní úlohy",
+    "okruh": "cislo",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-002"
+    ],
+    "nastroje": [
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.12",
+    "nazev": "Racionální čísla, periodická čísla",
+    "okruh": "cislo",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-001"
+    ],
+    "nastroje": [
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.13",
+    "nazev": "Druhá a třetí mocnina a druhá odmocnina, odhad",
+    "okruh": "cislo",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-003"
+    ],
+    "nastroje": [
+      "G",
+      "K"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.14",
+    "nazev": "Mocniny s přirozeným mocnitelem, zápis čísla pomocí mocnin deseti, velká a malá čísla",
+    "okruh": "cislo",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-003"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.15",
+    "nazev": "Pořadí operací s různými typy čísel",
+    "okruh": "cislo",
+    "rocnik": "6.–8.",
+    "rocniky": [
+      6,
+      7,
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-001-ZV9-003"
+    ],
+    "nastroje": [
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.16",
+    "nazev": "Převody jednotek délky, obsahu a objemu; čtení stupnic",
+    "okruh": "mereni",
+    "rocnik": "6.–7.",
+    "rocniky": [
+      6,
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-004"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.17",
+    "nazev": "Čas: převody jednotek, jízdní řády, časová pásma",
+    "okruh": "mereni",
+    "rocnik": "6.–7.",
+    "rocniky": [
+      6,
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-006"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": true,
+    "rozsireni": false
+  },
+  {
+    "id": "2.18",
+    "nazev": "Obvod a obsah čtverce, obdélníku, mnohoúhelníku; útvary ve čtvercové síti",
+    "okruh": "mereni",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-005"
+    ],
+    "nastroje": [
+      "K",
+      "G",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.19",
+    "nazev": "Obsah trojúhelníku, složené útvary",
+    "okruh": "mereni",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-005"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.20",
+    "nazev": "Obsah rovnoběžníku a lichoběžníku",
+    "okruh": "mereni",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-005"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.21",
+    "nazev": "Povrch a objem krychle a kvádru",
+    "okruh": "mereni",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-005"
+    ],
+    "nastroje": [
+      "K",
+      "G",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.22",
+    "nazev": "Povrch a objem hranolů",
+    "okruh": "mereni",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-005"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.23",
+    "nazev": "Kruh a kružnice: délka kružnice, obsah kruhu",
+    "okruh": "mereni",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-005"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.24",
+    "nazev": "Pythagorova věta",
+    "okruh": "mereni",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-005"
+    ],
+    "nastroje": [
+      "K",
+      "G",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.25",
+    "nazev": "Válec: povrch a objem",
+    "okruh": "mereni",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": true
+  },
+  {
+    "id": "2.26",
+    "nazev": "Jehlan (povrch dle RVP), objem jehlanu, kužel, koule",
+    "okruh": "mereni",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-002-ZV9-005"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.27",
+    "nazev": "Úhel: druhy, měření, úhloměr, výpočty s úhly; vedlejší, vrcholové, souhlasné, střídavé úhly",
+    "okruh": "geometrie",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-007"
+    ],
+    "nastroje": [
+      "I",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.28",
+    "nazev": "Trojúhelník: druhy, trojúhelníková nerovnost, součet úhlů, výšky, těžnice, kružnice opsaná a vepsaná",
+    "okruh": "geometrie",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-007"
+    ],
+    "nastroje": [
+      "I",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.29",
+    "nazev": "Osová souměrnost",
+    "okruh": "geometrie",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-007"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.30",
+    "nazev": "Středová souměrnost, posunutí, otočení",
+    "okruh": "geometrie",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-007"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.31",
+    "nazev": "Čtyřúhelníky: rovnoběžníky, lichoběžníky, vlastnosti a třídění",
+    "okruh": "geometrie",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-007"
+    ],
+    "nastroje": [
+      "G",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.32",
+    "nazev": "Shodnost trojúhelníků, věty sss, sus, usu",
+    "okruh": "geometrie",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-007"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.33",
+    "nazev": "Základní konstrukce (osa úsečky, osa úhlu, úhel 60°…), konstrukce trojúhelníků a čtyřúhelníků, zápis postupu",
+    "okruh": "geometrie",
+    "rocnik": "7.–8.",
+    "rocniky": [
+      7,
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-009"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.34",
+    "nazev": "Množiny bodů dané vlastnosti, Thaletova kružnice",
+    "okruh": "geometrie",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-009"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.35",
+    "nazev": "Kružnice: vzájemná poloha kružnice a přímky a dvou kružnic, tečna",
+    "okruh": "geometrie",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-007"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.36",
+    "nazev": "Tělesa: sítě, nárys/půdorys/bokorys, volné rovnoběžné promítání, řezy těles",
+    "okruh": "geometrie",
+    "rocnik": "6.–7.",
+    "rocniky": [
+      6,
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-008"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": true,
+    "rozsireni": false
+  },
+  {
+    "id": "2.37",
+    "nazev": "Kartézská soustava souřadnic, zobrazení útvarů v soustavě souřadnic",
+    "okruh": "geometrie",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-010"
+    ],
+    "nastroje": [
+      "I",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.38",
+    "nazev": "Podobnost, věty o podobnosti trojúhelníků, měřítko",
+    "okruh": "geometrie",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-003-ZV9-007"
+    ],
+    "nastroje": [
+      "I",
+      "K"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.39",
+    "nazev": "Goniometrické funkce ostrého úhlu (sin, cos, tg)",
+    "okruh": "geometrie",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": true
+  },
+  {
+    "id": "2.40",
+    "nazev": "Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy",
+    "okruh": "statistika",
+    "rocnik": "7.–9.",
+    "rocniky": [
+      7,
+      8,
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-004-ZV9-011"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.41",
+    "nazev": "Aritmetický průměr",
+    "okruh": "statistika",
+    "rocnik": "6.",
+    "rocniky": [
+      6
+    ],
+    "ovu": [
+      "MAT-MAT-004-ZV9-012"
+    ],
+    "nastroje": [
+      "K"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.42",
+    "nazev": "Medián, modus, odlehlé hodnoty, výběr vzorku",
+    "okruh": "statistika",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-004-ZV9-012"
+    ],
+    "nastroje": [
+      "K"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.43",
+    "nazev": "Kombinatorika: všechny možnosti, stromový diagram, s vracením / bez vracení",
+    "okruh": "statistika",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-004-ZV9-014"
+    ],
+    "nastroje": [
+      "G",
+      "I"
+    ],
+    "novy": true,
+    "rozsireni": false
+  },
+  {
+    "id": "2.44",
+    "nazev": "Pravděpodobnost: stupnice 0–1, výpočet, stromové diagramy, kontingenční tabulky",
+    "okruh": "statistika",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-004-ZV9-013"
+    ],
+    "nastroje": [
+      "G",
+      "I"
+    ],
+    "novy": true,
+    "rozsireni": false
+  },
+  {
+    "id": "2.45",
+    "nazev": "Poměr, rozdělení v poměru, měřítko plánu a mapy",
+    "okruh": "algebra",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-016"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.46",
+    "nazev": "Přímá a nepřímá úměrnost, trojčlenka",
+    "okruh": "algebra",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-016"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.47",
+    "nazev": "Procenta: procentová část, základ, počet procent, promile",
+    "okruh": "algebra",
+    "rocnik": "7.",
+    "rocniky": [
+      7
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-016",
+      "MAT-MAT-001-ZV9-003"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.48",
+    "nazev": "Finanční matematika: úrok, jednoduché úrokování, úvěr, inflace, převody měn",
+    "okruh": "algebra",
+    "rocnik": "7. / 9.",
+    "rocniky": [
+      7,
+      9
+    ],
+    "ovu": [],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": true
+  },
+  {
+    "id": "2.49",
+    "nazev": "Výrazy s proměnnou: hodnota výrazu, zápis situace výrazem",
+    "okruh": "algebra",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-017"
+    ],
+    "nastroje": [
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.50",
+    "nazev": "Mnohočleny: sčítání, odčítání, násobení, dělení jednočlenem; pravidla pro mocniny",
+    "okruh": "algebra",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-017"
+    ],
+    "nastroje": [
+      "K",
+      "G",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.51",
+    "nazev": "Vytýkání; vzorce (a ± b)², a² − b² a rozklad pomocí nich",
+    "okruh": "algebra",
+    "rocnik": "8.–9.",
+    "rocniky": [
+      8,
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-017"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.52",
+    "nazev": "Lineární rovnice, zkouška, výpočet neznámé ze vzorce",
+    "okruh": "algebra",
+    "rocnik": "8.",
+    "rocniky": [
+      8
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-018"
+    ],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.53",
+    "nazev": "Slovní úlohy řešené rovnicí (pohyb, společná práce, směsi)",
+    "okruh": "algebra",
+    "rocnik": "8.–9.",
+    "rocniky": [
+      8,
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-018"
+    ],
+    "nastroje": [
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.54",
+    "nazev": "Lineární nerovnice, řešení na číselné ose",
+    "okruh": "algebra",
+    "rocnik": "8.–9.",
+    "rocniky": [
+      8,
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-018"
+    ],
+    "nastroje": [
+      "K",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.55",
+    "nazev": "Soustavy dvou lineárních rovnic (dosazovací, sčítací, grafická metoda)",
+    "okruh": "algebra",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-018"
+    ],
+    "nastroje": [
+      "K",
+      "G",
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.56",
+    "nazev": "Lomené výrazy a rovnice s neznámou ve jmenovateli",
+    "okruh": "algebra",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [],
+    "nastroje": [
+      "K",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": true
+  },
+  {
+    "id": "2.57",
+    "nazev": "Funkce: závislost dvou veličin, tabulka, graf, čtení z grafu",
+    "okruh": "algebra",
+    "rocnik": "7. / 9.",
+    "rocniky": [
+      7,
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-019"
+    ],
+    "nastroje": [
+      "I"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.58",
+    "nazev": "Lineární funkce, přímá úměrnost jako lineární funkce",
+    "okruh": "algebra",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-019"
+    ],
+    "nastroje": [
+      "I",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.59",
+    "nazev": "Nepřímá úměrnost a kvadratická funkce y = ax² jako funkce",
+    "okruh": "algebra",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-019"
+    ],
+    "nastroje": [
+      "I",
+      "G"
+    ],
+    "novy": false,
+    "rozsireni": false
+  },
+  {
+    "id": "2.60",
+    "nazev": "Číselné řady a pravidelnosti (i nelineární, s druhými mocninami)",
+    "okruh": "algebra",
+    "rocnik": "9.",
+    "rocniky": [
+      9
+    ],
+    "ovu": [
+      "MAT-MAT-005-ZV9-015"
+    ],
+    "nastroje": [
+      "G"
+    ],
+    "novy": true,
+    "rozsireni": false
+  }
+]

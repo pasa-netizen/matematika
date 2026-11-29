@@ -1,0 +1,258 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import temataData from '../data/temata.json';
+import { OKRUHY, type Tema } from '../data/okruhy';
+
+const temata = temataData as Tema[];
+const hotova = new Map((await getCollection('temata')).map((e) => [e.data.tema, e.id]));
+const base = import.meta.env.BASE_URL;
+const pocetHotovych = temata.filter((t) => hotova.has(t.id)).length;
+---
+<Base title="Matika krok za krokem">
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-kicker">Matematika pro 2. stupeň ZŠ · podle nového RVP</p>
+      <h1>Pochop to krok za krokem.<br />Pak si to procvič.</h1>
+      <p class="hero-lead">
+        Ke každému tématu najdeš srozumitelný výklad, řešené příklady, neomezené procvičování s okamžitou kontrolou
+        a kalkulačku, která ukáže celý postup.
+      </p>
+      <p class="hero-stav">
+        Hotová témata: <strong>{pocetHotovych}</strong> z {temata.length}. Další přibývají.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="filtr" role="group" aria-label="Filtr podle ročníku">
+      <span class="filtr-popis">Ročník:</span>
+      <div class="seg" id="filtr">
+        <button type="button" data-rocnik="vse" aria-pressed="true">Vše</button>
+        <button type="button" data-rocnik="6" aria-pressed="false">6.</button>
+        <button type="button" data-rocnik="7" aria-pressed="false">7.</button>
+        <button type="button" data-rocnik="8" aria-pressed="false">8.</button>
+        <button type="button" data-rocnik="9" aria-pressed="false">9.</button>
+      </div>
+      <label class="jen-hotove"><input type="checkbox" id="jen-hotove" /> jen hotová</label>
+    </div>
+
+    {
+      OKRUHY.map((o) => {
+        const seznam = temata.filter((t) => t.okruh === o.id);
+        return (
+          <section class="okruh" data-okruh={o.id} style={`--barva:${o.barva}`}>
+            <h2 class="okruh-nazev">
+              <span class="okruh-tecka" aria-hidden="true" />
+              {o.nazev}
+            </h2>
+            <ul class="temata">
+              {seznam.map((t) => {
+                const slug = hotova.get(t.id);
+                const obsah = (
+                  <>
+                    <span class="tema-id">{t.id}</span>
+                    <span class="tema-nazev">{t.nazev}</span>
+                    <span class="tema-meta">
+                      <span class="chip">{t.rocnik} roč.</span>
+                      {t.novy && <span class="chip chip-novy" title="Nové téma podle revidovaného RVP">nové v RVP</span>}
+                      {t.rozsireni && <span class="chip chip-rozs" title="Nad rámec RVP, školy ho ale běžně učí">rozšíření</span>}
+                      {slug ? <span class="chip chip-hotovo">hotovo</span> : <span class="chip chip-pripravujeme">připravujeme</span>}
+                    </span>
+                  </>
+                );
+                return (
+                  <li data-rocniky={t.rocniky.join(' ')} data-hotovo={slug ? '1' : '0'}>
+                    {slug ? (
+                      <a class="tema tema-hotove" href={`${base}temata/${slug}/`}>{obsah}</a>
+                    ) : (
+                      <div class="tema">{obsah}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })
+    }
+    <p class="prazdno" id="prazdno" hidden>V tomto výběru zatím nic není.</p>
+  </section>
+</Base>
+
+<script>
+  const tlacitka = document.querySelectorAll<HTMLButtonElement>('#filtr button');
+  const jenHotove = document.getElementById('jen-hotove') as HTMLInputElement;
+  let rocnik = 'vse';
+  try {
+    const ulozeny = localStorage.getItem('filtr-rocnik');
+    if (ulozeny) rocnik = ulozeny;
+    jenHotove.checked = localStorage.getItem('filtr-hotove') === '1';
+  } catch {}
+
+  function prekresli() {
+    tlacitka.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rocnik === rocnik)));
+    let celkem = 0;
+    document.querySelectorAll<HTMLElement>('.okruh').forEach((sekce) => {
+      let viditelne = 0;
+      sekce.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const okRocnik = rocnik === 'vse' || li.dataset.rocniky!.split(' ').includes(rocnik);
+        const okHotovo = !jenHotove.checked || li.dataset.hotovo === '1';
+        li.hidden = !(okRocnik && okHotovo);
+        if (!li.hidden) viditelne++;
+      });
+      sekce.hidden = viditelne === 0;
+      celkem += viditelne;
+    });
+    document.getElementById('prazdno')!.hidden = celkem > 0;
+    try {
+      localStorage.setItem('filtr-rocnik', rocnik);
+      localStorage.setItem('filtr-hotove', jenHotove.checked ? '1' : '0');
+    } catch {}
+  }
+  tlacitka.forEach((b) =>
+    b.addEventListener('click', () => {
+      rocnik = b.dataset.rocnik!;
+      prekresli();
+    }),
+  );
+  jenHotove.addEventListener('change', prekresli);
+  prekresli();
+</script>
+
+<style>
+  .hero {
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+    background:
+      radial-gradient(1200px 300px at 10% -10%, var(--accent-soft), transparent 70%),
+      var(--bg);
+  }
+  .hero-kicker {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .hero-lead {
+    font-size: 1.15rem;
+    color: var(--ink-2);
+    max-width: 640px;
+  }
+  .hero-stav {
+    color: var(--ink-3);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .filtr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 8px;
+  }
+  .filtr-popis {
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .jen-hotove {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .jen-hotove input {
+    width: 18px;
+    height: 18px;
+  }
+  .okruh-nazev {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2.25rem;
+  }
+  .okruh-tecka {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--barva);
+    flex: none;
+  }
+  .temata {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .tema {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr auto;
+    gap: 4px 12px;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .tema-hotove {
+    color: var(--ink);
+    border-left: 4px solid var(--barva);
+    box-shadow: var(--shadow);
+  }
+  .tema-hotove:hover {
+    border-color: var(--barva);
+  }
+  .tema-hotove .tema-nazev {
+    font-weight: 600;
+  }
+  .tema-id {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+    font-size: 0.9rem;
+  }
+  .tema-meta {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .chip-novy {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+  .chip-rozs {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: transparent;
+  }
+  .chip-hotovo {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border-color: transparent;
+  }
+  .chip-pripravujeme {
+    color: var(--ink-3);
+    background: transparent;
+  }
+  .prazdno {
+    color: var(--ink-3);
+    margin-top: 2rem;
+  }
+  @media (max-width: 640px) {
+    .tema {
+      grid-template-columns: 2.6rem 1fr;
+    }
+    .tema-meta {
+      grid-column: 2;
+      justify-content: flex-start;
+    }
+  }
+</style>

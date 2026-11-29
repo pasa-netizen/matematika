@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="O webu" description="Jak web vznikl, z čeho vychází a jak ho používat.">
+  <div class="wrap o-webu">
+    <h1>O webu</h1>
+    <p class="perex">
+      Web pomáhá žákům 2. stupně ZŠ naučit se matematiku samostatně, třeba doma. U každého tématu je výklad krok
+      za krokem, řešené příklady, procvičování s okamžitou kontrolou a kalkulačka, která ukáže celý postup.
+    </p>
+
+    <h2>Z čeho obsah vychází</h2>
+    <p>
+      Seznam témat a jejich vazby vycházejí z <strong>revidovaného Rámcového vzdělávacího programu pro základní
+      vzdělávání (RVP ZV 2025)</strong>. Podle něj budou základní školy povinně učit od 1. 9. 2028, nejdříve
+      v 1. a 6. ročníku. Úrovně procvičování (<em>Na začátku</em>, <em>Na cestě</em>, <em>Splněno</em>) přebírají
+      členění z metodické podpory RVP.
+    </p>
+    <p>
+      RVP neurčuje, co se učí v jednotlivých ročnících. Ročníky u témat jsou proto orientační a vycházejí ze srovnání
+      tří dokumentů: modelového ŠVP Národního pedagogického institutu a ŠVP dvou základních škol. Tvoje škola může
+      mít pořadí trochu jiné.
+    </p>
+    <ul>
+      <li><a href="https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat">RVP ZV – Matematika a její aplikace (prohlednout.rvp.cz)</a></li>
+      <li><a href="https://revize.rvp.cz/modelove-svp-pro-zs">Modelové ŠVP pro ZŠ (NPI ČR)</a></li>
+      <li><a href="https://msmt.gov.cz/vzdelavani/zakladni-vzdelavani/ramcovy-vzdelavaci-program-pro-zakladni-vzdelavani">MŠMT – Rámcový vzdělávací program pro základní vzdělávání</a></li>
+    </ul>
+
+    <h2>Značky u témat</h2>
+    <ul>
+      <li><span class="chip chip-novy">nové v RVP</span> téma, které nový RVP přidal a starší školní programy ho většinou nemají.</li>
+      <li><span class="chip chip-rozs">rozšíření</span> téma nad rámec RVP, které ale školy běžně učí (hodí se třeba k přijímačkám).</li>
+    </ul>
+
+    <h2>Jak zapisovat odpovědi</h2>
+    <ul>
+      <li>zlomek: <code>3/4</code></li>
+      <li>smíšené číslo: <code>2 1/3</code> (celé číslo, mezera, zlomek)</li>
+      <li>celé číslo: <code>5</code></li>
+      <li>záporné číslo: <code>-3/4</code></li>
+    </ul>
+    <p>Pod políčkem pro odpověď se hned ukazuje, jak web tvůj zápis přečetl.</p>
+
+    <h2>Soukromí</h2>
+    <p>
+      Web nesbírá žádné osobní údaje a nepoužívá sledovací nástroje. Tvoje skóre v procvičování a nastavení
+      (ročník, světlý/tmavý režim) se ukládá jen ve tvém prohlížeči.
+    </p>
+  </div>
+</Base>
+<style>
+  .o-webu {
+    max-width: calc(var(--prose) + 32px);
+    padding-top: 32px;
+  }
+  .perex {
+    font-size: 1.15rem;
+    color: var(--ink-2);
+  }
+  .chip-novy {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+  .chip-rozs {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: transparent;
+  }
+</style>

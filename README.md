@@ -1,0 +1,38 @@
+# Matika krok za krokem
+
+Web s výukou matematiky pro 2. stupeň ZŠ podle **revidovaného RVP ZV 2025**. Ke každému tématu patří výklad krok za krokem, řešené příklady, procvičování s okamžitou kontrolou (generátor příkladů ve třech úrovních), kalkulačka s postupem a kontrolní test.
+
+Web: https://pasa-netizen.github.io/matematika/
+
+## Stav
+
+| Téma | Stav |
+|---|---|
+| 2.06 Sčítání a odčítání zlomků | hotovo (pilotní téma) |
+| ostatní témata z osnovy (60 celkem) | připravujeme |
+
+## Struktura
+
+- `docs/osnova.md`: osnova 2. stupně s vazbou na RVP a ročníky ze tří ŠVP (jediný zdroj pravdy o tématech)
+- `docs/rvp-matematika-ovu.md`: doslovný výpis očekávaných výsledků učení z RVP včetně úrovní
+- `docs/osnova-1-stupen.md`: osnova 1. stupně (odloženo)
+- `src/content/temata/*.mdx`: výklad jednotlivých témat
+- `src/components/`: interaktivní nástroje (Preact): model, kalkulačka, procvičování, test
+- `src/lib/`: matematika (výpočty s postupem, generátory příkladů) a jejich testy
+- `scripts/osnova-to-json.mjs`: převede osnovu na data webu (`npm run osnova`)
+
+## Vývoj
+
+```bash
+npm install
+npm run dev      # vývojový server na http://localhost:4321/matematika/
+npm test         # testy matematických knihoven
+npm run build    # sestavení do dist/
+```
+
+Po pushi do větve `main` se web sám sestaví a nasadí na GitHub Pages (`.github/workflows/deploy.yml`).
+
+## Zdroje
+
+- [RVP ZV – Matematika a její aplikace](https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat)
+- [Modelové ŠVP pro ZŠ (NPI ČR)](https://revize.rvp.cz/modelove-svp-pro-zs)

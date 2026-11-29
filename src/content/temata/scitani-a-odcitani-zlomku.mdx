@@ -1,0 +1,201 @@
+---
+tema: "2.06"
+nazev: Sčítání a odčítání zlomků
+popis: Naučíš se sčítat a odčítat zlomky se stejným i různým jmenovatelem, počítat se smíšenými čísly a řešit slovní úlohy.
+---
+import ModelZlomku from '../../components/ModelZlomku';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import Kalkulacka from '../../components/Kalkulacka';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>sečíst a odečíst zlomky, které mají <strong>stejného jmenovatele</strong>,</li>
+    <li>najít <strong>společného jmenovatele</strong> a převést na něj zlomky,</li>
+    <li>počítat se <strong>smíšenými a celými čísly</strong>,</li>
+    <li>vyřešit <strong>slovní úlohy</strong> se zlomky a ověřit, že výsledek dává smysl.</li>
+  </ul>
+  <p>Hodí se, když už umíš <strong>rozšiřovat a krátit zlomky</strong> a najít <strong>nejmenší společný násobek (NSN)</strong> dvou čísel.</p>
+</div>
+
+## Stejný jmenovatel: sečti čitatele
+
+Představ si pizzu rozkrojenou na 8 stejných dílků. Ty sníš 3 dílky, kamarád 2 dílky. Kolik pizzy jste snědli dohromady? Přece 5 dílků z 8, tedy pět osmin.
+
+$$
+\frac{3}{8} + \frac{2}{8} = \frac{3 + 2}{8} = \frac{5}{8}
+$$
+
+**Jmenovatel** (dole) říká, na kolik dílků je celek rozdělený, tedy jak velké dílky jsou. **Čitatel** (nahoře) říká, kolik takových dílků máme. Když jsou dílky stejně velké, stačí spočítat, kolik jich je dohromady. Je to stejné jako „3 jablka + 2 jablka = 5 jablek“. Tady jen místo jablek počítáme osminy.
+
+Odčítání funguje úplně stejně: odečteme čitatele a jmenovatel opíšeme. Nezapomeň výsledek zkrátit:
+
+$$
+\frac{7}{9} - \frac{4}{9} = \frac{7 - 4}{9} = \frac{3}{9} = \frac{1}{3}
+$$
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Jmenovatele nikdy nesčítáme</div>
+  <p>Jmenovatel jen říká, jak velké jsou dílky. Když sečteš dvě poloviny, dostaneš celek, ne čtvrtiny:</p>
+  <p>$\frac{1}{2} + \frac{1}{2} = \frac{2}{2} = 1$ &nbsp;✓ &nbsp;&nbsp;&nbsp; ale &nbsp;&nbsp;&nbsp; $\frac{1}{2} + \frac{1}{2} = \frac{2}{4}$ &nbsp;✗</p>
+</div>
+
+## Různí jmenovatelé: nejdřív stejné dílky
+
+Co s příkladem $\frac{1}{2} + \frac{1}{3}$? Poloviny a třetiny jsou různě velké dílky, takže je nemůžeme rovnou sečíst. Nejdřív oba zlomky přepíšeme tak, aby měly **stejně velké dílky**, tedy stejného jmenovatele.
+
+Polovinu i třetinu umíme rozdělit na **šestiny**: $\frac{1}{2} = \frac{3}{6}$ a $\frac{1}{3} = \frac{2}{6}$. Teď už jsou dílky stejné:
+
+$$
+\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}
+$$
+
+Vyzkoušej si to na proužcích. Nastav si libovolné dva zlomky a projdi kroky:
+
+<ModelZlomku client:visible />
+
+### Jak najít společného jmenovatele
+
+Společný jmenovatel je číslo, které je **násobkem obou jmenovatelů**. Nejlepší je ten **nejmenší**, tedy nejmenší společný násobek (NSN). Vyjdou menší čísla a na konci budeš méně krátit.
+
+<div class="box">
+  <div class="box-title">Trik: projdi násobky většího jmenovatele</div>
+  <p>Hledáme společného jmenovatele pro $\frac{5}{6}$ a $\frac{3}{8}$. Projdi násobky většího čísla 8: <strong>8</strong>, <strong>16</strong>, <strong>24</strong>… a u každého se zeptej, jestli je dělitelný i šesti.</p>
+  <ul>
+    <li>8 : 6 nejde,</li>
+    <li>16 : 6 nejde,</li>
+    <li>24 : 6 = 4 ✓, takže <strong>NSN(6, 8) = 24</strong>.</li>
+  </ul>
+  <p>Vždycky funguje i součin jmenovatelů (6 · 8 = 48), jen pak počítáš s většími čísly a musíš víc krátit.</p>
+</div>
+
+Když je jeden jmenovatel násobkem druhého (třeba 4 a 12), je společným jmenovatelem ten větší a rozšiřuješ jen jeden zlomek.
+
+### Rozšiřování zlomku
+
+Abychom zlomek převedli na společného jmenovatele, **rozšíříme** ho: čitatele i jmenovatele vynásobíme stejným číslem. Hodnota zlomku se tím nezmění, jen ho rozdělíme na menší dílky. Číslo, kterým násobíme, zjistíš vydělením: společný jmenovatel : původní jmenovatel.
+
+$$
+\frac{5}{6} = \frac{5 \cdot 4}{6 \cdot 4} = \frac{20}{24} \qquad \text{(protože } 24 : 6 = 4\text{)}
+$$
+
+<ResenyPriklad a="5/6" op="+" b="3/8" />
+
+<ResenyPriklad a="3/4" op="-" b="1/6" />
+
+## Postup v pěti krocích
+
+<div class="box box-postup">
+  <div class="box-title">Sčítání a odčítání zlomků</div>
+  <ol>
+    <li>Mají zlomky <strong>stejného jmenovatele</strong>? Pokud ne, najdi společného jmenovatele (nejlépe NSN).</li>
+    <li><strong>Rozšiř</strong> zlomky na společného jmenovatele.</li>
+    <li><strong>Sečti (odečti) čitatele</strong>, jmenovatel opiš.</li>
+    <li>Výsledek <strong>zkrať</strong> na základní tvar.</li>
+    <li>Nepravý zlomek (čitatel je větší než jmenovatel) můžeš převést na <strong>smíšené číslo</strong>.</li>
+  </ol>
+</div>
+
+## Smíšená a celá čísla
+
+Smíšené číslo $2\frac{1}{3}$ znamená „2 celé a jedna třetina“, tedy $2 + \frac{1}{3}$. Se smíšenými čísly můžeš počítat dvěma způsoby.
+
+### Způsob A: převeď na nepravé zlomky
+
+Tenhle způsob funguje vždycky. Celou část vynásobíš jmenovatelem a přičteš čitatele: $2\frac{1}{3} = \frac{2 \cdot 3 + 1}{3} = \frac{7}{3}$. Pak počítáš jako s obyčejnými zlomky.
+
+<ResenyPriklad a="2 1/3" op="+" b="1 3/4" />
+
+### Způsob B: celé části zvlášť, zlomky zvlášť
+
+U sčítání je to často rychlejší. Sečteš celé části, potom zlomky, a nakonec obojí spojíš:
+
+$$
+2\frac{1}{3} + 1\frac{3}{4} = (2 + 1) + \left(\frac{1}{3} + \frac{3}{4}\right) = 3 + \frac{13}{12} = 3 + 1\frac{1}{12} = 4\frac{1}{12}
+$$
+
+U odčítání pozor: když je zlomek, který odečítáš, větší, musíš si **„půjčit“ jeden celek**. U příkladu $3\frac{1}{4} - 1\frac{2}{3}$ nejde odečíst $\frac{1}{4} - \frac{2}{3}$. Proto přepíšeš $3\frac{1}{4} = 2 + 1 + \frac{1}{4} = 2\frac{5}{4}$:
+
+$$
+2\frac{5}{4} - 1\frac{2}{3} = (2 - 1) + \left(\frac{15}{12} - \frac{8}{12}\right) = 1\frac{7}{12}
+$$
+
+Jestli si nejsi jistý/á, použij způsob A. Ten funguje vždycky.
+
+### Celé číslo a zlomek
+
+Celé číslo zapíšeš jako zlomek se stejným jmenovatelem, jako má druhý zlomek. Například $2 = \frac{10}{5}$, protože 2 celky jsou 10 pětin.
+
+<ResenyPriklad a="2" op="-" b="3/5" />
+
+## Slovní úlohy
+
+U slovní úlohy si nejdřív ujasni, **co je celek**, a pak, jestli máš sčítat, nebo odčítat. Na konci napiš odpověď celou větou.
+
+<div class="box">
+  <div class="box-title">Úloha 1: Koláč</div>
+  <p>Maminka upekla koláč. Jana snědla $\frac{1}{4}$ koláče a Petr $\frac{1}{3}$ koláče. Jaká část koláče zbyla?</p>
+  <p><strong>Řešení:</strong> Celý koláč je 1. Nejdřív zjistíme, kolik snědli dohromady:</p>
+  <p>$\frac{1}{4} + \frac{1}{3} = \frac{3}{12} + \frac{4}{12} = \frac{7}{12}$</p>
+  <p>Zbytek dostaneme odečtením od celku: $1 - \frac{7}{12} = \frac{12}{12} - \frac{7}{12} = \frac{5}{12}$</p>
+  <p><strong>Odpověď:</strong> Zbylo $\frac{5}{12}$ koláče.</p>
+</div>
+
+<div class="box">
+  <div class="box-title">Úloha 2: Lano</div>
+  <p>Lano je dlouhé $4\frac{1}{2}$ m. Odřízneme z něj kus dlouhý $1\frac{3}{4}$ m. Kolik metrů lana zbude?</p>
+  <p><strong>Řešení:</strong> $4\frac{1}{2} - 1\frac{3}{4} = \frac{9}{2} - \frac{7}{4} = \frac{18}{4} - \frac{7}{4} = \frac{11}{4} = 2\frac{3}{4}$</p>
+  <p><strong>Kontrola odhadem:</strong> 4,5 m − 1,75 m = 2,75 m, a to je přesně $2\frac{3}{4}$ m. ✓</p>
+  <p><strong>Odpověď:</strong> Zbude $2\frac{3}{4}$ m lana.</p>
+</div>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Než výsledek napíšeš, odhadni ho. Součet $\frac{1}{2} + \frac{1}{3}$ musí být větší než $\frac{1}{2}$ (přidáváme) a menší než 1 (obě části jsou menší než polovina). Výsledek $\frac{5}{6}$ do toho sedí.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Sčítání jmenovatelů.** &nbsp; $\frac{1}{2} + \frac{1}{3} = \frac{2}{5}$ &nbsp;✗<br />
+Výsledek $\frac{2}{5}$ je dokonce menší než $\frac{1}{2}$. Po přičtení by ale číslo mělo být větší. Správně: $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$ ✓
+
+**2. Rozšíření jen jmenovatele.** &nbsp; $\frac{1}{2} = \frac{1}{6}$ &nbsp;✗<br />
+Násob vždy čitatele **i** jmenovatele stejným číslem: $\frac{1}{2} = \frac{1 \cdot 3}{2 \cdot 3} = \frac{3}{6}$ ✓
+
+**3. Zapomenuté krácení.** &nbsp; $\frac{3}{8} + \frac{1}{8} = \frac{4}{8}$<br />
+Výsledek není chybný, jen není dokončený. Zkrať ho: $\frac{4}{8} = \frac{1}{2}$ ✓
+
+**4. Špatný převod smíšeného čísla.** &nbsp; $2\frac{1}{3} = \frac{2 + 1}{3} = \frac{3}{3}$ &nbsp;✗<br />
+Celou část musíš vynásobit jmenovatelem: $2\frac{1}{3} = \frac{2 \cdot 3 + 1}{3} = \frac{7}{3}$ ✓
+
+**5. Odčítání zlomků „obráceně“.** &nbsp; $3\frac{1}{4} - 1\frac{2}{3} = 2\frac{5}{12}$ &nbsp;✗<br />
+Od $\frac{1}{4}$ nejde odečíst $\frac{2}{3}$, a tak to žák odečte naopak ($\frac{2}{3} - \frac{1}{4} = \frac{5}{12}$). To je chyba. Půjč si celek, nebo převeď obě čísla na nepravé zlomky: $\frac{39}{12} - \frac{20}{12} = \frac{19}{12} = 1\frac{7}{12}$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu, a kalkulačka ti ukáže celý postup. Nejlíp se ale naučíš, když si příklad nejdřív spočítáš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<Kalkulacka client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*.
+
+<Procvicovani client:visible />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od lehkých po slovní úlohu.
+
+<KontrolniTest client:visible />
+
+## Kam dál
+
+- **Předtím:** Zlomky: rozšiřování a krácení (téma 2.05) a NSN a NSD (téma 2.02)
+- **Potom:** Násobení a dělení zlomků (téma 2.07), slovní úlohy se zlomky (téma 2.09) a racionální čísla, tedy počítání i se zápornými zlomky (téma 2.12)
