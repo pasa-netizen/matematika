@@ -1,9 +1,11 @@
 import Tex from './Tex';
-import { tex, type Reseni } from '../lib/zlomky';
+import TextSMat from './TextSMat';
+import { tex } from '../lib/zlomky';
+import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
-  reseni: Reseni;
-  /** zobrazit nahoře celý příklad s výsledkem */
+  reseni: ReseniZobrazeni;
+  /** zobrazit dole celý příklad s výsledkem */
   sVysledkem?: boolean;
   /** výsledek zobrazit i jako smíšené číslo */
   smisene?: boolean;
@@ -11,23 +13,28 @@ interface Props {
 
 /** Očíslovaný postup řešení krok za krokem. */
 export default function Postup({ reseni, sVysledkem = true, smisene = true }: Props) {
+  let zaver = reseni.zaverTex;
   const v = reseni.vysledek;
-  const vysledekTex =
-    v.j !== 1 && Math.abs(v.c) >= v.j && smisene ? `${tex(v)} = ${tex(v, { smisene: true })}` : tex(v);
+  if (!zaver && v) {
+    const vysledekTex = v.j !== 1 && Math.abs(v.c) >= v.j && smisene ? `${tex(v)} = ${tex(v, { smisene: true })}` : tex(v);
+    zaver = `${reseni.zadaniTex} = ${vysledekTex}`;
+  }
   return (
     <div class="postup-obal">
       <ol class="postup">
         {reseni.kroky.map((k, i) => (
           <li key={i}>
-            <div>{k.popis}</div>
+            <div>
+              <TextSMat text={k.popis} />
+            </div>
             {k.latex && <Tex class="krok-latex" t={k.latex} blok />}
           </li>
         ))}
       </ol>
-      {sVysledkem && (
+      {sVysledkem && zaver && (
         <div class="vysledek-radek">
           <strong>Výsledek: </strong>
-          <Tex t={`${reseni.zadaniTex} = ${vysledekTex}`} />
+          <Tex t={zaver} />
         </div>
       )}
     </div>

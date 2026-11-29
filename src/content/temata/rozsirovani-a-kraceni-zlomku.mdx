@@ -1,0 +1,262 @@
+---
+tema: "2.05"
+nazev: Zlomky – rozšiřování, krácení a porovnávání
+popis: Pochopíš, co zlomek znamená, najdeš ho na číselné ose, naučíš se zlomky rozšiřovat a krátit na základní tvar a porovnat, který je větší.
+---
+import ModelRozsirovani from '../../components/ModelRozsirovani';
+import OsaZlomku from '../../components/OsaZlomku';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaZaklady from '../../components/KalkulackaZaklady';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vysvětlit, co znamená <strong>čitatel a jmenovatel</strong>, a zapsat zlomkem část celku,</li>
+    <li>najít zlomek na <strong>číselné ose</strong>, i za jedničkou a vlevo od nuly,</li>
+    <li><strong>rozšířit</strong> zlomek a poznat, že dva různé zápisy znamenají stejné číslo,</li>
+    <li><strong>zkrátit</strong> zlomek na <strong>základní tvar</strong>,</li>
+    <li><strong>porovnat</strong> dva zlomky a vyřešit slovní úlohy, ve kterých se ptáme, kdo má víc.</li>
+  </ul>
+  <p>Hodí se, když umíš <strong>znaky dělitelnosti</strong> (téma 2.01) a víš, co je <strong>NSN a NSD</strong> (téma 2.02).</p>
+</div>
+
+## Co znamená zlomek
+
+Pizzu rozkrojíme na 4 stejné dílky a ty sníš 3 z nich. Snědl/a jsi **tři čtvrtiny** pizzy:
+
+$$
+\frac{3}{4}
+$$
+
+**Jmenovatel** (dole) říká, na kolik **stejných** dílků je celek rozdělený. **Čitatel** (nahoře) říká, kolik takových dílků bereme. Čára mezi nimi se jmenuje **zlomková čára**. Dílky musí být opravdu stejně velké, jinak zápis nedává smysl.
+
+Zlomková čára zároveň znamená **dělení**: $\frac{3}{4}$ je totéž jako $3 : 4$. Představ si, že 3 pizzy spravedlivě rozdělíš mezi 4 kamarády. Každý dostane tři čtvrtiny pizzy.
+
+<div class="box">
+  <div class="box-title">Pár užitečných případů</div>
+  <ul>
+    <li>Když je čitatel stejný jako jmenovatel, máme celý celek: $\frac{4}{4} = 1$, $\frac{8}{8} = 1$.</li>
+    <li>Každé celé číslo jde zapsat zlomkem se jmenovatelem 1: $3 = \frac{3}{1}$.</li>
+    <li>Když je čitatel větší než jmenovatel, je zlomek větší než 1. Takovému zlomku říkáme <strong>nepravý</strong>, třeba $\frac{5}{4}$ je jedna celá pizza a ještě jedna čtvrtina.</li>
+    <li>Jmenovatel <strong>nesmí být nula</strong>. Rozdělit celek na nula dílků nejde, stejně jako nejde dělit nulou.</li>
+  </ul>
+</div>
+
+## Zlomek na číselné ose
+
+Na číselné ose je zlomek **bod**. Najdeš ho takhle: úsek od 0 do 1 rozdělíš na tolik stejných dílků, kolik je ve **jmenovateli**. Pak od nuly odpočítáš tolik dílků, kolik je v **čitateli**.
+
+Pro $\frac{3}{4}$ rozdělíš úsek mezi 0 a 1 na 4 dílky a odpočítáš 3. Nepravý zlomek $\frac{5}{4}$ leží za jedničkou, protože odpočítáš 5 čtvrtin. **Záporné** zlomky leží vlevo od nuly: $-\frac{3}{4}$ je stejně daleko od nuly jako $\frac{3}{4}$, jen na druhé straně.
+
+Vyzkoušej si to. Nastav dva zlomky a sleduj, kde na ose leží:
+
+<OsaZlomku client:visible />
+
+Všimni si, že některé různé zlomky leží **ve stejném bodě**, třeba $\frac{1}{2}$ a $\frac{2}{4}$. Takové zlomky se rovnají, i když vypadají jinak. Právě o tom je rozšiřování a krácení.
+
+## Rozšiřování: stejná část, menší dílky
+
+Máš polovinu koláče a každou polovinu ještě rozkrojíš na 3 kousky. Celý koláč má teď 6 kousků a ty máš 3 z nich. Koláče máš pořád stejně, jen je rozkrájený na menší kousky:
+
+$$
+\frac{1}{2} = \frac{1 \cdot 3}{2 \cdot 3} = \frac{3}{6}
+$$
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: rozšiřování</div>
+  <p>Zlomek <strong>rozšíříme</strong>, když čitatele i jmenovatele <strong>vynásobíme stejným číslem</strong> (různým od nuly). Hodnota zlomku se nezmění.</p>
+</div>
+
+Na modelu si zkus, co se stane, když každý dílek rozdělíš na víc částí:
+
+<ModelRozsirovani client:visible />
+
+<ResenyPriklad rozsir="2/3" cislem={4} />
+
+Často potřebuješ zlomek rozšířit tak, aby měl **daného jmenovatele**. Číslo, kterým rozšiřuješ, zjistíš dělením: nový jmenovatel : původní jmenovatel.
+
+<ResenyPriklad rozsir="3/4" na={20} />
+
+Rozšiřováním dostaneš nekonečně mnoho zápisů téhož čísla: $\frac{3}{4} = \frac{6}{8} = \frac{9}{12} = \frac{12}{16} = \frac{15}{20}$. Říkáme jim **ekvivalentní zlomky**. Hodí se, když zlomky porovnáváš nebo sčítáš.
+
+## Krácení a základní tvar
+
+**Krácení** je opak rozšiřování. Místo abys dílky dělil/a na menší, slepíš je do větších. Když máš $\frac{6}{8}$ pizzy, můžeš vždycky dva osminové dílky slepit do jedné čtvrtiny:
+
+$$
+\frac{6}{8} = \frac{6 : 2}{8 : 2} = \frac{3}{4}
+$$
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: krácení</div>
+  <p>Zlomek <strong>zkrátíme</strong>, když čitatele i jmenovatele <strong>vydělíme stejným číslem</strong>. Hodnota zlomku se nezmění.</p>
+  <p>Zlomek je v <strong>základním tvaru</strong>, když už ho nejde dál krátit. To znamená, že čitatel a jmenovatel nemají jiného společného dělitele než 1. Říkáme, že jsou <strong>nesoudělné</strong>.</p>
+</div>
+
+Výsledky se zlomky zapisujeme v základním tvaru. Každý zlomek má jen jeden základní tvar.
+
+### Jak krátit: postupně, nebo najednou
+
+Nemusíš hned vidět, jakým číslem krátit. Krať **postupně** a pomoz si znaky dělitelnosti:
+
+<div class="box">
+  <div class="box-title">Čím zkusit krátit</div>
+  <ul>
+    <li><strong>2:</strong> obě čísla jsou sudá,</li>
+    <li><strong>3:</strong> ciferné součty obou čísel jsou dělitelné třemi,</li>
+    <li><strong>5:</strong> obě čísla končí 0 nebo 5,</li>
+    <li><strong>10:</strong> obě čísla končí nulou.</li>
+  </ul>
+  <p>Když už žádné z nich nejde, zkus 7, 11, 13… Pokud čitatel a jmenovatel nemají společného dělitele, máš hotovo.</p>
+</div>
+
+<ResenyPriklad zkrat="36/48" />
+
+Když **najdeš největší společný dělitel** (NSD), zkrátíš zlomek jedním krokem. Například NSD(36, 48) = 12, takže $\frac{36}{48} = \frac{36 : 12}{48 : 12} = \frac{3}{4}$. Oba způsoby dají stejný výsledek.
+
+<ResenyPriklad zkrat="45/60" />
+
+### Doplň chybějící číslo
+
+Úlohy typu „doplň, aby se zlomky rovnaly“ řešíš rozšířením nebo zkrácením. Zjisti, kolikrát se změnil jmenovatel (nebo čitatel), a stejně změň i druhé číslo. Když to nejde rovnou, zlomek nejdřív zkrať na základní tvar:
+
+<ResenyPriklad dopln="6/8" jmenovatel={12} />
+
+## Porovnávání zlomků
+
+Který zlomek je větší? Podle toho, jak zlomky vypadají, máš tři situace.
+
+### Stejný jmenovatel
+
+Dílky jsou stejně velké, takže vyhrává ten, kdo má **víc dílků**. Větší je zlomek s větším čitatelem:
+
+$$
+\frac{5}{8} > \frac{3}{8}
+$$
+
+### Stejný čitatel
+
+Počet dílků je stejný, rozhoduje jejich **velikost**. Když pizzu rozkrojíš na 6 dílků, jsou větší, než když ji rozkrojíš na 8. Větší je tedy zlomek s **menším jmenovatelem**:
+
+$$
+\frac{5}{6} > \frac{5}{8} \qquad \frac{1}{3} > \frac{1}{4}
+$$
+
+### Různí jmenovatelé i čitatelé
+
+Zlomky nejdřív převedeš na **společného jmenovatele**, aby měly stejně velké dílky. Pak porovnáš čitatele. Společný jmenovatel je společný násobek obou jmenovatelů, nejlépe ten nejmenší (NSN).
+
+<ResenyPriklad porovnej="3/4" s="5/7" />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Než začneš počítat, zkus odhad</div>
+  <ul>
+    <li><strong>Porovnej s jedničkou.</strong> $\frac{7}{6}$ je větší než 1, $\frac{9}{10}$ je menší než 1, takže $\frac{7}{6} > \frac{9}{10}$.</li>
+    <li><strong>Porovnej s polovinou.</strong> $\frac{3}{7}$ je méně než polovina (polovina ze 7 je 3,5), $\frac{5}{9}$ je víc než polovina (polovina z 9 je 4,5). Proto $\frac{3}{7} < \frac{5}{9}$.</li>
+    <li><strong>Kontrola křížem.</strong> U kladných zlomků vynásob čitatele jednoho zlomku jmenovatelem druhého. U $\frac{3}{4}$ a $\frac{5}{7}$ je $3 \cdot 7 = 21$ a $5 \cdot 4 = 20$. Protože $21 > 20$, platí $\frac{3}{4} > \frac{5}{7}$. Jsou to vlastně čitatelé po převodu na jmenovatele 28.</li>
+  </ul>
+</div>
+
+Na číselné ose je vždycky větší to číslo, které leží **víc vpravo**. Pozor u záporných zlomků: $-\frac{1}{4}$ leží blíž nule než $-\frac{1}{2}$, proto $-\frac{1}{4} > -\frac{1}{2}$. Ověř si to na ose výše (přepni na „i záporné“).
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Rozšiřování, krácení a porovnávání</div>
+  <ol>
+    <li><strong>Rozšiřování:</strong> čitatele i jmenovatele vynásob stejným číslem. Na daného jmenovatele rozšíříš číslem „nový jmenovatel : starý jmenovatel“.</li>
+    <li><strong>Krácení:</strong> čitatele i jmenovatele vyděl stejným číslem. Krať postupně (2, 3, 5, 10…), nebo rovnou jejich NSD.</li>
+    <li><strong>Základní tvar:</strong> krať tak dlouho, až čitatel a jmenovatel nemají společného dělitele kromě 1.</li>
+    <li><strong>Porovnávání:</strong> se stejným jmenovatelem rozhoduje čitatel, se stejným čitatelem je větší zlomek s menším jmenovatelem. Jinak převeď zlomky na společného jmenovatele a porovnej čitatele.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+U slovní úlohy si nejdřív ujasni, **co je celek** a co je jeho část. Část patří do čitatele, celek do jmenovatele.
+
+<div class="box">
+  <div class="box-title">Úloha 1: Pes ve třídě</div>
+  <p>Ve třídě je 28 žáků a 12 z nich má doma psa. Jaká část třídy má psa?</p>
+  <p><strong>Řešení:</strong> Celek je 28 žáků, část je 12 žáků. Zlomek je $\frac{12}{28}$. Obě čísla jsou dělitelná čtyřmi:</p>
+  <p>$\frac{12}{28} = \frac{12 : 4}{28 : 4} = \frac{3}{7}$</p>
+  <p><strong>Odpověď:</strong> Psa mají $\frac{3}{7}$ třídy, tedy 3 žáci ze 7.</p>
+</div>
+
+<div class="box">
+  <div class="box-title">Úloha 2: Běh na trati</div>
+  <p>Ema uběhla $\frac{3}{4}$ trati a Ondra $\frac{5}{6}$ téže trati. Kdo uběhl víc?</p>
+  <p><strong>Řešení:</strong> Jmenovatelé jsou různí, převedeme zlomky na společného jmenovatele NSN(4, 6) = 12:</p>
+  <p>$\frac{3}{4} = \frac{3 \cdot 3}{4 \cdot 3} = \frac{9}{12} \qquad \frac{5}{6} = \frac{5 \cdot 2}{6 \cdot 2} = \frac{10}{12}$</p>
+  <p>Protože $\frac{9}{12} < \frac{10}{12}$, platí $\frac{3}{4} < \frac{5}{6}$.</p>
+  <p><strong>Odpověď:</strong> Víc uběhl Ondra.</p>
+</div>
+
+<div class="box">
+  <div class="box-title">Úloha 3: Čokoláda</div>
+  <p>Čokoláda má 24 kostiček. Petr snědl $\frac{3}{8}$ čokolády. Kolik kostiček snědl?</p>
+  <p><strong>Řešení:</strong> Jmenovatel 8 říká, že čokoládu rozdělíme na 8 stejných dílů. Jeden díl má $24 : 8 = 3$ kostičky. Petr snědl 3 takové díly, tedy $3 \cdot 3 = 9$ kostiček.</p>
+  <p><strong>Jinak:</strong> Rozšíříme zlomek na jmenovatele 24, protože celá čokoláda má 24 kostiček: $\frac{3}{8} = \frac{3 \cdot 3}{8 \cdot 3} = \frac{9}{24}$. To je 9 kostiček z 24.</p>
+  <p><strong>Odpověď:</strong> Petr snědl 9 kostiček.</p>
+</div>
+
+<div class="box">
+  <div class="box-title">Úloha 4: Část hodiny</div>
+  <p>Trénink trval 45 minut. Jakou část hodiny to je?</p>
+  <p><strong>Řešení:</strong> Hodina má 60 minut. Zlomek je $\frac{45}{60}$. Krátíme pěti a pak třemi: $\frac{45}{60} = \frac{9}{12} = \frac{3}{4}$. Rovnou to jde i číslem NSD(45, 60) = 15.</p>
+  <p><strong>Odpověď:</strong> Trénink trval $\frac{3}{4}$ hodiny.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Rozšíření jen jmenovatele.** &nbsp; $\frac{2}{3} = \frac{2}{6}$ &nbsp;✗<br />
+Čitatele i jmenovatele musíš vynásobit stejným číslem: $\frac{2}{3} = \frac{2 \cdot 2}{3 \cdot 2} = \frac{4}{6}$ ✓
+
+**2. Záměna rozšiřování a násobení zlomku.** &nbsp; „Rozšiř $\frac{2}{5}$ dvěma“: $\frac{2}{5} = \frac{2 \cdot 2}{5} = \frac{4}{5}$ &nbsp;✗<br />
+Vynásobit jen čitatele znamená zlomek zvětšit na dvojnásobek. To je jiný úkon s jiným výsledkem. Rozšířit znamená násobit oba: $\frac{2}{5} = \frac{4}{10}$ ✓
+
+**3. Přičtení místo násobení.** &nbsp; $\frac{2}{3} = \frac{2 + 1}{3 + 1} = \frac{3}{4}$ &nbsp;✗<br />
+Když k čitateli i jmenovateli přičteš stejné číslo, hodnota se změní. Rozšiřovat smíš jen násobením, krátit jen dělením.
+
+**4. Krácení škrtáním číslic.** &nbsp; $\frac{12}{24} = \frac{1}{4}$ &nbsp;✗ (škrtnuté dvojky)<br />
+Krátí se dělením celého čitatele a celého jmenovatele: $\frac{12}{24} = \frac{12 : 12}{24 : 12} = \frac{1}{2}$ ✓
+
+**5. Nedokončené krácení.** &nbsp; $\frac{24}{36} = \frac{12}{18}$<br />
+Rovnost platí, ale zlomek ještě není v základním tvaru. Krať dál: $\frac{12}{18} = \frac{6}{9} = \frac{2}{3}$ ✓
+
+**6. „Větší jmenovatel, větší zlomek.“** &nbsp; $\frac{1}{8} > \frac{1}{6}$ &nbsp;✗<br />
+Čím víc dílků, tím je každý dílek menší. Osmina pizzy je menší než šestina: $\frac{1}{8} < \frac{1}{6}$ ✓
+
+**7. Porovnání podle toho, kolik chybí do celku.** &nbsp; „Oběma chybí jeden dílek, takže $\frac{3}{4} = \frac{5}{6}$“ &nbsp;✗<br />
+Chybí jim různě velké dílky: čtvrtina je víc než šestina. Po převodu: $\frac{9}{12} < \frac{10}{12}$, tedy $\frac{3}{4} < \frac{5}{6}$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní zlomek, třeba z domácího úkolu. Kalkulačka ho zkrátí, rozšíří, nebo porovná se druhým zlomkem, a ukáže celý postup. Nejvíc se naučíš, když si to nejdřív spočítáš sám/sama a kalkulačkou si to jen zkontroluješ.
+
+<KalkulackaZaklady client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. U porovnávání vyber znak `<`, `=` nebo `>`.
+
+<Procvicovani client:visible sada="zaklady" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od rozšiřování po slovní úlohy.
+
+<KontrolniTest client:visible sada="zaklady" />
+
+## Kam dál
+
+- **Předtím:** dělitelnost a znaky dělitelnosti (téma 2.01), NSN a NSD (téma 2.02)
+- **Potom:** <a href={`${base}temata/scitani-a-odcitani-zlomku/`}>Sčítání a odčítání zlomků</a> (téma 2.06), kde rozšiřování na společného jmenovatele použiješ v každém příkladu. Dál násobení a dělení zlomků (téma 2.07), smíšená čísla a převody na desetinná čísla (téma 2.08) a celá čísla na číselné ose (téma 2.10).

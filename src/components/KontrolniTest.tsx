@@ -1,27 +1,15 @@
 import { useEffect, useState } from 'preact/hooks';
 import Tex from './Tex';
-import VstupOdpovedi from './VstupOdpovedi';
-import { ZadaniPrikladu, ZobrazReseni } from './Procvicovani';
-import { generuj, type Priklad, type Uroven } from '../lib/generator-zlomky';
-import { tex, zkontroluj, type Hodnoceni } from '../lib/zlomky';
+import { PoleOdpovedi, ZadaniPrikladu, ZobrazReseni } from './Procvicovani';
+import { texSpravne, zkontrolujOdpoved, type Priklad } from '../lib/priklad';
+import { SADY, type NazevSady, type Sada } from '../lib/sady';
+import type { Hodnoceni } from '../lib/zlomky';
 
-/** Složení testu: 2× úroveň 1, 3× úroveň 2, 2× výpočet úrovně 3, 1× slovní úloha. */
-const SLOZENI: { u: Uroven; slovni?: boolean }[] = [
-  { u: 1 },
-  { u: 1 },
-  { u: 2 },
-  { u: 2 },
-  { u: 2 },
-  { u: 3, slovni: false },
-  { u: 3, slovni: false },
-  { u: 3, slovni: true },
-];
-
-function sestav(zaklad: number): Priklad[] {
+function sestav(S: Sada, zaklad: number): Priklad[] {
   const pouzite = new Set<string>();
-  return SLOZENI.map((s, i) => {
+  return S.test.map((s, i) => {
     for (let k = 0; ; k++) {
-      const p = generuj(s.u, zaklad + i * 7919 + k * 104729, { slovni: s.slovni });
+      const p = S.generuj(s.u, zaklad + i * 7919 + k * 104729, { slovni: s.slovni, typ: s.typ });
       if (!pouzite.has(p.zadaniTex) || k > 20) {
         pouzite.add(p.zadaniTex);
         return p;
@@ -30,30 +18,31 @@ function sestav(zaklad: number): Priklad[] {
   });
 }
 
-function hodnoceniTextem(body: number, max: number) {
+function hodnoceniTextem(body: number, max: number, dovednost: string) {
   const pomer = body / max;
-  if (pomer === 1) return 'Výborně, všechno správně! Sčítání a odčítání zlomků ovládáš.';
+  if (pomer === 1) return `Výborně, všechno správně! ${dovednost}`;
   if (pomer >= 0.75) return 'Moc dobře! Podívej se ještě na příklady, které nevyšly.';
   if (pomer >= 0.5) return 'Dobrý základ. Projdi si postup u chybných příkladů a procvič si je.';
   return 'Ještě to chce trénink. Vrať se k výkladu a zkus procvičování na nižší úrovni.';
 }
 
-export default function KontrolniTest() {
+export default function KontrolniTest({ sada = 'scitani' }: { sada?: NazevSady }) {
+  const S: Sada = SADY[sada];
   const [zaklad, setZaklad] = useState(12345);
-  const [odpovedi, setOdpovedi] = useState<string[]>(() => SLOZENI.map(() => ''));
+  const [odpovedi, setOdpovedi] = useState<string[]>(() => S.test.map(() => ''));
   const [vysledky, setVysledky] = useState<Hodnoceni[] | null>(null);
   const [otevrene, setOtevrene] = useState<number[]>([]);
 
   useEffect(() => setZaklad(Math.floor(Math.random() * 2 ** 30)), []);
-  const priklady = sestav(zaklad);
+  const priklady = sestav(S, zaklad);
 
   function vyhodnot() {
-    setVysledky(priklady.map((p, i) => zkontroluj(odpovedi[i], p.vysledek)));
+    setVysledky(priklady.map((p, i) => zkontrolujOdpoved(p.odpoved, odpovedi[i])));
     setOtevrene([]);
   }
   function novy() {
     setZaklad(Math.floor(Math.random() * 2 ** 30));
-    setOdpovedi(SLOZENI.map(() => ''));
+    setOdpovedi(S.test.map(() => ''));
     setVysledky(null);
     setOtevrene([]);
   }
@@ -66,10 +55,10 @@ export default function KontrolniTest() {
       <div class="nastroj-hlavicka">
         <div>
           <div class="nastroj-typ">Kontrolní test</div>
-          <h3>Ověř si, co umíš (8 příkladů)</h3>
+          <h3>Ověř si, co umíš ({S.test.length} příkladů)</h3>
         </div>
       </div>
-      <p class="test-uvod">Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledky zapiš v základním tvaru.</p>
+      <p class="test-uvod">{S.pokynTestu}</p>
 
       <ol class="test-seznam">
         {priklady.map((p, i) => {
@@ -79,12 +68,12 @@ export default function KontrolniTest() {
               <div class="test-zadani">
                 <ZadaniPrikladu p={p} />
               </div>
-              <VstupOdpovedi
+              <PoleOdpovedi
+                p={p}
                 hodnota={odpovedi[i]}
                 onZmena={(v) => setOdpovedi(odpovedi.map((o, k) => (k === i ? v : o)))}
                 zakazano={!!vysledky}
                 stitek={`Odpověď na příklad ${i + 1}`}
-                jednotka={p.slovni ? p.jednotka : undefined}
               />
               {h && (
                 <div class="test-hodnoceni">
@@ -96,7 +85,7 @@ export default function KontrolniTest() {
                         {h.stav === 'zkratit' ? '! ' + h.zprava : !odpovedi[i].trim() ? '✗ Bez odpovědi' : '✗ Špatně'}
                       </span>
                       <span class="test-spravne">
-                        Správně: <Tex t={tex(p.vysledek, { smisene: true })} />
+                        Správně: <Tex t={texSpravne(p)} />
                       </span>
                       <button
                         type="button"
@@ -130,7 +119,7 @@ export default function KontrolniTest() {
           <div class="test-body">
             {body} / {priklady.length}
           </div>
-          <p>{hodnoceniTextem(body, priklady.length)}</p>
+          <p>{hodnoceniTextem(body, priklady.length, S.dovednost)}</p>
           <button type="button" class="btn btn-primary" onClick={novy}>
             Nový test
           </button>

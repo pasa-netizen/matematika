@@ -3,16 +3,10 @@ import Postup from './Postup';
 import Tex from './Tex';
 import TextSMat from './TextSMat';
 import VstupOdpovedi from './VstupOdpovedi';
-import { generuj, NAZVY_UROVNI, type Priklad, type Uroven } from '../lib/generator-zlomky';
-import { tex, zkontroluj, type Hodnoceni } from '../lib/zlomky';
-
-const POPIS_UROVNI: Record<Uroven, string> = {
-  1: 'Stejní jmenovatelé, nebo je jeden jmenovatel násobkem druhého.',
-  2: 'Různí jmenovatelé: hledáš společného jmenovatele (NSN).',
-  3: 'Smíšená čísla, celá čísla a slovní úlohy ze života.',
-};
-
-const KLIC = 'procvicovani-zlomky-scitani';
+import VolbaZnaku from './VolbaZnaku';
+import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
+import { SADY, type NazevSady } from '../lib/sady';
+import { tex, type Hodnoceni } from '../lib/zlomky';
 
 interface Skore {
   spravne: number;
@@ -21,16 +15,16 @@ interface Skore {
 type SkoreVse = Record<Uroven, Skore>;
 const prazdne = (): SkoreVse => ({ 1: { spravne: 0, pokusy: 0 }, 2: { spravne: 0, pokusy: 0 }, 3: { spravne: 0, pokusy: 0 } });
 
-function nacti(): SkoreVse {
+function nacti(klic: string): SkoreVse {
   try {
-    const s = localStorage.getItem(KLIC);
+    const s = localStorage.getItem(klic);
     if (s) return { ...prazdne(), ...JSON.parse(s) };
   } catch {}
   return prazdne();
 }
-function uloz(s: SkoreVse) {
+function uloz(klic: string, s: SkoreVse) {
   try {
-    localStorage.setItem(KLIC, JSON.stringify(s));
+    localStorage.setItem(klic, JSON.stringify(s));
   } catch {}
 }
 
@@ -57,10 +51,49 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       </p>
     );
   }
-  return <Tex t={`${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />;
+  return (
+    <>
+      {p.pokyn && <p class="zadani-pokyn">{p.pokyn}</p>}
+      <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />
+    </>
+  );
 }
 
-export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Uroven }) {
+/** Pole pro odpověď podle typu příkladu: text, nebo tlačítka se znaky. */
+export function PoleOdpovedi({
+  p,
+  hodnota,
+  onZmena,
+  onOdeslat,
+  zakazano,
+  stitek,
+}: {
+  p: Priklad;
+  hodnota: string;
+  onZmena: (v: string) => void;
+  onOdeslat?: () => void;
+  zakazano?: boolean;
+  stitek?: string;
+}) {
+  const o = p.odpoved;
+  if (o.typ === 'porovnani') {
+    return <VolbaZnaku hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} leva={o.leva} prava={o.prava} stitek={stitek} />;
+  }
+  return (
+    <VstupOdpovedi
+      hodnota={hodnota}
+      onZmena={onZmena}
+      onOdeslat={onOdeslat}
+      zakazano={zakazano}
+      stitek={stitek}
+      jednotka={p.slovni ? p.jednotka : undefined}
+      placeholder={o.typ === 'cislo' ? 'např. 12' : undefined}
+    />
+  );
+}
+
+export default function Procvicovani({ vychoziUroven = 1, sada = 'scitani' }: { vychoziUroven?: Uroven; sada?: NazevSady }) {
+  const S = SADY[sada];
   const [uroven, setUroven] = useState<Uroven>(vychoziUroven);
   const [seed, setSeed] = useState(1);
   const [odpoved, setOdpoved] = useState('');
@@ -76,10 +109,10 @@ export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Ur
   // náhodný příklad až v prohlížeči (server vykreslí vždy stejný)
   useEffect(() => {
     setSeed(nahodnySeed());
-    setSkore(nacti());
+    setSkore(nacti(S.klic));
   }, []);
 
-  const p = generuj(uroven, seed);
+  const p = S.generuj(uroven, seed);
   const vyreseno = hodnoceni?.stav === 'spravne';
 
   function novy(u: Uroven = uroven) {
@@ -95,7 +128,7 @@ export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Ur
 
   function zkontrolovat() {
     if (vyreseno || !odpoved.trim()) return;
-    const h = zkontroluj(odpoved, p.vysledek);
+    const h = zkontrolujOdpoved(p.odpoved, odpoved);
     setHodnoceni(h);
     if (h.stav === 'neplatne' || h.stav === 'zkratit') return;
     const nove = { ...skore, [uroven]: { ...skore[uroven] } } as SkoreVse;
@@ -112,7 +145,7 @@ export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Ur
       setSerie(0);
     }
     setSkore(nove);
-    uloz(nove);
+    uloz(S.klic, nove);
   }
 
   const s = skore[uroven];
@@ -132,12 +165,13 @@ export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Ur
           ))}
         </div>
       </div>
-      <p class="uroven-popis">{POPIS_UROVNI[uroven]}</p>
+      <p class="uroven-popis">{S.popisUrovni[uroven]}</p>
 
       <div class="priklad" key={p.id}>
         <ZadaniPrikladu p={p} />
         <div class="odpoved-radek">
-          <VstupOdpovedi
+          <PoleOdpovedi
+            p={p}
             hodnota={odpoved}
             onZmena={(v) => {
               setOdpoved(v);
@@ -145,7 +179,6 @@ export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Ur
             }}
             onOdeslat={vyreseno ? () => novy() : zkontrolovat}
             zakazano={vyreseno}
-            jednotka={p.slovni ? p.jednotka : undefined}
           />
           {!vyreseno ? (
             <button type="button" class="btn btn-primary" onClick={zkontrolovat} disabled={!odpoved.trim()}>
@@ -163,10 +196,10 @@ export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Ur
             <span aria-hidden="true">{hodnoceni.stav === 'spravne' ? '✓' : hodnoceni.stav === 'zkratit' ? '!' : '✗'}</span>
             <span>
               {hodnoceni.zprava}
-              {vyreseno && p.vysledek.j !== 1 && Math.abs(p.vysledek.c) > p.vysledek.j && (
+              {vyreseno && p.odpoved.typ === 'zlomek' && p.odpoved.hodnota.j !== 1 && Math.abs(p.odpoved.hodnota.c) > p.odpoved.hodnota.j && (
                 <>
                   {' '}
-                  Výsledek můžeš zapsat jako <Tex t={tex(p.vysledek)} /> i jako <Tex t={tex(p.vysledek, { smisene: true })} />.
+                  Výsledek můžeš zapsat jako <Tex t={tex(p.odpoved.hodnota)} /> i jako <Tex t={tex(p.odpoved.hodnota, { smisene: true })} />.
                 </>
               )}
               {hodnoceni.stav === 'spatne' && chyby >= 2 && !postup && ' Podívej se na postup řešení.'}
@@ -206,7 +239,7 @@ export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Ur
             onClick={() => {
               const nove = { ...skore, [uroven]: { spravne: 0, pokusy: 0 } } as SkoreVse;
               setSkore(nove);
-              uloz(nove);
+              uloz(S.klic, nove);
               setSerie(0);
             }}
           >
@@ -229,6 +262,7 @@ export default function Procvicovani({ vychoziUroven = 1 }: { vychoziUroven?: Ur
         .priklad { border-top: 1px solid var(--line); padding-top: 12px; }
         .zadani-vypocet { font-size: 1.35rem; }
         .zadani-slovni { font-size: 1.1rem; margin: 8px 0 16px; }
+        .zadani-pokyn { font-weight: 600; margin: 8px 0 0; }
         .odpoved-radek { display: grid; grid-template-columns: minmax(0, 320px) auto; gap: 12px; align-items: start; margin-bottom: 12px; }
         .pomoc { margin-top: 8px; }
         .reseni-obal { margin-top: 12px; }

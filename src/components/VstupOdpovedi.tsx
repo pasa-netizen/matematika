@@ -10,10 +10,11 @@ interface Props {
   zakazano?: boolean;
   jednotka?: string;
   autoFocus?: boolean;
+  placeholder?: string;
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
-export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'Tvoje odpověď', zakazano, jednotka, autoFocus }: Props) {
+export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'Tvoje odpověď', zakazano, jednotka, autoFocus, placeholder = 'např. 5/6 nebo 1 2/3' }: Props) {
   const id = useId();
   const p = hodnota.trim() ? precti(hodnota) : null;
   let nahled = null;
@@ -40,7 +41,7 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
         autoComplete="off"
         autoCapitalize="off"
         spellcheck={false}
-        placeholder="např. 5/6 nebo 1 2/3"
+        placeholder={placeholder}
         value={hodnota}
         disabled={zakazano}
         autoFocus={autoFocus}

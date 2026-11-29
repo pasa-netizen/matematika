@@ -9,6 +9,8 @@ import Kalkulacka from '../../components/Kalkulacka';
 import Procvicovani from '../../components/Procvicovani';
 import KontrolniTest from '../../components/KontrolniTest';
 
+export const base = import.meta.env.BASE_URL;
+
 <div class="box box-tip">
   <div class="box-title">Co se naučíš</div>
   <ul>
@@ -187,15 +189,15 @@ Zadej vlastní příklad, třeba z domácího úkolu, a kalkulačka ti ukáže c
 
 Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*.
 
-<Procvicovani client:visible />
+<Procvicovani client:visible sada="scitani" />
 
 ## Kontrolní test
 
 Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od lehkých po slovní úlohu.
 
-<KontrolniTest client:visible />
+<KontrolniTest client:visible sada="scitani" />
 
 ## Kam dál
 
-- **Předtím:** Zlomky: rozšiřování a krácení (téma 2.05) a NSN a NSD (téma 2.02)
+- **Předtím:** <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>Rozšiřování, krácení a porovnávání zlomků</a> (téma 2.05) a NSN a NSD (téma 2.02)
 - **Potom:** Násobení a dělení zlomků (téma 2.07), slovní úlohy se zlomky (téma 2.09) a racionální čísla, tedy počítání i se zápornými zlomky (téma 2.12)
