@@ -18,29 +18,15 @@ import {
   type Reseni,
   type Zlomek,
 } from './zlomky.ts';
+import type { Priklad as PrikladObecny, Uroven } from './priklad.ts';
 
-export type Uroven = 1 | 2 | 3;
+export { NAZVY_UROVNI, type Uroven } from './priklad.ts';
 
-export const NAZVY_UROVNI: Record<Uroven, string> = {
-  1: 'Na začátku',
-  2: 'Na cestě',
-  3: 'Splněno',
-};
-
-export interface Priklad {
-  id: string;
-  uroven: Uroven;
-  /** slovní zadání; matematika je mezi znaky $…$ (jen u slovních úloh) */
-  slovni?: string;
-  /** výpočet v LaTeXu, např. "\frac12 + \frac13" (u slovních úloh se žákovi neukazuje hned) */
-  zadaniTex: string;
+export interface Priklad extends PrikladObecny {
+  /** výsledek výpočtu (u slovní úlohy hodnota, kterou žák zapisuje) */
   vysledek: Zlomek;
   /** postup řešení – u slovních úloh může mít víc výpočtů */
   reseni: { nadpis?: string; reseni: Reseni }[];
-  /** jednotka odpovědi u slovní úlohy, např. "km" */
-  jednotka?: string;
-  /** první nápověda */
-  napoveda: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -89,6 +75,7 @@ function vytvor(uroven: Uroven, id: string, a: Operand, op: Operace, b: Operand)
     uroven,
     zadaniTex: reseni.zadaniTex,
     vysledek: reseni.vysledek,
+    odpoved: { typ: 'zlomek', hodnota: reseni.vysledek },
     reseni: [{ reseni }],
     napoveda: napovedaPro(a, b),
   };
@@ -337,6 +324,7 @@ function ulohaKniha(r: Rng, id: string): Priklad | null {
     slovni: `Lucie čte knihu. V pondělí přečetla ${fmt(a)} knihy a v úterý ${fmt(b)} knihy. Jakou část knihy jí ještě zbývá přečíst?`,
     zadaniTex: `1 - \\left(${texOperand(a)} + ${texOperand(b)}\\right)`,
     vysledek: druhy.vysledek,
+    odpoved: { typ: 'zlomek', hodnota: druhy.vysledek },
     reseni: [
       { nadpis: 'Nejdřív zjistíme, jakou část knihy už přečetla:', reseni: prvni },
       { nadpis: 'Celá kniha je 1. Odečteme přečtenou část:', reseni: druhy },
