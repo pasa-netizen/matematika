@@ -698,3 +698,12 @@ p {
 .reseny-odpoved {
   margin: 12px 0 0;
 }
+/* odpověď ano / ne (VolbaAnoNe.tsx) */
+.volba-ano-ne button {
+  min-width: 72px;
+  font-size: 1.05rem;
+}
+.volba-ano-ne button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

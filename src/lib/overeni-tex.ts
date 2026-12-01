@@ -206,6 +206,7 @@ function plati(a: Q, v: Vztah, b: Q): boolean {
 /** Úprava zápisu: odstraní formátování, které nemění hodnotu. */
 function normalizuj(s: string): string {
   return s
+    .replace(/\\begin\{[a-z]+\}(\{[^}]*\})?|\\end\{[a-z]+\}/g, ' ')
     .replace(/\\(left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, '')
     .replace(/\\(dfrac|tfrac)(?![a-zA-Z])/g, '\\frac')
     .replace(/\\(mathbf|boldsymbol|textbf|underline|boxed|color\{[^}]*\})\{/g, '{')

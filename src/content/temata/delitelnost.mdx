@@ -1,0 +1,277 @@
+---
+tema: "2.01"
+nazev: Dělitelnost, prvočísla a rozklad na prvočinitele
+popis: Naučíš se najít násobky a všechny dělitele čísla, poznat podle znaků dělitelnosti, čím se číslo dá dělit, rozlišit prvočísla a čísla složená a rozložit číslo na prvočinitele.
+---
+import ModelDelitelnost from '../../components/ModelDelitelnost';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaDelitelnost from '../../components/KalkulackaDelitelnost';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vypsat <strong>násobky</strong> čísla a najít <strong>všechny jeho dělitele</strong>,</li>
+    <li>poznat bez dělení, jestli je číslo dělitelné <strong>2, 3, 4, 5, 6, 9 a 10</strong> (znaky dělitelnosti),</li>
+    <li>rozlišit <strong>prvočíslo</strong> a <strong>číslo složené</strong> a najít prvočísla pomocí <strong>Eratosthenova síta</strong>,</li>
+    <li><strong>rozložit číslo na prvočinitele</strong>, tedy zapsat ho jako součin prvočísel,</li>
+    <li>použít dělitelnost ve <strong>slovních úlohách</strong>: skupiny, balení, mince, kalendář.</li>
+  </ul>
+  <p>Hodí se, když umíš <strong>malou násobilku</strong> a <strong>dělení se zbytkem</strong> z prvního stupně.</p>
+</div>
+
+## Násobek a dělitel
+
+Vajíčka se prodávají v platech po 6 kusech. Kolik vajec můžeš koupit, když bereš jen celá plata? Jedno plato je 6 vajec, dvě plata 12, tři plata 18 a tak dál. Čísla 6, 12, 18, 24, 30, … jsou **násobky čísla 6**. Dostaneš je, když 6 násobíš čísly 1, 2, 3, …
+
+Teď obráceně. Máš 18 vajec a chceš je dát do plat po 6 tak, aby žádné nezbylo. Jde to, protože $18 : 6 = 3$ beze zbytku. Říkáme, že **18 je dělitelné 6** a že **6 je dělitel čísla 18**.
+
+$$
+18 = 6 \cdot 3
+$$
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: násobek a dělitel</div>
+  <p>Když dělení $a : b$ vyjde <strong>beze zbytku</strong>, platí všechny tři věty najednou:</p>
+  <ul>
+    <li>číslo $a$ je <strong>dělitelné</strong> číslem $b$,</li>
+    <li>číslo $b$ je <strong>dělitelem</strong> čísla $a$,</li>
+    <li>číslo $a$ je <strong>násobkem</strong> čísla $b$.</li>
+  </ul>
+  <p>Každé číslo je dělitelné jedničkou a samo sebou. <strong>Nulou dělit nejde.</strong></p>
+</div>
+
+Když dělení nevyjde beze zbytku, dělitelem to není. Třeba 20 vajec do plat po 6 nedáš, dvě vajíčka zbudou:
+
+$$
+20 = 6 \cdot 3 + 2
+$$
+
+Násobků má každé číslo nekonečně mnoho, protože násobit můžeš pořád větším číslem. Dělitelů je naopak jen pár a žádný není větší než samo číslo.
+
+<ResenyPriklad nasobky={7} pocet={5} />
+
+### Jak najít všechny dělitele
+
+Dělitele hledej **ve dvojicích**. Zkoušej dělit čísly 1, 2, 3, … a když dělení vyjde beze zbytku, máš hned dva dělitele: číslo, kterým jsi dělil/a, a podíl. Skončíš, až by se dvojice začaly opakovat.
+
+<ResenyPriklad delitele={36} />
+
+Dvojice dělitelů se dají i nakreslit. Z 12 čtverečků složíš obdélník $1 \cdot 12$, $2 \cdot 6$ nebo $3 \cdot 4$. Strany obdélníků jsou právě dvojice dělitelů. Vyzkoušej si jiná čísla:
+
+<ModelDelitelnost client:visible />
+
+## Znaky dělitelnosti
+
+U velkého čísla se dělit nechce. Naštěstí se dá často poznat **bez dělení**, jestli dělení vyjde beze zbytku. Pomůžou ti **znaky dělitelnosti**.
+
+<div class="box box-postup">
+  <div class="box-title">Znaky dělitelnosti</div>
+  <ul>
+    <li><strong>2:</strong> číslo končí sudou číslicí 0, 2, 4, 6 nebo 8.</li>
+    <li><strong>5:</strong> číslo končí číslicí 0 nebo 5.</li>
+    <li><strong>10:</strong> číslo končí číslicí 0.</li>
+    <li><strong>3:</strong> ciferný součet (součet všech číslic) je dělitelný 3.</li>
+    <li><strong>9:</strong> ciferný součet je dělitelný 9.</li>
+    <li><strong>4:</strong> poslední dvojčíslí je dělitelné 4.</li>
+    <li><strong>6:</strong> číslo je dělitelné 2 i 3 zároveň.</li>
+  </ul>
+</div>
+
+### Poslední číslice: 2, 5 a 10
+
+Proč u dvojky, pětky a desítky stačí poslední číslice? Každé číslo je nějaký počet desítek a k tomu jednotky. Třeba $3475 = 347 \cdot 10 + 5$. Desítky jsou dělitelné 2, 5 i 10 vždycky, protože $10 = 2 \cdot 5$. Rozhodují tedy jen jednotky.
+
+Číslo 3475 končí pětkou, takže je dělitelné 5, ale není dělitelné 2 ani 10.
+
+### Ciferný součet: 3 a 9
+
+U trojky a devítky sečteš všechny číslice. Když je **ciferný součet** dělitelný 3 (nebo 9), je dělitelné i celé číslo.
+
+<ResenyPriklad znak={4572} delitel={9} />
+
+Proč to funguje? Rozlož číslo podle řádů. Tisíc je $999 + 1$, sto je $99 + 1$ a deset je $9 + 1$:
+
+$$
+4572 = 4 \cdot 999 + 5 \cdot 99 + 7 \cdot 9 + (4 + 5 + 7 + 2)
+$$
+
+Čísla 999, 99 a 9 jsou dělitelná 9 i 3. O dělitelnosti tedy rozhoduje jen poslední závorka, a to je právě ciferný součet.
+
+### Poslední dvojčíslí: 4
+
+U čtyřky se podíváš na poslední dvě číslice. Sto je dělitelné 4, protože $100 = 4 \cdot 25$. Proto stovky, tisíce a vyšší řády o dělitelnosti 4 nerozhodují.
+
+<ResenyPriklad znak={1308} delitel={4} />
+
+### Dva znaky najednou: 6
+
+Šestka je $6 = 2 \cdot 3$. Číslo je dělitelné 6, když je dělitelné **dvěma i třemi** zároveň. Nestačí, aby bylo sudé.
+
+<ResenyPriklad znak={2754} delitel={6} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Pro zvídavé: 8, 25 a 100</div>
+  <ul>
+    <li><strong>8:</strong> poslední trojčíslí je dělitelné 8, protože $1000 = 8 \cdot 125$.</li>
+    <li><strong>25:</strong> číslo končí dvojčíslím 00, 25, 50 nebo 75, protože $100 = 25 \cdot 4$.</li>
+    <li><strong>100:</strong> číslo končí dvěma nulami.</li>
+  </ul>
+  <p>Pro 7 jednoduchý znak dělitelnosti není. Tam prostě vyděl.</p>
+</div>
+
+## Prvočísla a čísla složená
+
+Některá čísla mají dělitelů hodně, třeba 36 jich má devět. Jiná mají jen dva: jedničku a sebe sama. Taková čísla jsou výjimečná a mají vlastní jméno.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: prvočíslo a číslo složené</div>
+  <ul>
+    <li><strong>Prvočíslo</strong> je přirozené číslo, které má <strong>právě dva</strong> dělitele: 1 a samo sebe. Například 2, 3, 5, 7, 11, 13.</li>
+    <li><strong>Číslo složené</strong> má dělitelů <strong>víc než dva</strong>. Například 4, 6, 8, 9, 10, 12.</li>
+    <li><strong>Jednička</strong> má jen jednoho dělitele. Není prvočíslo ani číslo složené.</li>
+  </ul>
+</div>
+
+V modelu výše to jde vidět. Z 12 čtverečků složíš tři různé obdélníky, ale ze 13 čtverečků jen jednu dlouhou řadu. Číslo 13 je prvočíslo.
+
+Jedině **dvojka** je sudé prvočíslo. Každé jiné sudé číslo je dělitelné 2, takže má víc než dva dělitele.
+
+### Eratosthenovo síto
+
+Jak najít všechna prvočísla do 100? Řecký matematik Eratosthenés na to přišel už před více než dvěma tisíci lety. Napíšeš čísla od 1 do 100 a škrtáš násobky: nejdřív dvojky, pak trojky, pětky a sedmičky. Co zbude, jsou prvočísla. Vyzkoušej si to:
+
+<ModelDelitelnost client:visible vychozi="sito" />
+
+Prvočísel menších než 100 je 25: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97. Ta do 20 se vyplatí znát zpaměti.
+
+### Je to prvočíslo?
+
+Zkoušej dělit prvočísly 2, 3, 5, 7, … Stačí ta, která vynásobená sama sebou nedají víc než zkoumané číslo. Když žádné nedělí, je to prvočíslo.
+
+<ResenyPriklad prvocislo={91} />
+
+Číslo 91 vypadá jako prvočíslo, a přitom $91 = 7 \cdot 13$. Proto je dobré to vždycky ověřit.
+
+## Rozklad na prvočinitele
+
+Každé složené číslo jde zapsat jako **součin prvočísel**. Tomu se říká **rozklad na prvočinitele** (prvočinitel je prvočíslo v součinu). Číslo postupně dělíš nejmenším prvočíslem, kterým to jde, a s podílem pokračuješ, dokud nedostaneš prvočíslo:
+
+<ResenyPriklad rozklad={360} />
+
+Rozklad můžeš začít i jinak, třeba rozdělit 60 na $6 \cdot 10$ a každé z čísel rozkládat dál. Na konci vyjdou vždycky stejná prvočísla, jen možná v jiném pořadí:
+
+$$
+60 = 6 \cdot 10 = 2 \cdot 3 \cdot 2 \cdot 5 = 2 \cdot 2 \cdot 3 \cdot 5
+$$
+
+<div class="box">
+  <div class="box-title">Rozklad je jen jeden</div>
+  <p>Každé číslo větší než 1 má <strong>jediný</strong> rozklad na prvočinitele. Liší se nanejvýš pořadím činitelů. Proto se prvočinitelé obvykle píšou od nejmenšího. Rozklad se ti bude hodit u nejmenšího společného násobku a největšího společného dělitele.</p>
+</div>
+
+Rozklad $2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5$ se později naučíš psát kratčeji pomocí mocnin (téma 2.13). Zatím ho piš jako součin.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Dělitelnost</div>
+  <ol>
+    <li><strong>Násobky</strong> čísla dostaneš násobením čísly 1, 2, 3, … První násobek je samo číslo.</li>
+    <li><strong>Dělitele</strong> hledej ve dvojicích: dělíš 1, 2, 3, … a zapíšeš dělitele i podíl. Nezapomeň na 1 a na samo číslo.</li>
+    <li>Jestli je číslo dělitelné 2, 5, 10, 3, 9, 4 nebo 6, poznáš podle <strong>znaků dělitelnosti</strong>. Jinak vyděl a podívej se na zbytek.</li>
+    <li><strong>Prvočíslo</strong> má právě dva dělitele. Ověříš ho dělením prvočísly 2, 3, 5, 7, …</li>
+    <li><strong>Rozklad na prvočinitele:</strong> děl nejmenším prvočíslem, kterým to jde, a pokračuj s podílem. Výsledek zapiš jako součin prvočísel od nejmenšího.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+V úlohách s dělitelností se obvykle ptáš, jestli jde něco **rozdělit beze zbytku**. Pak hledáš dělitele, nebo zkoumáš, jestli je číslo dělitelné.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Skupiny"
+  uloha="Třída má 24 žáků. Paní učitelka je chce rozdělit do skupin se stejným počtem žáků tak, aby nikdo nezbyl. Skupiny mají být aspoň dvě a v každé mají být aspoň 2 žáci. Kolik žáků může být v jedné skupině?"
+  uvaha="Počet žáků ve skupině musí dělit 24 beze zbytku. Hledáme dělitele čísla 24. Dělitel 1 (skupiny po jednom) a 24 (jediná skupina) zadání vylučuje."
+  delitele={24}
+  odpoved="Ve skupině může být 2, 3, 4, 6, 8 nebo 12 žáků."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Vajíčka"
+  uloha="Na farmě nasbírali 252 vajec. Dají se všechna rozdělit do plat po 6 kusech tak, aby žádné nezbylo?"
+  uvaha="Jde to, jen když je 252 dělitelné 6."
+  znak={252}
+  delitel={6}
+  odpoved="Ano, vejce zaplní přesně 42 plat."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Přestupný rok"
+  uloha="Přestupný rok má 366 dní. V letech 2001 až 2099 je přestupný každý rok, jehož letopočet je dělitelný 4. Bude rok 2036 přestupný?"
+  uvaha="Stačí zjistit, jestli je 2036 dělitelné 4."
+  znak={2036}
+  delitel={4}
+  odpoved="Ano, rok 2036 bude přestupný."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Kartičky"
+  uloha="Ema má 37 stejných čtvercových kartiček. Chce z nich složit obdélník: použít všechny kartičky a nenechat díry. Jde to i jinak než jednou dlouhou řadou?"
+  uvaha="Počet řad musí být dělitel čísla 37. Jinak než jednou řadou to jde, jen když 37 není prvočíslo."
+  prvocislo={37}
+  odpoved="Nejde. Číslo 37 je prvočíslo, takže kartičky jdou složit jen do jedné řady."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Proč jen do roku 2099?</div>
+  <p>Roky dělitelné 100, například 2100, přestupné nejsou, pokud nejsou dělitelné i 400. Rok 2000 přestupný byl, rok 2100 nebude. Mezi lety 2001 a 2099 žádný takový rok není, proto tam pravidlo s dělitelností 4 platí bez výjimky.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Jednička mezi prvočísly.** Jednička má jen jednoho dělitele. Prvočíslo musí mít dělitele dva, proto 1 není prvočíslo. První prvočíslo je 2.
+
+**2. Liché číslo považované za prvočíslo.** Čísla 9, 15, 21 nebo 27 jsou lichá, ale složená: $9 = 3 \cdot 3$, $21 = 3 \cdot 7$. A naopak 2 je sudé, a přitom prvočíslo.
+
+**3. Dělitelnost 4 podle poslední číslice.** „Číslo 134 končí čtyřkou, takže je dělitelné 4“ je špatně. Rozhoduje poslední dvojčíslí: $34 = 4 \cdot 8 + 2$, takže 134 dělitelné 4 není.
+
+**4. Ciferný součet u jiných čísel než 3 a 9.** Ciferný součet čísla 130 je 4, ale to neznamená, že je 130 dělitelné 4. Ciferný součet pomáhá jen u 3 a 9. U čtyřky se dívej na dvojčíslí: $30 = 4 \cdot 7 + 2$.
+
+**5. U šestky jen jedna podmínka.** Číslo 34 je sudé, a přesto není dělitelné 6, protože ciferný součet 7 není dělitelný 3: $34 = 6 \cdot 5 + 4$. Číslo musí být dělitelné 2 **i** 3.
+
+**6. Záměna násobku a dělitele.** Čísla 12, 24, 36 jsou **násobky** čísla 12, ne jeho dělitelé. Dělitelé čísla 12 jsou menší nebo rovni 12: 1, 2, 3, 4, 6, 12.
+
+**7. Zapomenutý dělitel.** U dělitelů se často zapomene na 1, na samo číslo, nebo na druhé číslo z dvojice. Když najdeš dělitele 4 čísla 36, zapiš hned i 9, protože $36 = 4 \cdot 9$.
+
+**8. Nedokončený rozklad.** Zápis $60 = 4 \cdot 15$ je pravdivý, ale není to rozklad na prvočinitele: 4 ani 15 nejsou prvočísla. Rozkládej dál: $60 = 2 \cdot 2 \cdot 3 \cdot 5$.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní číslo, třeba z domácího úkolu. Kalkulačka najde všechny dělitele, rozhodne podle znaku dělitelnosti, ověří prvočíslo nebo číslo rozloží na prvočinitele a ukáže celý postup. Nejvíc se naučíš, když si příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaDelitelnost client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Seznam čísel piš oddělený čárkami (`1, 2, 4`), na pořadí nezáleží. Rozklad piš jako součin s hvězdičkou (`2*2*3`).
+
+<Procvicovani client:visible sada="delitelnost" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od násobků po slovní úlohy.
+
+<KontrolniTest client:visible sada="delitelnost" />
+
+## Kam dál
+
+- **Předtím:** malá násobilka a dělení se zbytkem z prvního stupně.
+- **Potom:** nejmenší společný násobek a největší společný dělitel (téma 2.02), kde využiješ rozklad na prvočinitele. Dělitelnost se ti bude hodit i u zlomků: při <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>krácení zlomků</a> (téma 2.05) hledáš společného dělitele a při <a href={`${base}temata/scitani-a-odcitani-zlomku/`}>sčítání zlomků</a> (téma 2.06) společný násobek jmenovatelů.
