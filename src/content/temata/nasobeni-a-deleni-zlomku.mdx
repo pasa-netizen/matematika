@@ -1,0 +1,295 @@
+---
+tema: "2.07"
+nazev: Násobení a dělení zlomků
+popis: Naučíš se násobit a dělit zlomky, krátit před násobením, najít převrácené číslo, spočítat složený zlomek a vyřešit slovní úlohy, ve kterých se násobí nebo dělí.
+---
+import ModelNasobeni from '../../components/ModelNasobeni';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaNasobeni from '../../components/KalkulackaNasobeni';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vynásobit zlomek <strong>celým číslem</strong> a vypočítat <strong>zlomek z čísla</strong>,</li>
+    <li>vynásobit <strong>dva zlomky</strong> a ukázat na modelu, proč to tak funguje,</li>
+    <li><strong>krátit před násobením</strong>, i křížem,</li>
+    <li>najít <strong>převrácené číslo</strong> a <strong>dělit</strong> zlomkem,</li>
+    <li>počítat se <strong>smíšenými čísly</strong> a se <strong>složeným zlomkem</strong>,</li>
+    <li>poznat, jestli ve <strong>slovní úloze</strong> násobit, nebo dělit.</li>
+  </ul>
+  <p>Hodí se, když umíš <strong>krátit zlomky</strong> (téma 2.05) a převést <strong>smíšené číslo na nepravý zlomek</strong> (téma 2.06).</p>
+</div>
+
+## Zlomek krát celé číslo
+
+Do sklenice se vejdou dvě pětiny litru džusu. Kolik džusu je ve třech plných sklenicích? Násobení je opakované sčítání, takže sečteš třikrát dvě pětiny:
+
+$$
+3 \cdot \frac{2}{5} = \frac{2}{5} + \frac{2}{5} + \frac{2}{5} = \frac{6}{5}
+$$
+
+Dílky jsou pořád pětiny, jen jich je třikrát víc. Jmenovatel se proto nemění, násobíš jen čitatele: $3 \cdot \frac{2}{5} = \frac{3 \cdot 2}{5} = \frac{6}{5}$. Výsledek můžeš zapsat i jako smíšené číslo: $\frac{6}{5} = 1\frac{1}{5}$ litru.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: zlomek krát celé číslo</div>
+  <p>Celým číslem vynásobíme <strong>jen čitatele</strong>, jmenovatel opíšeme. Výsledek zkrátíme.</p>
+  <p>Proč? Celé číslo jde zapsat jako zlomek se jmenovatelem 1, třeba $3 = \frac{3}{1}$. A jmenovatel krát 1 se nezmění.</p>
+</div>
+
+Když jde krátit, krať **dřív, než začneš násobit**. Čísla zůstanou malá:
+
+<ResenyPriklad a="6" op="·" b="5/12" />
+
+### Zlomek z čísla
+
+Kolik jsou tři čtvrtiny z 20? V tématu 2.05 jsi to počítal/a po dílech: jedna čtvrtina z 20 je $20 : 4 = 5$, tři čtvrtiny jsou $3 \cdot 5 = 15$. Je to přesně totéž jako násobení:
+
+$$
+\frac{3}{4} \text{ z } 20 = \frac{3}{4} \cdot 20 = \frac{3 \cdot 20}{4} = 15
+$$
+
+Slovíčko **„z“** u zlomku tedy znamená **„krát“**. To se ti bude hodit hned v další části.
+
+## Zlomek krát zlomek
+
+Na stole leží $\frac{2}{3}$ čokolády. Ty z toho sníš $\frac{3}{4}$. Jakou část **celé** čokolády jsi snědl/a? Počítáš tři čtvrtiny ze dvou třetin, tedy $\frac{3}{4} \cdot \frac{2}{3}$.
+
+Na tabulce čokolády to jde vidět. Dvě třetiny jsou modré sloupce. Z nich vezmeš tři čtvrtiny, to jsou oranžové dílky. Celá čokoláda má $3 \cdot 4 = 12$ dílků a oranžových je $2 \cdot 3 = 6$. Snědl/a jsi tedy $\frac{6}{12} = \frac{1}{2}$ čokolády. Vyzkoušej si to i s jinými zlomky:
+
+<ModelNasobeni client:visible />
+
+Počet všech dílků je součin jmenovatelů a počet oranžových dílků je součin čitatelů. Odtud pravidlo:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: násobení zlomků</div>
+  <p>Čitatele vynásobíme čitatelem a jmenovatele jmenovatelem:</p>
+  <p>$$\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}$$</p>
+  <p>Společného jmenovatele tu <strong>nepotřebuješ</strong>. Ten patří ke sčítání a odčítání.</p>
+</div>
+
+$$
+\frac{2}{3} \cdot \frac{3}{4} = \frac{2 \cdot 3}{3 \cdot 4} = \frac{6}{12} = \frac{1}{2}
+$$
+
+Všimni si, že výsledek je menší než oba zlomky. Když bereš jen část z něčeho, dostaneš méně, než jsi měl/a.
+
+### Krácení před násobením
+
+Než začneš násobit, zapiš součin na jednu zlomkovou čáru a podívej se, jestli jde krátit. Krátit smíš **čitatele se jmenovatelem**, a to i z různých zlomků. Tomu se říká **krácení křížem**:
+
+<ResenyPriklad a="3/4" op="·" b="8/9" />
+
+Kdybys nekrátil/a, vyšlo by $\frac{3 \cdot 8}{4 \cdot 9} = \frac{24}{36}$ a krátit bys musel/a stejně, jen s většími čísly. Výsledek je stejný: $\frac{24}{36} = \frac{2}{3}$.
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Čitatele s čitatelem nikdy nekrátíme</div>
+  <p>Krátit znamená vydělit čitatele i jmenovatele stejným číslem. Proto vždycky jedno číslo nahoře a jedno dole. Dvě čísla nahoře (nebo dvě dole) spolu krátit nejde.</p>
+</div>
+
+## Převrácené číslo
+
+Když u zlomku prohodíš čitatele a jmenovatele, dostaneš **převrácené číslo**. K $\frac{3}{5}$ je převrácené číslo $\frac{5}{3}$. Číslo a jeho převrácené číslo dají po vynásobení vždycky 1:
+
+$$
+\frac{3}{5} \cdot \frac{5}{3} = \frac{15}{15} = 1
+$$
+
+- Celé číslo si napiš jako zlomek se jmenovatelem 1. K číslu 4 je převrácené číslo $\frac{1}{4}$, protože $4 \cdot \frac{1}{4} = 1$.
+- K $\frac{1}{6}$ je převrácené číslo $\frac{6}{1} = 6$.
+- Smíšené číslo nejdřív převeď na nepravý zlomek:
+
+<ResenyPriklad prevracene="2 1/3" />
+
+<div class="box">
+  <div class="box-title">Nula převrácené číslo nemá</div>
+  <p>Neexistuje číslo, které by po vynásobení nulou dalo 1. Proto nula převrácené číslo nemá a nulou nejde dělit.</p>
+</div>
+
+## Dělení zlomků
+
+Máš $1\frac{1}{2}$ litru džusu a skleničky na $\frac{1}{4}$ litru. Kolik skleniček naplníš? Ptáš se, **kolikrát se** jedna čtvrtina **vejde** do jednoho a půl. Do jednoho litru se vejdou 4 čtvrtiny, do půl litru 2 čtvrtiny, dohromady 6. Na číselné ose to vypadá takhle:
+
+<ModelNasobeni client:visible vychozi="deleni" />
+
+Jak to spočítat bez obrázku? Podívej se na jednodušší příklad. Do 2 celků se vejde 6 třetin, protože každý celek má 3 třetiny:
+
+$$
+2 : \frac{1}{3} = 2 \cdot 3 = 6
+$$
+
+Dělit třetinou je tedy totéž jako násobit třemi, tedy **převráceným číslem**. To platí pro každý zlomek.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: dělení zlomků</div>
+  <p>Dělení nahradíme <strong>násobením převráceným číslem</strong>: dělence opíšeme a dělitele převrátíme.</p>
+  <p>$$\frac{a}{b} : \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}$$</p>
+  <p>Krátit smíš až potom, co máš násobení.</p>
+</div>
+
+<ResenyPriklad a="2/3" op=":" b="4/9" />
+
+Dělení celým číslem funguje stejně. Rozdělit $\frac{4}{5}$ na 2 stejné díly znamená vynásobit $\frac{1}{2}$:
+
+<ResenyPriklad a="4/5" op=":" b="2" />
+
+## Smíšená čísla
+
+Se smíšeným číslem rovnou násobit ani dělit nejde. **Nejdřív ho převeď na nepravý zlomek**, pak počítej jako obvykle:
+
+<ResenyPriklad a="2 1/2" op="·" b="1 3/5" />
+
+<ResenyPriklad a="3 3/4" op=":" b="1 1/4" />
+
+U sčítání jsi mohl/a sečíst zvlášť celé části a zvlášť zlomky. **U násobení to nefunguje.** Vynásobit zvlášť celé části a zvlášť zlomky je jedna z nejčastějších chyb (viz typické chyby níže).
+
+## Složený zlomek
+
+**Složený zlomek** je zlomek, který má v čitateli nebo ve jmenovateli (nebo v obou) další zlomek. Jeho **hlavní zlomková čára** je nejdelší a znamená **dělení**: horní číslo vydělíš dolním.
+
+<ResenyPriklad slozeny="3/4" pod="9/10" />
+
+Pozor, na tom, která čára je hlavní, záleží. Tyhle dva složené zlomky vypadají podobně, ale mají jinou hodnotu:
+
+$$
+\dfrac{\;\frac{1}{2}\;}{3} = \frac{1}{2} : 3 = \frac{1}{6} \qquad \dfrac{1}{\;\frac{2}{3}\;} = 1 : \frac{2}{3} = \frac{3}{2}
+$$
+
+Proto hlavní zlomkovou čáru piš vždycky výrazně delší než ostatní a nech ji v jedné výšce s rovnítkem.
+
+<div class="box box-tip">
+  <div class="box-title">💡 Zvětší se, nebo zmenší?</div>
+  <p>Než začneš počítat, odhadni výsledek:</p>
+  <ul>
+    <li>Násobení číslem <strong>menším než 1</strong> výsledek <strong>zmenší</strong>: $6 \cdot \frac{1}{2} = 3$.</li>
+    <li>Dělení číslem <strong>menším než 1</strong> výsledek <strong>zvětší</strong>: $6 : \frac{1}{2} = 12$. Půlek se do 6 vejde dvakrát víc než celků.</li>
+    <li>Násobení a dělení číslem větším než 1 funguje obráceně, jak jsi zvyklý/á.</li>
+  </ul>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Násobení a dělení zlomků</div>
+  <ol>
+    <li><strong>Smíšená čísla</strong> převeď na nepravé zlomky. Celé číslo si můžeš zapsat jako zlomek se jmenovatelem 1.</li>
+    <li><strong>Dělení</strong> nahraď násobením převráceným číslem: první číslo opiš, dělitele převrať.</li>
+    <li>Zapiš součin na jednu zlomkovou čáru: čitatel krát čitatel, jmenovatel krát jmenovatel.</li>
+    <li><strong>Krať</strong>, dokud to jde: vždy číslo nahoře s číslem dole, klidně křížem.</li>
+    <li><strong>Vynásob</strong> a výsledek případně zapiš jako smíšené číslo.</li>
+    <li><strong>Složený zlomek</strong> přepiš jako dělení: horní číslo děleno dolním.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+U slovní úlohy se nejdřív rozhodni, jestli **násobit**, nebo **dělit**:
+
+<div class="box">
+  <div class="box-title">Násobit, nebo dělit?</div>
+  <ul>
+    <li><strong>Násobíš</strong>, když bereš něco několikrát, nebo když počítáš <strong>část z něčeho</strong> („tři čtvrtiny z…“). Sem patří i obsah obdélníku.</li>
+    <li><strong>Dělíš</strong>, když zjišťuješ, <strong>kolikrát se něco vejde</strong>, když něco dělíš na <strong>stejné díly</strong>, nebo když znáš část a hledáš <strong>celek</strong>.</li>
+  </ul>
+</div>
+
+<ResenyPriklad
+  nadpis="Úloha 1: Máslo"
+  uloha="Jedno balení másla váží $\frac{1}{4}$ kg. Kolik kilogramů váží 6 balení?"
+  uvaha="6 balení po $\frac{1}{4}$ kg je šestkrát víc, proto násobíme."
+  a="6"
+  op="·"
+  b="1/4"
+  odpoved="6 balení másla váží $1\frac{1}{2}$ kg."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Záhon"
+  uloha="Záhon má tvar obdélníku o rozměrech $2\frac{1}{2}$ m a $1\frac{3}{5}$ m. Jaký je jeho obsah?"
+  uvaha="Obsah obdélníku je délka krát šířka."
+  a="2 1/2"
+  op="·"
+  b="1 3/5"
+  odpoved="Záhon má obsah 4 m²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Limonáda"
+  uloha="V láhvi je $1\frac{1}{2}$ litru limonády. Kolik skleniček po $\frac{1}{4}$ litru z ní naplníme?"
+  uvaha="Zjišťujeme, kolikrát se $\frac{1}{4}$ l vejde do $1\frac{1}{2}$ l, proto dělíme."
+  a="1 1/2"
+  op=":"
+  b="1/4"
+  odpoved="Naplníme 6 skleniček."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Procházka"
+  uloha="Petr ušel za $\frac{3}{4}$ hodiny 3 km. Kolik kilometrů by ušel stejnou rychlostí za celou hodinu?"
+  uvaha="3 km jsou $\frac{3}{4}$ toho, co Petr ujde za hodinu. Známe část a hledáme celek, proto dělíme."
+  a="3"
+  op=":"
+  b="3/4"
+  odpoved="Za hodinu by Petr ušel 4 km. Kontrola: $\frac{3}{4}$ ze 4 km jsou 3 km. ✓"
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>U úlohy 4 se dá výsledek ověřit opačným výpočtem: $\frac{3}{4} \text{ z } 4 = \frac{3}{4} \cdot 4 = 3$. Za kratší dobu než hodinu ušel Petr 3 km, takže za celou hodinu musí ujít víc než 3 km. Výsledek 4 km sedí.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Jmenovatel opsaný jako u sčítání.** &nbsp; $\frac{2}{5} \cdot \frac{3}{5} = \frac{6}{5}$ &nbsp;✗<br />
+Při násobení se násobí i jmenovatelé: $\frac{2}{5} \cdot \frac{3}{5} = \frac{2 \cdot 3}{5 \cdot 5} = \frac{6}{25}$ ✓
+
+**2. Celé číslo vynásobené nahoře i dole.** &nbsp; $3 \cdot \frac{2}{7} = \frac{3 \cdot 2}{3 \cdot 7} = \frac{6}{21}$ &nbsp;✗<br />
+To by bylo rozšiřování, hodnota by se nezměnila. Celým číslem násob jen čitatele: $3 \cdot \frac{2}{7} = \frac{3 \cdot 2}{7} = \frac{6}{7}$ ✓
+
+**3. Převrácený první zlomek místo druhého.** &nbsp; $\frac{2}{3} : \frac{4}{5} = \frac{3}{2} \cdot \frac{4}{5}$ &nbsp;✗<br />
+Převrací se **dělitel**, tedy číslo za dvojtečkou: $\frac{2}{3} : \frac{4}{5} = \frac{2}{3} \cdot \frac{5}{4} = \frac{10}{12} = \frac{5}{6}$ ✓
+
+**4. Zapomenuté převrácení.** &nbsp; $\frac{2}{3} : \frac{4}{5} = \frac{2}{3} \cdot \frac{4}{5} = \frac{8}{15}$ &nbsp;✗<br />
+Dvojtečku jsi změnil/a na krát, ale dělitele jsi nepřevrátil/a. Obojí patří k sobě.
+
+**5. Krácení čitatele s čitatelem.** &nbsp; $\frac{4}{5} \cdot \frac{2}{9} = \frac{2}{5} \cdot \frac{1}{9}$ &nbsp;✗<br />
+Krátit smíš jen číslo nahoře s číslem dole. Tady nejde krátit nic: $\frac{4}{5} \cdot \frac{2}{9} = \frac{8}{45}$ ✓
+
+**6. Smíšená čísla násobená po částech.** &nbsp; $2\frac{1}{2} \cdot 2\frac{1}{2} = 4\frac{1}{4}$ &nbsp;✗<br />
+Celé části a zlomky zvlášť násobit nejde. Převeď na nepravé zlomky: $\frac{5}{2} \cdot \frac{5}{2} = \frac{25}{4} = 6\frac{1}{4}$ ✓
+
+**7. Krácení křížem u sčítání.** &nbsp; $\frac{2}{3} + \frac{3}{4} = \frac{2}{1} + \frac{1}{4}$ &nbsp;✗<br />
+Krácení křížem patří jen k násobení. U sčítání potřebuješ společného jmenovatele: $\frac{8}{12} + \frac{9}{12} = \frac{17}{12}$ ✓
+
+**8. Špatně přečtený složený zlomek.** &nbsp; $\displaystyle \dfrac{\;\frac{1}{2}\;}{3} = \frac{3}{2}$ &nbsp;✗<br />
+Hlavní zlomková čára je ta pod $\frac{1}{2}$, takže dělíš třemi: $\frac{1}{2} : 3 = \frac{1}{2} \cdot \frac{1}{3} = \frac{1}{6}$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka vynásobí, vydělí, spočítá složený zlomek nebo najde převrácené číslo a ukáže celý postup. Nejvíc se naučíš, když si příklad nejdřív spočítáš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaNasobeni client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Nepravý zlomek můžeš zapsat jako zlomek (`7/4`) i jako smíšené číslo (`1 3/4`).
+
+<Procvicovani client:visible sada="nasobeni" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od násobení celým číslem po slovní úlohy.
+
+<KontrolniTest client:visible sada="nasobeni" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>Rozšiřování, krácení a porovnávání zlomků</a> (téma 2.05) a <a href={`${base}temata/scitani-a-odcitani-zlomku/`}>Sčítání a odčítání zlomků</a> (téma 2.06)
+- **Potom:** smíšená čísla a převody zlomků na desetinná čísla (téma 2.08), slovní úlohy se zlomky (téma 2.09) a racionální čísla, kde budeš násobit a dělit i záporné zlomky (téma 2.12). Zlomek z čísla se ti bude hodit u procent (téma 2.47).

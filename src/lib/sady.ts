@@ -2,18 +2,19 @@
 // (do ostrůvku Astro nejde předat funkci), generátor si najde tady.
 
 import { generuj as genScitani } from './generator-zlomky.ts';
-import { generuj as genZaklady, type TypPrikladu } from './generator-zlomky-zaklady.ts';
+import { generuj as genZaklady } from './generator-zlomky-zaklady.ts';
+import { generuj as genNasobeni } from './generator-zlomky-nasobeni.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
-  generuj: (uroven: Uroven, seed: number, volby?: { slovni?: boolean; typ?: TypPrikladu }) => Priklad;
+  generuj: (uroven: Uroven, seed: number, volby?: { slovni?: boolean; typ?: string }) => Priklad;
   popisUrovni: Record<Uroven, string>;
   /** klíč pro uložení skóre v prohlížeči */
   klic: string;
   /** co žák po úspěšném testu „ovládá“ */
   dovednost: string;
   /** složení kontrolního testu */
-  test: { u: Uroven; slovni?: boolean; typ?: TypPrikladu }[];
+  test: { u: Uroven; slovni?: boolean; typ?: string }[];
   /** pokyn nad testem */
   pokynTestu: string;
 }
@@ -51,6 +52,27 @@ export const SADY = {
       { u: 3, typ: 'mnozstvi' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Zkrácené zlomky zapiš v základním tvaru.',
+  },
+  nasobeni: {
+    generuj: genNasobeni,
+    popisUrovni: {
+      1: 'Zlomek krát celé číslo, zlomek z čísla, převrácené číslo, součin malých zlomků, dělení celým číslem.',
+      2: 'Násobení s krácením křížem, dělení zlomkem, složený zlomek.',
+      3: 'Smíšená čísla a slovní úlohy ze života, ve kterých násobíš nebo dělíš.',
+    },
+    klic: 'procvicovani-zlomky-nasobeni',
+    dovednost: 'Násobení a dělení zlomků ovládáš.',
+    test: [
+      { u: 1, typ: 'celym' },
+      { u: 1, typ: 'prevracene' },
+      { u: 2, typ: 'nasob' },
+      { u: 2, typ: 'del' },
+      { u: 2, typ: 'slozeny' },
+      { u: 3, typ: 'smisene' },
+      { u: 3, typ: 'slovniNasob' },
+      { u: 3, typ: 'slovniDel' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledky zapiš v základním tvaru, nepravý zlomek můžeš zapsat i jako smíšené číslo.',
   },
 } satisfies Record<string, Sada>;
 

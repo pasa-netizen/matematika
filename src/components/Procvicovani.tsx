@@ -35,7 +35,11 @@ export function ZobrazReseni({ p }: { p: Priklad }) {
     <div class="reseni-obal">
       {p.reseni.map((r, i) => (
         <div key={i} class="reseni-cast">
-          {r.nadpis && <p class="reseni-nadpis">{r.nadpis}</p>}
+          {r.nadpis && (
+            <p class="reseni-nadpis">
+              <TextSMat text={r.nadpis} />
+            </p>
+          )}
           <Postup reseni={r.reseni} sVysledkem={p.reseni.length === 1 || i === p.reseni.length - 1} />
         </div>
       ))}

@@ -1,14 +1,26 @@
 import Postup from './Postup';
 import Tex from './Tex';
+import TextSMat from './TextSMat';
+import { nasobDelPostup, prevracenePostup, slozenyPostup } from '../lib/zlomky-nasobeni';
 import { nacistOperand, precti, resPostup, type Operace, type Zlomek } from '../lib/zlomky';
 import { doplnPostup, porovnejPostup, rozsirNaPostup, rozsirPostup, texDoplneni, zkratPostup } from '../lib/zlomky-zaklady';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
-  /** sčítání a odčítání: a op b */
+  /** sčítání, odčítání, násobení a dělení: a op b (op je +, -, · nebo :) */
   a?: string;
-  op?: Operace;
+  op?: Operace | '·' | ':';
   b?: string;
+  /** převrácené číslo, např. prevracene="2 1/3" */
+  prevracene?: string;
+  /** složený zlomek, např. slozeny="3/4" pod="9/10" */
+  slozeny?: string;
+  pod?: string;
+  /** slovní úloha: zadání a odpověď (matematika mezi $…$) */
+  uloha?: string;
+  /** u slovní úlohy: proč násobíme / dělíme (matematika mezi $…$) */
+  uvaha?: string;
+  odpoved?: string;
   /** krácení na základní tvar, např. zkrat="18/24" */
   zkrat?: string;
   /** rozšíření, např. rozsir="2/3" cislem={5}, nebo rozsir="3/4" na={20} */
@@ -62,22 +74,62 @@ export default function ResenyPriklad(props: Props) {
     if (!x) throw new Error(`ResenyPriklad: doplnění ${props.dopln} nemá řešení`);
     r = x;
     titulek = ['doplň ', texDoplneni(d, '\\square')];
+  } else if (props.prevracene) {
+    const A = nacistOperand(props.prevracene);
+    const x = A && prevracenePostup(A);
+    if (!x) throw new Error(`ResenyPriklad: k ${props.prevracene} není převrácené číslo`);
+    r = x;
+    titulek = ['převrácené číslo k ', r.zadaniTex];
+  } else if (props.slozeny) {
+    const A = nacistOperand(props.slozeny);
+    const B = nacistOperand(props.pod ?? '');
+    if (!A || !B) throw new Error(`ResenyPriklad: neplatný složený zlomek ${props.slozeny} / ${props.pod}`);
+    r = slozenyPostup(A, B);
+    titulek = ['', r.zadaniTex];
+  } else if (props.op === '·' || props.op === ':') {
+    const A = nacistOperand(props.a ?? '');
+    const B = nacistOperand(props.b ?? '');
+    if (!A || !B) throw new Error(`ResenyPriklad: neplatný zápis ${props.a} ${props.op} ${props.b}`);
+    r = nasobDelPostup(A, props.op, B);
+    titulek = ['', r.zadaniTex];
   } else {
     const A = nacistOperand(props.a ?? '');
     const B = nacistOperand(props.b ?? '');
     if (!A || !B || !props.op) throw new Error(`ResenyPriklad: neplatný zápis ${props.a} ${props.op} ${props.b}`);
-    r = resPostup(A, props.op, B);
+    r = resPostup(A, props.op as Operace, B);
     titulek = ['', r.zadaniTex];
   }
   return (
     <div class="box box-postup reseny">
       <div class="box-title">
         <span>
-          {props.nadpis ?? 'Řešený příklad'}:{' '}
-          {titulek.map((t, i) => (i % 2 ? <Tex key={i} t={t} /> : t))}
+          {props.uloha ? (
+            props.nadpis ?? 'Slovní úloha'
+          ) : (
+            <>
+              {props.nadpis ?? 'Řešený příklad'}: {titulek.map((t, i) => (i % 2 ? <Tex key={i} t={t} /> : t))}
+            </>
+          )}
         </span>
       </div>
+      {props.uloha && (
+        <p>
+          <TextSMat text={props.uloha} />
+        </p>
+      )}
+      {props.uvaha && (
+        <p>
+          <strong>Úvaha: </strong>
+          <TextSMat text={props.uvaha} />
+        </p>
+      )}
       <Postup reseni={r} />
+      {props.odpoved && (
+        <p class="reseny-odpoved">
+          <strong>Odpověď: </strong>
+          <TextSMat text={props.odpoved} />
+        </p>
+      )}
     </div>
   );
 }
