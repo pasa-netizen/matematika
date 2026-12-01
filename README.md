@@ -8,7 +8,9 @@ Web: https://pasa-netizen.github.io/matematika/
 
 | Téma | Stav |
 |---|---|
+| 2.05 Rozšiřování, krácení a porovnávání zlomků | hotovo |
 | 2.06 Sčítání a odčítání zlomků | hotovo (pilotní téma) |
+| 2.07 Násobení a dělení zlomků | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

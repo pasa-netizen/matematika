@@ -29,7 +29,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.04 | Násobení a dělení desetinných čísel | **6.** | 6. | 6. | 6. | ZV9-003 | G, K |
 | 2.05 | Zlomky: význam, rozšiřování a krácení, základní tvar, číselná osa, porovnávání | **6.–7.** | 6. | 7. | 7. | ZV9-001 | K, G, I |
 | 2.06 | Sčítání a odčítání zlomků | **7.** | 6. (modely), 7. (výpočty) | 7. | 7. | ZV9-001 | K, G, I |
-| 2.07 | Násobení a dělení zlomků, převrácené číslo, složený zlomek | **7.** | 6. (modely), 7. (výpočty) | 7. | 7. | ZV9-001 | K, G |
+| 2.07 | Násobení a dělení zlomků, převrácené číslo, složený zlomek | **7.** | 6. (modely), 7. (výpočty) | 7. | 7. | ZV9-001 | K, G, I |
 | 2.08 | Smíšená čísla; převody zlomek ↔ desetinné číslo | **7.** | 7. | 7. | 7. | ZV9-001 | K |
 | 2.09 | Slovní úlohy se zlomky | **7.** | 7. | 7. | 7. | ZV9-001 | G |
 | 2.10 | Celá čísla: číselná osa, porovnávání, opačné číslo, absolutní hodnota | **7.** | 7. | 7. | 7. | ZV9-002 | I |
