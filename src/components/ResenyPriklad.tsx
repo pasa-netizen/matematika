@@ -4,6 +4,7 @@ import TextSMat from './TextSMat';
 import { nasobDelPostup, prevracenePostup, slozenyPostup } from '../lib/zlomky-nasobeni';
 import { nacistOperand, precti, resPostup, type Operace, type Zlomek } from '../lib/zlomky';
 import { doplnPostup, porovnejPostup, rozsirNaPostup, rozsirPostup, texDoplneni, zkratPostup } from '../lib/zlomky-zaklady';
+import { delitelePostup, nasobkyPostup, prvocisloPostup, rozkladPostup, znakPostup } from '../lib/delitelnost';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -34,6 +35,18 @@ interface Props {
   dopln?: string;
   jmenovatel?: number;
   citatel?: number;
+  /** dělitelnost: všichni dělitelé, např. delitele={36} */
+  delitele?: number;
+  /** násobky, např. nasobky={7} pocet={5} */
+  nasobky?: number;
+  pocet?: number;
+  /** znak dělitelnosti, např. znak={4572} delitel={9} */
+  znak?: number;
+  delitel?: number;
+  /** je číslo prvočíslo? např. prvocislo={91} */
+  prvocislo?: number;
+  /** rozklad na prvočinitele, např. rozklad={360} */
+  rozklad?: number;
   nadpis?: string;
 }
 
@@ -48,7 +61,22 @@ export default function ResenyPriklad(props: Props) {
   let r: ReseniZobrazeni & { zadaniTex: string };
   /** titulek: střídá se text a matematika (liché položky jsou LaTeX) */
   let titulek: string[];
-  if (props.zkrat) {
+  if (props.delitele) {
+    r = delitelePostup(props.delitele);
+    titulek = ['všichni dělitelé čísla ', String(props.delitele)];
+  } else if (props.nasobky) {
+    r = nasobkyPostup(props.nasobky, props.pocet ?? 5);
+    titulek = ['násobky čísla ', String(props.nasobky)];
+  } else if (props.znak && props.delitel) {
+    r = znakPostup(props.znak, props.delitel);
+    titulek = ['je ', String(props.znak), ` dělitelné ${props.delitel}?`];
+  } else if (props.prvocislo) {
+    r = prvocisloPostup(props.prvocislo);
+    titulek = ['je ', String(props.prvocislo), ' prvočíslo?'];
+  } else if (props.rozklad) {
+    r = rozkladPostup(props.rozklad);
+    titulek = ['rozklad čísla ', String(props.rozklad), ' na prvočinitele'];
+  } else if (props.zkrat) {
     r = zkratPostup(zlomek(props.zkrat));
     titulek = ['zkrať na základní tvar ', r.zadaniTex];
   } else if (props.rozsir) {

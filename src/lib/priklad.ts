@@ -2,6 +2,7 @@
 
 import { precti, rovnaSe, tex, zkontroluj, type Hodnoceni, type Krok, type Zlomek } from './zlomky.ts';
 import type { Znak } from './zlomky-zaklady.ts';
+import { jePrvocislo, prectiRozklad, prectiSeznam } from './delitelnost.ts';
 
 export type Uroven = 1 | 2 | 3;
 
@@ -20,7 +21,13 @@ export type Odpoved =
   /** celé číslo */
   | { typ: 'cislo'; hodnota: number }
   /** znak porovnání; u slovní úlohy mohou mít strany popisky */
-  | { typ: 'porovnani'; znak: Znak; leva?: string; prava?: string };
+  | { typ: 'porovnani'; znak: Znak; leva?: string; prava?: string }
+  /** odpověď ano / ne */
+  | { typ: 'anoNe'; ano: boolean }
+  /** seznam přirozených čísel, na pořadí nezáleží (např. všichni dělitelé) */
+  | { typ: 'seznam'; hodnoty: number[] }
+  /** rozklad čísla na prvočinitele, na pořadí nezáleží */
+  | { typ: 'rozklad'; cislo: number; cinitele: number[] };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -64,6 +71,16 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
       : { stav: 'spatne', zprava: 'To není správně. Zkus to znovu, nebo si nech poradit.' };
   }
 
+  if (o.typ === 'anoNe') {
+    if (s !== 'ano' && s !== 'ne') return { stav: 'neplatne', zprava: 'Vyber Ano, nebo Ne.' };
+    return (s === 'ano') === o.ano
+      ? { stav: 'spravne', zprava: 'Správně!' }
+      : { stav: 'spatne', zprava: 'To není správně. Zkus to znovu, nebo si nech poradit.' };
+  }
+
+  if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
+  if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
+
   const p = precti(s);
   if (o.typ === 'cislo') {
     if (!p) return { stav: 'neplatne', zprava: 'Napiš jedno celé číslo, třeba 12.' };
@@ -90,11 +107,44 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   return { stav: 'spravne', zprava: 'Správně!' };
 }
 
+function zkontrolujSeznam(spravne: number[], vstup: string): Hodnoceni {
+  const p = prectiSeznam(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš čísla oddělená čárkou, třeba 1, 2, 4.' };
+  const mnozina = new Set(spravne);
+  const navic = [...new Set(p)].filter((x) => !mnozina.has(x));
+  if (navic.length) {
+    const t = navic.slice(0, 3).join(', ');
+    return { stav: 'spatne', zprava: `${navic.length === 1 ? `Číslo ${t} sem nepatří` : `Čísla ${t} sem nepatří`}. Zkus to znovu, nebo si nech poradit.` };
+  }
+  const chybi = spravne.filter((x) => !p.includes(x)).length;
+  if (chybi) {
+    return {
+      stav: 'spatne',
+      zprava: `Všechna napsaná čísla jsou správně, ale ${chybi === 1 ? 'jedno číslo chybí' : `chybí ještě ${chybi} ${chybi <= 4 ? 'čísla' : 'čísel'}`}. Zkus to znovu, nebo si nech poradit.`,
+    };
+  }
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
+function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
+  const p = prectiRozklad(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš rozklad jako součin, třeba 2 · 2 · 3 nebo 2*2*3.' };
+  const soucin = p.reduce((a, b) => a * b, 1);
+  if (soucin !== n) return { stav: 'spatne', zprava: `Součin tvých čísel je ${soucin}, ne ${n}. Zkus to znovu, nebo si nech poradit.` };
+  if (p.includes(1)) return { stav: 'zkratit', zprava: 'Součin sedí, ale jednička do rozkladu nepatří: není to prvočíslo.' };
+  const slozene = p.find((x) => !jePrvocislo(x));
+  if (slozene) return { stav: 'zkratit', zprava: `Součin sedí, ale ${slozene} není prvočíslo. Rozlož ho dál.` };
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
 /** Správná odpověď v LaTeXu (pro vyhodnocení testu). */
 export function texSpravne(p: Priklad): string {
   const o = p.odpoved;
   if (o.typ === 'porovnani') return p.reseni[p.reseni.length - 1].reseni.zaverTex ?? o.znak;
   if (o.typ === 'cislo') return String(o.hodnota);
+  if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
+  if (o.typ === 'seznam') return o.hodnoty.join(', ');
+  if (o.typ === 'rozklad') return `${o.cislo} = ${o.cinitele.join(' \\cdot ')}`;
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   return tex(o.hodnota, { smisene: true });
 }
@@ -108,5 +158,8 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
     return r.vysledek.c === o.hodnota.c && r.vysledek.j === o.hodnota.j;
   }
   if (o.typ === 'porovnani') return !!r.zaverTex && r.zaverTex.includes(` ${o.znak} `);
+  if (o.typ === 'anoNe') return !!r.zaverTex && r.zaverTex.startsWith(o.ano ? '\\text{Ano' : '\\text{Ne');
+  if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
+  if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   return !!r.zaverTex;
 }

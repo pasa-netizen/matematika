@@ -4,6 +4,7 @@
 import { generuj as genScitani } from './generator-zlomky.ts';
 import { generuj as genZaklady } from './generator-zlomky-zaklady.ts';
 import { generuj as genNasobeni } from './generator-zlomky-nasobeni.ts';
+import { generuj as genDelitelnost } from './generator-delitelnost.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -73,6 +74,27 @@ export const SADY = {
       { u: 3, typ: 'slovniDel' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledky zapiš v základním tvaru, nepravý zlomek můžeš zapsat i jako smíšené číslo.',
+  },
+  delitelnost: {
+    generuj: genDelitelnost,
+    popisUrovni: {
+      1: 'Násobky, je to násobek nebo dělitel, dělitelé malých čísel, znaky dělitelnosti 2, 5 a 10.',
+      2: 'Znaky dělitelnosti 3, 4, 6 a 9, všichni dělitelé čísla do 100, prvočísla, rozklad malých čísel.',
+      3: 'Rozklad na prvočinitele, doplnění číslice, znaky 8 a 25 a slovní úlohy ze života.',
+    },
+    klic: 'procvicovani-delitelnost',
+    dovednost: 'Dělitelnost, prvočísla i rozklad na prvočinitele ovládáš.',
+    test: [
+      { u: 1, typ: 'nasobky' },
+      { u: 1, typ: 'znak' },
+      { u: 2, typ: 'delitele' },
+      { u: 2, typ: 'znak' },
+      { u: 2, typ: 'prvocislo' },
+      { u: 3, typ: 'rozklad' },
+      { u: 3, typ: 'doplnCifru' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Seznam čísel piš oddělený čárkami (1, 2, 4), rozklad jako součin (2*2*3).',
   },
 } satisfies Record<string, Sada>;
 

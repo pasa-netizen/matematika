@@ -4,6 +4,7 @@ import Tex from './Tex';
 import TextSMat from './TextSMat';
 import VstupOdpovedi from './VstupOdpovedi';
 import VolbaZnaku from './VolbaZnaku';
+import VolbaAnoNe from './VolbaAnoNe';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
 import { tex, type Hodnoceni } from '../lib/zlomky';
@@ -83,6 +84,7 @@ export function PoleOdpovedi({
   if (o.typ === 'porovnani') {
     return <VolbaZnaku hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} leva={o.leva} prava={o.prava} stitek={stitek} />;
   }
+  if (o.typ === 'anoNe') return <VolbaAnoNe hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
   return (
     <VstupOdpovedi
       hodnota={hodnota}
@@ -91,7 +93,8 @@ export function PoleOdpovedi({
       zakazano={zakazano}
       stitek={stitek}
       jednotka={p.slovni ? p.jednotka : undefined}
-      placeholder={o.typ === 'cislo' ? 'např. 12' : undefined}
+      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : 'zlomek'}
+      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : undefined}
     />
   );
 }
