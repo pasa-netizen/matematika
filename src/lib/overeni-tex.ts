@@ -169,12 +169,15 @@ export function vyhodnot(latex: string): Q | null {
   }
 }
 
-type Vztah = '=' | '<' | '>' | '<=' | '>=' | '!=';
+/** ≐ je zaokrouhlení: pravá strana musí být levá strana zaokrouhlená na řád poslední platné číslice. */
+type Vztah = '=' | '<' | '>' | '<=' | '>=' | '!=' | '≐';
 
 const VZTAHY: [RegExp, Vztah][] = [
   [/^\\leq?(?![a-zA-Z])/, '<='],
   [/^\\geq?(?![a-zA-Z])/, '>='],
   [/^\\neq?(?![a-zA-Z])/, '!='],
+  [/^\\doteq(?![a-zA-Z])/, '≐'],
+  [/^≐/, '≐'],
   [/^\\lt(?![a-zA-Z])/, '<'],
   [/^\\gt(?![a-zA-Z])/, '>'],
   [/^≤/, '<='],
@@ -200,7 +203,31 @@ function plati(a: Q, v: Vztah, b: Q): boolean {
       return d >= 0;
     case '!=':
       return d !== 0;
+    case '≐':
+      throw new Error('≐ se ověřuje funkcí platiZaokrouhleni');
   }
+}
+
+/**
+ * a ≐ b, kde b je zapsané číslo: řád zaokrouhlení je řád poslední číslice za čárkou, u celého
+ * čísla řád poslední nenulové číslice (26 000 → tisíce). Pětka se zaokrouhluje nahoru,
+ * tedy a − b musí ležet v intervalu ⟨−u/2, u/2), kde u je jednotka řádu.
+ * Vrací null, když pravá strana není jen číslo.
+ */
+function platiZaokrouhleni(a: Q, prava: string): boolean | null {
+  const m = prava.trim().match(/^(\d+)(?:\.(\d+))?$/);
+  if (!m) return null;
+  let u: Q;
+  if (m[2]) u = q(1, 10 ** m[2].length);
+  else {
+    const nuly = m[1] === '0' ? 0 : m[1].length - m[1].replace(/0+$/, '').length;
+    u = q(10 ** nuly);
+  }
+  const b = q(Number(m[1] + (m[2] ?? '')), 10 ** (m[2]?.length ?? 0));
+  const r = minus(a, b);
+  const pul = q(u.c, u.j * 2);
+  // −u/2 ≤ r < u/2
+  return r.c * pul.j >= -pul.c * r.j && r.c * pul.j < pul.c * r.j;
 }
 
 /** Úprava zápisu: odstraní formátování, které nemění hodnotu. */
@@ -209,13 +236,18 @@ function normalizuj(s: string): string {
     .replace(/\\begin\{[a-z]+\}(\{[^}]*\})?|\\end\{[a-z]+\}/g, ' ')
     .replace(/\\(left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, '')
     .replace(/\\(dfrac|tfrac)(?![a-zA-Z])/g, '\\frac')
+    .replace(/\\(mathbf|boldsymbol|textbf|underline|boxed)\{(\d*)\}/g, '$2')
     .replace(/\\(mathbf|boldsymbol|textbf|underline|boxed|color\{[^}]*\})\{/g, '{')
     .replace(/\\text\{\s*z\s*\}/g, '\\cdot ')
     .replace(/\\(displaystyle|,|;|!|:|enspace|thinspace)/g, ' ')
+    .replace(/(\d) +(?=\d{3}(?!\d))/g, '$1')
     .replace(/\{,\}/g, '.')
     .replace(/(\d),(\d)/g, '$1.$2')
     .replace(/−/g, '-');
 }
+
+/** Číslo bez mezer mezi trojicemi číslic (\\, je už po normalizaci mezera). */
+const normalizujCislo = (s: string) => s.replace(/\s+/g, '');
 
 /** Oddělovače nezávislých výpočtů v jednom bloku. */
 const ODDELOVACE = /\\qquad|\\quad|\\\\|&|\\Rightarrow|\\Leftarrow|\\Leftrightarrow|\\implies|\\iff|\\text\{[^}]*\}|,|;|\\hspace\{[^}]*\}/;
@@ -262,6 +294,12 @@ export function zkontrolujTex(latex: string): Kontrola[] {
     for (let k = 0; k < vztahy.length; k++) {
       const a = hodnoty[k];
       const b = hodnoty[k + 1];
+      if (vztahy[k] === '≐') {
+        if (!a) continue;
+        const ok = platiZaokrouhleni(a, normalizujCislo(strany[k + 1]));
+        if (ok !== null) vysledky.push({ vlevo: strany[k].trim(), vztah: '≐', vpravo: strany[k + 1].trim(), plati: ok });
+        continue;
+      }
       if (!a || !b) continue;
       vysledky.push({ vlevo: strany[k].trim(), vztah: vztahy[k], vpravo: strany[k + 1].trim(), plati: plati(a, vztahy[k], b) });
     }

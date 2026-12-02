@@ -3,6 +3,7 @@
 import { precti, rovnaSe, tex, zkontroluj, type Hodnoceni, type Krok, type Zlomek } from './zlomky.ts';
 import type { Znak } from './zlomky-zaklady.ts';
 import { jePrvocislo, prectiRozklad, prectiSeznam } from './delitelnost.ts';
+import { naRad, prectiDes, rovnaSe as rovnaSeDes, texD, texDesZlomek, type Des } from './desetinna.ts';
 
 export type Uroven = 1 | 2 | 3;
 
@@ -27,7 +28,11 @@ export type Odpoved =
   /** seznam přirozených čísel, na pořadí nezáleží (např. všichni dělitelé) */
   | { typ: 'seznam'; hodnoty: number[] }
   /** rozklad čísla na prvočinitele, na pořadí nezáleží */
-  | { typ: 'rozklad'; cislo: number; cinitele: number[] };
+  | { typ: 'rozklad'; cislo: number; cinitele: number[] }
+  /** desetinné číslo; když je dané mist (zaokrouhlování), musí mít výsledek přesně tolik desetinných míst */
+  | { typ: 'desetinne'; hodnota: Des; mist?: number }
+  /** desetinný zlomek (jmenovatel 10, 100, 1 000 …) */
+  | { typ: 'desZlomek'; hodnota: Des };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -80,6 +85,8 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
 
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
+  if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
+  if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
 
   const p = precti(s);
   if (o.typ === 'cislo') {
@@ -103,6 +110,33 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
       stav: 'zkratit',
       zprava: `Hodnota sedí, ale zlomek má mít jmenovatele ${o.hodnota.j}. Vynásob čitatele i jmenovatele stejným číslem.`,
     };
+  }
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
+const SPATNE = 'To není správně. Zkus to znovu, nebo si nech poradit.';
+
+function zkontrolujDesetinne(spravne: Des, mist: number | undefined, vstup: string): Hodnoceni {
+  const p = prectiDes(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš desetinné číslo s desetinnou čárkou, třeba 3,25.' };
+  if (!rovnaSeDes(p, spravne)) return { stav: 'spatne', zprava: SPATNE };
+  if (mist !== undefined && p.d !== mist) {
+    const rad = naRad(mist);
+    if (mist === 0) return { stav: 'zkratit', zprava: `Hodnota sedí, ale zaokrouhluješ ${rad}: napiš výsledek bez desetinné čárky.` };
+    if (p.d < mist) return { stav: 'zkratit', zprava: `Hodnota sedí, ale při zaokrouhlení ${rad} musí výsledek mít ${mist === 1 ? 'jedno desetinné místo' : `${mist} desetinná místa`}. Nulu na konci nevynechávej.` };
+    return { stav: 'zkratit', zprava: `Hodnota sedí, ale zaokrouhluješ ${rad}: napiš jen ${mist === 1 ? 'jedno desetinné místo' : `${mist} desetinná místa`}.` };
+  }
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
+function zkontrolujDesZlomek(spravne: Des, vstup: string): Hodnoceni {
+  const p = precti(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš zlomek takto: 45/100.' };
+  if (!rovnaSe(p.hodnota, { c: spravne.n, j: 10 ** spravne.d })) return { stav: 'spatne', zprava: SPATNE };
+  if (p.zapis !== 'zlomek') return { stav: 'zkratit', zprava: 'Hodnota sedí, ale napiš ji jako zlomek, třeba 45/100.' };
+  const j = Number(vstup.split('/')[1]?.trim());
+  if (!/^10*$/.test(String(j)) || j === 1) {
+    return { stav: 'zkratit', zprava: 'Hodnota sedí, ale desetinný zlomek má ve jmenovateli 10, 100, 1 000 … Zlomek nekrať.' };
   }
   return { stav: 'spravne', zprava: 'Správně!' };
 }
@@ -146,6 +180,8 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'rozklad') return `${o.cislo} = ${o.cinitele.join(' \\cdot ')}`;
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
+  if (o.typ === 'desetinne') return texD(o.hodnota);
+  if (o.typ === 'desZlomek') return texDesZlomek(o.hodnota);
   return tex(o.hodnota, { smisene: true });
 }
 
@@ -161,5 +197,7 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'anoNe') return !!r.zaverTex && r.zaverTex.startsWith(o.ano ? '\\text{Ano' : '\\text{Ne');
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
+  if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);
+  if (o.typ === 'desZlomek') return !!r.zaverTex && r.zaverTex.endsWith(texDesZlomek(o.hodnota));
   return !!r.zaverTex;
 }

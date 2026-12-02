@@ -397,6 +397,12 @@ p {
   overflow-y: hidden;
   padding: 4px 0;
 }
+/* Na nejužších telefonech o kousek menší vzorce, aby se postupy vešly bez posouvání. */
+@media (max-width: 360px) {
+  .katex-display > .katex {
+    font-size: 1em;
+  }
+}
 .mat-blok {
   overflow-x: auto;
   padding: 8px 0;

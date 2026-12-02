@@ -1,0 +1,296 @@
+---
+tema: "2.03"
+nazev: Desetinná čísla
+popis: Naučíš se číst a zapisovat desetinná čísla, poznat desetiny, setiny a tisíciny, převádět desetinné zlomky, porovnávat a zaokrouhlovat desetinná čísla a sčítat a odčítat je zpaměti i písemně.
+---
+import ModelDesetinna from '../../components/ModelDesetinna';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaDesetinna from '../../components/KalkulackaDesetinna';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>číst a zapisovat desetinná čísla a poznat <strong>desetiny, setiny a tisíciny</strong>,</li>
+    <li>zapsat desetinné číslo jako <strong>desetinný zlomek</strong> a naopak, zapsat desetinným číslem <strong>délku, hmotnost nebo objem</strong>,</li>
+    <li><strong>porovnat</strong> desetinná čísla a seřadit je podle velikosti,</li>
+    <li><strong>zaokrouhlit</strong> desetinné číslo na jednotky, desetiny nebo setiny,</li>
+    <li>desetinná čísla <strong>sčítat a odčítat</strong> zpaměti i písemně a použít to ve slovních úlohách.</li>
+  </ul>
+  <p>Hodí se, když umíš písemně sčítat a odčítat přirozená čísla a víš, co je zlomek jako část celku. Se zlomky ti pomůže téma <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>Rozšiřování, krácení a porovnávání zlomků</a> (2.05).</p>
+</div>
+
+## Desetiny, setiny a tisíciny
+
+Desetinná čísla potkáváš každý den. Rohlík stojí 2,90 Kč, Petr měří 1,52 m a vítěz závodu doběhl za 12,35 s. Co ta čísla za čárkou znamenají?
+
+Vezmi proužek papíru a rozděl ho na 10 stejných dílů. Jeden díl je **jedna desetina** proužku. Zlomkem ji zapíšeš $\frac{1}{10}$, desetinným číslem $0{,}1$. Tři díly jsou tři desetiny: $\frac{3}{10} = 0{,}3$.
+
+Když rozdělíš čtverec na 10 × 10 čtverečků, je jeden čtvereček **jedna setina** celého čtverce: $\frac{1}{100} = 0{,}01$. Jeden sloupec má 10 čtverečků, takže jedna desetina je 10 setin:
+
+$$
+0{,}1 = 0{,}10 \qquad \frac{1}{10} = \frac{10}{100}
+$$
+
+Když rozdělíš setinu ještě na 10 dílů, dostaneš **tisícinu**: $\frac{1}{1000} = 0{,}001$. Vyzkoušej si to na čtverci. Nastav číslo nebo klikej přímo do čtverečků:
+
+<ModelDesetinna client:visible />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: zápis desetinného čísla</div>
+  <ul>
+    <li>Desetinné číslo má <strong>celou část</strong>, <strong>desetinnou čárku</strong> a <strong>desetinnou část</strong>. Třeba v čísle 3,25 je celá část 3 a desetinná část 25.</li>
+    <li>Za čárkou jsou řády v pořadí <strong>desetiny</strong> (d), <strong>setiny</strong> (s), <strong>tisíciny</strong> (t). Před čárkou jsou jako u přirozených čísel jednotky (J), desítky (D), stovky (S), tisíce (T).</li>
+    <li>Každý řád je desetkrát menší než řád vlevo od něj: 10 setin je 1 desetina, 10 desetin je 1 jednotka.</li>
+  </ul>
+</div>
+
+Číslo si můžeš zapsat do **řádové tabulky**. Každá číslice pak říká, kolik je v čísle jednotek daného řádu:
+
+<ResenyPriklad desRozbor="5,269" />
+
+### Jak desetinné číslo čteme
+
+Celou část přečteme a připojíme slovo **celá, celé, celých**. Desetinnou část přečteme jako jedno číslo a přidáme řád **poslední číslice**:
+
+- 6,8 čteme **šest celých osm desetin**,
+- 1,28 čteme **jedna celá dvacet osm setin**,
+- 135,024 čteme **sto třicet pět celých dvacet čtyři tisíciny**.
+
+Když je celá část nula, řekneme **nula celá**, ne „žádná celá“. Nula je číslo, „žádná“ není. Nuly hned za čárkou nečteme: 8,05 je **osm celých pět setin** a 0,003 je **nula celá tři tisíciny**.
+
+### Desetinné zlomky
+
+Zlomky se jmenovatelem 10, 100, 1 000 … se jmenují **desetinné zlomky**. Desetinné číslo je jen jiný zápis desetinného zlomku:
+
+$$
+\frac{23}{10} = 2{,}3 \qquad \frac{5}{100} = 0{,}05 \qquad \frac{3456}{1000} = 3{,}456
+$$
+
+Kolik nul má jmenovatel, tolik desetinných míst má desetinné číslo. Chybějící místa hned za čárkou doplníš nulami:
+
+<ResenyPriklad zlomekDes="7/100" />
+
+Naopak to jde stejně. Počet desetinných míst ti řekne, kolik nul bude mít jmenovatel, a do čitatele napíšeš číslo bez čárky:
+
+<ResenyPriklad desZlomek="3,04" />
+
+### Nuly na konci a nuly za čárkou
+
+Nuly **na konci** desetinné části hodnotu nemění. Desetiny můžeš vždycky přepsat na setiny, setiny na tisíciny:
+
+$$
+3{,}2 = 3{,}20 = 3{,}200 \qquad 65{,}0 = 65
+$$
+
+Nuly **hned za čárkou** ale vynechat nesmíš. Číslo $3{,}02$ jsou tři celé dvě setiny, $3{,}2$ jsou tři celé dvě desetiny a to je víc:
+
+$$
+3{,}02 < 3{,}2
+$$
+
+### Délka, hmotnost a objem desetinným číslem
+
+Protože 1 m = 100 cm, je 1 cm setina metru. Délku 2 m 35 cm proto zapíšeš jako 2,35 m. U kilogramů a gramů je to podobné, jen 1 kg = 1 000 g, takže gram je tisícina kilogramu. Pozor na nuly:
+
+<ResenyPriklad velicina={[3, 5]} jednotky="kg/g" />
+
+## Porovnávání
+
+Eva skočila do dálky 3,8 m a Jana 3,65 m. Kdo skočil dál? Číslo 3,65 má víc číslic, ale to neznamená, že je větší. Rozhodují řády.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: porovnání desetinných čísel</div>
+  <ol>
+    <li>Porovnej <strong>celé části</strong>. Které číslo má větší celou část, to je větší. Desetinná část už nerozhoduje.</li>
+    <li>Když jsou celé části stejné, <strong>doplň nuly</strong>, aby obě čísla měla stejně desetinných míst.</li>
+    <li>Porovnávej číslice <strong>zleva</strong>: desetiny, pak setiny, pak tisíciny. První rozdílná číslice rozhodne.</li>
+  </ol>
+</div>
+
+<ResenyPriklad desPorovnej={['3,8', '3,65']} />
+
+Eva skočila dál. Celé části se rozhodují jako první, i když má druhé číslo víc desetinných míst:
+
+<ResenyPriklad desPorovnej={['9,78', '12,3']} />
+
+Na číselné ose je větší to číslo, které leží víc vpravo. Přepni si model nahoře na **Osa s lupou** a podívej se, kde leží různá čísla.
+
+Když máš čísel víc, porovnáš je všechna najednou v řádové tabulce:
+
+<ResenyPriklad desVyber={['0,5', '0,45', '0,405', '0,54']} />
+
+## Zaokrouhlování
+
+Rohlík stojí 1,90 Kč, ale haléřové mince už nejsou. Když platíš v hotovosti, zaplatíš 2 Kč. Částka se **zaokrouhlí** na celé koruny. Zaokrouhlené číslo je číslo, které je původnímu blízko, ale má méně číslic. Zapisujeme ho znakem $\doteq$ (čteme „rovná se přibližně“):
+
+$$
+1{,}90 \doteq 2
+$$
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: zaokrouhlování</div>
+  <ol>
+    <li>Podtrhni číslici v řádu, na který zaokrouhluješ.</li>
+    <li>Podívej se na číslici <strong>hned za ní</strong>. Ta jediná rozhoduje.</li>
+    <li>Je to 0, 1, 2, 3 nebo 4? Zaokrouhluješ <strong>dolů</strong>: podtrženou číslici necháš.</li>
+    <li>Je to 5, 6, 7, 8 nebo 9? Zaokrouhluješ <strong>nahoru</strong>: podtrženou číslici zvětšíš o 1.</li>
+    <li>Číslice za podtrženou vynecháš. Před desetinnou čárkou místo nich napíšeš nuly.</li>
+  </ol>
+  <p>Na desetiny tedy rozhodují setiny, na setiny tisíciny a na jednotky desetiny.</p>
+</div>
+
+<ResenyPriklad desZaokrouhli="5,32" rad={1} />
+
+<ResenyPriklad desZaokrouhli="0,327" rad={2} />
+
+<ResenyPriklad desZaokrouhli="49,66" rad={0} />
+
+Pozor na devítky. Když zvětšuješ devítku o 1, vznikne 10 a zvětší se i řád vlevo, stejně jako při sčítání. Nula, která přitom vznikne na posledním místě, se **musí napsat**. Podle ní je vidět, že jsi zaokrouhlil/a na desetiny:
+
+<ResenyPriklad desZaokrouhli="15,96" rad={1} />
+
+Zaokrouhlování si můžeš prohlédnout na číselné ose. Číslo se zaokrouhlí k tomu dílku, ke kterému má nejblíž. Když je přesně uprostřed, zaokrouhluje se nahoru:
+
+<ModelDesetinna client:visible vychozi="osa" />
+
+<div class="box box-pozor">
+  <div class="box-title">Zaokrouhluj vždycky z původního čísla</div>
+  <p>Kdo zaokrouhlí číslo 7,545 nejdřív na setiny ($7{,}545 \doteq 7{,}55$) a pak tenhle výsledek na desetiny, dostane 7,6. To je chyba. Na desetiny rozhoduje číslice setin v původním čísle, a to je 4. Správně je $7{,}545 \doteq 7{,}5$.</p>
+</div>
+
+## Sčítání a odčítání
+
+### Zpaměti
+
+Desetinná čísla sčítáš a odčítáš jako přirozená čísla. Musíš ale sčítat **stejné řády**: desetiny s desetinami, setiny se setinami. Když mají čísla různý počet desetinných míst, doplň nuly:
+
+$$
+0{,}2 + 0{,}6 = 0{,}8 \qquad 0{,}2 + 0{,}06 = 0{,}20 + 0{,}06 = 0{,}26 \qquad 0{,}69 - 0{,}5 = 0{,}69 - 0{,}50 = 0{,}19
+$$
+
+Pozor na přechod přes desítku. 7 desetin a 5 desetin je 12 desetin, tedy jedna celá a dvě desetiny:
+
+$$
+0{,}7 + 0{,}5 = 1{,}2 \qquad 0{,}75 + 0{,}5 = 1{,}25
+$$
+
+### Písemně
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: písemné sčítání a odčítání</div>
+  <ol>
+    <li>Napiš čísla pod sebe tak, aby <strong>desetinné čárky byly pod sebou</strong>. Pak jsou pod sebou i stejné řády.</li>
+    <li>Chybějící desetinná místa <strong>doplň nulami</strong>, ať mají obě čísla stejně míst. U celého čísla napiš čárku a nuly: 5 = 5,00.</li>
+    <li>Počítej po sloupcích zprava úplně stejně jako u přirozených čísel.</li>
+    <li>Desetinnou čárku ve výsledku napiš <strong>pod čárky</strong> nahoře.</li>
+  </ol>
+</div>
+
+<ResenyPriklad desVypocet="12,5 + 3,75" />
+
+Při odčítání se v české škole počítá **dočítáním**: ptáš se, kolik musíš přičíst k dolní číslici, abys dostal/a horní. Když je horní číslice menší, přidáš k ní 10 a o 1 zvětšíš dolní číslici v dalším sloupci vlevo. Na konci se vyplatí zkouška sčítáním:
+
+<ResenyPriklad desVypocet="15,2 - 3,47" />
+
+Když odčítáš desetinné číslo od celého, nezapomeň celé číslo doplnit čárkou a nulami:
+
+<ResenyPriklad desVypocet="5 - 2,37" />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Desetinná čísla</div>
+  <ol>
+    <li><strong>Zápis:</strong> za čárkou jsou desetiny, setiny, tisíciny. Kolik má číslo desetinných míst, tolik nul má jmenovatel desetinného zlomku.</li>
+    <li><strong>Nuly:</strong> na konci desetinné části hodnotu nemění, hned za čárkou ano.</li>
+    <li><strong>Porovnání:</strong> nejdřív celé části, pak doplň nuly a porovnávej číslice zleva.</li>
+    <li><strong>Zaokrouhlení:</strong> rozhoduje číslice hned za zaokrouhlovaným řádem, 0 až 4 dolů, 5 až 9 nahoru. Zaokrouhluj z původního čísla a nulu na konci výsledku nevynechávej.</li>
+    <li><strong>Sčítání a odčítání:</strong> čárky pod sebe, chybějící místa doplň nulami, počítej jako s přirozenými čísly a čárku ve výsledku dej pod čárky.</li>
+    <li><strong>Kontrola:</strong> odhadem (zaokrouhli čísla na jednotky) nebo zkouškou (rozdíl + menšitel = menšenec).</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Nejdřív si rozmysli, jestli máš sčítat (dohromady, celkem, přibalil, ušli za den), nebo odčítat (o kolik víc, o kolik dál, kolik zbylo, kolik chybí). Pak počítej písemně a odpověz celou větou i s jednotkou.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Nákup"
+  uloha="Ema koupila sešit za 24,90 Kč a pastelky za 89,50 Kč. Kolik korun zaplatila kartou?"
+  uvaha="Ceny sečteme. Při placení kartou se nic nezaokrouhluje."
+  desVypocet="24,90 + 89,50"
+  odpoved="Ema zaplatila 114,40 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Skok do dálky"
+  uloha="Eva skočila do dálky 4,05 m, Jana 3,8 m. O kolik metrů skočila Eva dál?"
+  uvaha="Od delšího skoku odečteme kratší. Číslo 3,8 doplníme nulou na 3,80."
+  desVypocet="4,05 - 3,8"
+  odpoved="Eva skočila o 0,25 m dál, to je 25 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: V pekárně"
+  uloha="Babička koupila chleba za 49,10 Kč a koláče za 48,50 Kč. Platí v hotovosti, takže se celková částka zaokrouhlí na celé koruny. Kolik zaplatí?"
+  uvaha="Nejdřív ceny sečteme, teprve součet zaokrouhlíme na jednotky (celé koruny)."
+  desVypocet="49,10 + 48,50"
+  odpoved="Nákup stojí 97,60 Kč. Na místě desetin je 6, zaokrouhlujeme nahoru: $97{,}60 \doteq 98$. Babička zaplatí 98 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Benzín"
+  uloha="Do nádrže auta se vejde 45 litrů benzínu. Teď je v ní 12,75 litru. Kolik litrů se do nádrže ještě vejde?"
+  uvaha="Od objemu celé nádrže odečteme, kolik v ní už je. Číslo 45 zapíšeme jako 45,00."
+  desVypocet="45 - 12,75"
+  odpoved="Do nádrže se vejde ještě 32,25 litru."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Víc číslic znamená větší číslo.** Zápis $8{,}65 > 8{,}7$ ✗ je špatně. Po doplnění nuly porovnáš 8,65 a 8,70 a vidíš, že $8{,}65 < 8{,}7$.
+
+**2. Porovnávání podle první číslice.** $9{,}78 > 12{,}3$ ✗ je špatně, rozhoduje celá část: $9 < 12$, proto $9{,}78 < 12{,}3$.
+
+**3. Sčítání bez přechodu.** $0{,}7 + 0{,}5 = 0{,}12$ ✗ je špatně. Sedm desetin a pět desetin je dvanáct desetin: $0{,}7 + 0{,}5 = 1{,}2$.
+
+**4. Čísla zarovnaná vpravo místo podle čárky.** Kdo napíše 1,25 pod 3,5 jako u přirozených čísel, sečte 35 a 125 a dostane nesmysl, třeba $3{,}5 + 1{,}25 = 1{,}60$ ✗. Čárky patří pod sebe: $3{,}50 + 1{,}25 = 4{,}75$.
+
+**5. Odčítání menší číslice od větší.** $0{,}31 - 0{,}17 = 0{,}26$ ✗ je špatně: v setinách je nahoře 1 a dole 7, takže musíš přidat 10. Správně $0{,}31 - 0{,}17 = 0{,}14$. Zkouška: $0{,}14 + 0{,}17 = 0{,}31$.
+
+**6. Vynechané nuly za čárkou.** Osm celých pět setin není 8,5, ale 8,05. Pět setin musí skončit na druhém místě za čárkou.
+
+**7. Vynechaná nula po zaokrouhlení.** 15,96 zaokrouhlené na desetiny není 16, ale $15{,}96 \doteq 16{,}0$. Nula ukazuje, na jaký řád jsi zaokrouhlil/a.
+
+**8. Zaokrouhlování po krocích.** $7{,}545 \doteq 7{,}6$ ✗ je špatně. Zaokrouhluj vždycky z původního čísla: $7{,}545 \doteq 7{,}5$.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní čísla, třeba z domácího úkolu. Kalkulačka sečte nebo odečte desetinná čísla písemně, porovná je, zaokrouhlí nebo ukáže, co číslo znamená, a vždy předvede celý postup. Nejvíc se naučíš, když si příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaDesetinna client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Desetinná čísla piš s čárkou (`3,25`), desetinný zlomek jako `45/100`. Zaokrouhlený výsledek piš i s nulou na konci, třeba `16,0`.
+
+<Procvicovani client:visible sada="desetinna" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od čtení čísel po slovní úlohy.
+
+<KontrolniTest client:visible sada="desetinna" />
+
+## Kam dál
+
+- **Předtím:** desetiny a setiny poznáš už na 1. stupni. Se zlomky jako částí celku pracuje téma <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>Rozšiřování, krácení a porovnávání zlomků</a> (2.05).
+- **Potom:** násobení a dělení desetinných čísel (téma 2.04), převody mezi zlomky a desetinnými čísly (téma 2.08) a převody jednotek délky, obsahu a objemu (téma 2.16). Všechna tato témata připravujeme.

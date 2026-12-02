@@ -6,6 +6,20 @@ import { nacistOperand, precti, resPostup, type Operace, type Zlomek } from '../
 import { doplnPostup, porovnejPostup, rozsirNaPostup, rozsirPostup, texDoplneni, zkratPostup } from '../lib/zlomky-zaklady';
 import { delitelePostup, nasobkyPostup, prvocisloPostup, rozkladPostup, znakPostup } from '../lib/delitelnost';
 import { euklidPostup, nsdRozkladPostup, nsdVypisPostup, nsnRozkladPostup, nsnVypisPostup, soudelnaPostup, vycet } from '../lib/nsd-nsn';
+import {
+  des,
+  desNaZlomekPostup,
+  JEDNOTKY,
+  porovnejPostup as porovnejDesPostup,
+  rozborPostup,
+  scitaniPostup,
+  textD,
+  velicinaPostup,
+  vyberPostup,
+  zaokrouhliPostup,
+  zlomekNaDesPostup,
+  naRad,
+} from '../lib/desetinna';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -55,6 +69,25 @@ interface Props {
   metoda?: 'vypis' | 'rozklad' | 'euklid';
   /** soudělná, nebo nesoudělná? např. soudelna={[21, 35]} */
   soudelna?: number[];
+  /** desetinná čísla: písemné sčítání nebo odčítání, např. desVypocet="12,5 + 3,75" */
+  desVypocet?: string;
+  /** porovnání desetinných čísel, např. desPorovnej={['8,7', '8,65']} */
+  desPorovnej?: string[];
+  /** zaokrouhlení, např. desZaokrouhli="15,96" rad={1} (2 setiny, 1 desetiny, 0 jednotky, −1 desítky) */
+  desZaokrouhli?: string;
+  rad?: number;
+  /** rozbor čísla: řády, desetinný zlomek, čtení, např. desRozbor="3,25" */
+  desRozbor?: string;
+  /** desetinné číslo jako desetinný zlomek, např. desZlomek="0,45" */
+  desZlomek?: string;
+  /** desetinný zlomek jako desetinné číslo, např. zlomekDes="7/100" */
+  zlomekDes?: string;
+  /** veličina, např. velicina={[2, 35]} jednotky="m/cm" */
+  velicina?: number[];
+  jednotky?: string;
+  /** největší z čísel, např. desVyber={['0,5', '0,45']} (nebo nejmensi) */
+  desVyber?: string[];
+  nejmensi?: boolean;
   nadpis?: string;
 }
 
@@ -69,7 +102,41 @@ export default function ResenyPriklad(props: Props) {
   let r: ReseniZobrazeni & { zadaniTex: string };
   /** titulek: střídá se text a matematika (liché položky jsou LaTeX) */
   let titulek: string[];
-  if (props.nsd) {
+  if (props.desVypocet) {
+    const m = props.desVypocet.replace(/[−–]/g, '-').match(/^\s*([\d,]+)\s*([+-])\s*([\d,]+)\s*$/);
+    if (!m) throw new Error(`ResenyPriklad: neplatný výpočet ${props.desVypocet}`);
+    r = scitaniPostup(des(m[1]), m[2] as '+' | '-', des(m[3]));
+    titulek = ['', r.zadaniTex];
+  } else if (props.desPorovnej) {
+    const [a, b] = props.desPorovnej.map(des);
+    r = porovnejDesPostup(a, b);
+    titulek = ['porovnej ', r.zadaniTex.replace('?', '\\square')];
+  } else if (props.desZaokrouhli) {
+    const rad = props.rad ?? 1;
+    r = zaokrouhliPostup(des(props.desZaokrouhli), rad);
+    titulek = ['zaokrouhli ', r.zadaniTex, ` ${naRad(rad)}`];
+  } else if (props.desRozbor) {
+    r = rozborPostup(des(props.desRozbor));
+    titulek = ['co znamená číslo ', r.zadaniTex];
+  } else if (props.desZlomek) {
+    r = desNaZlomekPostup(des(props.desZlomek));
+    titulek = ['zapiš ', r.zadaniTex, ' desetinným zlomkem'];
+  } else if (props.zlomekDes) {
+    const [c, j] = props.zlomekDes.split('/').map((t) => Number(t.trim()));
+    const k = Math.log10(j);
+    if (!Number.isInteger(k)) throw new Error(`ResenyPriklad: ${props.zlomekDes} není desetinný zlomek`);
+    r = zlomekNaDesPostup(c, k);
+    titulek = ['zapiš ', r.zadaniTex, ' desetinným číslem'];
+  } else if (props.velicina) {
+    const [velka, mala] = (props.jednotky ?? 'm/cm').split('/');
+    const j = JEDNOTKY.find((x) => x.velka === velka && x.mala === mala);
+    if (!j) throw new Error(`ResenyPriklad: neznámé jednotky ${props.jednotky}`);
+    r = velicinaPostup(props.velicina[0], props.velicina[1], j);
+    titulek = ['zapiš ', r.zadaniTex, ` v ${velka}`];
+  } else if (props.desVyber) {
+    r = vyberPostup(props.desVyber.map(des), props.nejmensi ? 'min' : 'max');
+    titulek = [`${props.nejmensi ? 'nejmenší' : 'největší'} z čísel ${props.desVyber.map((t) => textD(des(t))).join('; ')}`];
+  } else if (props.nsd) {
     const c = props.nsd;
     r = props.metoda === 'vypis' ? nsdVypisPostup(c) : props.metoda === 'euklid' ? euklidPostup(c[0], c[1]) : nsdRozkladPostup(c);
     titulek = [`NSD čísel ${vycet(c)}${props.metoda === 'vypis' ? ' výpisem dělitelů' : props.metoda === 'euklid' ? ' Eukleidovým algoritmem' : ' rozkladem'}`];

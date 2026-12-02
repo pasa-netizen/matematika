@@ -6,6 +6,7 @@ import { generuj as genZaklady } from './generator-zlomky-zaklady.ts';
 import { generuj as genNasobeni } from './generator-zlomky-nasobeni.ts';
 import { generuj as genDelitelnost } from './generator-delitelnost.ts';
 import { generuj as genNsdNsn } from './generator-nsd-nsn.ts';
+import { generuj as genDesetinna } from './generator-desetinna.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -117,6 +118,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. NSD a NSN zapiš jako číslo, seznam společných dělitelů odděl čárkami (1, 2, 4).',
+  },
+  desetinna: {
+    generuj: genDesetinna,
+    popisUrovni: {
+      1: 'Řády, čtení a zápis, desetinné zlomky, porovnání, zaokrouhlení na jednotky a desetiny, sčítání a odčítání čísel se stejným počtem desetinných míst, zápis veličin.',
+      2: 'Tisíciny, různý počet desetinných míst (8,7 a 8,65), zaokrouhlení s přechodem (15,96 na desetiny), odčítání od celého čísla, výběr největšího čísla.',
+      3: 'Tři čísla najednou, náročnější zaokrouhlování a slovní úlohy ze života s více desetinnými místy.',
+    },
+    klic: 'procvicovani-desetinna',
+    dovednost: 'Zápis, porovnávání, zaokrouhlování, sčítání i odčítání desetinných čísel ovládáš.',
+    test: [
+      { u: 1, typ: 'cteni' },
+      { u: 2, typ: 'desNaZlomek' },
+      { u: 2, typ: 'porovnej' },
+      { u: 2, typ: 'zaokrouhli' },
+      { u: 2, typ: 'secti' },
+      { u: 2, typ: 'odecti' },
+      { u: 3, typ: 'tri' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinná čísla piš s čárkou (3,25), desetinný zlomek jako 45/100. Zaokrouhlený výsledek piš se všemi místy, i s nulou na konci (16,0).',
   },
 } satisfies Record<string, Sada>;
 
