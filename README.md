@@ -9,6 +9,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | Téma | Stav |
 |---|---|
 | 2.01 Dělitelnost, prvočísla a rozklad na prvočinitele | hotovo |
+| 2.02 Nejmenší společný násobek a největší společný dělitel | hotovo |
 | 2.05 Rozšiřování, krácení a porovnávání zlomků | hotovo |
 | 2.06 Sčítání a odčítání zlomků | hotovo (pilotní téma) |
 | 2.07 Násobení a dělení zlomků | hotovo |

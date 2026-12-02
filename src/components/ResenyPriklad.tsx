@@ -5,6 +5,7 @@ import { nasobDelPostup, prevracenePostup, slozenyPostup } from '../lib/zlomky-n
 import { nacistOperand, precti, resPostup, type Operace, type Zlomek } from '../lib/zlomky';
 import { doplnPostup, porovnejPostup, rozsirNaPostup, rozsirPostup, texDoplneni, zkratPostup } from '../lib/zlomky-zaklady';
 import { delitelePostup, nasobkyPostup, prvocisloPostup, rozkladPostup, znakPostup } from '../lib/delitelnost';
+import { euklidPostup, nsdRozkladPostup, nsdVypisPostup, nsnRozkladPostup, nsnVypisPostup, soudelnaPostup, vycet } from '../lib/nsd-nsn';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -47,6 +48,13 @@ interface Props {
   prvocislo?: number;
   /** rozklad na prvočinitele, např. rozklad={360} */
   rozklad?: number;
+  /** NSD, např. nsd={[12, 18]} metoda="vypis" (výchozí je rozklad, pro dvě čísla i "euklid") */
+  nsd?: number[];
+  /** NSN, např. nsn={[6, 8]} metoda="vypis" (výchozí je rozklad) */
+  nsn?: number[];
+  metoda?: 'vypis' | 'rozklad' | 'euklid';
+  /** soudělná, nebo nesoudělná? např. soudelna={[21, 35]} */
+  soudelna?: number[];
   nadpis?: string;
 }
 
@@ -61,7 +69,19 @@ export default function ResenyPriklad(props: Props) {
   let r: ReseniZobrazeni & { zadaniTex: string };
   /** titulek: střídá se text a matematika (liché položky jsou LaTeX) */
   let titulek: string[];
-  if (props.delitele) {
+  if (props.nsd) {
+    const c = props.nsd;
+    r = props.metoda === 'vypis' ? nsdVypisPostup(c) : props.metoda === 'euklid' ? euklidPostup(c[0], c[1]) : nsdRozkladPostup(c);
+    titulek = [`NSD čísel ${vycet(c)}${props.metoda === 'vypis' ? ' výpisem dělitelů' : props.metoda === 'euklid' ? ' Eukleidovým algoritmem' : ' rozkladem'}`];
+  } else if (props.nsn) {
+    const c = props.nsn;
+    r = props.metoda === 'vypis' ? nsnVypisPostup(c) : nsnRozkladPostup(c);
+    titulek = [`NSN čísel ${vycet(c)}${props.metoda === 'vypis' ? ' výpisem násobků' : ' rozkladem'}`];
+  } else if (props.soudelna) {
+    const [a, b] = props.soudelna;
+    r = soudelnaPostup(a, b);
+    titulek = [`jsou čísla ${a} a ${b} soudělná?`];
+  } else if (props.delitele) {
     r = delitelePostup(props.delitele);
     titulek = ['všichni dělitelé čísla ', String(props.delitele)];
   } else if (props.nasobky) {

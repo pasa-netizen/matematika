@@ -24,7 +24,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | ID | Téma | Ročník | NPI | VEL | ORL | OVU | Nástroj |
 |---|---|---|---|---|---|---|---|
 | 2.01 | Dělitelnost: násobek, dělitel, znaky dělitelnosti, prvočísla, rozklad na prvočinitele | **6.** | 6. | 6. | 6. | ZV9-002 | K, G, I |
-| 2.02 | Nejmenší společný násobek a největší společný dělitel, čísla soudělná/nesoudělná | **6.** | 6. | 6. | 6. | ZV9-002 | K, G |
+| 2.02 | Nejmenší společný násobek a největší společný dělitel, čísla soudělná/nesoudělná | **6.** | 6. | 6. | 6. | ZV9-002 | K, G, I |
 | 2.03 | Desetinná čísla: zápis, porovnávání, zaokrouhlování, sčítání a odčítání | **6.** | 6. | 6. | 6. | ZV9-003 | G |
 | 2.04 | Násobení a dělení desetinných čísel | **6.** | 6. | 6. | 6. | ZV9-003 | G, K |
 | 2.05 | Zlomky: význam, rozšiřování a krácení, základní tvar, číselná osa, porovnávání | **6.–7.** | 6. | 7. | 7. | ZV9-001 | K, G, I |

@@ -1,0 +1,258 @@
+---
+tema: "2.02"
+nazev: Nejmenší společný násobek a největší společný dělitel
+popis: Naučíš se najít společné dělitele a společné násobky dvou nebo tří čísel, určit jejich NSD a NSN výpisem i rozkladem na prvočinitele, poznat čísla soudělná a nesoudělná a použít to ve slovních úlohách.
+---
+import ModelNsdNsn from '../../components/ModelNsdNsn';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaNsdNsn from '../../components/KalkulackaNsdNsn';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>najít <strong>společné dělitele</strong> a <strong>největší společný dělitel</strong> (NSD) dvou nebo tří čísel,</li>
+    <li>najít <strong>společné násobky</strong> a <strong>nejmenší společný násobek</strong> (NSN),</li>
+    <li>počítat NSD a NSN <strong>výpisem</strong> i rychleji <strong>rozkladem na prvočinitele</strong>,</li>
+    <li>poznat, jestli jsou čísla <strong>soudělná</strong>, nebo <strong>nesoudělná</strong>,</li>
+    <li>rozhodnout ve <strong>slovní úloze</strong>, jestli hledáš NSD, nebo NSN.</li>
+  </ul>
+  <p>Hodí se, když umíš najít <strong>všechny dělitele</strong> čísla a <strong>rozložit číslo na prvočinitele</strong> z tématu <a href={`${base}temata/delitelnost/`}>Dělitelnost</a> (2.01).</p>
+</div>
+
+## Společní dělitelé a NSD
+
+Máš 12 jablek a 18 hrušek. Chceš z nich udělat stejné balíčky: v každém stejně jablek a stejně hrušek a nic nesmí zbýt. Kolik balíčků můžeš udělat?
+
+Počet balíčků musí dělit 12 i 18 beze zbytku. Dvanáct jablek rozdělíš do 1, 2, 3, 4, 6 nebo 12 balíčků. Osmnáct hrušek do 1, 2, 3, 6, 9 nebo 18 balíčků. Pro obojí to jde jen u čísel **1, 2, 3 a 6**. To jsou **společní dělitelé** čísel 12 a 18. Nejvíc balíčků je 6 a v každém budou 2 jablka a 3 hrušky:
+
+$$
+12 = 6 \cdot 2 \qquad 18 = 6 \cdot 3
+$$
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: největší společný dělitel</div>
+  <ul>
+    <li><strong>Společný dělitel</strong> čísel je číslo, které dělí beze zbytku každé z nich. Jednička je společný dělitel vždycky.</li>
+    <li><strong>Největší společný dělitel</strong> (zkratka <strong>NSD</strong>) je ten největší z nich. Píšeme $\text{NSD}(12, 18) = 6$.</li>
+  </ul>
+  <p>V učebnicích se často píše i kratší $D(12, 18) = 6$. Znamená to totéž.</p>
+</div>
+
+U malých čísel najdeš NSD tak, že vypíšeš dělitele obou čísel a podíváš se, které mají společné:
+
+<ResenyPriklad nsd={[12, 18]} metoda="vypis" />
+
+Všimni si, že společní dělitelé 1, 2, 3 a 6 jsou přesně všichni dělitelé čísla 6. To platí vždycky: **společní dělitelé jsou dělitelé NSD**. Když znáš NSD, máš i všechny společné dělitele.
+
+## Společné násobky a NSN
+
+Ze zastávky jezdí autobus linky A každých 6 minut a linky B každých 8 minut. V 7:00 odjely oba najednou. Kdy zase odjedou současně?
+
+Linka A odjíždí za 6, 12, 18, 24, 30, … minut, to jsou násobky čísla 6. Linka B za 8, 16, 24, 32, … minut, to jsou násobky čísla 8. Poprvé se sejdou za **24 minut**, tedy v 7:24. Číslo 24 je **společný násobek** čísel 6 a 8 a je ze všech nejmenší. Další společné násobky jsou 48, 72, … a každý z nich je násobkem čísla 24:
+
+$$
+24 = 6 \cdot 4 = 8 \cdot 3
+$$
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: nejmenší společný násobek</div>
+  <ul>
+    <li><strong>Společný násobek</strong> čísel je číslo, které je dělitelné každým z nich.</li>
+    <li><strong>Nejmenší společný násobek</strong> (zkratka <strong>NSN</strong>) je nejmenší z nich. Píšeme $\text{NSN}(6, 8) = 24$, v učebnicích také $n(6, 8) = 24$.</li>
+  </ul>
+  <p>Společných násobků je nekonečně mnoho. Společných dělitelů je jen pár.</p>
+</div>
+
+U malých čísel vypisuj násobky, dokud nenarazíš na číslo, které je v obou řadách:
+
+<ResenyPriklad nsn={[6, 8]} metoda="vypis" />
+
+Společné násobky si můžeš prohlédnout v tabulce. Vyber dvě čísla a podívej se, kde se jejich násobky potkají:
+
+<ModelNsdNsn client:visible />
+
+Pozor, NSN není vždycky součin obou čísel. Součin $6 \cdot 8 = 48$ je sice společný násobek, ale ne nejmenší. Vyjde to až u čísel, která nemají společného dělitele kromě jedničky (o nich je řeč níž).
+
+## Rychleji: rozkladem na prvočinitele
+
+U větších čísel by vypisování trvalo dlouho. Rychlejší je obě čísla **rozložit na prvočinitele**. V rozkladech pak hned vidíš, co mají čísla společné.
+
+### NSD rozkladem
+
+NSD je součin prvočinitelů, kteří jsou **ve všech rozkladech**. Když se nějaký prvočinitel opakuje, vezmeš ho tolikrát, kolikrát je v rozkladu, kde je ho méně:
+
+<ResenyPriklad nsd={[120, 126]} />
+
+Kdyby rozklady neměly žádného společného prvočinitele, je NSD rovno 1.
+
+### NSN rozkladem
+
+NSN je součin všech prvočinitelů, kteří jsou **aspoň v jednom rozkladu**. Každého vezmeš tolikrát, kolikrát je v rozkladu, kde je ho nejvíc. Nejjednodušší je vzít celý rozklad většího čísla a připsat to, co v něm z menšího chybí:
+
+<ResenyPriklad nsn={[72, 168]} />
+
+V obrázku se dvěma kruhy je to vidět nejlíp. Prvočinitelé, které mají obě čísla, jsou ve společné části. **NSD je součin prvočinitelů ve společné části, NSN je součin všech prvočinitelů v obrázku.** Vyzkoušej si to:
+
+<ModelNsdNsn client:visible vychozi="prvocinitele" />
+
+### Zkratky, které se vyplatí znát
+
+<div class="box">
+  <div class="box-title">Kdy se nemusí nic počítat</div>
+  <ul>
+    <li><strong>Jedno číslo dělí druhé:</strong> NSD je menší číslo a NSN je větší číslo. Například 48 je dělitelné 12, proto $\text{NSD}(12, 48) = 12$ a $\text{NSN}(12, 48) = 48$.</li>
+    <li><strong>Čísla nemají společného dělitele kromě 1:</strong> NSD je 1 a NSN je součin čísel. Například $\text{NSN}(8, 15) = 120$, protože $8 \cdot 15 = 120$.</li>
+  </ul>
+</div>
+
+Na konci se vyplatí udělat **kontrolu velikosti**. NSD nemůže být větší než nejmenší ze zadaných čísel a NSN nemůže být menší než největší z nich.
+
+## Soudělná a nesoudělná čísla
+
+Některá čísla mají společného dělitele jen jedničku, třeba 8 a 15. Jiná mají společných dělitelů víc, třeba 12 a 18. Pro oba případy máme slovo.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: soudělná a nesoudělná čísla</div>
+  <ul>
+    <li>Čísla jsou <strong>soudělná</strong>, když mají společného dělitele <strong>většího než 1</strong>. Jejich NSD je větší než 1. Například 4 a 8, 15 a 25, 21 a 35.</li>
+    <li>Čísla jsou <strong>nesoudělná</strong>, když je jejich jediný společný dělitel <strong>1</strong>. Jejich NSD je 1. Například 5 a 8, 3 a 25, 17 a 100.</li>
+  </ul>
+</div>
+
+Jestli jsou čísla soudělná, poznáš podle toho, jestli mají společného prvočinitele. Často stačí znaky dělitelnosti: dvě sudá čísla jsou vždycky soudělná, protože obě jdou dělit dvěma. U lichých čísel je potřeba víc pozornosti:
+
+<ResenyPriklad soudelna={[21, 35]} />
+
+Pár užitečných pravidel:
+
+- **Dvě sousední čísla** jsou vždycky nesoudělná, třeba 8 a 9 nebo 15 a 16. Kdyby obě dělilo nějaké číslo, dělilo by i jejich rozdíl, a ten je 1.
+- **Dvě různá prvočísla** jsou vždycky nesoudělná, třeba 7 a 13.
+- **Jednička** je nesoudělná s každým číslem.
+- Nesoudělná čísla **nemusí být prvočísla**. Čísla 8 a 9 jsou obě složená, a přesto nesoudělná: $8 = 2 \cdot 2 \cdot 2$ a $9 = 3 \cdot 3$ nemají společného prvočinitele.
+
+Nesoudělnost potkáš u zlomků. Zlomek je v **základním tvaru**, když jsou čitatel a jmenovatel nesoudělná čísla. A když chceš zlomek zkrátit jedním krokem, vydělíš čitatele i jmenovatele jejich NSD.
+
+## Tři čísla najednou
+
+Postup je stejný. U NSD hledáš prvočinitele, kteří jsou ve **všech třech** rozkladech. U NSN bereš všechny, kteří jsou aspoň v jednom.
+
+<ResenyPriklad nsd={[72, 96, 48]} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Pro zvídavé: Eukleidův algoritmus</div>
+  <p>U velkých čísel se rozklad hledá těžko. Řecký matematik Eukleidés popsal už před více než dvěma tisíci lety postup, který si s rozkladem nedělá starosti. Větší číslo vydělíš menším se zbytkem. Pak dělíš dělitele zbytkem a tak dál, dokud nevyjde zbytek 0. Poslední dělitel je NSD.</p>
+  <p>Proč to funguje? Společní dělitelé dvou čísel jsou stejní jako společní dělitelé menšího čísla a zbytku. Čísla se tak pořád zmenšují, ale NSD zůstává stejné.</p>
+</div>
+
+<ResenyPriklad nsd={[1071, 462]} metoda="euklid" nadpis="Pro zvídavé" />
+
+Ještě jedna zajímavost: pro dvě čísla platí, že NSD krát NSN je stejné jako součin čísel. Třeba pro 12 a 18 je NSD 6 a NSN 36:
+
+$$
+6 \cdot 36 = 216 = 12 \cdot 18
+$$
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">NSD a NSN</div>
+  <ol>
+    <li><strong>Malá čísla:</strong> vypiš dělitele (pro NSD) nebo násobky (pro NSN) obou čísel a najdi největší společného dělitele, nebo nejmenší společný násobek.</li>
+    <li><strong>Větší čísla:</strong> rozlož všechna čísla na prvočinitele.</li>
+    <li><strong>NSD</strong> je součin prvočinitelů, kteří jsou ve všech rozkladech. Když žádný takový není, NSD je 1.</li>
+    <li><strong>NSN:</strong> vezmi rozklad největšího čísla a připiš prvočinitele z ostatních rozkladů, kteří v něm chybí.</li>
+    <li><strong>Zkratky:</strong> když jedno číslo dělí druhé, NSD je menší a NSN větší z nich. Když jsou čísla nesoudělná, NSD je 1 a NSN je jejich součin.</li>
+    <li><strong>Kontrola:</strong> NSD dělí všechna čísla, NSN je dělitelný všemi čísly.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Nejdřív se rozhodni, co hledáš. Pomůže ti tahle tabulka:
+
+<div class="box">
+  <div class="box-title">NSD, nebo NSN?</div>
+  <ul>
+    <li><strong>NSD:</strong> něco <strong>dělíš</strong> na stejné části beze zbytku a části mají být <strong>co největší</strong>, nebo jich má být <strong>co nejvíc</strong>. Balíčky, skupiny, rozřezání tyčí, čtvercové dlaždice. Výsledek je menší než zadaná čísla (nebo stejný).</li>
+    <li><strong>NSN:</strong> něco se <strong>opakuje</strong> a hledáš, kdy se to <strong>poprvé znovu sejde</strong>, nebo nejmenší množství, které jde rozdělit více způsoby. Autobusy, kroky, směny, tréninky. Výsledek je větší než zadaná čísla (nebo stejný).</li>
+  </ul>
+</div>
+
+<ResenyPriklad
+  nadpis="Úloha 1: Balíčky"
+  uloha="Anežka chce rozdělit 72 čokoládových, 96 jahodových a 48 kyselých bonbonů do co nejvíce stejných balíčků. V každém má být stejně čokoládových, stejně jahodových a stejně kyselých bonbonů a žádný nesmí zbýt. Kolik balíčků připraví?"
+  uvaha="Počet balíčků musí dělit 72, 96 i 48 beze zbytku a má být co největší. Hledáme NSD."
+  nsd={[72, 96, 48]}
+  odpoved="Anežka připraví 24 balíčků. V každém budou 3 čokoládové, 4 jahodové a 2 kyselé bonbony."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Dlaždice"
+  uloha="Podlaha má tvar obdélníku 6 m × 4,5 m. Obkladač ji chce pokrýt stejnými čtvercovými dlaždicemi, co největšími, a nechce je řezat. Jak velké dlaždice použije a kolik jich bude potřeba?"
+  uvaha="Převedeme na centimetry: 600 cm a 450 cm. Strana dlaždice musí dělit obě délky beze zbytku a má být co největší. Hledáme NSD."
+  nsd={[600, 450]}
+  odpoved="Dlaždice budou mít stranu 150 cm. Podél delší strany se vejdou $600 : 150 = 4$ dlaždice, podél kratší $450 : 150 = 3$ dlaždice. Celkem je potřeba $4 \cdot 3 = 12$ dlaždic."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Autobusy"
+  uloha="Linka A odjíždí ze zastávky každých 12 minut, linka B každých 18 minut. V 7:00 odjely oba autobusy současně. V kolik hodin odjedou zase současně?"
+  uvaha="Odjezdy linky A jsou násobky 12, linky B násobky 18. Hledáme první společný, tedy NSN."
+  nsn={[12, 18]}
+  odpoved="Autobusy odjedou současně za 36 minut, tedy v 7:36."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Kroky"
+  uloha="Táta dělá kroky dlouhé 80 cm, Petr kroky dlouhé 60 cm. Vyrazí spolu ze stejného místa a stejnou nohou. Po kolika centimetrech poprvé šlápnou současně na stejné místo?"
+  uvaha="Táta šlape do vzdáleností, které jsou násobky 80, Petr do násobků 60. Hledáme nejmenší společný násobek."
+  nsn={[80, 60]}
+  odpoved="Poprvé šlápnou na stejné místo po 240 cm. Táta do té doby udělá 3 kroky, Petr 4 kroky."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Záměna NSD a NSN.** U balíčků a dlaždic hledáš NSD, u autobusů a kroků NSN. Pomůže kontrola velikosti: NSD čísel 6 a 8 nemůže být 24, protože 24 je větší než obě čísla. Správně je NSD 2 a NSN 24.
+
+**2. NSN jako součin čísel.** Součin $6 \cdot 8 = 48$ je společný násobek, ale ne nejmenší, NSN je 24. Součin vyjde jako NSN jen u nesoudělných čísel.
+
+**3. U NSN společní prvočinitelé dvakrát.** Pro 12 a 18 nespojuj oba rozklady celé: $2 \cdot 2 \cdot 3 \cdot 2 \cdot 3 \cdot 3 = 216$ je jen společný násobek. Správně vezmeš rozklad 18 a připíšeš chybějící dvojku: $2 \cdot 3 \cdot 3 \cdot 2 = 36$.
+
+**4. U NSD každý společný prvočinitel jen jednou.** Čísla 72 a 168 mají společné tři dvojky a jednu trojku, NSD je $2 \cdot 2 \cdot 2 \cdot 3 = 24$. Kdo vezme dvojku jen jednou, dostane $2 \cdot 3 = 6$, a to je sice společný dělitel, ale ne největší.
+
+**5. U NSD všichni prvočinitelé.** Do NSD patří jen prvočinitelé, které mají **obě** čísla. Kdo vynásobí všechny, dostane NSN, ne NSD.
+
+**6. Nesoudělná znamená prvočísla.** Čísla 8 a 9 nejsou prvočísla, a přesto jsou nesoudělná. Naopak 2 a 4: dvojka je prvočíslo, ale obě čísla jsou dělitelná 2, takže jsou soudělná.
+
+**7. Zapomenutá jednička.** Když vypisuješ všechny společné dělitele, patří mezi ně i 1. Společní dělitelé čísel 8 a 12 jsou 1, 2 a 4.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní čísla, třeba z domácího úkolu. Kalkulačka spočítá NSD nebo NSN rozkladem, výpisem nebo Eukleidovým algoritmem, případně rozhodne, jestli jsou čísla soudělná, a ukáže celý postup. Nejvíc se naučíš, když si příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaNsdNsn client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. NSD a NSN piš jako jedno číslo. Seznam společných dělitelů piš oddělený čárkami (`1, 2, 4`), na pořadí nezáleží.
+
+<Procvicovani client:visible sada="nsdNsn" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od malých čísel po slovní úlohy.
+
+<KontrolniTest client:visible sada="nsdNsn" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/delitelnost/`}>Dělitelnost, prvočísla a rozklad na prvočinitele</a> (téma 2.01).
+- **Potom:** NSD použiješ při <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>krácení zlomků</a> (téma 2.05), kde zlomek zkrátíš jedním krokem. NSN je nejmenší společný jmenovatel při porovnávání a <a href={`${base}temata/scitani-a-odcitani-zlomku/`}>sčítání zlomků</a> (téma 2.06).
