@@ -94,7 +94,7 @@ export function PoleOdpovedi({
       stitek={stitek}
       jednotka={p.slovni ? p.jednotka : undefined}
       cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : 'zlomek'}
-      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : undefined}
+      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : undefined}
     />
   );
 }

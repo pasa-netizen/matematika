@@ -128,7 +128,7 @@ export default function KontrolniTest({ sada = 'scitani' }: { sada?: NazevSady }
 
       <style>{`
         .test-uvod { color: var(--ink-2); }
-        .test-seznam { padding-left: 1.4rem; margin: 0 0 16px; display: grid; gap: 4px; }
+        .test-seznam { padding-left: 1.4rem; margin: 0 0 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
         .test-polozka { padding: 12px 0 12px 6px; border-bottom: 1px solid var(--line); }
         .test-polozka::marker { font-weight: 700; color: var(--ink-3); }
         .test-zadani .zadani-vypocet { margin: 0 0 8px; text-align: left; }
