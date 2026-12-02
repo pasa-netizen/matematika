@@ -5,6 +5,7 @@ import { generuj as genScitani } from './generator-zlomky.ts';
 import { generuj as genZaklady } from './generator-zlomky-zaklady.ts';
 import { generuj as genNasobeni } from './generator-zlomky-nasobeni.ts';
 import { generuj as genDelitelnost } from './generator-delitelnost.ts';
+import { generuj as genNsdNsn } from './generator-nsd-nsn.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -95,6 +96,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Seznam čísel piš oddělený čárkami (1, 2, 4), rozklad jako součin (2*2*3).',
+  },
+  nsdNsn: {
+    generuj: genNsdNsn,
+    popisUrovni: {
+      1: 'Malá čísla: společní dělitelé a NSD výpisem dělitelů, NSN výpisem násobků, soudělná a nesoudělná čísla.',
+      2: 'NSD a NSN rozkladem na prvočinitele, všichni společní dělitelé, soudělnost větších čísel.',
+      3: 'Tři čísla najednou, větší čísla a slovní úlohy, ve kterých sám/sama poznáš, jestli hledáš NSD, nebo NSN.',
+    },
+    klic: 'procvicovani-nsd-nsn',
+    dovednost: 'NSD, NSN i soudělnost čísel ovládáš.',
+    test: [
+      { u: 1, typ: 'nsd' },
+      { u: 1, typ: 'nsn' },
+      { u: 2, typ: 'soudelna' },
+      { u: 2, typ: 'nsd' },
+      { u: 2, typ: 'nsn' },
+      { u: 2, typ: 'spolecniDelitele' },
+      { u: 3, typ: 'tri' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. NSD a NSN zapiš jako číslo, seznam společných dělitelů odděl čárkami (1, 2, 4).',
   },
 } satisfies Record<string, Sada>;
 
