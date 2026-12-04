@@ -1,5 +1,6 @@
 import Tex from './Tex';
 import TextSMat from './TextSMat';
+import PisemnyVypocet from './PisemnyVypocet';
 import { tex } from '../lib/zlomky';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
@@ -27,6 +28,7 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
             <div>
               <TextSMat text={k.popis} />
             </div>
+            {k.mrizka && <PisemnyVypocet m={k.mrizka} />}
             {k.latex && <Tex class="krok-latex" t={k.latex} blok />}
           </li>
         ))}

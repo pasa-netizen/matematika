@@ -476,6 +476,54 @@ p {
   overflow-x: auto;
   padding: 4px 0;
 }
+/* Písemný výpočet jako v sešitě: čtverečky, čárka na hranici čtverečků. */
+.pisemne-obal {
+  overflow-x: auto;
+  padding: 6px 0 8px;
+  container-type: inline-size;
+}
+.pisemne {
+  --pv-sirka: 1.05em;
+  --pv-vyska: 1.5em;
+  display: inline-grid;
+  grid-auto-rows: var(--pv-vyska);
+  /* na úzkém displeji se mřížka zmenší, aby se vešla (nejvýš na 0,75rem, pak se posouvá) */
+  font-size: 1.15rem;
+  font-size: clamp(0.75rem, calc(98cqw / (var(--pv-sloupcu, 10) * 1.05 + 0.1)), 1.15rem);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--pv-vyska);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--pv-sirka) var(--pv-vyska);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.pv-b {
+  position: relative;
+  text-align: center;
+}
+.pv-cara {
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+.pv-slabe {
+  color: var(--ink-3);
+}
+.pv-vysl {
+  font-weight: 700;
+  color: var(--accent);
+}
+.pv-carka::after {
+  content: ',';
+  position: absolute;
+  right: -0.14em;
+  bottom: 0.05em;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pv-slabe.pv-carka::after {
+  color: var(--ink-3);
+}
 .vysledek-radek {
   margin-top: 4px;
   padding: 10px 14px;

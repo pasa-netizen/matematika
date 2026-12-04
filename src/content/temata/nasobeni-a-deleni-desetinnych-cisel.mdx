@@ -1,0 +1,286 @@
+---
+tema: "2.04"
+nazev: Násobení a dělení desetinných čísel
+popis: Naučíš se násobit a dělit desetinná čísla zpaměti i písemně, posouvat desetinnou čárku při násobení a dělení 10, 100 a 1 000, dělit desetinným číslem, zaokrouhlit podíl, který nevychází, a použít to ve slovních úlohách.
+---
+import ModelNasobeniDesetinna from '../../components/ModelNasobeniDesetinna';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaNasobeniDesetinna from '../../components/KalkulackaNasobeniDesetinna';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>násobit a dělit desetinná čísla <strong>10, 100 a 1 000</strong> posunem desetinné čárky,</li>
+    <li>násobit desetinné číslo <strong>přirozeným číslem</strong> a <strong>dvě desetinná čísla</strong> zpaměti i písemně,</li>
+    <li>dělit desetinné číslo <strong>přirozeným číslem</strong> a dělit <strong>desetinným číslem</strong>,</li>
+    <li><strong>zaokrouhlit podíl</strong>, když dělení nevychází,</li>
+    <li>zkontrolovat výsledek <strong>odhadem</strong> a <strong>zkouškou</strong> a použít násobení a dělení ve slovních úlohách.</li>
+  </ul>
+  <p>Hodí se, když umíš písemně násobit a dělit přirozená čísla a znáš desetinná čísla, řády a zaokrouhlování z tématu <a href={`${base}temata/desetinna-cisla/`}>Desetinná čísla</a> (2.03).</p>
+</div>
+
+## Násobení a dělení 10, 100 a 1 000
+
+Rohlík stojí 2,90 Kč. Kolik zaplatíš za 10 rohlíků? Deset rohlíků stojí desetkrát víc:
+
+$$
+2{,}9 \cdot 10 = 29
+$$
+
+Každá desetina se po vynásobení deseti změní v jednotku a každá jednotka v desítku. Všechny číslice se tedy posunou o jeden řád doleva. V zápisu to vypadá, jako by se desetinná čárka posunula o jedno místo **doprava**. Při dělení deseti je to naopak: číslice se posunou o řád doprava a čárka jakoby o místo **doleva**. Vyzkoušej si to v řádové tabulce:
+
+<ModelNasobeniDesetinna client:visible />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: násobení a dělení 10, 100, 1 000</div>
+  <ul>
+    <li>Kolik nul má číslo 10, 100, 1 000 …, o tolik míst posuneš desetinnou čárku.</li>
+    <li>Při <strong>násobení</strong> posouváš čárku <strong>doprava</strong>, číslo se zvětší. Chybějící místa doplníš nulami na konec.</li>
+    <li>Při <strong>dělení</strong> posouváš čárku <strong>doleva</strong>, číslo se zmenší. Chybějící místa doplníš nulami na začátek, před čárku napíšeš 0.</li>
+  </ul>
+</div>
+
+$$
+0{,}023 \cdot 1000 = 23 \qquad 64{,}3 : 100 = 0{,}643 \qquad 840 : 1000 = 0{,}84
+$$
+
+Když má číslo za čárkou méně míst, než o kolik máš čárku posunout, doplň nuly. Hodnota se tím nezmění:
+
+<ResenyPriklad desOperace="52,1 · 100" />
+
+Při dělení chybí místa před čárkou:
+
+<ResenyPriklad desOperace="0,3 : 100" />
+
+## Násobení desetinného čísla přirozeným číslem
+
+Jogurt stojí 12,90 Kč a ty kupuješ tři. Číslo 12,9 je 129 desetin. Tři krát 129 desetin je 387 desetin, a to je 38,7:
+
+$$
+12{,}9 \cdot 3 = 38{,}7
+$$
+
+Násobíš tedy jako přirozená čísla a čárku napíšeš tak, aby měl výsledek **stejně desetinných míst** jako desetinné číslo. Malé příklady zvládneš zpaměti:
+
+$$
+0{,}4 \cdot 3 = 1{,}2 \qquad 0{,}06 \cdot 8 = 0{,}48 \qquad 2{,}7 \cdot 5 = 13{,}5
+$$
+
+U větších čísel násobíš **písemně**. Čísla napíšeš pod sebe a zarovnáš je **vpravo**, čárky pod sebou být nemusí. Nakonec ve výsledku odpočítáš desetinná místa zprava:
+
+<ResenyPriklad desOperace="3,08 · 34" />
+
+Nuly na konci výsledku můžeš vynechat, ale až potom, co odpočítáš desetinná místa:
+
+<ResenyPriklad desOperace="2,15 · 12" />
+
+## Násobení dvou desetinných čísel
+
+Kolik je $0{,}3 \cdot 0{,}4$? Představ si čtverec 1 × 1 rozdělený na 100 čtverečků. Obdélník široký 3 desetiny a vysoký 4 desetiny pokryje $3 \cdot 4 = 12$ čtverečků. Každý čtvereček je setina, takže obsah je 12 setin:
+
+$$
+0{,}3 \cdot 0{,}4 = 0{,}12 \qquad \frac{3}{10} \cdot \frac{4}{10} = \frac{12}{100}
+$$
+
+Desetiny krát desetiny dávají setiny. Proto má součin tolik desetinných míst, kolik jich mají **oba činitelé dohromady**. Změň si rozměry obdélníku a sleduj, jak to vychází:
+
+<ModelNasobeniDesetinna client:visible vychozi="obdelnik" />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: násobení desetinných čísel</div>
+  <ol>
+    <li>Vynásob čísla, jako by <strong>neměla desetinnou čárku</strong>. Písemně je zarovnej vpravo.</li>
+    <li>Sečti, kolik desetinných míst mají <strong>oba činitelé</strong> dohromady.</li>
+    <li>Tolik míst odpočítej ve výsledku <strong>zprava</strong> a napiš čárku. Když číslic nestačí, doplň zleva nuly.</li>
+    <li>Nuly na konci desetinné části můžeš vynechat, ale až nakonec.</li>
+    <li>Zkontroluj výsledek <strong>odhadem</strong>: zaokrouhli činitele na nejvyšší řád a vynásob je zpaměti.</li>
+  </ol>
+</div>
+
+<ResenyPriklad desOperace="2,14 · 3,9" />
+
+Když číslic ve výsledku nestačí, doplníš nuly zleva:
+
+<ResenyPriklad desOperace="0,29 · 0,018" />
+
+A pozor na nuly na konci. Nejdřív odpočítej místa, teprve potom nuly vynechej:
+
+<ResenyPriklad desOperace="2,5 · 0,4" />
+
+<div class="box box-pozor">
+  <div class="box-title">Násobení nemusí zvětšovat</div>
+  <p>U přirozených čísel je součin vždycky aspoň tak velký jako činitelé. U desetinných čísel ne. Když násobíš číslem <strong>menším než 1</strong>, výsledek je <strong>menší</strong>: $8 \cdot 0{,}5 = 4$ (polovina z osmi) a $4 < 8$. Taky $0{,}3 \cdot 0{,}4 = 0{,}12$ je menší než oba činitelé.</p>
+</div>
+
+## Dělení desetinného čísla přirozeným číslem
+
+Čtyři kamarádi si objednali pizzu za 213,60 Kč a chtějí zaplatit každý stejně. Dělíš úplně stejně jako přirozená čísla. Jediné nové je, že ve chvíli, kdy připíšeš první číslici **za desetinnou čárkou** dělence, napíšeš desetinnou čárku i do podílu:
+
+<ResenyPriklad desOperace="213,6 : 4" />
+
+Každý zaplatí 53,40 Kč. Zkouška násobením ukáže, že je výsledek správně.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: dělení přirozeným číslem</div>
+  <ol>
+    <li>Děl jako přirozená čísla, od nejvyššího řádu. Pod dělenec píšeš jen zbytky a ke každému připíšeš další číslici.</li>
+    <li>Jakmile připíšeš první číslici <strong>za desetinnou čárkou</strong>, napiš <strong>čárku do podílu</strong>.</li>
+    <li>Když je celá část dělence menší než dělitel, začíná podíl <strong>nulou celých</strong>: 0,…</li>
+    <li>Když číslice dělence dojdou a zbytek není nula, <strong>připisuj nuly</strong> (dělenec doplníš nulami na konci, hodnota se nezmění).</li>
+    <li>Zkouška: podíl · dělitel = dělenec.</li>
+  </ol>
+</div>
+
+<ResenyPriklad desOperace="64,75 : 5" />
+
+Když je celá část menší než dělitel, celých se do ní nevejde ani jedno:
+
+<ResenyPriklad desOperace="1,96 : 7" />
+
+Když číslice dojdou, připisuješ nuly. Stačí si je myslet:
+
+<ResenyPriklad desOperace="3,1 : 4" />
+
+Pozor na nulu uprostřed podílu. Když se dělitel do čísla nevejde, napíšeš do podílu 0 a připíšeš další číslici:
+
+<ResenyPriklad desOperace="78,1 : 2" />
+
+## Dělení desetinným číslem
+
+Do kolika sklenic po 0,25 litru naliješ 1,5 litru limonády? Kdyby obě množství byla v setinách litru, je to 150 setin děleno 25 setinami, tedy
+
+$$
+1{,}5 : 0{,}25 = 150 : 25 = 6
+$$
+
+Když dělence i dělitele vynásobíš **stejným číslem**, podíl se nezmění. Desetinným číslem se proto nedělí přímo. Obě čísla nejdřív vynásobíš 10, 100 nebo 1 000 tak, aby z dělitele bylo **přirozené číslo**:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: dělení desetinným číslem</div>
+  <ol>
+    <li>Spočítej, kolik desetinných míst má <strong>dělitel</strong>.</li>
+    <li>V děliteli i v dělenci posuň čárku o tolik míst <strong>doprava</strong>. Když dělenci místa chybí, doplň nuly.</li>
+    <li>Teď dělíš přirozeným číslem jako v předchozí části.</li>
+    <li>Zkoušku dělej s <strong>původním</strong> dělitelem.</li>
+  </ol>
+</div>
+
+<ResenyPriklad desOperace="12,45 : 0,3" />
+
+Když má dělitel víc desetinných míst než dělenec, doplníš dělenci nuly. Nuly, které zbydou na konci dělence, opíšeš do podílu:
+
+<ResenyPriklad desOperace="964 : 0,4" />
+
+<div class="box box-pozor">
+  <div class="box-title">Dělení nemusí zmenšovat</div>
+  <p>Když dělíš číslem <strong>menším než 1</strong>, výsledek je <strong>větší</strong> než dělenec: $8 : 0{,}2 = 40$. Do osmi se dvě desetiny vejdou čtyřicetkrát. Podobně $1 : 0{,}05 = 20$.</p>
+</div>
+
+## Když dělení nevychází
+
+Některá dělení nikdy neskončí: $2 : 3 = 0{,}666\ldots$ a šestky jdou donekonečna. Takovým číslům se říká periodická a víc se o nich dozvíš v 7. ročníku. Teď ti stačí podíl **zaokrouhlit**. Vypočítáš o jedno desetinné místo víc, než potřebuješ, a pak zaokrouhlíš:
+
+<ResenyPriklad desOperace="1624,5 : 35" zaokrouhlit={2} />
+
+Zaokrouhlený výsledek zapisuješ se znakem $\doteq$. Nulu na konci zaokrouhleného podílu nevynechávej, ukazuje, na kolik míst jsi zaokrouhlil/a.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Násobení a dělení desetinných čísel</div>
+  <ol>
+    <li><strong>10, 100, 1 000:</strong> čárku posuň o tolik míst, kolik má číslo nul. Při násobení doprava, při dělení doleva. Chybějící místa doplň nulami.</li>
+    <li><strong>Násobení:</strong> násob bez čárek, čísla zarovnej vpravo. Součin má tolik desetinných míst, kolik mají oba činitelé dohromady.</li>
+    <li><strong>Dělení přirozeným číslem:</strong> děl jako přirozená čísla. Čárku do podílu napiš, když připíšeš první číslici za čárkou. Když číslice dojdou, připisuj nuly.</li>
+    <li><strong>Dělení desetinným číslem:</strong> posuň čárku v děliteli i dělenci o stejně míst doprava, aby dělitel byl přirozené číslo.</li>
+    <li><strong>Nevychází:</strong> spočítej o místo víc a zaokrouhli.</li>
+    <li><strong>Kontrola:</strong> odhadem (zaokrouhli na nejvyšší řád) a zkouškou (podíl · původní dělitel = dělenec).</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Nejdřív si rozmysli, jestli násobíš (cena za kus krát počet kusů, cena za kilogram krát hmotnost, délka krát šířka), nebo dělíš (rozdělit na stejné díly, kolikrát se vejde, kolik stojí jeden kus). Pak počítej a odpověz celou větou i s jednotkou.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Jablka"
+  uloha="Kilogram jablek stojí 34,90 Kč. Maminka koupila 2,5 kg. Kolik korun zaplatila?"
+  uvaha="Cenu jednoho kilogramu vynásobíme hmotností."
+  desOperace="34,9 · 2,5"
+  odpoved="Maminka zaplatila 87,25 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Zahrada"
+  uloha="Zahrada má tvar obdélníku s rozměry 12,5 m a 8,4 m. Jaký je její obsah?"
+  uvaha="Obsah obdélníku je součin délek jeho stran."
+  desOperace="12,5 · 8,4"
+  odpoved="Zahrada má obsah 105 m²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Provaz"
+  uloha="Provaz dlouhý 7,5 m rozstříháme na kousky dlouhé 0,25 m. Kolik kousků bude?"
+  uvaha="Zjišťujeme, kolikrát se 0,25 m vejde do 7,5 m, takže dělíme."
+  desOperace="7,5 : 0,25"
+  odpoved="Bude 30 kousků."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Benzín do sekačky"
+  uloha="Petr koupil 4,6 litru benzínu a zaplatil 182 Kč. Kolik korun stojí jeden litr? Výsledek zaokrouhli na haléře, tedy na setiny."
+  uvaha="Celkovou cenu vydělíme počtem litrů. Dělení nevychází, proto podíl zaokrouhlíme na setiny."
+  desOperace="182 : 4,6"
+  zaokrouhlit={2}
+  odpoved="Litr benzínu stojí přibližně 39,57 Kč."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Špatný počet desetinných míst v součinu.** $0{,}3 \cdot 0{,}2 = 0{,}6$ ✗ je špatně. Oba činitelé mají po jednom desetinném místě, součin musí mít dvě: $0{,}3 \cdot 0{,}2 = 0{,}06$.
+
+**2. Nuly vynechané moc brzy.** Kdo spočítá $25 \cdot 4 = 100$, škrtne nuly a pak odpočítá dvě místa, dostane $2{,}5 \cdot 0{,}4 = 0{,}01$ ✗. Nejdřív odpočítej místa, potom vynechej nuly: $2{,}5 \cdot 0{,}4 = 1{,}00 = 1$.
+
+**3. Násobení deseti připsáním nuly.** U přirozených čísel stačí připsat nulu, u desetinných ne: $3{,}5 \cdot 10 = 3{,}50$ ✗. Čárka se posune: $3{,}5 \cdot 10 = 35$.
+
+**4. Zapomenutá nula v podílu.** $78{,}1 : 2 = 39{,}5$ ✗ je špatně. Když se dvojka do jedné desetiny nevejde, napíšeš do podílu 0: $78{,}1 : 2 = 39{,}05$.
+
+**5. Chybí nula celých.** $1{,}96 : 7 = 2{,}8$ ✗ je špatně. Celá část 1 je menší než 7, podíl začíná nulou: $1{,}96 : 7 = 0{,}28$. Odhad to prozradí: $2 : 7$ je méně než 1.
+
+**6. Posunutá čárka jen v děliteli.** $12{,}45 : 0{,}3 = 4{,}15$ ✗ je špatně, to je podíl $12{,}45 : 3$. Čárku posuň v obou číslech: $12{,}45 : 0{,}3 = 124{,}5 : 3 = 41{,}5$.
+
+**7. Zkouška s upraveným dělitelem.** Zkouška má ověřit původní příklad, proto násobíš původním dělitelem: $41{,}5 \cdot 0{,}3 = 12{,}45$.
+
+**8. „Násobení vždycky zvětšuje.“** Kdo tomu věří, myslí si, že $6 \cdot 0{,}5$ musí být víc než 6. Ve skutečnosti $6 \cdot 0{,}5 = 3$, je to polovina z šesti.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka ho vypočítá písemně jako v sešitě, a když dělení nevychází, podíl zaokrouhlí. Nejvíc se naučíš, když si příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaNasobeniDesetinna client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Desetinná čísla piš s čárkou (`3,25`). Když máš podíl zaokrouhlit, napiš výsledek se zadaným počtem míst i s nulou na konci, třeba `4,30`.
+
+<Procvicovani client:visible sada="desetinnaNasobeni" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od posunu čárky po slovní úlohy.
+
+<KontrolniTest client:visible sada="desetinnaNasobeni" />
+
+## Kam dál
+
+- **Předtím:** zápis, porovnávání, zaokrouhlování, sčítání a odčítání desetinných čísel najdeš v tématu <a href={`${base}temata/desetinna-cisla/`}>Desetinná čísla</a> (2.03).
+- **Souvisí:** násobení desetinných čísel je vlastně násobení desetinných zlomků. Jak se násobí a dělí zlomky, ukazuje téma <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>Násobení a dělení zlomků</a> (2.07).
+- **Potom:** převody mezi zlomky a desetinnými čísly (téma 2.08), periodická čísla (téma 2.12), pořadí operací (téma 2.15) a převody jednotek (téma 2.16). Tato témata připravujeme.
