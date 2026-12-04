@@ -1,6 +1,8 @@
 // Knihovna pro práci se zlomky: výpočty, postup řešení po krocích a kontrola odpovědí.
 // Všechny výpočty jsou přesné (celá čísla), žádná desetinná čísla.
 
+import type { Mrizka } from './mrizka.ts';
+
 export interface Zlomek {
   /** čitatel (může být záporný) */
   c: number;
@@ -15,6 +17,8 @@ export interface Krok {
   popis: string;
   /** zápis kroku v LaTeXu (může chybět) */
   latex?: string;
+  /** písemný výpočet ve čtverečcích jako v sešitě (násobení a dělení pod sebou) */
+  mrizka?: Mrizka;
 }
 
 // ---------------------------------------------------------------------------

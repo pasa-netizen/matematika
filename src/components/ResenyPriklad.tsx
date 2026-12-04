@@ -20,6 +20,7 @@ import {
   zlomekNaDesPostup,
   naRad,
 } from '../lib/desetinna';
+import { operacePostup, prectiPriklad } from '../lib/desetinna-nasobeni';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -88,6 +89,9 @@ interface Props {
   /** největší z čísel, např. desVyber={['0,5', '0,45']} (nebo nejmensi) */
   desVyber?: string[];
   nejmensi?: boolean;
+  /** násobení nebo dělení desetinných čísel, např. desOperace="2,14 · 3,9" (dělení může mít zaokrouhlit={2}) */
+  desOperace?: string;
+  zaokrouhlit?: number;
   nadpis?: string;
 }
 
@@ -102,7 +106,12 @@ export default function ResenyPriklad(props: Props) {
   let r: ReseniZobrazeni & { zadaniTex: string };
   /** titulek: střídá se text a matematika (liché položky jsou LaTeX) */
   let titulek: string[];
-  if (props.desVypocet) {
+  if (props.desOperace) {
+    const p = prectiPriklad(props.desOperace);
+    if (!p) throw new Error(`ResenyPriklad: neplatný výpočet ${props.desOperace}`);
+    r = operacePostup(p.a, p.op, p.b, props.zaokrouhlit !== undefined ? { mist: props.zaokrouhlit } : {});
+    titulek = props.zaokrouhlit !== undefined ? ['', r.zadaniTex, ` (podíl zaokrouhli ${naRad(props.zaokrouhlit)})`] : ['', r.zadaniTex];
+  } else if (props.desVypocet) {
     const m = props.desVypocet.replace(/[−–]/g, '-').match(/^\s*([\d,]+)\s*([+-])\s*([\d,]+)\s*$/);
     if (!m) throw new Error(`ResenyPriklad: neplatný výpočet ${props.desVypocet}`);
     r = scitaniPostup(des(m[1]), m[2] as '+' | '-', des(m[3]));

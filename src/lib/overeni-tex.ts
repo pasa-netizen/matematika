@@ -249,6 +249,16 @@ function normalizuj(s: string): string {
 /** Číslo bez mezer mezi trojicemi číslic (\\, je už po normalizaci mezera). */
 const normalizujCislo = (s: string) => s.replace(/\s+/g, '');
 
+/**
+ * Dělení se zbytkem „14 : 5 = 2 (zb. 4)“ (jak se píše ve škole) přepíše na dva ověřitelné
+ * vztahy: 14 = 2 · 5 + 4 a zbytek menší než dělitel 4 < 5.
+ */
+function prepisZbytky(s: string): string {
+  const C = String.raw`(\d+(?:\.\d+)?)`;
+  const re = new RegExp(String.raw`${C}\s*:\s*${C}\s*=\s*${C}\s*\(\s*\\text\{\s*zb\.\s*\}\s*${C}\s*\)`, 'g');
+  return s.replace(re, (_m, a, b, podil, zb) => `${a} = ${podil} \\cdot ${b} + ${zb} \\qquad ${zb} < ${b}`);
+}
+
 /** Oddělovače nezávislých výpočtů v jednom bloku. */
 const ODDELOVACE = /\\qquad|\\quad|\\\\|&|\\Rightarrow|\\Leftarrow|\\Leftrightarrow|\\implies|\\iff|\\text\{[^}]*\}|,|;|\\hspace\{[^}]*\}/;
 
@@ -263,7 +273,7 @@ export interface Kontrola {
 export function zkontrolujTex(latex: string): Kontrola[] {
   const vysledky: Kontrola[] = [];
   // \text{…} uvnitř výrazu bereme jako oddělovač, kromě „ z “ (to znamená násobení)
-  const casti = normalizuj(latex).split(new RegExp(ODDELOVACE.source, 'g'));
+  const casti = prepisZbytky(normalizuj(latex)).split(new RegExp(ODDELOVACE.source, 'g'));
   for (const cast of casti) {
     // rozdělit podle vztahů
     const strany: string[] = [];

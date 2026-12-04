@@ -7,6 +7,7 @@ import { generuj as genNasobeni } from './generator-zlomky-nasobeni.ts';
 import { generuj as genDelitelnost } from './generator-delitelnost.ts';
 import { generuj as genNsdNsn } from './generator-nsd-nsn.ts';
 import { generuj as genDesetinna } from './generator-desetinna.ts';
+import { generuj as genDesNasobeni } from './generator-desetinna-nasobeni.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -139,6 +140,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinná čísla piš s čárkou (3,25), desetinný zlomek jako 45/100. Zaokrouhlený výsledek piš se všemi místy, i s nulou na konci (16,0).',
+  },
+  desetinnaNasobeni: {
+    generuj: genDesNasobeni,
+    popisUrovni: {
+      1: 'Násobení a dělení 10, 100 a 1 000, desetinné číslo krát přirozené číslo zpaměti i písemně, jednoduché slovní úlohy.',
+      2: 'Násobení dvou desetinných čísel, dělení přirozeným i desetinným číslem beze zbytku (0 celých, připisování nul).',
+      3: 'Dělení se zaokrouhlením podílu, příklady se dvěma operacemi a slovní úlohy ze života.',
+    },
+    klic: 'procvicovani-desetinna-nasobeni',
+    dovednost: 'Násobení a dělení desetinných čísel ovládáš.',
+    test: [
+      { u: 1, typ: 'posun' },
+      { u: 1, typ: 'nasobPrir' },
+      { u: 2, typ: 'nasobZpameti' },
+      { u: 2, typ: 'nasob' },
+      { u: 2, typ: 'delPrir' },
+      { u: 2, typ: 'delDes' },
+      { u: 3, typ: 'zaokrouhli' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinná čísla piš s čárkou (3,25). Zaokrouhlený výsledek piš se zadaným počtem desetinných míst, i s nulou na konci (4,30).',
   },
 } satisfies Record<string, Sada>;
 
