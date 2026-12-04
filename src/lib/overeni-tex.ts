@@ -241,6 +241,7 @@ function platiZaokrouhleni(a: Q, prava: string): boolean | null {
 function normalizuj(s: string): string {
   return s
     .replace(/\\begin\{[a-z]+\}(\{[^}]*\})?|\\end\{[a-z]+\}/g, ' ')
+    .replace(/\\\\\[[^\]]*\]/g, '\\\\')
     .replace(/\\(left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, '')
     .replace(/\\(dfrac|tfrac)(?![a-zA-Z])/g, '\\frac')
     .replace(/\\[lr]?vert(?![a-zA-Z])/g, '|')

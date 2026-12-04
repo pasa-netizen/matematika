@@ -12,6 +12,7 @@ import { generuj as genPrevody } from './generator-prevody.ts';
 import { generuj as genUlohy } from './generator-zlomky-ulohy.ts';
 import { generuj as genCela } from './generator-cela-cisla.ts';
 import { generuj as genCelaOperace } from './generator-cela-operace.ts';
+import { generuj as genRacionalni } from './generator-racionalni.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -250,6 +251,28 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Záporné číslo piš se znaménkem minus (-5).',
+  },
+  racionalni: {
+    generuj: genRacionalni,
+    popisUrovni: {
+      1: 'Je číslo přirozené, celé, nebo racionální? Záporný zlomek na číselné ose, opačné číslo a absolutní hodnota, porovnání, zlomek jako desetinné nebo periodické číslo.',
+      2: 'Sčítání, odčítání, násobení a dělení záporných zlomků a desetinných čísel, porovnání zlomků s různými jmenovateli, periodické číslo bez předperiody jako zlomek.',
+      3: 'Pořadí operací, seřazení racionálních čísel, periodické číslo s předperiodou jako zlomek, výpočty s periodickými čísly a slovní úlohy.',
+    },
+    klic: 'procvicovani-racionalni',
+    dovednost: 'Racionální a periodická čísla ovládáš.',
+    test: [
+      { u: 1, typ: 'osa' },
+      { u: 1, typ: 'naDes' },
+      { u: 2, typ: 'porovnej' },
+      { u: 2, typ: 'scitani' },
+      { u: 2, typ: 'nasobeniDes' },
+      { u: 2, typ: 'periodicke' },
+      { u: 3, typ: 'poradi' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Záporné číslo piš se znaménkem minus (-3/4, -2,5). Zlomky zapiš v základním tvaru, periodu dej do závorky (0,8(3)).',
   },
 } satisfies Record<string, Sada>;
 

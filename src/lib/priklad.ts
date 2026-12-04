@@ -5,6 +5,8 @@ import type { Znak } from './zlomky-zaklady.ts';
 import { jePrvocislo, prectiRozklad, prectiSeznam } from './delitelnost.ts';
 import { naRad, prectiDes, rovnaSe as rovnaSeDes, texD, texDesZlomek, type Des } from './desetinna.ts';
 import { prectiCelaCisla, seznamTex, type OsaZadani } from './cela-cisla.ts';
+import { rozvoj, texRozvoj } from './prevody.ts';
+import { porovnejZ, prectiQ, prectiSeznamQ, stejnyRozvoj } from './racionalni.ts';
 
 export type Uroven = 1 | 2 | 3;
 
@@ -41,7 +43,11 @@ export type Odpoved =
   /** seznam celých čísel (i záporných), na pořadí nezáleží */
   | { typ: 'celaSeznam'; hodnoty: number[] }
   /** celá čísla seřazená v daném pořadí */
-  | { typ: 'poradi'; hodnoty: number[] };
+  | { typ: 'poradi'; hodnoty: number[] }
+  /** desetinné číslo, u periodického s periodou v závorce: 0,8(3) (téma 2.12) */
+  | { typ: 'periodicke'; hodnota: Zlomek }
+  /** racionální čísla seřazená v daném pořadí (oddělená středníkem), texy jsou zápisy ze zadání */
+  | { typ: 'poradiQ'; hodnoty: Zlomek[]; texy: string[] };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -71,6 +77,8 @@ export interface Priklad {
   jednotka?: string;
   /** číselná osa nakreslená u zadání (téma 2.10) */
   osa?: OsaZadani;
+  /** číselná osa se zlomky u zadání (téma 2.12): od, do, počet dílků mezi celými čísly a hledaný bod */
+  osaQ?: { od: number; do: number; j: number; bod: Zlomek; jmeno?: string };
   napoveda: string;
 }
 
@@ -101,6 +109,8 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
   if (o.typ === 'smisene' || o.typ === 'nepravy') return zkontrolujTvarZlomku(o.hodnota, o.typ, s);
+  if (o.typ === 'periodicke') return zkontrolujPeriodicke(o.hodnota, s);
+  if (o.typ === 'poradiQ') return zkontrolujPoradiQ(o.hodnoty, s);
 
   const p = precti(s);
   if (o.typ === 'cislo') {
@@ -228,6 +238,35 @@ function zkontrolujPoradi(spravne: number[], vstup: string): Hodnoceni {
   return { stav: 'spravne', zprava: 'Správně!' };
 }
 
+function zkontrolujPeriodicke(spravne: Zlomek, vstup: string): Hodnoceni {
+  const p = prectiQ(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš desetinné číslo s čárkou. Periodu dej do závorky, třeba 0,8(3) nebo -0,(6).' };
+  const r = rozvoj(spravne);
+  if (!rovnaSe(p.v, spravne)) {
+    if (p.z === 'des' && r.perioda) {
+      return { stav: 'spatne', zprava: 'To není přesná hodnota. Číslo je periodické: číslice, které se opakují, napiš do závorky, třeba 0,(3).' };
+    }
+    return { stav: 'spatne', zprava: SPATNE };
+  }
+  if (p.z === 'zlomek' || p.z === 'smisene') return { stav: 'zkratit', zprava: 'Hodnota sedí, ale napiš ji desetinným číslem.' };
+  if (p.z === 'per' && p.r && !stejnyRozvoj(p.r, r)) {
+    return { stav: 'zkratit', zprava: 'Hodnota sedí, ale periodu zapiš co nejkratší a od místa, kde se číslice začnou opakovat.' };
+  }
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
+function zkontrolujPoradiQ(spravne: Zlomek[], vstup: string): Hodnoceni {
+  const p = prectiSeznamQ(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš čísla oddělená středníkem, třeba -3/4; -0,5; 1/3.' };
+  if (p.length !== spravne.length) return { stav: 'spatne', zprava: `Seřadit máš ${cisel(spravne.length)}, ty jsi napsal/a ${p.length}. Čísla odděluj středníkem.` };
+  const serad = (a: Zlomek[]) => [...a].sort(porovnejZ);
+  const a = serad(p.map((x) => x.v));
+  const b = serad(spravne);
+  if (a.some((x, i) => porovnejZ(x, b[i]) !== 0)) return { stav: 'spatne', zprava: 'Napsaná čísla neodpovídají číslům ze zadání. Zkus to znovu, nebo si nech poradit.' };
+  if (p.some((x, i) => porovnejZ(x.v, spravne[i]) !== 0)) return { stav: 'spatne', zprava: 'Čísla jsou správná, ale pořadí ne. Zkus to znovu, nebo si nech poradit.' };
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
 function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
   const p = prectiRozklad(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš rozklad jako součin, třeba 2 · 2 · 3 nebo 2*2*3.' };
@@ -252,6 +291,8 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'desetinne') return texD(o.hodnota);
   if (o.typ === 'desZlomek') return texDesZlomek(o.hodnota);
   if (o.typ === 'nepravy') return tex(o.hodnota);
+  if (o.typ === 'periodicke') return texRozvoj(rozvoj(o.hodnota));
+  if (o.typ === 'poradiQ') return o.texy.join(';\\; ');
   return tex(o.hodnota, { smisene: true });
 }
 
@@ -269,5 +310,6 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);
   if (o.typ === 'desZlomek') return !!r.zaverTex && r.zaverTex.endsWith(texDesZlomek(o.hodnota));
+  if (o.typ === 'periodicke') return !!r.zaverTex && r.zaverTex.endsWith(`= ${texRozvoj(rozvoj(o.hodnota))}`);
   return !!r.zaverTex;
 }

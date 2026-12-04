@@ -27,6 +27,20 @@ import { resCela, type OsaZadani, type ZadaniCela } from '../lib/cela-cisla';
 import OsaCelych, { textCislo } from './OsaCelych';
 import { doplnPostup as doplnCelaPostup, posun, prectiVypocet, resVypocet, type Doplneni } from '../lib/cela-operace';
 import type { ReseniZobrazeni } from '../lib/priklad';
+import {
+  absPostupQ,
+  naDesPostupQ,
+  opacnePostupQ,
+  osaPostup,
+  perNaZlomekPostup,
+  porovnejPostupQ,
+  q,
+  resTextQ,
+  seradPostupQ,
+  zaradPostup,
+  type Obor,
+} from '../lib/racionalni';
+import CiselnaOsa from './CiselnaOsa';
 
 interface Props {
   /** sčítání, odčítání, násobení a dělení: a op b (op je +, -, · nebo :) */
@@ -120,6 +134,24 @@ interface Props {
   naOse?: boolean;
   /** doplnění chybějícího čísla (téma 2.11), null je okénko: {{ a: null, op: ':', b: -6, c: 12 }} */
   celaDopln?: Doplneni;
+  /** výpočet s racionálními čísly (téma 2.12), např. racVypocet="(-3/4) + 5/6" nebo "0,(3) + 1/6" */
+  racVypocet?: string;
+  /** porovnání racionálních čísel, např. racPorovnej={['-2/3', '-3/4']} */
+  racPorovnej?: string[];
+  /** seřazení, např. racSerad={['-3/4', '0,5', '-0,7']} (sestupne pro opačné pořadí) */
+  racSerad?: string[];
+  sestupne?: boolean;
+  /** periodické číslo na zlomek, perioda v závorce: periodicke="0,8(3)" */
+  periodicke?: string;
+  /** je číslo přirozené / celé / racionální? racZarad={{ cislo: '12/4', obor: 'cele' }} */
+  racZarad?: { cislo: string; obor: Obor };
+  /** opačné číslo a absolutní hodnota, např. racOpacne="-2/3", racAbs="-1,5" */
+  racOpacne?: string;
+  racAbs?: string;
+  /** zlomek (i záporný) jako desetinné číslo, např. racNaDes="-5/6" */
+  racNaDes?: string;
+  /** bod na ose se zlomky, např. racOsa={{ bod: '-3/4', j: 4 }} */
+  racOsa?: { bod: string; j: number };
   nadpis?: string;
 }
 
@@ -143,7 +175,40 @@ export default function ResenyPriklad(props: Props) {
   let titulek: string[];
   let osa: OsaZadani | undefined;
   let osaPosun: { od: number; o: number } | undefined;
-  if (props.celaOperace) {
+  let osaQ: { bod: Zlomek; j: number } | undefined;
+  if (props.racVypocet) {
+    r = resTextQ(props.racVypocet);
+    titulek = ['', r.zadaniTex];
+  } else if (props.racPorovnej) {
+    const [a, b] = props.racPorovnej.map(q);
+    r = porovnejPostupQ(a, b);
+    titulek = ['porovnej ', r.zadaniTex.replace('?', '\\square')];
+  } else if (props.racSerad) {
+    r = seradPostupQ(props.racSerad.map(q), props.sestupne ? 'sestupne' : 'vzestupne');
+    titulek = [`seřaď ${props.sestupne ? 'od největšího' : 'od nejmenšího'} čísla `, r.zadaniTex];
+  } else if (props.periodicke) {
+    const x = q(props.periodicke);
+    if (!x.r) throw new Error(`ResenyPriklad: ${props.periodicke} není periodické číslo`);
+    r = perNaZlomekPostup(x.r);
+    titulek = ['zapiš ', r.zadaniTex, ' zlomkem'];
+  } else if (props.racZarad) {
+    r = zaradPostup(q(props.racZarad.cislo), props.racZarad.obor);
+    titulek = ['je ', r.zadaniTex, ` ${{ prirozene: 'přirozené', cele: 'celé', racionalni: 'racionální' }[props.racZarad.obor]} číslo?`];
+  } else if (props.racOpacne) {
+    r = opacnePostupQ(q(props.racOpacne));
+    titulek = ['opačné číslo k ', r.zadaniTex];
+  } else if (props.racAbs) {
+    r = absPostupQ(q(props.racAbs));
+    titulek = ['', r.zadaniTex];
+  } else if (props.racNaDes) {
+    r = naDesPostupQ(zlomek(props.racNaDes));
+    titulek = ['zapiš ', r.zadaniTex, ' desetinným číslem'];
+  } else if (props.racOsa) {
+    const bod = zlomek(props.racOsa.bod);
+    r = osaPostup(bod, props.racOsa.j);
+    osaQ = { bod, j: props.racOsa.j };
+    titulek = ['které číslo patří k bodu A?'];
+  } else if (props.celaOperace) {
     const u = prectiVypocet(props.celaOperace);
     r = resVypocet(u);
     titulek = ['', r.zadaniTex];
@@ -337,6 +402,15 @@ export default function ResenyPriklad(props: Props) {
           popsane={osa.popsane}
           body={[{ hodnota: osa.bod, barva: 'var(--accent)', popisek: osa.jmeno ?? 'A' }]}
           popis={`Číselná osa, popsaná jsou čísla ${osa.popsane.join(' a ')}. Vyznačený je bod ${osa.jmeno ?? 'A'}.`}
+        />
+      )}
+      {osaQ && (
+        <CiselnaOsa
+          od={-2}
+          do={2}
+          deleni={[{ j: osaQ.j, barva: 'var(--ink-3)' }]}
+          body={[{ c: osaQ.bod.c, j: osaQ.bod.j, barva: 'var(--accent)', jmeno: 'A' }]}
+          popis={`Číselná osa od −2 do 2, úsek mezi celými čísly je rozdělený na ${osaQ.j} dílků. Vyznačený je bod A.`}
         />
       )}
       {osaPosun && (

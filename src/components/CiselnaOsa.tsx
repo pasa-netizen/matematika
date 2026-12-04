@@ -9,6 +9,8 @@ export interface BodOsy {
   barva: string;
   /** popisek nad osou (true) nebo pod ní */
   nahore?: boolean;
+  /** písmeno místo hodnoty (bod A v zadání) */
+  jmeno?: string;
 }
 
 interface Props {
@@ -56,7 +58,13 @@ export default function CiselnaOsa({ od, do: doo, deleni, body, popis }: Props) 
         return (
           <g key={`b${i}`}>
             <circle cx={bx} cy={Y} r="7" fill={b.barva} stroke="var(--bg-elev)" stroke-width="2" />
-            <ZlomekSvg x={bx} y={nahore ? Y - 52 : Y + 46} z={b.popisek ?? b} barva={b.barva} />
+            {b.jmeno ? (
+              <text x={bx} y={nahore ? Y - 18 : Y + 64} text-anchor="middle" font-size="17" font-weight="800" fill={b.barva}>
+                {b.jmeno}
+              </text>
+            ) : (
+              <ZlomekSvg x={bx} y={nahore ? Y - 52 : Y + 46} z={b.popisek ?? b} barva={b.barva} />
+            )}
           </g>
         );
       })}

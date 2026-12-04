@@ -31,6 +31,9 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(zkontrolujTex('\\frac{1}{3} = 0{,}3')[0].plati, false);
   assert.equal(zkontrolujTex('0{,}\\overline{6} \\doteq 0{,}67')[0].plati, true);
   assert.equal(zkontrolujTex('\\frac{1}{3} = 0{,}333\\ldots').length, 0);
+  // řádky pod sebou s mezerou (\\[0.4em]) se ověřují každý zvlášť
+  const radky = zkontrolujTex('\\begin{array}{l} \\displaystyle \\frac{1}{2} = \\frac{2}{4} \\\\[0.4em] \\displaystyle 1 = 2 \\end{array}');
+  assert.deepEqual(radky.map((k) => k.plati), [true, false]);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {

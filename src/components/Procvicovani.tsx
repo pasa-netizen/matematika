@@ -6,6 +6,7 @@ import VstupOdpovedi from './VstupOdpovedi';
 import VolbaZnaku from './VolbaZnaku';
 import VolbaAnoNe from './VolbaAnoNe';
 import OsaCelych from './OsaCelych';
+import CiselnaOsa from './CiselnaOsa';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
 import { tex, type Hodnoceni } from '../lib/zlomky';
@@ -51,6 +52,18 @@ export function ZobrazReseni({ p }: { p: Priklad }) {
 
 /** Číselná osa u zadání (téma 2.10): popsaná jen některá čísla, hledá se hodnota bodu. */
 function OsaZadani({ p }: { p: Priklad }) {
+  const oq = p.osaQ;
+  if (oq) {
+    return (
+      <CiselnaOsa
+        od={oq.od}
+        do={oq.do}
+        deleni={[{ j: oq.j, barva: 'var(--ink-3)' }]}
+        body={[{ c: oq.bod.c, j: oq.bod.j, barva: 'var(--accent)', jmeno: oq.jmeno ?? 'A' }]}
+        popis={`Číselná osa od ${oq.od} do ${oq.do}, úsek mezi celými čísly je rozdělený na ${oq.j} dílků. Na ose je vyznačený bod ${oq.jmeno ?? 'A'}.`}
+      />
+    );
+  }
   const o = p.osa;
   if (!o) return null;
   return (
@@ -114,8 +127,8 @@ export function PoleOdpovedi({
       zakazano={zakazano}
       stitek={stitek}
       jednotka={p.slovni ? p.jednotka : undefined}
-      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'cela' : 'zlomek'}
-      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : undefined}
+      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'cela' : o.typ === 'periodicke' ? 'racionalni' : o.typ === 'poradiQ' ? 'racionalniSeznam' : 'zlomek'}
+      placeholder={o.typ === 'periodicke' ? 'např. -0,8(3)' : o.typ === 'poradiQ' ? 'např. -3/4; -0,5; 1/3' : o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : undefined}
     />
   );
 }
