@@ -243,7 +243,19 @@ function normalizuj(s: string): string {
     .replace(/(\d) +(?=\d{3}(?!\d))/g, '$1')
     .replace(/\{,\}/g, '.')
     .replace(/(\d),(\d)/g, '$1.$2')
+    .replace(/(\d+)\.(\d*)\\overline\{(\d+)\}/g, (_m, c: string, pred: string, per: string) => periodickeNaZlomek(c, pred, per))
     .replace(/−/g, '-');
+}
+
+/**
+ * Periodické číslo (celá část, předperioda, perioda) jako zlomek v závorce:
+ * hodnota = celá + (předperioda a perioda jako číslo − předperioda) / (10^m · (10^n − 1)),
+ * kde m je délka předperiody a n délka periody (0,8\overline{3} = 0 + (83 − 8) / 90 = 5/6).
+ */
+function periodickeNaZlomek(cele: string, pred: string, per: string): string {
+  const jm = (10 ** per.length - 1) * 10 ** pred.length;
+  const cit = Number(cele) * jm + Number(pred + per) - Number(pred || '0');
+  return `(\\frac{${cit}}{${jm}})`;
 }
 
 /** Číslo bez mezer mezi trojicemi číslic (\\, je už po normalizaci mezera). */

@@ -761,3 +761,24 @@ p {
   background: var(--accent);
   color: var(--accent-ink);
 }
+
+/* tabulka ve výkladu (téma 2.08) */
+.tabulka-obal {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.tabulka-obal table {
+  border-collapse: collapse;
+  min-width: 100%;
+}
+.tabulka-obal th,
+.tabulka-obal td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+.tabulka-obal th {
+  background: var(--bg-sunk);
+  font-size: 0.9rem;
+}

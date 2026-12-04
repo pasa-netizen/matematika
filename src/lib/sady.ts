@@ -8,6 +8,7 @@ import { generuj as genDelitelnost } from './generator-delitelnost.ts';
 import { generuj as genNsdNsn } from './generator-nsd-nsn.ts';
 import { generuj as genDesetinna } from './generator-desetinna.ts';
 import { generuj as genDesNasobeni } from './generator-desetinna-nasobeni.ts';
+import { generuj as genPrevody } from './generator-prevody.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -161,6 +162,28 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinná čísla piš s čárkou (3,25). Zaokrouhlený výsledek piš se zadaným počtem desetinných míst, i s nulou na konci (4,30).',
+  },
+  prevody: {
+    generuj: genPrevody,
+    popisUrovni: {
+      1: 'Malá smíšená čísla tam a zpět, známé zlomky (polovina, čtvrtiny, pětiny, desetiny) jako desetinné číslo, desetinné číslo s jedním místem jako zlomek.',
+      2: 'Rozšíření na 10, 100, 1 000 nebo dělení, zlomky, které je třeba nejdřív zkrátit, desetinná čísla se dvěma a třemi místy na zlomek a smíšené číslo, konečné, nebo periodické?',
+      3: 'Periodická čísla a jejich zaokrouhlení, porovnání zlomku s desetinným číslem a slovní úlohy ze života.',
+    },
+    klic: 'procvicovani-prevody',
+    dovednost: 'Smíšená čísla i převody mezi zlomky a desetinnými čísly ovládáš.',
+    test: [
+      { u: 1, typ: 'naSmisene' },
+      { u: 1, typ: 'naNepravy' },
+      { u: 2, typ: 'naDesetinne' },
+      { u: 2, typ: 'naZlomek' },
+      { u: 2, typ: 'konecne' },
+      { u: 3, typ: 'periodicke' },
+      { u: 3, typ: 'porovnej' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Smíšené číslo piš s mezerou (2 3/4), zlomek takto: 11/4, desetinné číslo s čárkou (0,75). Zaokrouhlený výsledek piš se zadaným počtem desetinných míst.',
   },
 } satisfies Record<string, Sada>;
 
