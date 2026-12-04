@@ -1,0 +1,291 @@
+---
+tema: "2.08"
+nazev: Smíšená čísla a převody mezi zlomky a desetinnými čísly
+popis: Naučíš se zapsat nepravý zlomek smíšeným číslem a naopak, převést zlomek na desetinné číslo rozšířením i dělením, poznat periodické číslo, zapsat desetinné číslo zlomkem a porovnat zlomek s desetinným číslem.
+---
+import ModelPrevody from '../../components/ModelPrevody';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaPrevody from '../../components/KalkulackaPrevody';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>zapsat <strong>nepravý zlomek smíšeným číslem</strong> a smíšené číslo nepravým zlomkem,</li>
+    <li>převést <strong>zlomek na desetinné číslo</strong> dvěma způsoby: rozšířením na 10, 100, 1 000 a dělením,</li>
+    <li>poznat podle jmenovatele, jestli vyjde <strong>konečné</strong>, nebo <strong>periodické</strong> desetinné číslo, a periodické číslo zapsat a zaokrouhlit,</li>
+    <li>zapsat <strong>desetinné číslo zlomkem</strong> v základním tvaru,</li>
+    <li><strong>porovnat</strong> zlomek s desetinným číslem a použít převody ve <strong>slovních úlohách</strong>.</li>
+  </ul>
+  <p>Hodí se, když umíš <strong>krátit a rozšiřovat zlomky</strong> (téma 2.05), znáš <strong>desetinné zlomky</strong> (téma 2.03) a umíš <strong>písemně dělit</strong> (téma 2.04). Smíšená čísla už znáš ze sčítání zlomků (téma 2.06).</p>
+</div>
+
+## Smíšené číslo
+
+Po oslavě zbylo na stole 11 čtvrtek pizzy. Kolik je to celých pizz? Z každých čtyř čtvrtek složíš jednu celou pizzu. Z 11 čtvrtek tedy složíš 2 celé pizzy (to je 8 čtvrtek) a 3 čtvrtky zbudou:
+
+$$
+\frac{11}{4} = \frac{8}{4} + \frac{3}{4} = 2 + \frac{3}{4} = 2\frac{3}{4}
+$$
+
+Zápis $2\frac{3}{4}$ je **smíšené číslo**. Čteme ho „dvě celé a tři čtvrtiny“. Je to zkrácený zápis součtu celého čísla a zlomku: $2\frac{3}{4} = 2 + \frac{3}{4}$. Pozor, mezi dvojkou a zlomkem **není krát**.
+
+Zlomek $\frac{11}{4}$ má čitatele větší než jmenovatele, je větší než 1. Takovému zlomku říkáme **nepravý**. Každý nepravý zlomek jde zapsat smíšeným číslem (nebo celým číslem) a každé smíšené číslo nepravým zlomkem. Vyzkoušej si to na proužcích, jeden proužek je jeden celek:
+
+<ModelPrevody client:visible />
+
+### Nepravý zlomek → smíšené číslo
+
+Kolik celků se vejde do 11 čtvrtin, zjistíš **dělením se zbytkem**: $11 : 4 = 2 \;(\text{zb. } 3)$. Podíl 2 je celá část, zbytek 3 jsou čtvrtiny, které do celku nestačí.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: nepravý zlomek na smíšené číslo</div>
+  <ol>
+    <li>Vyděl <strong>čitatele jmenovatelem</strong> se zbytkem.</li>
+    <li><strong>Podíl</strong> je celá část, <strong>zbytek</strong> napiš do čitatele, <strong>jmenovatel opiš</strong>.</li>
+    <li>Zlomek ve smíšeném čísle zkrať, jestli to jde. Musí být menší než 1.</li>
+  </ol>
+</div>
+
+<ResenyPriklad naSmisene="38/8" />
+
+### Smíšené číslo → nepravý zlomek
+
+Teď obráceně: kolik čtvrtin je $2\frac{3}{4}$? Dva celky jsou $2 \cdot 4 = 8$ čtvrtin, k nim přidáš 3 čtvrtiny a máš 11 čtvrtin.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: smíšené číslo na nepravý zlomek</div>
+  <p><strong>Celou část vynásob jmenovatelem a přičti čitatele.</strong> Jmenovatel opiš:</p>
+  <p>$$2\frac{3}{4} = \frac{2 \cdot 4 + 3}{4} = \frac{11}{4}$$</p>
+</div>
+
+<ResenyPriklad naNepravy="3 5/6" />
+
+## Zlomek jako desetinné číslo
+
+Zlomek i desetinné číslo popisují část celku, jen jinak. Polovina pizzy je $\frac{1}{2}$ i $0{,}5$ pizzy. Čtvrtka másla váží $\frac{1}{4}$ kg, na obalu ale najdeš 250 g, tedy $0{,}25$ kg. Jak převést libovolný zlomek? Jsou dva způsoby.
+
+### 1. způsob: rozšíření na 10, 100, 1 000
+
+Z tématu 2.03 víš, že zlomek se jmenovatelem 10, 100, 1 000 … (desetinný zlomek) přepíšeš rovnou: $\frac{7}{10} = 0{,}7$, $\frac{35}{100} = 0{,}35$. Kolik nul má jmenovatel, tolik desetinných míst má desetinné číslo. Stačí tedy zlomek **rozšířit** tak, aby měl takový jmenovatel:
+
+$$
+\frac{3}{5} = \frac{3 \cdot 2}{5 \cdot 2} = \frac{6}{10} = 0{,}6 \qquad \frac{3}{4} = \frac{3 \cdot 25}{4 \cdot 25} = \frac{75}{100} = 0{,}75
+$$
+
+Čím rozšířit, zjistíš dělením: $100 : 4 = 25$. Hodí se znát dvojice čísel, která dají po vynásobení 10, 100 nebo 1 000: $2 \cdot 5 = 10$, $4 \cdot 25 = 100$, $20 \cdot 5 = 100$, $8 \cdot 125 = 1000$.
+
+<ResenyPriklad naDesetinne="3/8" />
+
+### 2. způsob: dělení
+
+**Zlomková čára znamená dělení**: $\frac{3}{8} = 3 : 8$. Vyděl čitatele jmenovatelem písemně. Když číslice dělence dojdou, připisuj nuly a do podílu napiš desetinnou čárku, stejně jako v tématu 2.04:
+
+<ResenyPriklad naDesetinne="3/8" metodaPrevodu="deleni" />
+
+Dělení funguje u každého zlomku. Rozšíření je často rychlejší, ale jde jen někdy. Kdy přesně?
+
+<div class="box">
+  <div class="box-title">Kdy jde zlomek rozšířit na 10, 100, 1 000?</div>
+  <p>Rozlož na prvočinitele čísla 10, 100 a 1 000: $10 = 2 \cdot 5$, $100 = 2 \cdot 2 \cdot 5 \cdot 5$, $1000 = 2 \cdot 2 \cdot 2 \cdot 5 \cdot 5 \cdot 5$. Jsou v nich <strong>jen dvojky a pětky</strong>. Zlomek proto jde rozšířit na 10, 100, 1 000 …, jen když má jeho jmenovatel (v základním tvaru) v rozkladu také <strong>jen dvojky a pětky</strong>. Třeba $8 = 2 \cdot 2 \cdot 2$ nebo $20 = 2 \cdot 2 \cdot 5$.</p>
+  <p>Zlomek <strong>nejdřív zkrať</strong>. Zlomek $\frac{9}{12}$ má ve jmenovateli trojku ($12 = 2 \cdot 2 \cdot 3$), ale po zkrácení je to $\frac{3}{4} = 0{,}75$.</p>
+</div>
+
+### Smíšené číslo jako desetinné číslo
+
+Celá část zůstane před desetinnou čárkou, převedeš jen zlomek: $2\frac{3}{4} = 2 + 0{,}75 = 2{,}75$. Nebo smíšené číslo převeď na nepravý zlomek a vyděl: $2\frac{3}{4} = \frac{11}{4} = 11 : 4 = 2{,}75$.
+
+### Zlomky, které stojí za to znát zpaměti
+
+<div class="tabulka-obal">
+
+| Zlomek | Desetinné číslo | Jak si to zapamatovat |
+|---|---|---|
+| $\frac{1}{2}$ | $0{,}5$ | polovina |
+| $\frac{1}{4}$ | $0{,}25$ | čtvrtka másla: 250 g |
+| $\frac{3}{4}$ | $0{,}75$ | tři čtvrtky: 750 g |
+| $\frac{1}{5}$ | $0{,}2$ | $\frac{2}{10}$ |
+| $\frac{2}{5}$ | $0{,}4$ | $\frac{4}{10}$ |
+| $\frac{1}{8}$ | $0{,}125$ | polovina ze čtvrtiny |
+| $\frac{1}{10}$ | $0{,}1$ | desetina |
+| $\frac{1}{3}$ | $0{,}\overline{3}$ | periodické, $\doteq 0{,}33$ |
+| $\frac{2}{3}$ | $0{,}\overline{6}$ | periodické, $\doteq 0{,}67$ |
+
+</div>
+
+## Periodická čísla
+
+Zkus převést $\frac{1}{3}$. Rozšířit na 10, 100, 1 000 nejde, protože jmenovatel je 3. Zbývá dělení $1 : 3$. Jednička je menší než 3, podíl začíná nulou celých. Připíšeš nulu: $10 : 3 = 3 \;(\text{zb. } 1)$. Zbytek je zase 1, takže připíšeš další nulu a znovu $10 : 3 = 3 \;(\text{zb. } 1)$, a tak pořád dokola. Dělení nikdy neskončí a v podílu se pořád opakuje trojka: $0{,}333\ldots$
+
+Takové desetinné číslo je **periodické**. Číslice, které se opakují, jsou **perioda** a označujeme je **vodorovnou čarou**: $\frac{1}{3} = 0{,}\overline{3}$. Když se opakuje skupina číslic, čára je nad celou skupinou: $\frac{5}{11} = 0{,}\overline{45}$, tedy $0{,}454545\ldots$
+
+<ResenyPriklad naDesetinne="5/6" />
+
+Číslice 8 se v čísle $0{,}8\overline{3}$ neopakuje, perioda začíná až za ní. Číslicím před periodou se říká **předperioda**. Na číselné ose uvidíš, proč se tyhle zlomky do desetin, setin ani tisícin „netrefí“:
+
+<ModelPrevody client:visible vychozi="osa" />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: konečné, nebo periodické?</div>
+  <ol>
+    <li>Zkrať zlomek na <strong>základní tvar</strong>.</li>
+    <li>Rozlož <strong>jmenovatele</strong> na prvočinitele.</li>
+    <li>Jsou v rozkladu <strong>jen dvojky a pětky</strong>? Vyjde <strong>konečné</strong> desetinné číslo. Je tam i jiné prvočíslo (3, 7, 11 …)? Vyjde <strong>periodické</strong> číslo.</li>
+  </ol>
+  <p>Proč? Při dělení můžou vyjít jen zbytky menší než dělitel. Když zbytek nevyjde nula, musí se dřív nebo později nějaký zbytek zopakovat, a od té chvíle se opakují i číslice podílu.</p>
+</div>
+
+<ResenyPriklad konecne="7/12" />
+
+### Zaokrouhlení periodického čísla
+
+V praxi se periodické číslo obvykle **zaokrouhlí**. Spočítej o jedno desetinné místo víc, než potřebuješ, a zaokrouhli jako v tématu 2.03. Například $\frac{2}{3} = 0{,}666\ldots$, na setiny $\frac{2}{3} \doteq 0{,}67$.
+
+<ResenyPriklad naDesetinne="7/12" zaokrouhlit={2} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Zaokrouhlené číslo není přesná hodnota</div>
+  <p>$0{,}33$ je o trochu méně než $\frac{1}{3}$. Přesně platí $\frac{1}{3} = 0{,}\overline{3}$, zaokrouhleně $\frac{1}{3} \doteq 0{,}33$. Proto se u zaokrouhlení píše znak $\doteq$, ne $=$.</p>
+</div>
+
+## Desetinné číslo jako zlomek
+
+Obrácený převod je snadný. Desetinné číslo zapíšeš **desetinným zlomkem** a ten **zkrátíš**:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: desetinné číslo na zlomek</div>
+  <ol>
+    <li>Do jmenovatele napiš 10, 100, 1 000 …: <strong>kolik desetinných míst, tolik nul</strong>.</li>
+    <li>Do čitatele napiš číslo <strong>bez desetinné čárky</strong> (nuly na začátku vynech).</li>
+    <li>Zlomek <strong>zkrať</strong> na základní tvar. Číslo větší než 1 můžeš zapsat smíšeným číslem.</li>
+  </ol>
+</div>
+
+$$
+0{,}8 = \frac{8}{10} = \frac{4}{5} \qquad 0{,}25 = \frac{25}{100} = \frac{1}{4} \qquad 1{,}5 = \frac{15}{10} = \frac{3}{2} = 1\frac{1}{2}
+$$
+
+<ResenyPriklad naZlomek="6,35" />
+
+Číslo s celou částí jde převést i rychleji: celá část zůstane a převedeš jen desetinnou část: $6{,}35 = 6 + \frac{35}{100} = 6 + \frac{7}{20} = 6\frac{7}{20}$.
+
+## Porovnání zlomku a desetinného čísla
+
+Které číslo je větší, $\frac{3}{8}$, nebo $0{,}4$? Porovnávat jde jen čísla zapsaná stejným způsobem. Nejjednodušší je zapsat zlomek desetinným číslem: $\frac{3}{8} = 0{,}375$ a $0{,}375 < 0{,}400$, takže $\frac{3}{8} < 0{,}4$.
+
+U periodického čísla vypiš tolik číslic, aby bylo vidět, kde se čísla liší:
+
+<ResenyPriklad porovnejCisla={['2/3', '0,67']} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Smíšená čísla a převody</div>
+  <ol>
+    <li><strong>Nepravý zlomek → smíšené číslo:</strong> čitatel děleno jmenovatel se zbytkem. Podíl je celá část, zbytek nový čitatel, jmenovatel zůstane.</li>
+    <li><strong>Smíšené číslo → nepravý zlomek:</strong> celá část krát jmenovatel plus čitatel, jmenovatel zůstane.</li>
+    <li><strong>Zlomek → desetinné číslo:</strong> zkrať, pak rozšiř na 10, 100, 1 000 (jde jen při jmenovateli z dvojek a pětek), nebo vyděl čitatele jmenovatelem.</li>
+    <li><strong>Periodické číslo:</strong> když se při dělení zopakuje zbytek, zapiš periodu s čarou ($0{,}8\overline{3}$), nebo číslo zaokrouhli ($\doteq 0{,}83$).</li>
+    <li><strong>Desetinné číslo → zlomek:</strong> kolik desetinných míst, tolik nul ve jmenovateli, pak zkrať.</li>
+    <li><strong>Porovnání:</strong> zapiš obě čísla stejně (nejlépe desetinným číslem) a porovnej po řádech.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Ve slovních úlohách se často setkají zlomky s desetinnými čísly: recept uvádí zlomek, váha ukazuje desetinné číslo. Nejdřív si ujasni, **v jakém tvaru** máš výsledek zapsat.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Recept"
+  uloha="V receptu je $\frac{3}{8}$ kg mouky. Kuchyňská váha ukazuje kilogramy desetinným číslem. Kolik kilogramů musí ukázat?"
+  uvaha="Zlomek $\frac{3}{8}$ zapíšeme desetinným číslem."
+  naDesetinne="3/8"
+  odpoved="Váha musí ukázat $0{,}375$ kg (to je 375 g)."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Pizza"
+  uloha="Po oslavě zbylo 14 osminových kousků pizzy. Kolik celých pizz by z nich šlo složit a jaká část pizzy by ještě zbyla?"
+  uvaha="Jeden kousek je $\frac{1}{8}$ pizzy, 14 kousků je $\frac{14}{8}$ pizzy. Nepravý zlomek zapíšeme smíšeným číslem."
+  naSmisene="14/8"
+  odpoved="Šla by složit 1 celá pizza a zbyly by $\frac{3}{4}$ pizzy (6 kousků)."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Běh"
+  uloha="Eva uběhla $2\frac{3}{5}$ km, Tom uběhl $2{,}7$ km. Kdo uběhl víc?"
+  uvaha="Abychom vzdálenosti mohli porovnat, zapíšeme obě desetinným číslem."
+  porovnejCisla={['2 3/5', '2,7']}
+  odpoved="Víc uběhl Tom, o $0{,}1$ km, tedy o 100 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Spravedlivé dělení"
+  uloha="Tři stejné pizzy spravedlivě rozdělíme mezi 8 dětí. Kolik pizzy dostane každé dítě? Zapiš desetinným číslem."
+  uvaha="Každé dítě dostane $\frac{3}{8}$ pizzy, tedy $3 : 8$. Vydělíme."
+  naDesetinne="3/8"
+  metodaPrevodu="deleni"
+  odpoved="Každé dítě dostane $0{,}375$ pizzy, to je víc než čtvrtina a méně než polovina pizzy."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Převod si ověř odhadem. $\frac{3}{8}$ je méně než polovina ($\frac{4}{8} = 0{,}5$) a víc než čtvrtina ($\frac{2}{8} = 0{,}25$). Výsledek $0{,}375$ do toho sedí. Kdyby ti vyšlo $3{,}8$ nebo $0{,}38$, víš, že je něco špatně.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Zlomková čára přepsaná na čárku.** &nbsp; $\frac{3}{4} = 3{,}4$ &nbsp;✗<br />
+Zlomková čára znamená dělení, ne desetinnou čárku. Správně: $\frac{3}{4} = 3 : 4 = 0{,}75$ ✓
+
+**2. Jmenovatel opsaný za čárku.** &nbsp; $\frac{1}{4} = 0{,}4$ &nbsp;✗<br />
+$0{,}4$ jsou čtyři desetiny, tedy $\frac{4}{10}$. Rozšiř zlomek na setiny: $\frac{1}{4} = \frac{25}{100} = 0{,}25$ ✓
+
+**3. Smíšené číslo čtené jako součin.** &nbsp; $2\frac{3}{4} = 2 \cdot \frac{3}{4} = \frac{3}{2}$ &nbsp;✗<br />
+Smíšené číslo je součet: $2\frac{3}{4} = 2 + \frac{3}{4} = \frac{11}{4}$ ✓
+
+**4. Celá část nevynásobená jmenovatelem.** &nbsp; $2\frac{1}{3} = \frac{2 + 1}{3}$ &nbsp;✗<br />
+Celá část jsou celky, každý má 3 třetiny: $2\frac{1}{3} = \frac{2 \cdot 3 + 1}{3} = \frac{7}{3}$ ✓
+
+**5. Zbytek a jmenovatel prohozené.** &nbsp; $\frac{11}{4} = 2\frac{4}{3}$ &nbsp;✗<br />
+Zbytek po dělení $11 : 4 = 2 \;(\text{zb. } 3)$ patří do čitatele, jmenovatel se opíše: $\frac{11}{4} = 2\frac{3}{4}$ ✓
+
+**6. Špatný počet nul ve jmenovateli.** &nbsp; $0{,}25 = \frac{25}{10}$ &nbsp;✗<br />
+Dvě desetinná místa znamenají dvě nuly: $0{,}25 = \frac{25}{100} = \frac{1}{4}$ ✓
+
+**7. Pětina zaměněná za polovinu.** &nbsp; $1\frac{1}{5} = 1{,}5$ &nbsp;✗<br />
+$0{,}5$ je polovina. Pětina je $\frac{1}{5} = \frac{2}{10} = 0{,}2$, takže $1\frac{1}{5} = 1{,}2$ ✓
+
+**8. Periodické číslo zapsané jako konečné.** &nbsp; $\frac{1}{3} = 0{,}3$ &nbsp;✗<br />
+$0{,}3$ jsou přesně tři desetiny, to je $\frac{3}{10}$. Přesně platí $\frac{1}{3} = 0{,}\overline{3}$, zaokrouhleně $\frac{1}{3} \doteq 0{,}3$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka převede zlomek na desetinné číslo (rozšířením nebo dělením, i s periodou a zaokrouhlením), desetinné číslo na zlomek, nepravý zlomek na smíšené číslo a zpět a porovná zlomek s desetinným číslem. Nejvíc se naučíš, když si příklad nejdřív spočítáš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaPrevody client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Smíšené číslo piš s mezerou (`2 3/4`), zlomek takto: `11/4`, desetinné číslo s čárkou (`0,75`).
+
+<Procvicovani client:visible sada="prevody" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 příkladů od smíšených čísel po slovní úlohu.
+
+<KontrolniTest client:visible sada="prevody" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/desetinna-cisla/`}>Desetinná čísla</a> (téma 2.03), <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04), <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>Rozšiřování, krácení a porovnávání zlomků</a> (téma 2.05) a <a href={`${base}temata/scitani-a-odcitani-zlomku/`}>Sčítání a odčítání zlomků</a> (téma 2.06)
+- **Souvisí:** se smíšenými čísly počítáš i v tématu <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>Násobení a dělení zlomků</a> (2.07).
+- **Potom:** slovní úlohy se zlomky (téma 2.09), racionální a periodická čísla, kde se naučíš periodické číslo převést zpátky na zlomek (téma 2.12), a procenta, kde se hodí, že $\frac{1}{4} = 0{,}25 = 25\,\%$ (téma 2.47).

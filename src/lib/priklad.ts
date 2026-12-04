@@ -1,6 +1,6 @@
 // Společné typy pro generátory příkladů a kontrolu odpovědí.
 
-import { precti, rovnaSe, tex, zkontroluj, type Hodnoceni, type Krok, type Zlomek } from './zlomky.ts';
+import { jeZakladniTvar, precti, rovnaSe, tex, zkontroluj, type Hodnoceni, type Krok, type Zlomek } from './zlomky.ts';
 import type { Znak } from './zlomky-zaklady.ts';
 import { jePrvocislo, prectiRozklad, prectiSeznam } from './delitelnost.ts';
 import { naRad, prectiDes, rovnaSe as rovnaSeDes, texD, texDesZlomek, type Des } from './desetinna.ts';
@@ -32,7 +32,11 @@ export type Odpoved =
   /** desetinné číslo; když je dané mist (zaokrouhlování), musí mít výsledek přesně tolik desetinných míst */
   | { typ: 'desetinne'; hodnota: Des; mist?: number }
   /** desetinný zlomek (jmenovatel 10, 100, 1 000 …) */
-  | { typ: 'desZlomek'; hodnota: Des };
+  | { typ: 'desZlomek'; hodnota: Des }
+  /** smíšené číslo (zlomková část v základním tvaru), u celého čísla jen celé číslo */
+  | { typ: 'smisene'; hodnota: Zlomek }
+  /** nepravý zlomek v základním tvaru (ne smíšené číslo) */
+  | { typ: 'nepravy'; hodnota: Zlomek };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -87,6 +91,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
+  if (o.typ === 'smisene' || o.typ === 'nepravy') return zkontrolujTvarZlomku(o.hodnota, o.typ, s);
 
   const p = precti(s);
   if (o.typ === 'cislo') {
@@ -141,6 +146,27 @@ function zkontrolujDesZlomek(spravne: Des, vstup: string): Hodnoceni {
   return { stav: 'spravne', zprava: 'Správně!' };
 }
 
+/** Smíšené číslo, nebo nepravý zlomek: hodnota i tvar zápisu. */
+function zkontrolujTvarZlomku(spravne: Zlomek, tvar: 'smisene' | 'nepravy', vstup: string): Hodnoceni {
+  const p = precti(vstup);
+  const priklad = tvar === 'smisene' ? '2 3/4 (celá část, mezera, zlomek)' : '11/4';
+  if (!p) return { stav: 'neplatne', zprava: `Tomuhle zápisu nerozumím. ${tvar === 'smisene' ? 'Smíšené číslo' : 'Zlomek'} piš takto: ${priklad}.` };
+  if (!rovnaSe(p.hodnota, spravne)) return { stav: 'spatne', zprava: SPATNE };
+  if (spravne.j === 1 || spravne.c % spravne.j === 0) {
+    return p.zapis === 'cele' ? { stav: 'spravne', zprava: 'Správně!' } : { stav: 'zkratit', zprava: 'Hodnota sedí, ale vyjde celé číslo. Napiš ho bez zlomku.' };
+  }
+  if (p.zapis === 'desetinne') return { stav: 'zkratit', zprava: `Hodnota sedí, ale napiš ji ${tvar === 'smisene' ? 'jako smíšené číslo' : 'zlomkem'}, třeba ${priklad}.` };
+  if (tvar === 'smisene') {
+    if (p.zapis !== 'smisene' || !p.zlomkovaCast) return { stav: 'zkratit', zprava: `Hodnota sedí, ale napiš ji jako smíšené číslo, třeba ${priklad}.` };
+    if (p.zlomkovaCast.c >= p.zlomkovaCast.j) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale ve smíšeném čísle musí být zlomek menší než 1.' };
+    if (!jeZakladniTvar(p.zlomkovaCast)) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale zlomek ve smíšeném čísle ještě zkrať.' };
+    return { stav: 'spravne', zprava: 'Správně!' };
+  }
+  if (p.zapis === 'smisene') return { stav: 'zkratit', zprava: 'Hodnota sedí, ale napiš ji jako nepravý zlomek, třeba 11/4.' };
+  if (!jeZakladniTvar(p.hodnota)) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale zlomek ještě zkrať na základní tvar.' };
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
 function zkontrolujSeznam(spravne: number[], vstup: string): Hodnoceni {
   const p = prectiSeznam(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš čísla oddělená čárkou, třeba 1, 2, 4.' };
@@ -182,6 +208,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   if (o.typ === 'desetinne') return texD(o.hodnota);
   if (o.typ === 'desZlomek') return texDesZlomek(o.hodnota);
+  if (o.typ === 'nepravy') return tex(o.hodnota);
   return tex(o.hodnota, { smisene: true });
 }
 
@@ -189,7 +216,7 @@ export function texSpravne(p: Priklad): string {
 export function postupSediSOdpovedi(p: Priklad): boolean {
   const r = p.reseni[p.reseni.length - 1].reseni;
   const o = p.odpoved;
-  if (o.typ === 'zlomek' || o.typ === 'tvar') {
+  if (o.typ === 'zlomek' || o.typ === 'tvar' || o.typ === 'smisene' || o.typ === 'nepravy') {
     if (!r.vysledek) return !!r.zaverTex;
     return r.vysledek.c === o.hodnota.c && r.vysledek.j === o.hodnota.j;
   }

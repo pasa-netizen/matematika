@@ -25,6 +25,12 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(zkontrolujTex('\\frac{20}{24} \\qquad \\text{(protože } 24 : 6 = 4\\text{)}')[0].plati, true);
   assert.equal(zkontrolujTex('4{,}5 - 1{,}75 = 2{,}75')[0].plati, true);
   assert.equal(zkontrolujTex('\\frac{3}{8} \\text{ z } 24 = 9')[0].plati, true);
+  // periodická čísla s pruhem
+  assert.equal(zkontrolujTex('\\frac{5}{6} = 0{,}8\\overline{3}')[0].plati, true);
+  assert.equal(zkontrolujTex('\\frac{16}{11} = 1{,}\\overline{45}')[0].plati, true);
+  assert.equal(zkontrolujTex('\\frac{1}{3} = 0{,}3')[0].plati, false);
+  assert.equal(zkontrolujTex('0{,}\\overline{6} \\doteq 0{,}67')[0].plati, true);
+  assert.equal(zkontrolujTex('\\frac{1}{3} = 0{,}333\\ldots').length, 0);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {
