@@ -21,6 +21,7 @@ import {
   naRad,
 } from '../lib/desetinna';
 import { operacePostup, prectiPriklad } from '../lib/desetinna-nasobeni';
+import { konecnePostup, naDesetinnePostup, naNepravyPostup, naSmisenePostup, naZlomekPostup, porovnejCislaPostup, type Cislo } from '../lib/prevody';
 import { prectiZadani, resUlohu, type ZadaniTextem } from '../lib/zlomky-ulohy';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
@@ -93,9 +94,29 @@ interface Props {
   /** násobení nebo dělení desetinných čísel, např. desOperace="2,14 · 3,9" (dělení může mít zaokrouhlit={2}) */
   desOperace?: string;
   zaokrouhlit?: number;
+  /** nepravý zlomek jako smíšené číslo, např. naSmisene="11/4" */
+  naSmisene?: string;
+  /** smíšené číslo jako nepravý zlomek, např. naNepravy="2 3/4" */
+  naNepravy?: string;
+  /** zlomek nebo smíšené číslo jako desetinné číslo, např. naDesetinne="3/8" (metodaPrevodu="deleni", zaokrouhlit={2}) */
+  naDesetinne?: string;
+  metodaPrevodu?: 'rozsireni' | 'deleni';
+  /** desetinné číslo jako zlomek, např. naZlomek="6,35" */
+  naZlomek?: string;
+  /** porovnání zlomku a desetinného čísla, např. porovnejCisla={['3/8', '0,4']} */
+  porovnejCisla?: string[];
+  /** dá se zlomek zapsat konečným desetinným číslem? např. konecne="7/12" */
+  konecne?: string;
   /** slovní úloha se zlomky (téma 2.09), čísla textem, např. {{ typ: 'castZeZbytku', celek: '1750', prvni: '4/7', druhy: '1/3', jednotka: 'Kč' }} */
   ulohaZlomky?: ZadaniTextem;
   nadpis?: string;
+}
+
+function cislo(zapis: string): Cislo {
+  if (/[,.]/.test(zapis)) return { typ: 'des', x: des(zapis) };
+  const o = nacistOperand(zapis);
+  if (!o) throw new Error(`ResenyPriklad: neplatný zápis ${zapis}`);
+  return { typ: 'zlomek', o };
 }
 
 function zlomek(zapis: string): Zlomek {
@@ -112,6 +133,34 @@ export default function ResenyPriklad(props: Props) {
   if (props.ulohaZlomky) {
     r = resUlohu(prectiZadani(props.ulohaZlomky));
     titulek = ['', r.zadaniTex];
+  } else if (props.naSmisene) {
+    const x = naSmisenePostup(zlomek(props.naSmisene));
+    if (!x) throw new Error(`ResenyPriklad: ${props.naSmisene} není nepravý zlomek`);
+    r = x;
+    titulek = ['zapiš ', r.zadaniTex, ' jako smíšené číslo'];
+  } else if (props.naNepravy) {
+    const m = props.naNepravy.trim().match(/^(\d+) (\d+)\/(\d+)$/);
+    if (!m) throw new Error(`ResenyPriklad: ${props.naNepravy} není smíšené číslo`);
+    r = naNepravyPostup({ cele: Number(m[1]), c: Number(m[2]), j: Number(m[3]) });
+    titulek = ['zapiš ', r.zadaniTex, ' jako nepravý zlomek'];
+  } else if (props.naDesetinne) {
+    const o = nacistOperand(props.naDesetinne);
+    if (!o) throw new Error(`ResenyPriklad: neplatný zápis ${props.naDesetinne}`);
+    r = naDesetinnePostup(o, { metoda: props.metodaPrevodu, mist: props.zaokrouhlit });
+    titulek =
+      props.zaokrouhlit !== undefined
+        ? ['zapiš ', r.zadaniTex, ` desetinným číslem a zaokrouhli ${naRad(props.zaokrouhlit)}`]
+        : ['zapiš ', r.zadaniTex, ` desetinným číslem${props.metodaPrevodu === 'deleni' ? ' (dělením)' : ''}`];
+  } else if (props.naZlomek) {
+    r = naZlomekPostup(des(props.naZlomek));
+    titulek = ['zapiš ', r.zadaniTex, ' zlomkem'];
+  } else if (props.porovnejCisla) {
+    const [a, b] = props.porovnejCisla.map(cislo);
+    r = porovnejCislaPostup(a, b);
+    titulek = ['porovnej ', r.zadaniTex.replace('?', '\\square')];
+  } else if (props.konecne) {
+    r = konecnePostup(zlomek(props.konecne));
+    titulek = ['dá se ', r.zadaniTex, ' zapsat konečným desetinným číslem?'];
   } else if (props.desOperace) {
     const p = prectiPriklad(props.desOperace);
     if (!p) throw new Error(`ResenyPriklad: neplatný výpočet ${props.desOperace}`);
