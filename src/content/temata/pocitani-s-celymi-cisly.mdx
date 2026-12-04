@@ -1,0 +1,288 @@
+---
+tema: "2.11"
+nazev: "Počítání s celými čísly (+, −, ·, :) a slovní úlohy"
+popis: Naučíš se sčítat, odčítat, násobit a dělit kladná i záporná čísla, poznáš, proč je minus krát minus plus, a vyřešíš úlohy o teplotě, dluzích i ponorce.
+---
+import ModelOperaceCela from '../../components/ModelOperaceCela';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaOperaceCela from '../../components/KalkulackaOperaceCela';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li><strong>sčítat a odčítat</strong> celá čísla pomocí číselné osy i pravidel se znaménky,</li>
+    <li>zjednodušit zápis se <strong>dvěma znaménky</strong> vedle sebe, třeba $7 - (-3) = 7 + 3$,</li>
+    <li><strong>sečíst víc čísel</strong> najednou: kladná zvlášť, záporná zvlášť,</li>
+    <li><strong>násobit a dělit</strong> celá čísla a určit znaménko výsledku,</li>
+    <li>dodržet <strong>pořadí operací</strong> a vyřešit <strong>slovní úlohy</strong> o teplotě, penězích a hloubce.</li>
+  </ul>
+  <p>Měl/a bys znát <strong>celá čísla na číselné ose</strong>, opačné číslo a absolutní hodnotu (téma 2.10). Absolutní hodnota je vzdálenost čísla od nuly: $\lvert -7 \rvert = 7$.</p>
+</div>
+
+## Sčítání: posun po ose
+
+Ráno je $-5$ °C. Do poledne se oteplí o 3 °C. Kolik stupňů bude v poledne? Na teploměru vyjedeš z $-5$ o tři dílky nahoru a skončíš na $-2$. Zapíšeme to jako $-5 + 3 = -2$.
+
+Na vodorovné ose je to stejné: **přičíst kladné číslo** znamená posunout se **doprava**. A co přičíst záporné číslo? Představ si dluh. Dlužíš kamarádovi 5 Kč, tvůj stav peněz je $-5$ Kč. Půjčíš si od něj ještě 3 Kč, přibude dluh $-3$ Kč. Teď dlužíš 8 Kč: $-5 + (-3) = -8$. **Přičíst záporné číslo** znamená posunout se **doleva**.
+
+Vyzkoušej si to v modelu. Nastav číslo, kde začínáš, a číslo, které přičítáš. Sleduj, kam vede šipka.
+
+<ModelOperaceCela client:visible />
+
+<ResenyPriklad nadpis="Příklad" celaOperace="-5 + 3" naOse />
+
+<ResenyPriklad nadpis="Příklad" celaOperace="-5 + (-3)" naOse />
+
+Posouvat se po ose jde dobře u malých čísel. U větších čísel použij pravidlo s absolutními hodnotami:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: sčítání celých čísel</div>
+  <ol>
+    <li><strong>Stejná znaménka:</strong> sečti absolutní hodnoty a výsledku dej to společné znaménko. $-13 + (-25)$: $13 + 25 = 38$, výsledek je $-38$.</li>
+    <li><strong>Různá znaménka:</strong> od větší absolutní hodnoty odečti menší. Výsledek dostane znaménko čísla, které má větší absolutní hodnotu. $-40 + 15$: $40 - 15 = 25$, větší absolutní hodnotu má $-40$, výsledek je $-25$.</li>
+    <li><strong>Opačná čísla</strong> dají v součtu vždycky nulu: $-9 + 9 = 0$.</li>
+  </ol>
+  <p>Záporné číslo za znaménkem operace píšeme do závorky: $6 + (-7)$, ne „6 + −7“. Na začátku příkladu závorka být nemusí.</p>
+</div>
+
+<ResenyPriklad celaOperace="6 + (-7)" />
+
+## Odčítání: přičti opačné číslo
+
+Od 2 odečti 7. Na ose začneš na 2 a jdeš o 7 dílků doleva: přes nulu až na $-5$. Odečíst 7 je totéž jako přičíst $-7$: $2 - 7 = 2 + (-7) = -5$.
+
+<ResenyPriklad nadpis="Příklad" celaOperace="2 - 7" naOse />
+
+Odčítání jde vždycky **opačným směrem** než přičítání. Když odčítáš **záporné** číslo, jdeš **doprava** a výsledek se zvětší. Zase pomůže dluh: dlužíš 6 Kč, stav je $-6$ Kč. Kamarád ti 4 Kč z dluhu odpustí, tedy ti „odečte“ dluh $-4$ Kč. Teď dlužíš už jen 2 Kč: $-6 - (-4) = -2$.
+
+<ResenyPriklad nadpis="Příklad" celaOperace="-6 - (-4)" naOse />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: odčítání celých čísel</div>
+  <p><strong>Odečíst číslo je totéž jako přičíst číslo opačné.</strong> Pak počítáš jako u sčítání.</p>
+  <p>Dvě znaménka vedle sebe nahradíš jedním. <strong>Stejná znaménka dají plus, různá znaménka mínus:</strong></p>
+  <ul>
+    <li>$5 - (-3) = 5 + 3 = 8$ (minus a minus dá plus),</li>
+    <li>$5 + (-3) = 5 - 3 = 2$ (plus a minus dá minus),</li>
+    <li>$5 - (+3) = 5 - 3 = 2$ a $5 + (+3) = 5 + 3 = 8$.</li>
+  </ul>
+</div>
+
+<ResenyPriklad celaOperace="4 - (-7)" />
+
+Pozor: pravidlo „minus a minus dá plus“ platí jen pro **dvě znaménka vedle sebe**. Když sčítáš dvě záporná čísla, výsledek zůstane záporný: $-3 - 5 = -8$.
+
+## Víc čísel najednou
+
+Když sčítáš a odčítáš víc čísel, nemusíš počítat zleva doprava po jednom. Nejdřív zjednoduš znaménka. Pak sečti **zvlášť kladná** a **zvlášť záporná** čísla a nakonec oba výsledky.
+
+<ResenyPriklad celaOperace="(-4) + (-8) + (+15) + (-4) + (+8) + (-1)" />
+
+Proč to smí? Sčítance můžeš přeházet, součet se nezmění. Představ si to jako peníze: příjmy sečteš zvlášť, výdaje zvlášť a nakonec zjistíš, jestli jsi v plusu, nebo v mínusu.
+
+## Násobení: kolik je minus krát minus?
+
+Teplota klesá každou hodinu o 2 °C, změna za hodinu je $-2$ °C. Za 3 hodiny se změní o $(-2) + (-2) + (-2) = -6$ °C. Násobením: $3 \cdot (-2) = -6$. **Kladné krát záporné dá záporné.** Přepni model na **Násobení** a zkus to se skoky po ose.
+
+Násobení můžeš otočit, $(-2) \cdot 3$ je taky $-6$. Ale co $(-2) \cdot (-3)$? Přepni model na **Proč − · − = +** a sleduj řadu součinů:
+
+<div class="tabulka-obal">
+
+| Součin | Výsledek | Změna |
+|---|---|---|
+| $(-2) \cdot 2$ | $-4$ | |
+| $(-2) \cdot 1$ | $-2$ | o 2 víc |
+| $(-2) \cdot 0$ | $0$ | o 2 víc |
+| $(-2) \cdot (-1)$ | $2$ | o 2 víc |
+| $(-2) \cdot (-2)$ | $4$ | o 2 víc |
+
+</div>
+
+Druhý činitel se pokaždé zmenší o 1 a výsledek se pokaždé zvětší o 2. Řada pokračuje stejně i za nulou, a tak vyjdou kladná čísla. **Záporné krát záporné je kladné.**
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: násobení celých čísel</div>
+  <ol>
+    <li>Vynásob čísla <strong>bez znamének</strong> (jejich absolutní hodnoty).</li>
+    <li>Urči znaménko: <strong>stejná znaménka dají plus, různá znaménka mínus</strong>.</li>
+  </ol>
+  <p>U víc činitelů spočítej záporná čísla: <strong>sudý počet</strong> dá kladný výsledek, <strong>lichý počet</strong> záporný. Cokoli krát nula je nula: $(-12) \cdot 0 = 0$.</p>
+</div>
+
+<ResenyPriklad celaOperace="(-8) · (-2)" />
+
+<ResenyPriklad celaOperace="(-2) · (-4) · 2" />
+
+## Dělení
+
+Dělení je opak násobení. Protože $(-8) \cdot 6 = -48$, platí $(-48) : 6 = -8$. Pro znaménko proto platí **stejné pravidlo jako u násobení**: stejná znaménka dají plus, různá mínus. Výsledek si vždycky můžeš ověřit násobením.
+
+<ResenyPriklad celaOperace="(-48) : 6" />
+
+<ResenyPriklad celaOperace="(-16) : (-8)" />
+
+Dělit nulou nejde ani u celých čísel. A podíl dvou celých čísel nemusí být celé číslo, třeba $7 : (-2)$. S takovými čísly budeš počítat v tématu racionální čísla.
+
+Tuhle úlohu dostali čeští žáci v mezinárodním výzkumu TIMSS 2007. Správně ji vyřešily asi dvě třetiny z nich. Neznámé číslo najdeš opačnou operací, tedy násobením:
+
+<ResenyPriklad
+  nadpis="Příklad z TIMSS 2007"
+  uloha="Které číslo po vydělení číslem $-6$ dá výsledek 12? Hledáš číslo do okénka: $\square : (-6) = 12$."
+  celaDopln={{ a: null, op: ':', b: -6, c: 12 }}
+  odpoved="Hledané číslo je $-72$."
+/>
+
+## Pořadí operací
+
+S celými čísly platí stejné pořadí jako s přirozenými. **Nejdřív závorky, pak násobení a dělení, nakonec sčítání a odčítání.** Co zrovna nepočítáš, opiš beze změny do dalšího řádku.
+
+<ResenyPriklad celaOperace="(-3) · 5 - (-6) : 2" />
+
+Další úlohu řešilo ve výzkumu 185 žáků 7. a 8. ročníku. Nejčastější chybný výsledek byl 25 místo $-25$. Dej pozor hlavně na poslední krok, kdy se od menšího čísla odečítá větší:
+
+<ResenyPriklad celaOperace="20 - 3 · (30 - 30 : 2)" />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Počítání s celými čísly</div>
+  <ol>
+    <li><strong>Sčítání:</strong> stejná znaménka, sečti absolutní hodnoty a nech znaménko. Různá znaménka, odečti menší absolutní hodnotu od větší a dej znaménko čísla s větší absolutní hodnotou.</li>
+    <li><strong>Odčítání:</strong> přičti opačné číslo. Dvě znaménka vedle sebe: stejná dají +, různá dají −.</li>
+    <li><strong>Víc sčítanců:</strong> sečti zvlášť kladná a zvlášť záporná čísla, pak oba výsledky.</li>
+    <li><strong>Násobení a dělení:</strong> počítej bez znamének, pak urči znaménko. Stejná znaménka dají +, různá −. U víc čísel rozhoduje, jestli je záporných sudý, nebo lichý počet.</li>
+    <li><strong>Pořadí:</strong> závorky, pak násobení a dělení, nakonec sčítání a odčítání.</li>
+    <li><strong>Kontrola:</strong> u sčítání a odčítání si představ osu, u dělení udělej zkoušku násobením.</li>
+  </ol>
+</div>
+
+<div class="tabulka-obal">
+
+| Znaménka čísel | Násobení | Dělení |
+|---|---|---|
+| kladné a kladné | $4 \cdot 3 = 12$ | $12 : 3 = 4$ |
+| záporné a záporné | $(-4) \cdot (-3) = 12$ | $(-12) : (-3) = 4$ |
+| kladné a záporné | $4 \cdot (-3) = -12$ | $12 : (-3) = -4$ |
+| záporné a kladné | $(-4) \cdot 3 = -12$ | $(-12) : 3 = -4$ |
+
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nejdřív si rozmysli, co je v úloze záporné číslo: teplota pod nulou, dluh, pokles, hloubka pod hladinou.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Teplota během dne"
+  uloha="Ráno ukazoval teploměr $-4$ °C. Do poledne teplota stoupla o 9 °C a do večera klesla o 7 °C. Kolik stupňů bylo večer?"
+  uvaha="Stoupnutí přičteme, klesnutí odečteme."
+  celaOperace="-4 + 9 - 7"
+  odpoved="Večer bylo $-2$ °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Rozdíl teplot"
+  uloha="Nejvyšší teplota dne byla 5 °C, nejnižší $-8$ °C. Jaký byl rozdíl mezi nejvyšší a nejnižší teplotou?"
+  uvaha="Rozdíl spočítáme odčítáním: od vyšší teploty odečteme nižší."
+  celaOperace="5 - (-8)"
+  odpoved="Rozdíl teplot byl 13 °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Ponorka"
+  uloha="Ponorka se z hladiny ponořuje rovnoměrně, každou minutu o 4 m níž. Hladina je 0. Kde bude ponorka po 6 minutách?"
+  uvaha="Změna polohy za minutu je $-4$ m. Za 6 minut je to šestkrát víc."
+  celaOperace="6 · (-4)"
+  odpoved="Po 6 minutách bude ponorka v hloubce 24 m, tedy na $-24$ m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Společný dluh"
+  uloha="Čtyři kamarádi mají společný dluh 1 200 Kč a rozdělí si ho rovným dílem. Jakým číslem zapíšeš dluh jednoho z nich?"
+  uvaha="Celý dluh je $-1200$ Kč. Dělíme ho čtyřmi."
+  celaOperace="(-1200) : 4"
+  odpoved="Každý dluží 300 Kč, jeho stav je $-300$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Průměrná teplota"
+  uloha="Ranní teploty během čtyř dnů byly $-3$ °C, $-5$ °C, 2 °C a $-6$ °C. Jaká byla průměrná ranní teplota?"
+  uvaha="Průměr: všechny teploty sečteme a součet vydělíme počtem dnů."
+  celaOperace="(-3 + (-5) + 2 + (-6)) : 4"
+  odpoved="Průměrná ranní teplota byla $-3$ °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Soutěž"
+  uloha="Za správnou odpověď dostaneš 3 body, za špatnou ti 2 body odečtou. Eva odpověděla správně na 4 otázky a špatně na 7. Kolik má bodů?"
+  uvaha="Odečtené body zapíšeme jako $-2$. Za správné odpovědi je $4 \cdot 3$ bodů, za špatné $7 \cdot (-2)$ bodů."
+  celaOperace="4 · 3 + 7 · (-2)"
+  odpoved="Eva má $-2$ body. Je v mínusu."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Když teplota celkově klesla, musí být večer nižší než ráno nebo v poledne. Ponorka, která se ponořuje, musí skončit pod hladinou, tedy v záporných číslech. Rozdíl dvou teplot je vždycky kladný: u úlohy 2 vyšlo $13 > 0$.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. „Minus a minus dá plus“ i u sčítání.** Kolik je $-3 - 5$?<br />
+Špatně: $-3 - 5 = 8$ ✗. Tady nejsou dvě znaménka vedle sebe, jsou to dvě záporné změny.<br />
+Od $-3$ jdeš o 5 doleva: $-3 - 5 = -8$ ✓. Ve výzkumu takhle uvažovali i někteří žáci 7. a 8. ročníku: „mínus a mínus dává plus, proto výsledek bude kladný“.
+
+**2. Odečtení záporného čísla zmenšuje.** Kolik je $7 - (-3)$?<br />
+Špatně: $7 - (-3) = 4$ ✗.<br />
+Odečíst $-3$ je totéž jako přičíst 3: $7 - (-3) = 7 + 3 = 10$ ✓
+
+**3. Od menšího čísla nejde odečíst větší.** Kolik je $20 - 45$?<br />
+Špatně: $20 - 45 = 25$ ✗. Výsledek 25 místo $-25$ uvedlo ve výzkumu 30 žáků ze 185.<br />
+Výsledek je záporný: $20 - 45 = -25$ ✓
+
+**4. Znaménko u součinu dvou záporných čísel.** Kolik je $(-4) \cdot (-5)$?<br />
+Špatně: $(-4) \cdot (-5) = -20$ ✗.<br />
+Stejná znaménka dají plus: $(-4) \cdot (-5) = 20$ ✓
+
+**5. Znaménko u dělení.** Které číslo vydělené $-6$ dá 12?<br />
+Špatně: $72 : (-6) = 12$ ✗. Tuhle odpověď zvolilo ve výzkumu 34 žáků.<br />
+Různá znaménka dají mínus, takže $72 : (-6) = -12$. Správně je $(-72) : (-6) = 12$ ✓
+
+**6. Pořadí operací v závorce.** Kolik je $30 - 20 \cdot 3$?<br />
+Špatně: počítat zleva, $30 - 20 \cdot 3 = 30$ ✗. Tak počítalo 47 žáků ze 185.<br />
+Násobení má přednost i v závorce: $30 - 20 \cdot 3 = 30 - 60 = -30$ ✓
+
+**7. Dvě znaménka bez závorky.** Zápis „5 − −3“ se nepíše. Záporné číslo za znaménkem operace dej vždycky do závorky: $5 - (-3)$.
+
+**8. Násobení nulou.** Kolik je $(-12) \cdot 0$?<br />
+Špatně: $(-12) \cdot 0 = -12$ ✗.<br />
+Cokoli krát nula je nula: $(-12) \cdot 0 = 0$ ✓. Nula nemá znaménko.
+
+</div>
+
+## Kalkulačka s postupem
+
+Napiš libovolný příklad s celými čísly: sčítání, odčítání, násobení, dělení i se závorkami. Kalkulačka ho spočítá krok za krokem. U sčítání a odčítání dvou čísel nakreslí i posun na ose. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaOperaceCela client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Záporné číslo piš se znaménkem minus, třeba `-5`.
+
+<Procvicovani client:visible sada="celaOperace" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od sčítání po slovní úlohu.
+
+<KontrolniTest client:visible sada="celaOperace" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/cela-cisla/`}>Celá čísla: číselná osa, porovnávání, opačné číslo, absolutní hodnota</a> (téma 2.10)
+- **Potom:** racionální čísla, tedy počítání se zápornými zlomky a desetinnými čísly (téma 2.12). Pravidla pro znaménka tam fungují úplně stejně. Dál pořadí operací s různými typy čísel (téma 2.15), výrazy s proměnnou (téma 2.49) a lineární rovnice (téma 2.52), kde budeš záporná čísla potřebovat v každém kroku.

@@ -18,6 +18,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.08 Smíšená čísla a převody mezi zlomky a desetinnými čísly | hotovo |
 | 2.09 Slovní úlohy se zlomky | hotovo |
 | 2.10 Celá čísla: číselná osa, porovnávání, opačné číslo, absolutní hodnota | hotovo |
+| 2.11 Počítání s celými čísly (+, −, ·, :) a slovní úlohy | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

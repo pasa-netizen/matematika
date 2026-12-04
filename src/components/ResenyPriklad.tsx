@@ -24,7 +24,8 @@ import { operacePostup, prectiPriklad } from '../lib/desetinna-nasobeni';
 import { konecnePostup, naDesetinnePostup, naNepravyPostup, naSmisenePostup, naZlomekPostup, porovnejCislaPostup, type Cislo } from '../lib/prevody';
 import { prectiZadani, resUlohu, type ZadaniTextem } from '../lib/zlomky-ulohy';
 import { resCela, type OsaZadani, type ZadaniCela } from '../lib/cela-cisla';
-import OsaCelych from './OsaCelych';
+import OsaCelych, { textCislo } from './OsaCelych';
+import { doplnPostup as doplnCelaPostup, posun, prectiVypocet, resVypocet, type Doplneni } from '../lib/cela-operace';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -113,6 +114,12 @@ interface Props {
   ulohaZlomky?: ZadaniTextem;
   /** celá čísla (téma 2.10), např. {{ typ: 'porovnej', a: '-7', b: '-3' }} */
   celaCisla?: ZadaniCela;
+  /** výpočet s celými čísly (téma 2.11), např. celaOperace="-6 - (-4)" nebo "10 + (-3) · 2 - 5" */
+  celaOperace?: string;
+  /** u sčítání a odčítání dvou čísel nakreslit posun na číselné ose */
+  naOse?: boolean;
+  /** doplnění chybějícího čísla (téma 2.11), null je okénko: {{ a: null, op: ':', b: -6, c: 12 }} */
+  celaDopln?: Doplneni;
   nadpis?: string;
 }
 
@@ -135,7 +142,23 @@ export default function ResenyPriklad(props: Props) {
   /** titulek: střídá se text a matematika (liché položky jsou LaTeX) */
   let titulek: string[];
   let osa: OsaZadani | undefined;
-  if (props.celaCisla) {
+  let osaPosun: { od: number; o: number } | undefined;
+  if (props.celaOperace) {
+    const u = prectiVypocet(props.celaOperace);
+    r = resVypocet(u);
+    titulek = ['', r.zadaniTex];
+    if (props.naOse) {
+      const list = (x: typeof u): number | null => (x.t === 'c' ? x.n : x.t === 'z' ? list(x.v) : null);
+      const a = u.t === 'o' ? list(u.a) : null;
+      const b = u.t === 'o' ? list(u.b) : null;
+      if (u.t !== 'o' || (u.op !== '+' && u.op !== '-') || a === null || b === null) throw new Error(`ResenyPriklad: ${props.celaOperace} nejde nakreslit jako posun`);
+      const ps = posun(a, u.op, b);
+      osaPosun = { od: ps.od, o: ps.o };
+    }
+  } else if (props.celaDopln) {
+    r = doplnCelaPostup(props.celaDopln);
+    titulek = ['', r.zadaniTex];
+  } else if (props.celaCisla) {
     const x = resCela(props.celaCisla);
     r = x.r;
     titulek = x.titulek;
@@ -314,6 +337,19 @@ export default function ResenyPriklad(props: Props) {
           popsane={osa.popsane}
           body={[{ hodnota: osa.bod, barva: 'var(--accent)', popisek: osa.jmeno ?? 'A' }]}
           popis={`Číselná osa, popsaná jsou čísla ${osa.popsane.join(' a ')}. Vyznačený je bod ${osa.jmeno ?? 'A'}.`}
+        />
+      )}
+      {osaPosun && (
+        <OsaCelych
+          od={-Math.max(6, Math.abs(osaPosun.od) + 1, Math.abs(osaPosun.od + osaPosun.o) + 1)}
+          do={Math.max(6, Math.abs(osaPosun.od) + 1, Math.abs(osaPosun.od + osaPosun.o) + 1)}
+          popsane={Math.max(Math.abs(osaPosun.od), Math.abs(osaPosun.od + osaPosun.o)) > 7 ? 'sude' : 'vse'}
+          body={[
+            { hodnota: osaPosun.od, barva: 'var(--frac-a)', popisek: textCislo(osaPosun.od) },
+            { hodnota: osaPosun.od + osaPosun.o, barva: 'var(--frac-b)', popisek: textCislo(osaPosun.od + osaPosun.o) },
+          ]}
+          sipky={[{ od: osaPosun.od, do: osaPosun.od + osaPosun.o, barva: 'var(--frac-b)', text: `${osaPosun.o < 0 ? 'doleva' : 'doprava'} o ${Math.abs(osaPosun.o)}` }]}
+          popis={`Číselná osa: začátek na ${textCislo(osaPosun.od)}, posun o ${Math.abs(osaPosun.o)} ${osaPosun.o < 0 ? 'doleva' : 'doprava'}.`}
         />
       )}
       {props.uvaha && (
