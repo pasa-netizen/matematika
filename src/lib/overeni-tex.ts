@@ -20,7 +20,7 @@ const minus = (a: Q, b: Q) => q(a.c * b.j - b.c * a.j, a.j * b.j);
 const krat = (a: Q, b: Q) => q(a.c * b.c, a.j * b.j);
 const deleno = (a: Q, b: Q) => q(a.c * b.j, a.j * b.c);
 
-type Token = { t: 'num'; v: Q } | { t: 'op'; v: string } | { t: 'frac' } | { t: '(' } | { t: ')' } | { t: '{' } | { t: '}' };
+type Token = { t: 'num'; v: Q } | { t: 'op'; v: string } | { t: 'frac' } | { t: '(' } | { t: ')' } | { t: '{' } | { t: '}' } | { t: '|' };
 
 class NelzeVyhodnotit extends Error {}
 
@@ -62,6 +62,7 @@ function tokenizuj(s: string): Token[] {
     else if (ch === ')' || ch === ']') out.push({ t: ')' });
     else if (ch === '{') out.push({ t: '{' });
     else if (ch === '}') out.push({ t: '}' });
+    else if (ch === '|') out.push({ t: '|' });
     else throw new NelzeVyhodnotit(ch);
     i++;
   }
@@ -151,6 +152,12 @@ function vyhodnotTokeny(tok: Token[]): Q {
       ocekavej('}');
       return v;
     }
+    if (x.t === '|') {
+      // absolutní hodnota |…|
+      const v = vyraz();
+      ocekavej('|');
+      return q(Math.abs(v.c), v.j);
+    }
     throw new NelzeVyhodnotit(x.t);
   }
 
@@ -236,6 +243,7 @@ function normalizuj(s: string): string {
     .replace(/\\begin\{[a-z]+\}(\{[^}]*\})?|\\end\{[a-z]+\}/g, ' ')
     .replace(/\\(left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, '')
     .replace(/\\(dfrac|tfrac)(?![a-zA-Z])/g, '\\frac')
+    .replace(/\\[lr]?vert(?![a-zA-Z])/g, '|')
     .replace(/\\(mathbf|boldsymbol|textbf|underline|boxed)\{(\d*)\}/g, '$2')
     .replace(/\\(mathbf|boldsymbol|textbf|underline|boxed|color\{[^}]*\})\{/g, '{')
     .replace(/\\text\{\s*z\s*\}/g, '\\cdot ')

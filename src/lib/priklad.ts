@@ -4,6 +4,7 @@ import { jeZakladniTvar, precti, rovnaSe, tex, zkontroluj, type Hodnoceni, type 
 import type { Znak } from './zlomky-zaklady.ts';
 import { jePrvocislo, prectiRozklad, prectiSeznam } from './delitelnost.ts';
 import { naRad, prectiDes, rovnaSe as rovnaSeDes, texD, texDesZlomek, type Des } from './desetinna.ts';
+import { prectiCelaCisla, seznamTex, type OsaZadani } from './cela-cisla.ts';
 
 export type Uroven = 1 | 2 | 3;
 
@@ -36,7 +37,11 @@ export type Odpoved =
   /** smíšené číslo (zlomková část v základním tvaru), u celého čísla jen celé číslo */
   | { typ: 'smisene'; hodnota: Zlomek }
   /** nepravý zlomek v základním tvaru (ne smíšené číslo) */
-  | { typ: 'nepravy'; hodnota: Zlomek };
+  | { typ: 'nepravy'; hodnota: Zlomek }
+  /** seznam celých čísel (i záporných), na pořadí nezáleží */
+  | { typ: 'celaSeznam'; hodnoty: number[] }
+  /** celá čísla seřazená v daném pořadí */
+  | { typ: 'poradi'; hodnoty: number[] };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -64,6 +69,8 @@ export interface Priklad {
   reseni: { nadpis?: string; reseni: ReseniZobrazeni }[];
   /** jednotka odpovědi u slovní úlohy, např. „km“ */
   jednotka?: string;
+  /** číselná osa nakreslená u zadání (téma 2.10) */
+  osa?: OsaZadani;
   napoveda: string;
 }
 
@@ -88,6 +95,8 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   }
 
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
+  if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
+  if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
@@ -186,6 +195,39 @@ function zkontrolujSeznam(spravne: number[], vstup: string): Hodnoceni {
   return { stav: 'spravne', zprava: 'Správně!' };
 }
 
+const tvarCisla = (n: number) => (n === 1 ? 'Číslo' : 'Čísla');
+const cisel = (n: number) => (n === 1 ? 'jedno číslo' : n <= 4 ? `${n} čísla` : `${n} čísel`);
+const textCC = (x: number) => (x < 0 ? `−${-x}` : String(x));
+
+function zkontrolujCelaSeznam(spravne: number[], vstup: string): Hodnoceni {
+  const p = prectiCelaCisla(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš celá čísla oddělená čárkou nebo středníkem, třeba -2, 0, 3.' };
+  const mnozina = new Set(spravne);
+  const navic = [...new Set(p)].filter((x) => !mnozina.has(x));
+  if (navic.length) {
+    const t = navic.slice(0, 3).map(textCC).join(', ');
+    return { stav: 'spatne', zprava: `${tvarCisla(navic.length)} ${t} sem nepatří. Zkus to znovu, nebo si nech poradit.` };
+  }
+  const chybi = spravne.filter((x) => !p.includes(x)).length;
+  if (chybi) return { stav: 'spatne', zprava: `Všechna napsaná čísla jsou správně, ale ${chybi === 1 ? 'jedno číslo chybí' : `chybí ještě ${cisel(chybi)}`}. Zkus to znovu, nebo si nech poradit.` };
+  if (p.length !== new Set(p).size) return { stav: 'zkratit', zprava: 'Čísla jsou správně, ale některé jsi napsal/a dvakrát.' };
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
+function zkontrolujPoradi(spravne: number[], vstup: string): Hodnoceni {
+  const p = prectiCelaCisla(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš celá čísla oddělená čárkou nebo středníkem, třeba -5, -2, 0, 3.' };
+  const serad = (a: number[]) => [...a].sort((x, y) => x - y).join(',');
+  if (serad(p) !== serad(spravne)) {
+    return {
+      stav: 'spatne',
+      zprava: p.length !== spravne.length ? `Seřadit máš ${cisel(spravne.length)}, ty jsi napsal/a ${p.length}. Zkus to znovu.` : 'Napsaná čísla neodpovídají zadání. Spočítal/a jsi správně absolutní hodnoty? Zkus to znovu, nebo si nech poradit.',
+    };
+  }
+  if (p.join(',') !== spravne.join(',')) return { stav: 'spatne', zprava: 'Čísla jsou správná, ale pořadí ne. Zkus to znovu, nebo si nech poradit.' };
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
 function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
   const p = prectiRozklad(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš rozklad jako součin, třeba 2 · 2 · 3 nebo 2*2*3.' };
@@ -204,6 +246,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
+  if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'rozklad') return `${o.cislo} = ${o.cinitele.join(' \\cdot ')}`;
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   if (o.typ === 'desetinne') return texD(o.hodnota);

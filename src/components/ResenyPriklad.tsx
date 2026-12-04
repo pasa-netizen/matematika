@@ -23,6 +23,8 @@ import {
 import { operacePostup, prectiPriklad } from '../lib/desetinna-nasobeni';
 import { konecnePostup, naDesetinnePostup, naNepravyPostup, naSmisenePostup, naZlomekPostup, porovnejCislaPostup, type Cislo } from '../lib/prevody';
 import { prectiZadani, resUlohu, type ZadaniTextem } from '../lib/zlomky-ulohy';
+import { resCela, type OsaZadani, type ZadaniCela } from '../lib/cela-cisla';
+import OsaCelych from './OsaCelych';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -109,6 +111,8 @@ interface Props {
   konecne?: string;
   /** slovní úloha se zlomky (téma 2.09), čísla textem, např. {{ typ: 'castZeZbytku', celek: '1750', prvni: '4/7', druhy: '1/3', jednotka: 'Kč' }} */
   ulohaZlomky?: ZadaniTextem;
+  /** celá čísla (téma 2.10), např. {{ typ: 'porovnej', a: '-7', b: '-3' }} */
+  celaCisla?: ZadaniCela;
   nadpis?: string;
 }
 
@@ -130,7 +134,13 @@ export default function ResenyPriklad(props: Props) {
   let r: ReseniZobrazeni & { zadaniTex: string };
   /** titulek: střídá se text a matematika (liché položky jsou LaTeX) */
   let titulek: string[];
-  if (props.ulohaZlomky) {
+  let osa: OsaZadani | undefined;
+  if (props.celaCisla) {
+    const x = resCela(props.celaCisla);
+    r = x.r;
+    titulek = x.titulek;
+    osa = x.osa;
+  } else if (props.ulohaZlomky) {
     r = resUlohu(prectiZadani(props.ulohaZlomky));
     titulek = ['', r.zadaniTex];
   } else if (props.naSmisene) {
@@ -295,6 +305,16 @@ export default function ResenyPriklad(props: Props) {
         <p>
           <TextSMat text={props.uloha} />
         </p>
+      )}
+      {osa && (
+        <OsaCelych
+          od={osa.od}
+          do={osa.od + osa.dilku * osa.krok}
+          krok={osa.krok}
+          popsane={osa.popsane}
+          body={[{ hodnota: osa.bod, barva: 'var(--accent)', popisek: osa.jmeno ?? 'A' }]}
+          popis={`Číselná osa, popsaná jsou čísla ${osa.popsane.join(' a ')}. Vyznačený je bod ${osa.jmeno ?? 'A'}.`}
+        />
       )}
       {props.uvaha && (
         <p>
