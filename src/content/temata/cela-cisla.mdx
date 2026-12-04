@@ -1,0 +1,262 @@
+---
+tema: "2.10"
+nazev: "Celá čísla: číselná osa, porovnávání, opačné číslo, absolutní hodnota"
+popis: Poznáš záporná čísla na teploměru, ve výtahu i na účtu, najdeš je na číselné ose, určíš opačné číslo a absolutní hodnotu a naučíš se celá čísla porovnat a seřadit.
+---
+import ModelCelaCisla from '../../components/ModelCelaCisla';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaCela from '../../components/KalkulackaCela';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>záporná čísla</strong> v běžných situacích (teploměr, výtah, hladina, dluh) a zapsat je,</li>
+    <li>najít celé číslo na <strong>číselné ose</strong> a přečíst číslo u bodu na ose,</li>
+    <li>určit <strong>opačné číslo</strong> a <strong>absolutní hodnotu</strong>,</li>
+    <li><strong>porovnat</strong> dvě celá čísla a <strong>seřadit</strong> je podle velikosti,</li>
+    <li>zjistit, jak daleko od sebe leží dvě čísla na ose, a vypsat celá čísla v daném rozmezí.</li>
+  </ul>
+  <p>Stačí, když umíš pracovat s přirozenými čísly. Pokud už znáš <strong>zlomky na číselné ose</strong> (téma 2.05), všechno tady bude fungovat stejně.</p>
+</div>
+
+## Záporná čísla kolem nás
+
+Ráno je venku zima, teploměr ukazuje 6 stupňů pod nulou. Odpoledne se oteplí na 3 stupně nad nulou. Jak obě teploty zapsat číslem?
+
+Na teploměru je důležitá **nula**: při 0 °C mrzne voda. Teploty nad nulou píšeme jako obyčejná čísla, třeba 3 °C. Teploty pod nulou píšeme se **znaménkem minus**: 6 stupňů pod nulou je $-6$ °C. Taková čísla se jmenují **záporná**.
+
+Teploměr je vlastně **svislá číselná osa**. Vyzkoušej si ho: nastav ranní a odpolední teplotu a sleduj, která je vyšší a o kolik se oteplilo.
+
+<ModelCelaCisla client:visible />
+
+Záporná čísla potkáš všude, kde se něco měří **od nějaké nuly na obě strany**:
+
+- **výtah:** přízemí má tlačítko 0, patra nad ním 1, 2, 3 …, podzemní podlaží $-1$, $-2$ …,
+- **hladina moře:** racek 15 m nad hladinou je ve výšce 15 m, potápěčka 15 m pod hladinou ve výšce $-15$ m,
+- **účet v bance:** když máš na účtu 300 Kč, je zůstatek 300 Kč. Když bance 300 Kč dlužíš, je zůstatek $-300$ Kč.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: celá čísla</div>
+  <p>Čísla $1, 2, 3, \ldots$ jsou <strong>kladná</strong> (to jsou přirozená čísla). Čísla $-1, -2, -3, \ldots$ jsou <strong>záporná</strong>. Kladná a záporná čísla spolu s nulou tvoří <strong>celá čísla</strong>.</p>
+  <p><strong>Nula není kladná ani záporná.</strong> Je to hranice mezi nimi.</p>
+  <p>Před kladné číslo můžeš napsat plus, $+3 = 3$, ale obvykle se nepíše. Před záporným číslem minus vynechat nesmíš.</p>
+</div>
+
+<ResenyPriklad
+  nadpis="Příklad: Výtah"
+  uloha="Ve výtahu má přízemí tlačítko 0. Auto parkuje ve 2. podzemním podlaží. Které tlačítko zmáčkneš?"
+  celaCisla={{ typ: 'situace', kontext: 'vytah', n: -2 }}
+  odpoved="Zmáčkneš tlačítko $-2$."
+/>
+
+## Číselná osa
+
+Teploměr položíme naležato a dostaneme **číselnou osu**. Uprostřed je nula. **Vpravo** od nuly jsou kladná čísla, **vlevo** záporná. Šipka na konci ukazuje doprava, kam čísla rostou.
+
+Všechny dílky na ose musí být **stejně dlouhé**. Číslo $-3$ leží 3 dílky vlevo od nuly, stejně daleko jako číslo 3 vpravo. Jeden dílek ale nemusí znamenat 1. Na teploměru nebo v mapě bývá dílek třeba 5 nebo 10. Pak musíš nejdřív zjistit, **kolik je jeden dílek**:
+
+<ResenyPriklad
+  nadpis="Příklad: Osa s dílkem 5"
+  celaCisla={{ typ: 'osa', od: -30, dilku: 10, krok: 5, popsane: [0, 10], bod: -15, jmeno: 'A' }}
+/>
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Osa se nekreslí obráceně</div>
+  <p>Záporná čísla jsou vždycky <strong>vlevo</strong> od nuly. A dílky musí být stejné: mezi $-2$ a $-1$ je stejně daleko jako mezi 0 a 1.</p>
+</div>
+
+## Opačné číslo
+
+Čísla 6 a $-6$ leží na ose **stejně daleko od nuly**, každé na jiné straně. Takovým dvěma číslům říkáme **opačná čísla**. Liší se jen znaménkem. Vyzkoušej si to v modelu: přepni ho nahoře na **Opačné číslo** a klikni kamkoli na osu.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: opačné číslo</div>
+  <p>Opačné číslo leží na ose na <strong>druhé straně od nuly</strong>, ve stejné vzdálenosti. Opačné číslo k 7 je $-7$, opačné číslo k $-2$ je 2.</p>
+  <p>Opačné číslo zapíšeme mínusem před číslem. Dvě znaménka vedle sebe se nepíšou, záporné číslo dáme do závorky: $-(-5) = 5$. „Opačné k opačnému“ je zase původní číslo.</p>
+  <p>Opačné číslo k nule je nula: $-0 = 0$.</p>
+</div>
+
+<ResenyPriklad celaCisla={{ typ: 'opacne', n: -12 }} />
+
+## Absolutní hodnota
+
+Číslo $-9$ leží na ose 9 dílků od nuly. Tahle **vzdálenost od nuly** se jmenuje **absolutní hodnota** a píše se mezi dvě svislé čáry: $\lvert -9 \rvert = 9$.
+
+Protože jde o vzdálenost, **absolutní hodnota nikdy není záporná**. U kladného čísla je to totéž číslo, $\lvert 5 \rvert = 5$. U záporného čísla zahodíš minus, $\lvert -9 \rvert = 9$. A nula je od nuly vzdálená 0, takže $\lvert 0 \rvert = 0$. Opačná čísla mají stejnou absolutní hodnotu: $\lvert -6 \rvert = \lvert 6 \rvert = 6$.
+
+<ResenyPriklad celaCisla={{ typ: 'abs', n: -14 }} />
+
+S absolutními hodnotami se dá i počítat. Každou nejdřív spočítej zvlášť a pak počítej jako s obyčejnými čísly:
+
+<ResenyPriklad celaCisla={{ typ: 'absVyraz', vyraz: '|-3| + |9|' }} />
+
+A obráceně: která čísla mají absolutní hodnotu 5? Hledáš čísla vzdálená od nuly 5 dílků. Jsou **dvě**, jedno na každé straně:
+
+<ResenyPriklad celaCisla={{ typ: 'sAbs', k: 5 }} />
+
+## Porovnávání a uspořádání
+
+Na číselné ose je **větší to číslo, které leží víc vpravo**. Proto platí $3 > -8$: trojka je vpravo od nuly, $-8$ vlevo. A taky $-3 > -7$, protože $-3$ leží blíž nule, a tedy víc vpravo. Přepni model nahoře na **Porovnání** a zkus si to.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: porovnávání celých čísel</div>
+  <ol>
+    <li>Každé <strong>kladné</strong> číslo je větší než každé <strong>záporné</strong>: $1 > -100$.</li>
+    <li><strong>Nula</strong> je větší než každé záporné číslo a menší než každé kladné: $-5 < 0 < 5$.</li>
+    <li>Ze dvou <strong>záporných</strong> čísel je větší to, které je <strong>blíž nule</strong>, tedy to s menší absolutní hodnotou: $-2 > -5$.</li>
+  </ol>
+</div>
+
+U záporných čísel je to „naopak“ než u kladných: čím víc stupňů pod nulou, tím větší zima. Teplota $-15$ °C je nižší než $-5$ °C.
+
+<ResenyPriklad celaCisla={{ typ: 'porovnej', a: '-7', b: '-3' }} />
+
+Když porovnáváš absolutní hodnotu nebo opačné číslo, nejdřív spočítej jeho hodnotu:
+
+<ResenyPriklad celaCisla={{ typ: 'porovnej', a: '|-8|', b: '-(-9)' }} />
+
+Při **seřazení** víc čísel si je rozděl na záporná, nulu a kladná. Záporná jdou na začátek, a to od toho, které je nejdál od nuly:
+
+<ResenyPriklad nadpis="Příklad" celaCisla={{ typ: 'usporadej', cisla: ['-4', '-3', '|-3|', '0', '3', '|-2|'] }} />
+
+Tuhle úlohu dostalo ve výzkumu 185 žáků 7. a 8. ročníku a správně ji vyřešilo jen 17 z nich. Nejčastější chybou bylo, že $\lvert -3 \rvert$ a $\lvert -2 \rvert$ zařadili mezi záporná čísla. Absolutní hodnota ale záporná být nemůže.
+
+## Vzdálenost na ose a čísla v rozmezí
+
+Jak daleko od sebe leží na ose čísla $-4$ a 3? Můžeš napočítat dílky po jednom. Rychlejší je rozdělit cestu **přes nulu**: od $-4$ k nule jsou 4 dílky, od nuly ke 3 jsou 3 dílky, celkem $4 + 3 = 7$.
+
+<ResenyPriklad celaCisla={{ typ: 'vzdalenost', a: -4, b: 3 }} />
+
+Když leží obě čísla na **stejné straně** od nuly, vzdálenosti od nuly odečteš. Čísla $-9$ a $-4$ jsou od sebe vzdálená $9 - 4 = 5$.
+
+Častá úloha je vypsat **všechna celá čísla mezi** dvěma čísly. Zápis $-4 < x < 3$ znamená: číslo x je větší než $-4$ a menší než 3. Krajní čísla $-4$ a 3 do výsledku nepatří.
+
+<ResenyPriklad celaCisla={{ typ: 'mezi', a: -4, b: 3 }} />
+
+Podobně $\lvert x \rvert < 3$ znamená čísla, která jsou od nuly vzdálená **méně než 3**: $-2, -1, 0, 1, 2$.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Celá čísla</div>
+  <ol>
+    <li><strong>Najdi nulu.</strong> Co je v úloze nula (0 °C, přízemí, hladina, prázdný účet)? Pod nulou jsou záporná čísla se znaménkem minus.</li>
+    <li><strong>Na ose</strong> jsou kladná čísla vpravo a záporná vlevo. Když dílek není 1, nejdřív zjisti, kolik je jeden dílek.</li>
+    <li><strong>Opačné číslo</strong> leží na druhé straně od nuly ve stejné vzdálenosti. Změní se jen znaménko: $-(-5) = 5$.</li>
+    <li><strong>Absolutní hodnota</strong> je vzdálenost od nuly. Nikdy není záporná: $\lvert -9 \rvert = 9$, $\lvert 0 \rvert = 0$.</li>
+    <li><strong>Porovnávej</strong> podle polohy na ose: větší je číslo víc vpravo. Ze dvou záporných je větší to bližší nule.</li>
+    <li><strong>Vzdálenost</strong> dvou čísel na opačných stranách od nuly je součet jejich absolutních hodnot.</li>
+  </ol>
+</div>
+
+<div class="tabulka-obal">
+
+| Číslo | Kde leží | Opačné číslo | Absolutní hodnota |
+|---|---|---|---|
+| $5$ | 5 dílků vpravo od nuly | $-5$ | $\lvert 5 \rvert = 5$ |
+| $-5$ | 5 dílků vlevo od nuly | $5$ | $\lvert -5 \rvert = 5$ |
+| $0$ | na nule | $0$ | $\lvert 0 \rvert = 0$ |
+
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si k ní osu nebo teploměr.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Oteplení"
+  uloha="Ráno ukazoval teploměr $-6$ °C, odpoledne 3 °C. O kolik stupňů se oteplilo?"
+  uvaha="Oteplení je vzdálenost obou teplot na stupnici teploměru. Teploty leží na opačných stranách od nuly."
+  celaCisla={{ typ: 'vzdalenost', a: -6, b: 3 }}
+  odpoved="Oteplilo se o 9 °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Kde byla větší zima?"
+  uloha="V noci naměřili v Jihlavě $-12$ °C a v Ostravě $-8$ °C. Kde byla větší zima?"
+  uvaha="Větší zima je tam, kde je nižší teplota. Porovnáme dvě záporná čísla."
+  celaCisla={{ typ: 'porovnej', a: '-12', b: '-8' }}
+  odpoved="Větší zima byla v Jihlavě, $-12$ °C je nižší teplota než $-8$ °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Potápěčka a racek"
+  uloha="Potápěčka je 14 m pod hladinou moře. Přímo nad ní letí racek 9 m nad hladinou. Jak daleko jsou od sebe?"
+  uvaha="Hladina je nula. Potápěčka je ve výšce $-14$ m, racek ve výšce 9 m."
+  celaCisla={{ typ: 'vzdalenost', a: -14, b: 9 }}
+  odpoved="Potápěčka a racek jsou od sebe 23 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Dluhy"
+  uloha="Tomáš dluží kamarádovi 250 Kč, Lucie dluží kamarádce 400 Kč. Stav jejich peněz je $-250$ Kč a $-400$ Kč. Kdo na tom je lépe?"
+  uvaha="Dluh je záporné číslo. Kdo dluží míň, má větší číslo."
+  celaCisla={{ typ: 'porovnej', a: '-250', b: '-400' }}
+  odpoved="Lépe je na tom Tomáš: $-250$ Kč je víc než $-400$ Kč."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Vzdálenost nikdy nevyjde záporná. Když jsou obě čísla na opačných stranách od nuly, musí být vzdálenost větší než každá z jejich absolutních hodnot: u úlohy 3 je $23 > 14$ a $23 > 9$.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Absolutní hodnota brána jako záporné číslo.** Kolik je $\lvert -2 \rvert$?<br />
+Špatně: $\lvert -2 \rvert = -2$ ✗. Absolutní hodnota je vzdálenost a vzdálenost není záporná.<br />
+$\lvert -2 \rvert = 2$ ✓. Ve výzkumu s 185 žáky tuhle chybu udělal skoro každý třetí.
+
+**2. U záporných čísel rozhoduje „větší číslice“.** Porovnej $-7$ a $-3$.<br />
+Špatně: $-7 > -3$ ✗, protože 7 je víc než 3.<br />
+$-3$ leží blíž nule, víc vpravo: $-7 < -3$ ✓. Sedm stupňů pod nulou je větší zima než tři.
+
+**3. Nula jako kladné číslo.** Nula není kladná ani záporná, je to hranice mezi nimi. Ve výzkumu ji 58 žáků ze 185 označilo za kladnou.
+
+**4. Absolutní hodnota „otočí znaménko“ i u kladného čísla.** Kolik je $\lvert 13 \rvert$?<br />
+Špatně: $\lvert 13 \rvert = -13$ ✗.<br />
+13 je kladné, jeho vzdálenost od nuly je 13: $\lvert 13 \rvert = 13$ ✓
+
+**5. Opačné číslo k zápornému je záporné.** Kolik je $-(-4)$?<br />
+Špatně: $-(-4) = -4$ ✗.<br />
+Opačné číslo k $-4$ leží na druhé straně od nuly: $-(-4) = 4$ ✓
+
+**6. Krajní čísla v rozmezí.** Vypiš celá čísla x, pro která $-2 < x < 2$.<br />
+Špatně: $-2, -1, 0, 1, 2$. Znak $<$ je ostrý, krajní čísla do výsledku nepatří.<br />
+Správně jsou jen $-1, 0, 1$ ✓
+
+**7. Vzdálenost přes nulu spočítaná rozdílem.** Jak daleko od sebe jsou $-4$ a 3?<br />
+Špatně: od 4 odečíst 3 a říct, že jen 1. Čísla leží na opačných stranách od nuly.<br />
+Od $-4$ k nule jsou 4 dílky, od nuly ke 3 jsou 3: $4 + 3 = 7$ ✓
+
+**8. Obrácená osa nebo nestejné dílky.** Záporná čísla patří vždycky vlevo od nuly a všechny dílky musí být stejně dlouhé. Jinak z osy nic nevyčteš.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej dvě čísla a kalkulačka je porovná, spočítá jejich vzdálenost na ose, opačná čísla i absolutní hodnoty. Umí také seřadit víc čísel a vypsat celá čísla v rozmezí. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaCela client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Záporné číslo piš se znaménkem minus (`-5`), víc čísel odděl čárkou nebo středníkem (`-2, 0, 3`).
+
+<Procvicovani client:visible sada="cela" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od zápisu teploty po slovní úlohy.
+
+<KontrolniTest client:visible sada="cela" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>Rozšiřování, krácení a porovnávání zlomků</a> (téma 2.05), kde jsou na číselné ose i záporné zlomky
+- **Potom:** sčítání, odčítání, násobení a dělení celých čísel (téma 2.11). Vzdálenost na ose a opačné číslo tam budeš potřebovat v každém příkladu. Dál racionální čísla, tedy záporné zlomky a desetinná čísla (téma 2.12), souřadnice v rovině se zápornými souřadnicemi (téma 2.37) a nerovnice řešené na číselné ose (téma 2.54).

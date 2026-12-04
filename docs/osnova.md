@@ -32,7 +32,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.07 | Násobení a dělení zlomků, převrácené číslo, složený zlomek | **7.** | 6. (modely), 7. (výpočty) | 7. | 7. | ZV9-001 | K, G, I |
 | 2.08 | Smíšená čísla; převody zlomek ↔ desetinné číslo | **7.** | 7. | 7. | 7. | ZV9-001 | K, G, I |
 | 2.09 | Slovní úlohy se zlomky | **7.** | 7. | 7. | 7. | ZV9-001 | K, G, I |
-| 2.10 | Celá čísla: číselná osa, porovnávání, opačné číslo, absolutní hodnota | **7.** | 7. | 7. | 7. | ZV9-002 | I |
+| 2.10 | Celá čísla: číselná osa, porovnávání, opačné číslo, absolutní hodnota | **7.** | 7. | 7. | 7. | ZV9-002 | K, G, I |
 | 2.11 | Počítání s celými čísly (+, −, ·, :) a slovní úlohy | **7.** | 7. | 7. | 7. | ZV9-002 | G |
 | 2.12 | Racionální čísla, periodická čísla | **7.** | – | 7. | 7. | ZV9-001/002 | G |
 | 2.13 | Druhá a třetí mocnina a druhá odmocnina, odhad | **8.** | 8. | 8. | 8. | ZV9-003 | G, K |

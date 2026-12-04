@@ -5,6 +5,7 @@ import TextSMat from './TextSMat';
 import VstupOdpovedi from './VstupOdpovedi';
 import VolbaZnaku from './VolbaZnaku';
 import VolbaAnoNe from './VolbaAnoNe';
+import OsaCelych from './OsaCelych';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
 import { tex, type Hodnoceni } from '../lib/zlomky';
@@ -48,17 +49,37 @@ export function ZobrazReseni({ p }: { p: Priklad }) {
   );
 }
 
+/** Číselná osa u zadání (téma 2.10): popsaná jen některá čísla, hledá se hodnota bodu. */
+function OsaZadani({ p }: { p: Priklad }) {
+  const o = p.osa;
+  if (!o) return null;
+  return (
+    <OsaCelych
+      od={o.od}
+      do={o.od + o.dilku * o.krok}
+      krok={o.krok}
+      popsane={o.popsane}
+      body={[{ hodnota: o.bod, barva: 'var(--accent)', popisek: o.jmeno ?? 'A' }]}
+      popis={`Číselná osa, popsaná jsou čísla ${o.popsane.join(' a ')}. Na ose je vyznačený bod ${o.jmeno ?? 'A'}.`}
+    />
+  );
+}
+
 export function ZadaniPrikladu({ p }: { p: Priklad }) {
   if (p.slovni) {
     return (
-      <p class="zadani-slovni">
-        <TextSMat text={p.slovni} />
-      </p>
+      <>
+        <p class="zadani-slovni">
+          <TextSMat text={p.slovni} />
+        </p>
+        <OsaZadani p={p} />
+      </>
     );
   }
   return (
     <>
       {p.pokyn && <p class="zadani-pokyn">{p.pokyn}</p>}
+      <OsaZadani p={p} />
       <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />
     </>
   );
@@ -93,8 +114,8 @@ export function PoleOdpovedi({
       zakazano={zakazano}
       stitek={stitek}
       jednotka={p.slovni ? p.jednotka : undefined}
-      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : 'zlomek'}
-      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : undefined}
+      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'cela' : 'zlomek'}
+      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : undefined}
     />
   );
 }

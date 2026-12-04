@@ -10,6 +10,7 @@ import { generuj as genDesetinna } from './generator-desetinna.ts';
 import { generuj as genDesNasobeni } from './generator-desetinna-nasobeni.ts';
 import { generuj as genPrevody } from './generator-prevody.ts';
 import { generuj as genUlohy } from './generator-zlomky-ulohy.ts';
+import { generuj as genCela } from './generator-cela-cisla.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -206,6 +207,27 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Smíšené číslo piš s mezerou (2 3/4), zlomek takto: 11/4, desetinné číslo s čárkou (0,75). Zaokrouhlený výsledek piš se zadaným počtem desetinných míst.',
+  },
+  cela: {
+    generuj: genCela,
+    popisUrovni: {
+      1: 'Záporné číslo v běžné situaci (teploměr, výtah, hladina, účet), číslo na ose s malým dílkem, opačné číslo, absolutní hodnota, porovnání dvou čísel.',
+      2: 'Osa s dílkem 5, 10 nebo 25, zápis −(−7), výpočty s absolutními hodnotami, porovnání výrazů, seřazení pěti čísel, |x| = 5.',
+      3: 'Celá čísla v rozmezí (−4 < x < 3), |x| < 4, vzdálenost dvou čísel na ose, seřazení s absolutními hodnotami a slovní úlohy.',
+    },
+    klic: 'procvicovani-cela-cisla',
+    dovednost: 'Celá čísla na ose, opačné číslo, absolutní hodnotu i porovnávání ovládáš.',
+    test: [
+      { u: 1, typ: 'situace' },
+      { u: 1, typ: 'osa' },
+      { u: 2, typ: 'opacne' },
+      { u: 2, typ: 'absVyraz' },
+      { u: 2, typ: 'porovnej' },
+      { u: 2, typ: 'usporadej' },
+      { u: 3, typ: 'mezi' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Záporné číslo piš se znaménkem minus (-5), víc čísel odděl čárkou nebo středníkem (-2, 0, 3).',
   },
 } satisfies Record<string, Sada>;
 

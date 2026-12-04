@@ -782,3 +782,17 @@ p {
   background: var(--bg-sunk);
   font-size: 0.9rem;
 }
+
+/* číselná osa s celými čísly (OsaCelych.tsx, téma 2.10) */
+.osa-celych {
+  width: 100%;
+  max-width: 560px;
+  display: block;
+  margin: 8px auto;
+  overflow: visible;
+}
+.osa-klik {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}

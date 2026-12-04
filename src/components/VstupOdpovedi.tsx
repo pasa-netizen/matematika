@@ -2,6 +2,7 @@ import { useId } from 'preact/hooks';
 import Tex from './Tex';
 import { precti, tex } from '../lib/zlomky';
 import { prectiRozklad, prectiSeznam } from '../lib/delitelnost';
+import { prectiCelaCisla } from '../lib/cela-cisla';
 
 interface Props {
   hodnota: string;
@@ -13,7 +14,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -22,10 +23,10 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
   const p = hodnota.trim() && cteni === 'zlomek' ? precti(hodnota) : null;
   let nahled = null;
   if (hodnota.trim() && cteni !== 'zlomek') {
-    const cisla = cteni === 'seznam' ? prectiSeznam(hodnota) : prectiRozklad(hodnota);
+    const cisla = cteni === 'seznam' ? prectiSeznam(hodnota) : cteni === 'cela' ? prectiCelaCisla(hodnota) : prectiRozklad(hodnota);
     nahled = cisla ? (
       <span>
-        Čtu: <Tex t={cisla.join(cteni === 'seznam' ? ',\\; ' : ' \\cdot ') + (jednotka ? `\\ \\text{${jednotka}}` : '')} />
+        Čtu: <Tex t={cisla.join(cteni === 'seznam' ? ',\\; ' : cteni === 'cela' ? ';\\; ' : ' \\cdot ') + (jednotka ? `\\ \\text{${jednotka}}` : '')} />
       </span>
     ) : (
       <span>Zatím nerozumím zápisu…</span>
