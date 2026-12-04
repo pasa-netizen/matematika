@@ -11,6 +11,7 @@ import { generuj as genDesNasobeni } from './generator-desetinna-nasobeni.ts';
 import { generuj as genPrevody } from './generator-prevody.ts';
 import { generuj as genUlohy } from './generator-zlomky-ulohy.ts';
 import { generuj as genCela } from './generator-cela-cisla.ts';
+import { generuj as genCelaOperace } from './generator-cela-operace.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -228,6 +229,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Záporné číslo piš se znaménkem minus (-5), víc čísel odděl čárkou nebo středníkem (-2, 0, 3).',
+  },
+  celaOperace: {
+    generuj: genCelaOperace,
+    popisUrovni: {
+      1: 'Sčítání a odčítání čísel do 10 (představ si osu), násobení a dělení v malé násobilce se znaménky, jednoduché slovní úlohy (teplota, výtah, účet).',
+      2: 'Větší čísla, odečítání záporného čísla, víc sčítanců najednou, součin tří a více čísel, doplnění chybějícího čísla.',
+      3: 'Pořadí operací se závorkami, doplnění u násobení a dělení a slovní úlohy, ve kterých násobíš nebo dělíš záporné číslo.',
+    },
+    klic: 'procvicovani-cela-operace',
+    dovednost: 'Sčítání, odčítání, násobení i dělení celých čísel ovládáš.',
+    test: [
+      { u: 1, typ: 'scitani' },
+      { u: 1, typ: 'nasobeni' },
+      { u: 2, typ: 'odcitani' },
+      { u: 2, typ: 'retez' },
+      { u: 2, typ: 'deleni' },
+      { u: 2, typ: 'soucin' },
+      { u: 3, typ: 'poradi' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Záporné číslo piš se znaménkem minus (-5).',
   },
 } satisfies Record<string, Sada>;
 

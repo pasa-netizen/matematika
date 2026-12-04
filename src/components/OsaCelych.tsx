@@ -15,6 +15,16 @@ export interface UsekC {
   text?: string;
 }
 
+/** posun po ose nakreslený jako šipka nad osou (téma 2.11) */
+export interface SipkaC {
+  od: number;
+  do: number;
+  barva: string;
+  text?: string;
+  /** řádek nad osou (0 je nejblíž ose); výchozí je pořadí šipky */
+  radek?: number;
+}
+
 interface Props {
   od: number;
   do: number;
@@ -25,6 +35,8 @@ interface Props {
   body?: BodC[];
   /** vzdálenosti nakreslené jako závorky pod osou */
   useky?: UsekC[];
+  /** posuny nakreslené jako šipky nad osou */
+  sipky?: SipkaC[];
   popis: string;
   /** kliknutí na osu vrátí nejbližší hodnotu na čárce */
   onKlik?: (hodnota: number) => void;
@@ -37,8 +49,9 @@ const OKRAJ = 20;
 export const textCislo = (n: number) => (n < 0 ? `−${-n}` : String(n));
 
 /** Číselná osa jako SVG; škáluje se na šířku rodiče. */
-export default function OsaCelych({ od, do: doo, krok = 1, popsane = 'vse', body = [], useky = [], popis, onKlik, popisStran }: Props) {
-  const Y = body.length ? 58 : 30;
+export default function OsaCelych({ od, do: doo, krok = 1, popsane = 'vse', body = [], useky = [], sipky = [], popis, onKlik, popisStran }: Props) {
+  const radky = sipky.length ? Math.max(...sipky.map((s, i) => s.radek ?? i)) + 1 : 0;
+  const Y = (body.length ? 58 : 30) + radky * 34;
   const yUseky = Y + 44;
   const H = yUseky + useky.length * 30 + (popisStran ? 26 : 0) + 4;
   const x = (v: number) => OKRAJ + ((v - od) / (doo - od)) * (W - 2 * OKRAJ);
@@ -99,6 +112,26 @@ export default function OsaCelych({ od, do: doo, krok = 1, popsane = 'vse', body
             {u.text && (
               <text x={(a + b) / 2} y={y + 16} text-anchor="middle" font-size="13" font-weight="700" stroke="none">
                 {u.text}
+              </text>
+            )}
+          </g>
+        );
+      })}
+      {sipky.map((s, i) => {
+        if (s.od === s.do) return null;
+        const r = s.radek ?? i;
+        // nejvyšší řádek je nahoře, řádek 0 těsně nad body
+        const y = Y - (body.length ? 50 : 20) - r * 34;
+        const [a, b] = [x(s.od), x(s.do)];
+        const smer = b > a ? 1 : -1;
+        return (
+          <g key={`s${i}`} stroke={s.barva} fill={s.barva}>
+            <line x1={a} x2={a} y1={y} y2={Y} stroke-width="1.2" stroke-dasharray="3 3" />
+            <line x1={a} x2={b - smer * 7} y1={y} y2={y} stroke-width="3" />
+            <path d={`M ${b} ${y} l ${-smer * 10} -6 l 0 12 z`} stroke="none" />
+            {s.text && (
+              <text x={(a + b) / 2} y={y - 7} text-anchor="middle" font-size="13" font-weight="800" stroke="none">
+                {s.text}
               </text>
             )}
           </g>
