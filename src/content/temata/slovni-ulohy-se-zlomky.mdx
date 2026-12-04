@@ -1,0 +1,305 @@
+---
+tema: "2.09"
+nazev: Slovní úlohy se zlomky
+popis: Naučíš se spočítat část z celku i celek z jeho části, zjistit, kolik zbylo, poradit si s částí ze zbytku a se zdražením nebo slevou o část. Vždycky si přitom nakreslíš celek rozdělený na stejné dílky.
+---
+import ModelUlohy from '../../components/ModelUlohy';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaUlohy from '../../components/KalkulackaUlohy';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>spočítat <strong>část z celku</strong> (kolik jsou $\frac{3}{4}$ z 28) a zjistit, <strong>jakou částí</strong> celku je daný počet,</li>
+    <li>zjistit, <strong>kolik zbylo</strong> a <strong>jaká část zbývá</strong>,</li>
+    <li>dopočítat <strong>celek</strong>, když znáš jen jeho část,</li>
+    <li>vyřešit úlohu, ve které se bere <strong>část ze zbytku</strong>,</li>
+    <li>spočítat <strong>zdražení a slevu o část</strong> i původní cenu,</li>
+    <li>nakreslit si úlohu jako <strong>proužek rozdělený na dílky</strong> a výsledek ověřit zkouškou.</li>
+  </ul>
+  <p>Hodí se, když umíš <strong>krátit zlomky</strong> (téma 2.05), <strong>sčítat a odčítat</strong> zlomky (téma 2.06) <strong>násobit a dělit</strong> zlomky (téma 2.07) a převádět <strong>smíšená čísla</strong> (téma 2.08).</p>
+</div>
+
+## Celek a jeho část
+
+Ve třídě je 28 žáků a $\frac{3}{4}$ z nich jezdí do školy autobusem. Kolik žáků jezdí autobusem?
+
+V každé úloze se zlomkem je nějaký **celek**: tady celá třída. Zlomek říká, jak velkou **část** celku bereš. Jmenovatel 4 znamená, že celek rozdělíš na 4 stejné dílky. Čitatel 3 říká, kolik dílků vezmeš.
+
+Nakresli si celou třídu jako proužek a rozděl ho na 4 dílky. Jeden dílek je $28 : 4 = 7$ žáků. Tři dílky jsou $3 \cdot 7 = 21$ žáků. Autobusem jezdí 21 žáků.
+
+Proužek si můžeš vyzkoušet. Měň zlomek i celek a sleduj, kolik je jeden dílek:
+
+<ModelUlohy client:visible />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: část z celku</div>
+  <p>Celek vydělíme <strong>jmenovatelem</strong> (to je jeden dílek) a výsledek vynásobíme <strong>čitatelem</strong>.</p>
+  <p>$$\frac{3}{4} \text{ z } 28 = 28 : 4 \cdot 3 = 21$$</p>
+  <p>Je to totéž jako násobení zlomkem z tématu 2.07, slovíčko „z“ znamená „krát“: $\frac{3}{4} \cdot 28 = \frac{84}{4} = 21$. Přes jeden dílek ale často počítáš s menšími čísly a zvládneš to i zpaměti.</p>
+</div>
+
+<ResenyPriklad
+  nadpis="Příklad: Spánek"
+  uloha="Den má 24 hodin. Matěj prospí $\frac{3}{8}$ dne. Kolik hodin denně spí?"
+  uvaha="Celek je 24 hodin. Hledáme část z celku: $\frac{3}{8}$ z 24."
+  ulohaZlomky={{ typ: 'castZCelku', zlomek: '3/8', celek: '24', jednotka: 'h' }}
+  odpoved="Matěj denně spí 9 hodin."
+/>
+
+Celek nemusí být celé číslo. Klárka měla odpoledne $2\frac{1}{4}$ hodiny volna a $\frac{2}{3}$ z něj sportovala. Tady už jeden dílek celý nevyjde, a tak počítáš násobením:
+
+<ResenyPriklad
+  nadpis="Příklad: Volné odpoledne"
+  uloha="Klárka měla odpoledne $2\frac{1}{4}$ hodiny volného času. $\frac{2}{3}$ z něj sportovala. Kolik hodin sportovala?"
+  uvaha="Celek je $2\frac{1}{4}$ hodiny. Hledáme $\frac{2}{3}$ z celku, proto násobíme."
+  ulohaZlomky={{ typ: 'castZCelku', zlomek: '2/3', celek: '2 1/4', jednotka: 'h' }}
+  odpoved="Klárka sportovala $1\frac{1}{2}$ hodiny, tedy hodinu a půl."
+/>
+
+### Jakou částí je daný počet
+
+Někdy znáš celek i část a ptáš se, **jaký je to zlomek**. Ve firmě je 48 zaměstnanců a 16 z nich dojíždí. Jaká část zaměstnanců dojíždí? Část napíšeš nahoru, celek dolů a zlomek zkrátíš: $\frac{16}{48} = \frac{1}{3}$. Dojíždí třetina zaměstnanců.
+
+<ResenyPriklad
+  nadpis="Příklad: Kniha"
+  uloha="Kniha má 240 stran. Jana už přečetla 90 stran. Jakou část knihy už přečetla?"
+  uvaha="Celek je 240 stran, část je 90 stran. Zapíšeme je jako zlomek."
+  ulohaZlomky={{ typ: 'jakaCast', cast: '90', celek: '240' }}
+  odpoved="Jana přečetla $\frac{3}{8}$ knihy."
+/>
+
+## Kolik zbylo a jaká část zbývá
+
+Babička měla 210 Kč. V obchodě utratila $\frac{4}{7}$ peněz. Kolik korun jí zůstalo?
+
+Celek je **vždycky 1**, tedy všechno, co babička měla. Když utratí $\frac{4}{7}$, zbude jí $1 - \frac{4}{7} = \frac{3}{7}$ peněz. Teď stačí spočítat $\frac{3}{7}$ z 210 Kč: jeden dílek je $210 : 7 = 30$ Kč, tři dílky jsou $3 \cdot 30 = 90$ Kč.
+
+Úlohu jde vyřešit i jinou cestou: nejdřív spočítáš, kolik utratila ($\frac{4}{7} \text{ z } 210 = 120$ Kč), a odečteš to od celku ($210 - 120 = 90$ Kč). Obě cesty musí dát stejný výsledek, a tak se jedna hodí jako zkouška té druhé.
+
+<ResenyPriklad
+  nadpis="Příklad: Babiččin nákup"
+  uloha="Babička měla 210 Kč. V obchodě utratila $\frac{4}{7}$ peněz. Kolik korun jí zůstalo?"
+  uvaha="Nejdřív zjistíme, jaká část peněz zbyla. Tu pak vypočítáme z celku."
+  ulohaZlomky={{ typ: 'zbytek', zlomek: '4/7', celek: '210', jednotka: 'Kč' }}
+  odpoved="Babičce zůstalo 90 Kč."
+/>
+
+Když se ptáš jen na **část**, která zbývá, a ne na počet, žádný celek v číslech nepotřebuješ. Stačí od 1 odečíst všechny známé části:
+
+<ResenyPriklad
+  nadpis="Příklad: Pizza"
+  uloha="Tomáš snědl $\frac{1}{4}$ pizzy a Jana $\frac{3}{8}$ pizzy. Jaká část pizzy zbyla?"
+  uvaha="Celá pizza je $1$. Od ní odečteme obě snědené části."
+  ulohaZlomky={{ typ: 'zbyvajiciCast', casti: ['1/4', '3/8'] }}
+  odpoved="Zbyly $\frac{3}{8}$ pizzy."
+/>
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: zbytek</div>
+  <p>Celek je 1. Zbývající část dostaneš, když od 1 odečteš všechny známé části. Části smíš sčítat a odčítat, jen když jsou ze <strong>stejného celku</strong>.</p>
+</div>
+
+## Celek ze známé části
+
+Petr ušel 15 km, což jsou $\frac{3}{4}$ celé trasy. Jak dlouhá je celá trasa?
+
+Teď znáš **část** a hledáš **celek**. Nakresli si trasu jako proužek se 4 dílky. Tři dílky dohromady měří 15 km, takže jeden dílek je $15 : 3 = 5$ km. Celá trasa má 4 dílky: $4 \cdot 5 = 20$ km. V modelu si zkus nejdřív odhadnout výsledek sám/sama, pak klikni na Ukázat řešení:
+
+<ModelUlohy client:visible vychozi="celek" />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: celek z části</div>
+  <p>Známou část vydělíme <strong>čitatelem</strong> (to je jeden dílek) a výsledek vynásobíme <strong>jmenovatelem</strong>.</p>
+  <p>$$15 : 3 \cdot 4 = 20$$</p>
+  <p>Je to totéž jako dělení zlomkem z tématu 2.07: $15 : \frac{3}{4} = 15 \cdot \frac{4}{3} = 20$. Celek je větší než jeho část (pokud je zlomek menší než 1).</p>
+</div>
+
+<ResenyPriklad
+  nadpis="Příklad: Kolik je tatínkovi?"
+  uloha="Tatínek si spočítal, že ve škole strávil $\frac{2}{5}$ svého dosavadního života. Celkem studoval 18 let. Kolik let je tatínkovi?"
+  uvaha="18 let je část: $\frac{2}{5}$ tatínkova věku. Hledáme celek."
+  ulohaZlomky={{ typ: 'celekZCasti', zlomek: '2/5', cast: '18' }}
+  odpoved="Tatínkovi je 45 let."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Násobit, nebo dělit?</div>
+  <ul>
+    <li><strong>Znáš celek</strong> a hledáš jeho část: celek vyděl jmenovatelem a vynásob čitatelem.</li>
+    <li><strong>Znáš část</strong> a hledáš celek: část vyděl čitatelem a vynásob jmenovatelem.</li>
+    <li>Nevíš si rady? Zeptej se: <strong>čeho je to zlomek?</strong> Jestli toho, co znáš, počítáš část. Jestli toho, co hledáš, počítáš celek.</li>
+  </ul>
+</div>
+
+## Část ze zbytku
+
+Lenka měla našetřeno 1750 Kč. Za svetr utratila $\frac{4}{7}$ svých úspor a za knihu $\frac{1}{3}$ **zbytku**. Kolik korun jí zůstalo?
+
+Pozor na slovo **zbytku**. Třetina se nepočítá z celých úspor, ale jen z toho, co zbylo po koupi svetru. Proto musíš postupovat krok za krokem: nejdřív svetr, pak zbytek, a teprve z něj kniha. Na proužku vidíš, že část ze zbytku je menší než stejná část z celku:
+
+<ModelUlohy client:visible vychozi="zbytek" />
+
+<ResenyPriklad
+  nadpis="Příklad: Lenčiny úspory"
+  uloha="Lenka měla našetřeno 1750 Kč. Za svetr utratila $\frac{4}{7}$ svých úspor a za knihu $\frac{1}{3}$ zbytku. Kolik korun jí zůstalo?"
+  uvaha="Druhá část se počítá ze zbytku, ne z celku. Postupujeme krok za krokem."
+  ulohaZlomky={{ typ: 'castZeZbytku', celek: '1750', prvni: '4/7', druhy: '1/3', jednotka: 'Kč' }}
+  odpoved="Lence zůstalo 500 Kč."
+/>
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ „Z celku“, nebo „ze zbytku“?</div>
+  <p>Čti zadání pozorně. „$\frac{1}{3}$ úspor“ se počítá z celku, „$\frac{1}{3}$ zbytku“ jen ze zbytku. Zlomky z různých celků nesmíš rovnou sčítat ani odčítat. Nejdřív je musíš převést na části stejného celku.</p>
+</div>
+
+### Celek ze zbytku
+
+Nejtěžší úlohy jsou obrácené: neznáš celek, ale víš, kolik **zbylo**. Rodina koupila počítač na splátky. První rok zaplatila $\frac{1}{5}$ ceny, druhý rok $\frac{1}{2}$ ceny a třetí rok zbývajících 6000 Kč. Kolik počítač stál?
+
+Nejdřív zjistíš, jakou část ceny tvoří zbytek: $1 - \frac{1}{5} - \frac{1}{2} = \frac{3}{10}$. Pak víš, že $\frac{3}{10}$ ceny je 6000 Kč, a dopočítáš celek jako v předchozí kapitole.
+
+<ResenyPriklad
+  nadpis="Příklad: Počítač na splátky"
+  uloha="Rodina koupila počítač na splátky. První rok zaplatila $\frac{1}{5}$ ceny, druhý rok $\frac{1}{2}$ ceny a třetí rok zbývajících 6000 Kč. Kolik stál počítač?"
+  uvaha="Zjistíme, jakou část ceny tvoří zbytek, a z ní dopočítáme celou cenu."
+  ulohaZlomky={{ typ: 'celekZeZbytku', casti: ['1/5', '1/2'], zbytek: '6000', jednotka: 'Kč' }}
+  odpoved="Počítač stál 20 000 Kč."
+/>
+
+## Zdražení a sleva o část
+
+Bunda stála 3000 Kč a obchod ji zdražil o $\frac{1}{5}$ ceny. Zdražení se počítá **z původní ceny**: $\frac{1}{5} \text{ z } 3000 = 600$ Kč. Nová cena je $3000 + 600 = 3600$ Kč. Jinak řečeno, nová cena je $1 + \frac{1}{5} = \frac{6}{5}$ původní ceny.
+
+U slevy je to stejné, jen se odečítá: po slevě o $\frac{1}{4}$ zbývají $\frac{3}{4}$ původní ceny.
+
+Obrácená úloha je zrádná. Když víš, že zájezd **po zdražení** o pětinu stojí 3600 Kč, nesmíš počítat pětinu z 3600. Pětina se bere z původní ceny, kterou zatím neznáš. Víš ale, že 3600 Kč je $\frac{6}{5}$ původní ceny, a to je úloha na celek z části:
+
+<ResenyPriklad
+  nadpis="Příklad: Zdražený zájezd"
+  uloha="Zájezd byl zdražen o $\frac{1}{5}$ původní ceny na 3600 Kč. O kolik korun byl zájezd zdražen?"
+  uvaha="Nová cena je $1 + \frac{1}{5} = \frac{6}{5}$ původní ceny. Známe část a hledáme celek."
+  ulohaZlomky={{ typ: 'puvodni', zlomek: '1/5', smer: 'zvyseni', nova: '3600', ptame: 'rozdil', jednotka: 'Kč' }}
+  odpoved="Zájezd byl zdražen o 600 Kč, původně stál 3000 Kč."
+/>
+
+S tímhle typem úloh se znovu potkáš u procent (téma 2.47). Místo pětiny tam bude třeba 20 %, ale postup zůstane stejný.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Slovní úloha se zlomky</div>
+  <ol>
+    <li><strong>Najdi celek.</strong> Zeptej se: čeho je ten zlomek? Celé třídy, celé ceny, nebo jen zbytku?</li>
+    <li><strong>Nakresli proužek</strong> a rozděl ho na tolik dílků, kolik je ve jmenovateli.</li>
+    <li><strong>Rozhodni, co znáš.</strong> Znáš celek? Spočítej jeden dílek (celek : jmenovatel) a vezmi jich tolik, kolik je v čitateli. Znáš část? Jeden dílek je část : čitatel, celek je dílek krát jmenovatel.</li>
+    <li><strong>Zbytek</strong> je 1 minus známé části. Části sčítej a odčítej jen ze stejného celku.</li>
+    <li>Když jde o <strong>část ze zbytku</strong>, postupuj krok za krokem: nejdřív spočítej zbytek, pak z něj další část.</li>
+    <li><strong>Udělej zkoušku</strong> a napiš <strong>odpověď celou větou</strong> i s jednotkou (Kč, km, kusů).</li>
+  </ol>
+</div>
+
+| Co znáš | Co hledáš | Jak počítáš | Příklad |
+|---|---|---|---|
+| celek a zlomek | část | celek : jmenovatel · čitatel | $\frac{3}{4} \text{ z } 28 = 21$ |
+| část a celek | zlomek | část / celek a zkrátit | $\frac{16}{48} = \frac{1}{3}$ |
+| část a zlomek | celek | část : čitatel · jmenovatel | $15 : 3 \cdot 4 = 20$ |
+| známé části | zbývající část | 1 minus součet částí | $1 - \frac{1}{4} - \frac{3}{8} = \frac{3}{8}$ |
+
+## Slovní úlohy
+
+Tyhle úlohy kombinují víc kroků. Než se podíváš na řešení, zkus si každou nakreslit a spočítat sám/sama.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Plot"
+  uloha="Zahradu obklopuje plot. $\frac{1}{4}$ plotu sousedí s rybníkem, $\frac{1}{3}$ se sousedovou zahradou, $\frac{1}{6}$ s řekou a zbývajících 36 m vede podél silnice. Jak dlouhý je celý plot?"
+  uvaha="Zjistíme, jakou část plotu tvoří úsek podél silnice, a z ní dopočítáme celý plot."
+  ulohaZlomky={{ typ: 'celekZeZbytku', casti: ['1/4', '1/3', '1/6'], zbytek: '36', jednotka: 'm' }}
+  odpoved="Plot je dlouhý 144 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Peněženka"
+  uloha="Jana nejdřív utratila $\frac{1}{3}$ peněz z peněženky, potom $\frac{2}{5}$ zbytku. Zůstalo jí 720 Kč. Kolik korun měla v peněžence na začátku?"
+  uvaha="Druhá část je ze zbytku. Nejdřív ji vyjádříme jako část celku, pak zjistíme, jakou část celku tvoří to, co zůstalo."
+  ulohaZlomky={{ typ: 'celekZeZbytku', casti: ['1/3', '2/5'], zeZbytku: true, zbytek: '720', jednotka: 'Kč' }}
+  odpoved="Jana měla na začátku 1800 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Posypová sůl"
+  uloha="Během prosince odvezli ze skladu $\frac{1}{5}$ posypové soli a ve skladu zbylo ještě 9000 kg. Kolik kilogramů soli odvezli?"
+  uvaha="Ve skladu zbylo $1 - \frac{1}{5} = \frac{4}{5}$ soli. Z toho zjistíme, kolik soli bylo na začátku."
+  ulohaZlomky={{ typ: 'puvodni', zlomek: '1/5', smer: 'snizeni', nova: '9000', ptame: 'rozdil', jednotka: 'kg' }}
+  odpoved="Ze skladu odvezli 2250 kg soli. Pozor, není to pětina z 9000 kg. Pětina se počítá z původního množství 11 250 kg."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Nádrž auta"
+  uloha="Adam měl v nádrži auta 90 litrů benzinu. Cestou na dovolenou spotřeboval $\frac{1}{3}$ benzinu a během dovolené $\frac{1}{2}$ zbytku. Kolik litrů mu zbylo na cestu zpět?"
+  uvaha="Polovina se počítá ze zbytku, ne z celé nádrže."
+  ulohaZlomky={{ typ: 'castZeZbytku', celek: '90', prvni: '1/3', druhy: '1/2', jednotka: 'l' }}
+  odpoved="Na cestu zpět Adamovi zbylo 30 litrů benzinu."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Po každé úloze se zeptej: <strong>je celek větší než jeho část?</strong> U úlohy 1 je celý plot 144 m a úsek podél silnice 36 m, to sedí. A zkus zkoušku: $\frac{1}{4} \text{ z } 144 = 36$, $\frac{1}{3} \text{ z } 144 = 48$, $\frac{1}{6} \text{ z } 144 = 24$ a $36 + 48 + 24 + 36 = 144$.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Část ze zbytku spočítaná z celku.** Měl/a jsi 1200 Kč. Polovinu jsi utratil/a a pak ještě třetinu zbytku. Kolik zůstalo?<br />
+Špatně ✗: odečíst oba zlomky od celku, $1 - \frac{1}{2} - \frac{1}{3} = \frac{1}{6}$, a říct, že zůstalo 200 Kč.<br />
+Třetina se bere ze zbytku $1200 - 600 = 600$ Kč: $\frac{1}{3} \text{ z } 600 = 200$ Kč. Zůstalo $600 - 200 = 400$ Kč ✓
+
+**2. Celek z části spočítaný jako část z celku.** $\frac{3}{4}$ trasy je 15 km.<br />
+Špatně ✗: $\frac{3}{4} \text{ z } 15 = 11\frac{1}{4}$, trasa by měřila $11\frac{1}{4}$ km. Celek ale musí být větší než jeho část!<br />
+15 km je část, ne celek: $15 : 3 = 5$ a $4 \cdot 5 = 20$, trasa měří 20 km ✓
+
+**3. Zdražení spočítané z nové ceny.** Zájezd zdražili o pětinu na 3600 Kč. O kolik ho zdražili?<br />
+Špatně ✗: $\frac{1}{5} \text{ z } 3600 = 720$, zdražili o 720 Kč.<br />
+Pětina se počítá z původní ceny. Nová cena je $\frac{6}{5}$ původní: $3600 : 6 = 600$ a $5 \cdot 600 = 3000$. Zdražili o $3600 - 3000 = 600$ Kč ✓
+
+**4. Obrácený zlomek u otázky „jaká část“.** Ze 48 zaměstnanců jich 16 dojíždí.<br />
+Špatně ✗: napsat $\frac{48}{16}$. Takový zlomek je větší než 1, ale část nemůže být větší než celek.<br />
+Nahoru patří část, dolů celek: $\frac{16}{48} = \frac{1}{3}$ ✓
+
+**5. Odpověď zlomkem, když se ptá na počet.** Babička měla 210 Kč a utratila $\frac{4}{7}$. Kolik korun jí zůstalo?<br />
+Špatně ✗: odpovědět „zbyly jí tři sedminy“. To je jen část, otázka se ptá na koruny.<br />
+Zbylé $\frac{3}{7}$ musíš spočítat z celku: $\frac{3}{7} \text{ z } 210 = 90$, zbylo 90 Kč ✓
+
+**6. Hodina se stem minut.** Kolik minut je $\frac{1}{4}$ hodiny?<br />
+Špatně ✗: 25 minut. Hodina nemá 100 minut, ale 60.<br />
+$\frac{1}{4} \text{ z } 60 = 15$, čtvrt hodiny je 15 minut ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Vyber typ úlohy, zadej čísla ze zadání a kalkulačka ukáže celý postup i se zkouškou. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ. Nejtěžší je přitom poznat, o jaký typ úlohy jde, a to za tebe kalkulačka neudělá.
+
+<KalkulackaUlohy client:visible />
+
+## Procvičování
+
+Úloh je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Počty a částky piš jako číslo, části celku jako zlomek (`3/4`).
+
+<Procvicovani client:visible sada="ulohy" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od části z celku po původní cenu před zdražením.
+
+<KontrolniTest client:visible sada="ulohy" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>Rozšiřování, krácení a porovnávání zlomků</a> (téma 2.05), <a href={`${base}temata/scitani-a-odcitani-zlomku/`}>Sčítání a odčítání zlomků</a> (téma 2.06), <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>Násobení a dělení zlomků</a> (téma 2.07) a <a href={`${base}temata/smisena-cisla-a-prevody/`}>Smíšená čísla a převody mezi zlomky a desetinnými čísly</a> (téma 2.08)
+- **Potom:** poměr a rozdělení celku v daném poměru (téma 2.45) a procenta (téma 2.47). Procento je setina celku, takže výpočet procentové části i základu funguje stejně jako část z celku a celek z části. Těžší úlohy, třeba na společnou práci, budeš řešit rovnicí (téma 2.53).

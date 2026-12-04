@@ -22,6 +22,7 @@ import {
 } from '../lib/desetinna';
 import { operacePostup, prectiPriklad } from '../lib/desetinna-nasobeni';
 import { konecnePostup, naDesetinnePostup, naNepravyPostup, naSmisenePostup, naZlomekPostup, porovnejCislaPostup, type Cislo } from '../lib/prevody';
+import { prectiZadani, resUlohu, type ZadaniTextem } from '../lib/zlomky-ulohy';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -106,6 +107,8 @@ interface Props {
   porovnejCisla?: string[];
   /** dá se zlomek zapsat konečným desetinným číslem? např. konecne="7/12" */
   konecne?: string;
+  /** slovní úloha se zlomky (téma 2.09), čísla textem, např. {{ typ: 'castZeZbytku', celek: '1750', prvni: '4/7', druhy: '1/3', jednotka: 'Kč' }} */
+  ulohaZlomky?: ZadaniTextem;
   nadpis?: string;
 }
 
@@ -127,7 +130,10 @@ export default function ResenyPriklad(props: Props) {
   let r: ReseniZobrazeni & { zadaniTex: string };
   /** titulek: střídá se text a matematika (liché položky jsou LaTeX) */
   let titulek: string[];
-  if (props.naSmisene) {
+  if (props.ulohaZlomky) {
+    r = resUlohu(prectiZadani(props.ulohaZlomky));
+    titulek = ['', r.zadaniTex];
+  } else if (props.naSmisene) {
     const x = naSmisenePostup(zlomek(props.naSmisene));
     if (!x) throw new Error(`ResenyPriklad: ${props.naSmisene} není nepravý zlomek`);
     r = x;
