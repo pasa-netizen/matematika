@@ -8,6 +8,7 @@ import { generuj as genDelitelnost } from './generator-delitelnost.ts';
 import { generuj as genNsdNsn } from './generator-nsd-nsn.ts';
 import { generuj as genDesetinna } from './generator-desetinna.ts';
 import { generuj as genDesNasobeni } from './generator-desetinna-nasobeni.ts';
+import { generuj as genUlohy } from './generator-zlomky-ulohy.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -77,6 +78,27 @@ export const SADY = {
       { u: 3, typ: 'slovniDel' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledky zapiš v základním tvaru, nepravý zlomek můžeš zapsat i jako smíšené číslo.',
+  },
+  ulohy: {
+    generuj: genUlohy,
+    popisUrovni: {
+      1: 'Zlomek z celku po dílcích, jakou částí celku je daný počet, jaká část zbývá (stejní jmenovatelé).',
+      2: 'Kolik zbylo, celek ze známé části, jaká část zbývá (různí jmenovatelé), zdražení a sleva o část, smíšená čísla.',
+      3: 'Část ze zbytku, celek ze zbytku, původní cena před zdražením nebo slevou, násobení a dělení zlomků v úloze.',
+    },
+    klic: 'procvicovani-zlomky-ulohy',
+    dovednost: 'Slovní úlohy se zlomky ovládáš.',
+    test: [
+      { u: 1, typ: 'castZCelku' },
+      { u: 1, typ: 'jakaCast' },
+      { u: 2, typ: 'zbytek' },
+      { u: 2, typ: 'celekZCasti' },
+      { u: 2, typ: 'zbyvajiciCast' },
+      { u: 3, typ: 'castZeZbytku' },
+      { u: 3, typ: 'celekZeZbytku' },
+      { u: 3, typ: 'puvodni' },
+    ],
+    pokynTestu: 'Vyřeš všechny úlohy, pak klikni na Vyhodnotit. Počty a částky piš jako číslo, části celku jako zlomek v základním tvaru (3/4).',
   },
   delitelnost: {
     generuj: genDelitelnost,

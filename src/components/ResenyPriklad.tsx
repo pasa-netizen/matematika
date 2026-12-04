@@ -21,6 +21,7 @@ import {
   naRad,
 } from '../lib/desetinna';
 import { operacePostup, prectiPriklad } from '../lib/desetinna-nasobeni';
+import { prectiZadani, resUlohu, type ZadaniTextem } from '../lib/zlomky-ulohy';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -92,6 +93,8 @@ interface Props {
   /** násobení nebo dělení desetinných čísel, např. desOperace="2,14 · 3,9" (dělení může mít zaokrouhlit={2}) */
   desOperace?: string;
   zaokrouhlit?: number;
+  /** slovní úloha se zlomky (téma 2.09), čísla textem, např. {{ typ: 'castZeZbytku', celek: '1750', prvni: '4/7', druhy: '1/3', jednotka: 'Kč' }} */
+  ulohaZlomky?: ZadaniTextem;
   nadpis?: string;
 }
 
@@ -106,7 +109,10 @@ export default function ResenyPriklad(props: Props) {
   let r: ReseniZobrazeni & { zadaniTex: string };
   /** titulek: střídá se text a matematika (liché položky jsou LaTeX) */
   let titulek: string[];
-  if (props.desOperace) {
+  if (props.ulohaZlomky) {
+    r = resUlohu(prectiZadani(props.ulohaZlomky));
+    titulek = ['', r.zadaniTex];
+  } else if (props.desOperace) {
     const p = prectiPriklad(props.desOperace);
     if (!p) throw new Error(`ResenyPriklad: neplatný výpočet ${props.desOperace}`);
     r = operacePostup(p.a, p.op, p.b, props.zaokrouhlit !== undefined ? { mist: props.zaokrouhlit } : {});
