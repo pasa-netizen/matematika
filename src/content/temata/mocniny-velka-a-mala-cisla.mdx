@@ -1,0 +1,401 @@
+---
+tema: "2.14"
+nazev: Mocniny s přirozeným mocnitelem, zápis čísla pomocí mocnin deseti, velká a malá čísla
+popis: Spočítáš mocninu s jakýmkoli přirozeným mocnitelem, budeš počítat s mocninami podle pravidel, zapíšeš velká i malá čísla ve tvaru a · 10ⁿ a budeš je porovnávat, násobit, dělit, sčítat i odčítat.
+---
+import ModelMocninyDeseti from '../../components/ModelMocninyDeseti';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaMocninyDeseti from '../../components/KalkulackaMocninyDeseti';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>zapsat součin stejných činitelů <strong>mocninou</strong> a spočítat mocninu s <strong>jakýmkoli přirozeným mocnitelem</strong>, i záporného čísla, nuly a jedničky,</li>
+    <li>počítat s mocninami podle <strong>pravidel</strong>: součin a podíl mocnin se stejným základem, mocnina mocniny a mocnina součinu,</li>
+    <li>zapsat <strong>velké i malé číslo</strong> ve tvaru $a \cdot 10^n$ a převést ho zpátky, číst miliony, miliardy a biliony,</li>
+    <li><strong>porovnat</strong> čísla zapsaná pomocí mocnin deseti a <strong>násobit, dělit, sčítat a odčítat</strong> je,</li>
+    <li>řešit <strong>slovní úlohy</strong> s velkými a malými čísly: vesmír, počítač, předpony jednotek.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>druhou a třetí mocninu</strong> (téma 2.13), <strong>násobit a dělit desetinná čísla</strong> deseti, stem, tisícem (téma 2.04) a znát <strong>pravidla pro znaménka</strong> při násobení (téma 2.11).</p>
+</div>
+
+## Mocnina s přirozeným mocnitelem
+
+Vezmi list papíru a přelož ho napůl. Má 2 vrstvy. Přelož ho ještě jednou: vrstvy se zdvojnásobí, je jich $2 \cdot 2 = 4$. Po třetím přeložení $2 \cdot 2 \cdot 2 = 8$ a po pátém $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$. Násobíme pořád dokola stejné číslo. Takový součin zapíšeme zkráceně **mocninou**: $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 2^5$.
+
+U druhé a třetí mocniny (téma 2.13) jsi násobil/a dva nebo tři stejné činitele. Mocnitel ale může být jakékoli přirozené číslo.
+
+<div class="box box-postup">
+  <div class="box-title">Mocnina s přirozeným mocnitelem</div>
+  <p>Pro přirozené číslo $n$ je $a^n$ součin $n$ stejných činitelů $a$: $a^n = a \cdot a \cdot \ldots \cdot a$. Číslo $a$ je <strong>základ mocniny</strong>, přirozené číslo $n$ je <strong>mocnitel</strong> (jinak <strong>exponent</strong>). Zápis $2^5$ čteme „dvě na pátou“.</p>
+  <p><strong>První mocnina</strong> je číslo samo: $a^1 = a$, třeba $7^1 = 7$.</p>
+</div>
+
+Vyzkoušej si to v modelu. Každé další násobení dvojkou zdvojnásobí počet políček. Mocniny rostou velmi rychle: $2^{10}$ je už přes tisíc.
+
+<ModelMocninyDeseti client:visible />
+
+Mocninu spočítáš tak, že násobíš postupně zleva. U vyššího mocnitele je výhodné psát si mezivýsledky: každá další mocnina je tolikrát větší, kolik je základ.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'mocnina', x: '3', n: 4 }} />
+
+<ResenyPriklad mocninyDeseti={{ typ: 'mocnina', x: '2', n: 10 }} />
+
+Obráceně umíš součin stejných činitelů zapsat mocninou. Hodí se to třeba u rozkladu na prvočinitele (téma 2.01): $72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 = 2^3 \cdot 3^2$.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'zapis', x: '5', pocet: 4 }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Mocnina není násobek</div>
+  <p>Mocnitel neříká, čím násobíš, ale kolikrát. $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$, kdežto $2 \cdot 5 = 10$.</p>
+</div>
+
+### Mocnina nuly, jedničky a záporného čísla
+
+Součin samých nul je nula a součin samých jedniček je jednička. Proto $0^n = 0$ a $1^n = 1$ pro každý přirozený mocnitel, třeba $0^7 = 0$ a $1^{100} = 1$.
+
+U záporného základu rozhoduje počet záporných činitelů (téma 2.11). Dva záporné činitele dají kladný součin, tři záporný, čtyři zase kladný …
+
+<div class="box box-postup">
+  <div class="box-title">Znaménko mocniny</div>
+  <ul>
+    <li>Mocnina <strong>kladného</strong> čísla je vždy kladná.</li>
+    <li>Mocnina záporného čísla se <strong>sudým</strong> mocnitelem je <strong>kladná</strong>: $(-2)^4 = 16$.</li>
+    <li>Mocnina záporného čísla s <strong>lichým</strong> mocnitelem je <strong>záporná</strong>: $(-2)^5 = -32$.</li>
+  </ul>
+</div>
+
+<ResenyPriklad mocninyDeseti={{ typ: 'mocnina', x: '-2', n: 5 }} />
+
+Proto $(-1)^n$ je buď $1$, nebo $-1$: $(-1)^{10} = 1$ a $(-1)^{11} = -1$. Záporné číslo umocňujeme v závorce. Bez závorky se umocní jen číslo a minus zůstane před ním:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'mocnina', x: '-2', n: 4, bezZavorky: true }} />
+
+Desetinné číslo a zlomek umocníš stejně jako v tématu 2.13. U desetinného čísla se počty desetinných míst sečtou: $0{,}1$ má jedno desetinné místo, $0{,}1^4$ jich má čtyři.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'mocnina', x: '0,1', n: 4 }} />
+
+## Počítání s mocninami
+
+S mocninami se stejným základem se dá počítat i bez toho, abys je vyčíslil/a. Stačí si představit, kolik stejných činitelů se násobí.
+
+### Součin mocnin se stejným základem
+
+$2^3$ jsou tři dvojky, $2^4$ čtyři dvojky. Když je vynásobíš, máš dohromady $3 + 4 = 7$ dvojek.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'pravidlo', zapis: '2^3 · 2^4' }} />
+
+### Podíl mocnin se stejným základem
+
+Při dělení se stejní činitelé v dělenci a děliteli vykrátí, zbude jich tolik, kolik je rozdíl mocnitelů. Mocnitel dělence musí být větší než mocnitel dělitele.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'pravidlo', zapis: '2^8 : 2^5' }} />
+
+### Mocnina mocniny
+
+$(2^2)^3$ znamená $2^2 \cdot 2^2 \cdot 2^2$. Jsou to třikrát dvě dvojky, celkem $2 \cdot 3 = 6$ dvojek.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'pravidlo', zapis: '(2^2)^3' }} />
+
+### Mocnina součinu a podílu
+
+$(3 \cdot 4)^2 = (3 \cdot 4) \cdot (3 \cdot 4)$. Činitele můžeš přeskládat: $3 \cdot 3 \cdot 4 \cdot 4 = 3^2 \cdot 4^2$. Každý činitel se umocní zvlášť.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'pravidlo', zapis: '(3 · 4)^2' }} />
+
+Pravidlo platí i obráceně. Mocniny se stejným mocnitelem můžeš spojit do jedné. To se hodí hlavně u desítky, protože $2 \cdot 5 = 10$:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'pravidlo', zapis: '2^4 · 5^4' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidla pro počítání s mocninami</div>
+  <ul>
+    <li><strong>Součin</strong> mocnin se stejným základem: základ opiš, mocnitele sečti. $3^2 \cdot 3^4 = 3^{2 + 4} = 3^6$</li>
+    <li><strong>Podíl</strong> mocnin se stejným základem: základ opiš, mocnitele odečti. $3^7 : 3^2 = 3^{7 - 2} = 3^5$</li>
+    <li><strong>Mocnina mocniny</strong>: mocnitele vynásob. $(3^2)^4 = 3^{2 \cdot 4} = 3^8$</li>
+    <li><strong>Mocnina součinu</strong>: umocni každého činitele. $(2 \cdot 5)^3 = 2^3 \cdot 5^3 = 1000$</li>
+  </ul>
+  <p>Stejná pravidla platí pro jakýkoli základ. S písmeny místo čísel je budeš používat u mnohočlenů (téma 2.50).</p>
+</div>
+
+### Sčítání a odčítání mocnin
+
+Pro součet mocnin žádné takové pravidlo není. Každou mocninu spočítej zvlášť a pak sečti: $2^3 + 2^4 = 8 + 16 = 24$. To není $2^7 = 128$. Jen když sčítáš dvě stejné mocniny, můžeš si pomoct: $2^3 + 2^3 = 2 \cdot 2^3 = 2^4$.
+
+Ve výpočtu s více operacemi se mocniny počítají dřív než násobení a dělení, sčítání a odčítání je až nakonec:
+
+<ResenyPriklad mocniny={{ typ: 'vypocet', zapis: '2^4 - 3^2 · 2' }} />
+
+## Mocniny deseti
+
+Mocniny deseti jsou nejjednodušší: každé násobení deseti připíše jednu nulu. Proto je $10^n$ jednička a za ní $n$ nul. Mocnitel ti řekne, kolik nul má číslo.
+
+<div class="tabulka-obal">
+
+| mocnina | číslo | slovy |
+|---|---|---|
+| $10^1$ | $10$ | deset |
+| $10^2$ | $100$ | sto |
+| $10^3$ | $1000$ | tisíc |
+| $10^6$ | $1\,000\,000$ | milion |
+| $10^9$ | $1\,000\,000\,000$ | miliarda |
+| $10^{12}$ | $1\,000\,000\,000\,000$ | bilion |
+
+</div>
+
+<ResenyPriklad mocninyDeseti={{ typ: 'naDeseti', x: '1 000 000' }} />
+
+Násobení mocninou deseti posune desetinnou čárku doprava o tolik míst, kolik je mocnitel (téma 2.04). Chybějící místa doplníš nulami. Přepni model na **Posun čárky** a vyzkoušej si to.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'zTvaru', x: '3,1 · 10^5' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Počet nul není vždy mocnitel</div>
+  <p>$10^5$ má pět nul, ale $3{,}1 \cdot 10^5 = 310\,000$ jich má jen čtyři. Čárka se posune o pět míst a jedno z nich zabere číslice 1.</p>
+</div>
+
+### Rozvinutý zápis čísla
+
+Každé přirozené číslo se dá rozložit podle řádů: jednotky, desítky, stovky, tisíce … A řády jsou mocniny deseti: desítka je $10^1 = 10$, stovka $10^2$, tisícovka $10^3$.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'rozvinuty', x: '3507' }} />
+
+## Velká čísla
+
+Na Zemi žije asi 8 miliard lidí. Slunce je od Země vzdálené asi 150 milionů kilometrů. Taková čísla mají spoustu nul a snadno se v nich splete. Přehledněji je zapíšeš pomocí mocnin deseti: 8 miliard je $8 \cdot 10^9$ a 150 milionů km je $1{,}5 \cdot 10^8$ km.
+
+<div class="box box-postup">
+  <div class="box-title">Tvar a · 10ⁿ</div>
+  <p>Každé kladné číslo se dá zapsat jako $a \cdot 10^n$, kde $1 \le a < 10$ a $n$ je celé číslo. Před mocninou deseti je tedy číslo s jedinou číslicí před desetinnou čárkou, třeba $6{,}2 \cdot 10^8$.</p>
+  <ol>
+    <li>Posuň desetinnou čárku tak, aby před ní zůstala jen první nenulová číslice. Dostaneš $a$.</li>
+    <li>Spočítej, o kolik míst jsi čárku posunul/a. To je mocnitel $n$.</li>
+    <li>U velkého čísla posouváš čárku doleva a mocnitel je kladný.</li>
+  </ol>
+</div>
+
+<ResenyPriklad mocninyDeseti={{ typ: 'naTvar', x: '620 000 000' }} />
+
+Velké číslo se často píše napůl slovy. Jeden milion je $10^6$, jedna miliarda $10^9$ a jeden bilion $10^{12}$:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'slovy', x: '3,5 miliardy' }} />
+
+Když je před mocninou deseti číslo větší než 10 nebo menší než 1, zápis je správně, ale není ve tvaru $a \cdot 10^n$. Uprav ho:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'naTvar', x: '25 · 10^3' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Miliarda a anglický billion</div>
+  <p>V angličtině znamená „billion“ $10^9$, tedy naši miliardu. Český bilion je $10^{12}$. V přeložených článcích a filmech se to občas splete. Kalkulačka velké číslo často ukáže jako <code>6.2E8</code>: to znamená $6{,}2 \cdot 10^8$.</p>
+</div>
+
+## Malá čísla
+
+Malá čísla mají spoustu nul za desetinnou čárkou. Pro ně se používá dohoda: $10^{-1}$ znamená jednu desetinu, $10^{-2}$ jednu setinu a obecně $10^{-n} = \frac{1}{10^n}$. Mocnitel se znaménkem minus říká, na kolikátém desetinném místě je jednička.
+
+<div class="tabulka-obal">
+
+| mocnina | zlomek | číslo | předpona |
+|---|---|---|---|
+| $10^{-1}$ | $\frac{1}{10}$ | $0{,}1$ | deci (dm) |
+| $10^{-2}$ | $\frac{1}{100}$ | $0{,}01$ | centi (cm) |
+| $10^{-3}$ | $\frac{1}{1000}$ | $0{,}001$ | mili (mm) |
+| $10^{-6}$ | $\frac{1}{1\,000\,000}$ | $0{,}000\,001$ | mikro (µm) |
+| $10^{-9}$ | $\frac{1}{1\,000\,000\,000}$ | $0{,}000\,000\,001$ | nano (nm) |
+
+</div>
+
+Mocnina $10^{-3}$ tedy znamená dělení tisícem. Násobit číslem $10^{-n}$ je totéž jako dělit číslem $10^n$, desetinná čárka se posune o $n$ míst doleva.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'zTvaru', x: '7,2 · 10^-3' }} />
+
+Převod malého čísla na tvar $a \cdot 10^n$ jde stejně jako u velkého. Jen čárku posouváš doprava a mocnitel je záporný:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'naTvar', x: '0,000 006' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Znaménko mocnitele napoví velikost</div>
+  <p>Kladný mocnitel: číslo je aspoň 10. Záporný mocnitel: číslo je menší než 1. Mocnitel nula: číslo je mezi 1 a 10, protože $10^0 = 1$ (i to je dohoda). Třeba $7 = 7 \cdot 10^0$.</p>
+</div>
+
+Předpony jednotek jsou mocniny deseti: kilo je $10^3$, mega $10^6$, giga $10^9$ a tera $10^{12}$. Malé předpony jsou mili $10^{-3}$, mikro $10^{-6}$ a nano $10^{-9}$. Třeba $1\ \text{nm} = 10^{-9}\ \text{m}$ a $1\ \text{GB} = 10^9$ bajtů.
+
+## Porovnávání
+
+Dvě čísla ve tvaru $a \cdot 10^n$ porovnáš rychle. Nejdřív se podívej na mocnitele: větší mocnitel znamená větší číslo, ať je před mocninou cokoli. Teprve když jsou mocnitele stejné, rozhodne číslo před mocninou.
+
+<ResenyPriklad mocninyDeseti={{ typ: 'porovnej', a: '3,1·10^5', b: '9,8·10^4' }} />
+
+<ResenyPriklad mocninyDeseti={{ typ: 'porovnej', a: '2,4·10^-3', b: '2,5·10^-3' }} />
+
+Pozor: u záporných mocnitelů je větší ten, který je blíž nule. $10^{-3}$ je tisícina a $10^{-5}$ stotisícina, proto $10^{-3} > 10^{-5}$. Když jedno z čísel není ve tvaru $a \cdot 10^n$, nejdřív ho uprav:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'porovnej', a: '45·10^3', b: '4,5·10^4' }} />
+
+## Počítání s čísly ve tvaru a · 10ⁿ
+
+### Násobení a dělení
+
+Na pořadí činitelů nezáleží. Vynásob zvlášť čísla před mocninami a zvlášť mocniny deseti (mocnitele sečti). Nakonec uprav tvar, pokud je číslo před mocninou větší než 10:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'operace', a: '3·10^5', op: '·', b: '4·10^3' }} />
+
+Při dělení vyděl čísla před mocninami a mocnitele odečti. U záporných mocnitelů dej pozor na znaménka:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'operace', a: '6·10^-6', op: ':', b: '3·10^-4' }} />
+
+### Sčítání a odčítání
+
+Sčítat můžeš jen „stejné kusy“, jako když sčítáš metry s metry. Převeď proto obě čísla na stejnou mocninu deseti, sečti čísla před ní a mocninu opiš:
+
+<ResenyPriklad mocninyDeseti={{ typ: 'operace', a: '3·10^5', op: '+', b: '4·10^4' }} />
+
+<ResenyPriklad mocninyDeseti={{ typ: 'operace', a: '1,2·10^6', op: '-', b: '3·10^5' }} />
+
+Když jsou čísla malá, můžeš je klidně převést na obyčejná a sečíst je písemně. Tvar $a \cdot 10^n$ se vyplatí hlavně u čísel s mnoha nulami.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Mocniny a mocniny deseti</div>
+  <ol>
+    <li><strong>Mocnina:</strong> $a^n$ je součin $n$ činitelů $a$, $a^1 = a$. Záporné číslo se sudým mocnitelem dá kladný výsledek, s lichým záporný. Pozor: $-2^4 = -16$, ale $(-2)^4 = 16$.</li>
+    <li><strong>Pravidla:</strong> $a^m \cdot a^n = a^{m+n}$, $a^m : a^n = a^{m-n}$, $(a^m)^n = a^{m \cdot n}$, $(a \cdot b)^n = a^n \cdot b^n$. Pro součet mocnin pravidlo není.</li>
+    <li><strong>Mocniny deseti:</strong> $10^n$ je jednička a $n$ nul, $10^{-n}$ je jednička na $n$-tém desetinném místě.</li>
+    <li><strong>Tvar $a \cdot 10^n$:</strong> $1 \le a < 10$. Čárku posuň za první nenulovou číslici a spočítej místa. Doleva: mocnitel kladný, doprava: záporný.</li>
+    <li><strong>Porovnání:</strong> rozhoduje mocnitel, při stejném mocniteli číslo před mocninou.</li>
+    <li><strong>Počítání:</strong> násobení a dělení zvlášť pro čísla a zvlášť pro mocniny deseti. Sčítání a odčítání jen při stejné mocnině deseti. Nakonec uprav tvar.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Pomůže, když si nejdřív všechna čísla zapíšeš ve tvaru $a \cdot 10^n$.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Světlo ze Slunce"
+  uloha="Slunce je od Země vzdálené asi 150 milionů km, tedy $1{,}5 \cdot 10^8$ km. Světlo letí rychlostí asi $300\,000$ km za sekundu, tedy $3 \cdot 10^5$ km/s. Jak dlouho letí světlo ze Slunce na Zemi?"
+  uvaha="Čas zjistíme tak, že vzdálenost vydělíme rychlostí."
+  mocninyDeseti={{ typ: 'operace', a: '1,5·10^8', op: ':', b: '3·10^5' }}
+  odpoved="Světlo letí ze Slunce na Zemi asi 500 sekund, to je 8 minut a 20 sekund."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Sekundy v roce"
+  uloha="Kolik sekund má rok, který má 365 dní? Výsledek zapiš ve tvaru $a \cdot 10^n$."
+  uvaha="Den má $24 \cdot 60 \cdot 60 = 86\,400$ sekund, rok $365 \cdot 86\,400 = 31\,536\,000$ sekund. Číslo převedeme na tvar $a \cdot 10^n$."
+  mocninyDeseti={{ typ: 'naTvar', x: '31 536 000' }}
+  odpoved="Rok má 31 536 000 sekund, to je asi 3,15 · 10⁷ sekund."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Světelný rok"
+  uloha="Světelný rok je vzdálenost, kterou světlo urazí za jeden rok. Spočítej ji: světlo letí rychlostí asi $3 \cdot 10^5$ km/s a rok má asi $3{,}1536 \cdot 10^7$ sekund."
+  uvaha="Vzdálenost je rychlost krát čas. Vynásobíme obě čísla ve tvaru $a \cdot 10^n$."
+  mocninyDeseti={{ typ: 'operace', a: '3·10^5', op: '·', b: '3,1536·10^7' }}
+  odpoved="Světelný rok je asi 9,46 · 10¹² km, tedy skoro 9,5 bilionu kilometrů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Voda pro celý svět"
+  uloha="Na Zemi žije asi 8 miliard lidí. Kolik litrů vody by bylo potřeba, kdyby každý dostal 2 litry?"
+  uvaha="Počet lidí zapíšeme jako $8 \cdot 10^9$ a vynásobíme dvěma. Dvojku můžeme zapsat jako $2 \cdot 10^0$."
+  mocninyDeseti={{ typ: 'operace', a: '8 miliard', op: '·', b: '2' }}
+  odpoved="Bylo by potřeba asi 1,6 · 10¹⁰ litrů, tedy 16 miliard litrů vody."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Fotky na disku"
+  uloha="Disk má kapacitu 1 TB, tedy $10^{12}$ bajtů. Jedna fotka zabere 4 MB, tedy $4 \cdot 10^6$ bajtů. Kolik fotek se na disk vejde?"
+  uvaha="Kapacitu disku vydělíme velikostí jedné fotky."
+  mocninyDeseti={{ typ: 'operace', a: '1·10^12', op: ':', b: '4·10^6' }}
+  odpoved="Na disk se vejde 250 000 fotek."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Balík papíru"
+  uloha="List papíru je silný 0,1 mm, tedy $1 \cdot 10^{-4}$ m. Jak vysoký je balík 500 listů?"
+  uvaha="Výška balíku je počet listů krát tloušťka jednoho listu. Počet listů zapíšeme jako $5 \cdot 10^2$."
+  mocninyDeseti={{ typ: 'operace', a: '5·10^2', op: '·', b: '1·10^-4' }}
+  odpoved="Balík je vysoký $5 \cdot 10^{-2}$ m, tedy 5 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Desetkrát přeložený papír"
+  uloha="Kdyby šlo list papíru silný 0,1 mm přeložit napůl desetkrát po sobě, kolik vrstev by měl? Jak vysoký by byl?"
+  uvaha="Každé přeložení zdvojnásobí počet vrstev. Po deseti přeloženích je to deset dvojek vynásobených spolu."
+  mocninyDeseti={{ typ: 'mocnina', x: '2', n: 10 }}
+  odpoved="Papír by měl 1 024 vrstev a byl by vysoký $1024 \cdot 0{,}1 = 102{,}4$ mm, tedy asi 10 cm."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>V první úloze vyšlo 500 sekund. Minuta má 60 sekund: $500 = 8 \cdot 60 + 20$, je to 8 minut a 20 sekund. Opravdu se uvádí, že světlo ze Slunce k nám letí asi 8 minut. Ve třetí úloze vyšlo $9{,}4608 \cdot 10^{12}$ km a astronomové uvádějí asi $9{,}46 \cdot 10^{12}$ km. Výsledek sedí, i když jsme počítali se zaokrouhlenou rychlostí světla.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Mocnina jako násobek.** &nbsp; $2^5 = 10$ &nbsp;✗<br />
+Mocnitel říká, kolik dvojek násobíš: $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$ ✓
+
+**2. Mocnitele se při násobení násobí.** &nbsp; $2^3 \cdot 2^4 = 2^{12}$ &nbsp;✗<br />
+Tři dvojky a čtyři dvojky je sedm dvojek: $2^3 \cdot 2^4 = 2^7$ ✓
+
+**3. Mocnitele se u mocniny mocniny sčítají.** &nbsp; $(2^3)^2 = 2^5$ &nbsp;✗<br />
+Dvakrát tři dvojky je šest dvojek: $(2^3)^2 = 2^3 \cdot 2^3 = 2^6$ ✓
+
+**4. Součet mocnin jako jedna mocnina.** &nbsp; $2^3 + 2^4 = 2^7$ &nbsp;✗<br />
+Pro součet pravidlo není. Spočítej každou mocninu zvlášť: $2^3 + 2^4 = 8 + 16 = 24$ ✓
+
+**5. Základy se vynásobí.** &nbsp; $3^2 \cdot 3^4 = 9^6$ &nbsp;✗<br />
+Základ se opíše, sčítají se jen mocnitele: $3^2 \cdot 3^4 = 3^6$ ✓
+
+**6. Minus bez závorky.** &nbsp; $-2^4 = 16$ &nbsp;✗<br />
+Bez závorky se umocňuje jen dvojka: $-2^4 = -16$ ✓. Záporné číslo umocni v závorce: $(-2)^4 = 16$ ✓
+
+**7. Mocnitel jako počet nul.** &nbsp; $3{,}1 \cdot 10^5 = 3\,100\,000$ &nbsp;✗<br />
+Čárka se posune o pět míst, jedno zabere jednička: $3{,}1 \cdot 10^5 = 310\,000$ ✓
+
+**8. Kladný mocnitel u malého čísla.** &nbsp; $0{,}0003 = 3 \cdot 10^4$ &nbsp;✗<br />
+Malé číslo má záporný mocnitel: $0{,}0003 = 3 \cdot 10^{-4}$ ✓
+
+**9. Číslo před mocninou není od 1 do 10.** &nbsp; $45\,000\,000 = 45 \cdot 10^6$ platí, ale to není tvar $a \cdot 10^n$.<br />
+Před mocninou smí být jen jedna číslice před čárkou: $45\,000\,000 = 4{,}5 \cdot 10^7$ ✓
+
+**10. Mocnitele se vynásobí.** &nbsp; $(3 \cdot 10^5) \cdot (2 \cdot 10^4) = 6 \cdot 10^{20}$ &nbsp;✗<br />
+Mocnitele se sčítají: $(3 \cdot 10^5) \cdot (2 \cdot 10^4) = 6 \cdot 10^9$ ✓
+
+**11. Sčítání různých mocnin deseti.** &nbsp; $3 \cdot 10^5 + 4 \cdot 10^4 = 7 \cdot 10^9$ &nbsp;✗<br />
+Nejdřív stejná mocnina deseti: $30 \cdot 10^4 + 4 \cdot 10^4 = 34 \cdot 10^4 = 3{,}4 \cdot 10^5$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka spočítá mocninu s jakýmkoli mocnitelem, převede číslo na tvar $a \cdot 10^n$ a zpátky (i z miliard nebo z rozvinutého zápisu), zjednoduší mocniny podle pravidel a spočítá nebo porovná dvě čísla ve tvaru $a \cdot 10^n$. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaMocninyDeseti client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Mocninu piš takto: `2^7`, záporný základ v závorce: `(-2)^5`. Číslo ve tvaru $a \cdot 10^n$ piš `3,1*10^5`, malé číslo `2*10^-3`. Velká čísla můžeš psát s mezerami: `310 000`.
+
+<Procvicovani client:visible sada="mocninyDeseti" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od mocniny po slovní úlohu.
+
+<KontrolniTest client:visible sada="mocninyDeseti" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá a třetí mocnina a druhá odmocnina</a> (téma 2.13), <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04) a <a href={`${base}temata/pocitani-s-celymi-cisly/`}>Počítání s celými čísly</a> (téma 2.11)
+- **Souvisí:** <a href={`${base}temata/delitelnost/`}>Dělitelnost a rozklad na prvočinitele</a> (téma 2.01). Rozklad čísla teď umíš zapsat mocninami: $72 = 2^3 \cdot 3^2$.
+- **Potom:** pořadí operací s různými typy čísel (téma 2.15), převody jednotek s předponami kilo, mili a dalšími (téma 2.16) a mnohočleny (téma 2.50), kde budeš pravidla pro mocniny používat s písmeny místo čísel.
