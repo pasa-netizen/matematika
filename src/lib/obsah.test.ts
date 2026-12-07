@@ -31,6 +31,31 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(zkontrolujTex('\\frac{1}{3} = 0{,}3')[0].plati, false);
   assert.equal(zkontrolujTex('0{,}\\overline{6} \\doteq 0{,}67')[0].plati, true);
   assert.equal(zkontrolujTex('\\frac{1}{3} = 0{,}333\\ldots').length, 0);
+  // mocniny a odmocniny (téma 2.13)
+  assert.deepEqual(vyhodnot('0.3^2'), { c: 9, j: 100 });
+  assert.deepEqual(vyhodnot('-3^2'), { c: -9, j: 1 });
+  assert.deepEqual(vyhodnot('(-3)^2'), { c: 9, j: 1 });
+  assert.deepEqual(vyhodnot('(-2)^3'), { c: -8, j: 1 });
+  assert.deepEqual(vyhodnot('\\left(\\frac{2}{3}\\right)^2'.replace(/\\left|\\right/g, '')), { c: 4, j: 9 });
+  assert.deepEqual(vyhodnot('10^{-2}'), { c: 1, j: 100 });
+  assert.deepEqual(vyhodnot('\\sqrt{0.49}'), { c: 7, j: 10 });
+  assert.deepEqual(vyhodnot('\\sqrt{\\frac{9}{16}}'), { c: 3, j: 4 });
+  assert.deepEqual(vyhodnot('\\sqrt[3]{-27}'), { c: -3, j: 1 });
+  assert.equal(vyhodnot('\\sqrt{2}'), null);
+  assert.equal(vyhodnot('x^2'), null);
+  assert.equal(zkontrolujTex('300^2 = 90\\,000')[0].plati, true);
+  assert.equal(zkontrolujTex('3^2 = 6')[0].plati, false);
+  assert.equal(zkontrolujTex('\\sqrt{9 + 16} = \\sqrt{25} = 5')[0].plati, true);
+  assert.equal(zkontrolujTex('\\sqrt{9 + 16} = 3 + 4')[0].plati, false);
+  assert.equal(zkontrolujTex('7 < \\sqrt{50} < 8').every((k) => k.plati), true);
+  assert.equal(zkontrolujTex('7{,}1 < \\sqrt{50}')[0].plati, false);
+  assert.equal(zkontrolujTex('\\sqrt{50} \\doteq 7{,}1')[0].plati, true);
+  assert.equal(zkontrolujTex('\\sqrt{50} \\doteq 7{,}0')[0].plati, false);
+  assert.equal(zkontrolujTex('\\sqrt{2} \\cdot \\sqrt{2} = 2')[0].plati, true);
+  assert.equal(zkontrolujTex('4{,}8^2 \\doteq 5^2 = 25').length, 1);
+  assert.equal(zkontrolujTex('\\sqrt{-16} = -4')[0].plati, false);
+  assert.equal(zkontrolujTex('S = 7^2 = 49\\ \\text{cm}^2')[0].plati, true);
+  assert.equal(zkontrolujTex('\\begin{gathered} 2^2 = 4 \\\\ 3^2 = 9 \\end{gathered}').length, 2);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {

@@ -44,7 +44,9 @@ export type Odpoved =
   /** celá čísla seřazená v daném pořadí */
   | { typ: 'poradi'; hodnoty: number[] }
   /** racionální čísla seřazená v daném pořadí, oddělená středníkem (téma 2.12) */
-  | { typ: 'poradiQ'; hodnoty: Zlomek[]; tex?: string };
+  | { typ: 'poradiQ'; hodnoty: Zlomek[]; tex?: string }
+  /** dvě po sobě jdoucí celá čísla, mezi kterými leží odmocnina (téma 2.13) */
+  | { typ: 'mezi'; a: number; b: number };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -101,6 +103,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
   if (o.typ === 'poradiQ') return zkontrolujPoradiQ(o.hodnoty, s);
+  if (o.typ === 'mezi') return zkontrolujMezi(o.a, o.b, s);
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
@@ -247,6 +250,15 @@ function zkontrolujPoradiQ(spravne: Zlomek[], vstup: string): Hodnoceni {
   return { stav: 'spravne', zprava: 'Správně!' };
 }
 
+function zkontrolujMezi(a: number, b: number, vstup: string): Hodnoceni {
+  const p = prectiCelaCisla(vstup);
+  if (!p || p.length !== 2) return { stav: 'neplatne', zprava: 'Napiš dvě celá čísla oddělená středníkem nebo čárkou, třeba 7; 8.' };
+  const [x, y] = [...p].sort((m, n) => m - n);
+  if (x === a && y === b) return { stav: 'spravne', zprava: 'Správně!' };
+  if (y - x !== 1) return { stav: 'spatne', zprava: 'Hledáš dvě po sobě jdoucí celá čísla, třeba 7 a 8. Zkus to znovu, nebo si nech poradit.' };
+  return { stav: 'spatne', zprava: 'To není správně. Umocni obě svá čísla na druhou: číslo pod odmocninou musí ležet mezi výsledky. Zkus to znovu.' };
+}
+
 function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
   const p = prectiRozklad(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš rozklad jako součin, třeba 2 · 2 · 3 nebo 2*2*3.' };
@@ -268,6 +280,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
   if (o.typ === 'rozklad') return `${o.cislo} = ${o.cinitele.join(' \\cdot ')}`;
+  if (o.typ === 'mezi') return p.reseni[p.reseni.length - 1].reseni.zaverTex ?? `${o.a};\\; ${o.b}`;
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   if (o.typ === 'desetinne') return texD(o.hodnota);
   if (o.typ === 'desZlomek') return texDesZlomek(o.hodnota);
@@ -289,5 +302,6 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);
   if (o.typ === 'desZlomek') return !!r.zaverTex && r.zaverTex.endsWith(texDesZlomek(o.hodnota));
+  if (o.typ === 'mezi') return !!r.zaverTex && r.zaverTex.startsWith(`${o.a} < `) && r.zaverTex.endsWith(` < ${o.b}`);
   return !!r.zaverTex;
 }

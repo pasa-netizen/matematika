@@ -1,0 +1,366 @@
+---
+tema: "2.13"
+nazev: Druhá a třetí mocnina a druhá odmocnina, odhad
+popis: Umocníš na druhou i na třetí celé, desetinné i záporné číslo a zlomek, spočítáš druhou odmocninu, odhadneš odmocninu, která nevyjde přesně, a odhadem zkontroluješ výsledek z kalkulačky.
+---
+import ModelMocniny from '../../components/ModelMocniny';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaMocniny from '../../components/KalkulackaMocniny';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vysvětlit <strong>druhou mocninu</strong> jako obsah čtverce a <strong>třetí mocninu</strong> jako objem krychle,</li>
+    <li>umocnit na druhou a na třetí <strong>celé, desetinné i záporné číslo</strong> a <strong>zlomek</strong>,</li>
+    <li>spočítat <strong>druhou odmocninu</strong>, i z desetinného čísla, zlomku a čísla s nulami na konci,</li>
+    <li><strong>odhadnout</strong> druhou a třetí mocninu i odmocninu a odmocninu <strong>zaokrouhlit</strong>,</li>
+    <li>řešit <strong>slovní úlohy</strong> s obsahem čtverce a objemem krychle.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>násobit desetinná čísla</strong> (téma 2.04), <strong>násobit zlomky</strong> (téma 2.07) a znát <strong>pravidla pro znaménka</strong> při násobení (téma 2.11).</p>
+</div>
+
+## Druhá mocnina
+
+Zahrada má tvar čtverce se stranou 7 m. Jaký má obsah? Obsah čtverce je strana krát strana: $7 \cdot 7 = 49$, zahrada má 49 m². Násobíme dvě stejná čísla. Takový součin se zapisuje zkráceně jako **mocnina**: $7 \cdot 7 = 7^2$.
+
+<div class="box box-postup">
+  <div class="box-title">Druhá mocnina</div>
+  <p><strong>Druhá mocnina</strong> čísla $a$ je součin dvou stejných činitelů: $a^2 = a \cdot a$. Zápis $7^2$ čteme „sedm na druhou“.</p>
+  <p>Číslo dole (tady 7) je <strong>základ mocniny</strong>, malé číslo vpravo nahoře (tady 2) je <strong>mocnitel</strong>, jinak také <strong>exponent</strong>. Říká, kolik stejných činitelů násobíme.</p>
+  <p>Čtverec o straně $a$ má obsah $a^2$. Proto se druhé mocnině říká také <strong>čtverec</strong> čísla.</p>
+</div>
+
+Vyzkoušej si to v modelu. Nastav stranu čtverce a spočítej čtverečky. Když stranu zdvojnásobíš, obsah bude čtyřikrát větší, protože $2^2 = 4$.
+
+<ModelMocniny client:visible />
+
+Druhé mocniny čísel do 20 se vyplatí umět zpaměti. Budeš je potřebovat u odmocnin i u odhadů:
+
+<div class="tabulka-obal">
+
+| | | | |
+|---|---|---|---|
+| $1^2 = 1$ | $6^2 = 36$ | $11^2 = 121$ | $16^2 = 256$ |
+| $2^2 = 4$ | $7^2 = 49$ | $12^2 = 144$ | $17^2 = 289$ |
+| $3^2 = 9$ | $8^2 = 64$ | $13^2 = 169$ | $18^2 = 324$ |
+| $4^2 = 16$ | $9^2 = 81$ | $14^2 = 196$ | $19^2 = 361$ |
+| $5^2 = 25$ | $10^2 = 100$ | $15^2 = 225$ | $20^2 = 400$ |
+
+</div>
+
+Větší čísla umocníš písemným násobením, třeba $23^2 = 23 \cdot 23 = 529$. Dají se najít i v matematických tabulkách nebo spočítat na kalkulačce.
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '13', n: 2 }} />
+
+### Čísla s nulami na konci
+
+Když číslo končí nulami, umocni ho bez nul a pak připiš **dvakrát tolik nul**. Při násobení $300 \cdot 300$ se každá nula objeví ve výsledku dvakrát, jednou z každého činitele.
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '300', n: 2 }} />
+
+### Desetinná čísla
+
+U desetinného čísla je to podobné. Umocni číslo bez desetinné čárky a výsledek bude mít **dvakrát víc desetinných míst** než základ. Při násobení se totiž počty desetinných míst činitelů sčítají (téma 2.04).
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '0,3', n: 2 }} />
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '1,2', n: 2 }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Druhá mocnina desetinného čísla</div>
+  <p>Číslo $0{,}3$ má jedno desetinné místo, jeho druhá mocnina má dvě: $0{,}3^2 = 0{,}09$. Častá chyba je napsat $0{,}9$. Kontrola: $0{,}3$ je menší než 1, a proto je i $0{,}3 \cdot 0{,}3$ menší než $0{,}3$.</p>
+</div>
+
+### Zlomky
+
+Zlomky násobíš tak, že vynásobíš čitatele a zvlášť jmenovatele (téma 2.07). Proto i mocninu zlomku spočítáš tak, že umocníš zvlášť čitatele a zvlášť jmenovatele. Zlomek se umocňuje celý, a proto ho píšeme do **závorky**. Smíšené číslo nejdřív převeď na nepravý zlomek.
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '2/3', n: 2 }} />
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '1 1/2', n: 2 }} />
+
+### Záporná čísla
+
+Druhá mocnina záporného čísla je součin dvou záporných čísel, a ten je kladný (téma 2.11): $(-3)^2 = (-3) \cdot (-3) = 9$. Druhá mocnina proto nikdy není záporná. Kladné i záporné číslo dá na druhou kladný výsledek, nula dá nulu.
+
+Záporné číslo umocňujeme v **závorce**. Bez závorky je to něco jiného: zápis $-3^2$ znamená „opačné číslo k $3^2$“, umocňuje se jen trojka a minus zůstane před ní.
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '-3', n: 2 }} />
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '-3', n: 2, bezZavorky: true }} />
+
+## Třetí mocnina
+
+Kolik kostiček potřebuješ na krychli s hranou 3 kostičky? Jedna vrstva má $3 \cdot 3 = 9$ kostiček a vrstvy jsou tři, celkem $3 \cdot 3 \cdot 3 = 27$ kostiček. Součin tří stejných činitelů je **třetí mocnina**: $3 \cdot 3 \cdot 3 = 3^3$.
+
+<div class="box box-postup">
+  <div class="box-title">Třetí mocnina</div>
+  <p><strong>Třetí mocnina</strong> čísla $a$ je součin tří stejných činitelů: $a^3 = a \cdot a \cdot a$. Zápis $5^3$ čteme „pět na třetí“.</p>
+  <p>Krychle s hranou $a$ má objem $a^3$. Proto se třetí mocnině říká také <strong>krychle</strong> čísla.</p>
+</div>
+
+Přepni model na **Krychle** a postav krychli z kostiček. Třetí mocniny čísel do 10:
+
+<div class="tabulka-obal">
+
+| | | | | |
+|---|---|---|---|---|
+| $1^3 = 1$ | $2^3 = 8$ | $3^3 = 27$ | $4^3 = 64$ | $5^3 = 125$ |
+| $6^3 = 216$ | $7^3 = 343$ | $8^3 = 512$ | $9^3 = 729$ | $10^3 = 1000$ |
+
+</div>
+
+Pravidla jsou stejná jako u druhé mocniny, jen místo dvakrát je všechno **třikrát**. Číslo s nulami umocni bez nul a připiš třikrát tolik nul. Desetinné číslo umocni bez čárky a výsledek bude mít třikrát víc desetinných míst: $0{,}2^3 = 0{,}008$.
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '20', n: 3 }} />
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '0,2', n: 3 }} />
+
+U záporného čísla rozhoduje počet záporných činitelů. **Sudá** mocnina záporného čísla je kladná, **lichá** mocnina je záporná. Třetí mocnina záporného čísla proto vyjde záporná: $(-2)^3 = -8$.
+
+<ResenyPriklad mocniny={{ typ: 'mocnina', x: '-2', n: 3 }} />
+
+## Druhá odmocnina
+
+Teď obráceně. Čtvercová terasa má obsah 49 m². Jak dlouhou má stranu? Hledáš číslo, které dá na druhou 49. Je to 7, protože $7^2 = 49$. Tomuto číslu se říká **druhá odmocnina** z 49 a píše se $\sqrt{49} = 7$.
+
+<div class="box box-postup">
+  <div class="box-title">Druhá odmocnina</div>
+  <p><strong>Druhá odmocnina</strong> z nezáporného čísla $a$ je takové <strong>nezáporné</strong> číslo $b$, pro které platí $b^2 = a$. Píšeme $\sqrt{a} = b$, čteme „odmocnina z $a$“. Znak $\sqrt{\ }$ je <strong>odmocnítko</strong>, číslo pod ním je <strong>odmocněnec</strong>.</p>
+  <p>Odmocňování je opak umocňování na druhou: $\sqrt{49} = 7$, protože $7^2 = 49$. Strana čtverce o obsahu $S$ je $\sqrt{S}$.</p>
+</div>
+
+Na druhou dá 49 také číslo $-7$, protože $(-7)^2 = 49$. Odmocnina je ale podle definice vždy **nezáporná**, proto $\sqrt{49} = 7$. Délka strany čtverce také nemůže být záporná.
+
+<ResenyPriklad mocniny={{ typ: 'odmocnina', x: '144' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Odmocnina ze záporného čísla neexistuje</div>
+  <p>Žádné číslo nedá na druhou záporný výsledek. Proto třeba $\sqrt{-16}$ neexistuje. Není to $-4$, protože $(-4)^2 = 16$, a ne $-16$. Odmocnina z nuly je nula: $\sqrt{0} = 0$.</p>
+</div>
+
+### Čísla s nulami na konci
+
+U druhé mocniny se počet nul zdvojnásobí, u odmocniny se naopak **zmenší na polovinu**. Odmocnina z 4 900 je 70, protože $70^2 = 4900$. Počet nul pod odmocninou musí být sudý, jinak odmocnina nevyjde celé číslo.
+
+<ResenyPriklad mocniny={{ typ: 'odmocnina', x: '4900' }} />
+
+Postup z příkladu funguje díky tomu, že **odmocnina ze součinu** je součin odmocnin: $\sqrt{9 \cdot 4} = \sqrt{9} \cdot \sqrt{4}$. Obě strany dají 6. Pro součet to ale neplatí: $\sqrt{9 + 16} = \sqrt{25} = 5$, kdežto $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$.
+
+Když číslo není v tabulce do 400, pomůže odhad. Najdi, mezi kterými desítkami odmocnina leží, a podle poslední číslice vyzkoušej jen pár čísel:
+
+<ResenyPriklad mocniny={{ typ: 'odmocnina', x: '1764' }} />
+
+### Desetinná čísla a zlomky
+
+U desetinného čísla se počet desetinných míst při odmocnění **zmenší na polovinu**. Odmocni číslo bez desetinné čárky a výsledek bude mít poloviční počet desetinných míst. Pod odmocninou proto musí být sudý počet desetinných míst. Když není, připiš na konec nulu.
+
+<ResenyPriklad mocniny={{ typ: 'odmocnina', x: '0,49' }} />
+
+<ResenyPriklad mocniny={{ typ: 'odmocnina', x: '0,0049' }} />
+
+Zlomek odmocníš tak, že odmocníš zvlášť čitatele a zvlášť jmenovatele:
+
+<ResenyPriklad mocniny={{ typ: 'odmocnina', x: '9/16' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Zkouška</div>
+  <p>Odmocninu si vždycky můžeš ověřit: výsledek umocni na druhou a musí vyjít číslo pod odmocninou. Třeba $\sqrt{0{,}0049} = 0{,}07$, protože $0{,}07^2 = 0{,}0049$.</p>
+</div>
+
+## Odhad
+
+Kalkulačka spočítá mocninu i odmocninu za tebe. Jenže stačí přehlédnout desetinnou čárku nebo zmáčknout špatnou klávesu a výsledek je úplně jinde. Proto je dobré umět výsledek **odhadnout**.
+
+### Odhad mocniny
+
+Základ zaokrouhli tak, abys ho uměl/a umocnit zpaměti. Pak zaokrouhlené číslo umocni:
+
+<ResenyPriklad mocniny={{ typ: 'odhad', x: '4,8', n: 2, rad: 0 }} />
+
+<ResenyPriklad mocniny={{ typ: 'odhad', x: '31,4', n: 2, rad: -1 }} />
+
+Odhad 900 je od přesného výsledku $985{,}96$ dost daleko, ale řád sedí. Kdyby kalkulačka ukázala $98{,}596$ nebo $9\,859{,}6$, hned poznáš, že je něco špatně. Stejně odhadneš i třetí mocninu:
+
+<ResenyPriklad mocniny={{ typ: 'odhad', x: '2,9', n: 3, rad: 0 }} />
+
+### Odhad odmocniny
+
+Čtverec má obsah 50 cm². Jak dlouhou má stranu? Číslo 50 v tabulce druhých mocnin není. Leží ale mezi $49 = 7^2$ a $64 = 8^2$. Čím větší je číslo, tím větší je jeho odmocnina. Proto $\sqrt{50}$ leží mezi 7 a 8: $7 < \sqrt{50} < 8$. Přepni model na **Odmocnina** a podívej se, jak čtverec o obsahu 50 leží mezi čtverci 7 × 7 a 8 × 8.
+
+<ResenyPriklad mocniny={{ typ: 'mezi', x: '50' }} />
+
+Odhad můžeš zpřesnit. Zkoušej desetinná čísla mezi 7 a 8, dokud nenajdeš dvě sousední, mezi kterými odmocnina leží. Když chceš odmocninu zaokrouhlit, rozhodne druhá mocnina čísla přesně uprostřed:
+
+<ResenyPriklad mocniny={{ typ: 'odmocnina', x: '50', zaokrouhlit: 1 }} />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: odhad odmocniny</div>
+  <ol>
+    <li>Najdi dvě sousední druhé mocniny celých čísel, mezi kterými číslo leží: $49 < 50 < 64$.</li>
+    <li>Odmocnina leží mezi jejich základy: $7 < \sqrt{50} < 8$.</li>
+    <li>Na desetiny: zkoušej $7{,}1^2$, $7{,}2^2$ … Pak umocni číslo uprostřed mezi dvěma sousedními desetinami a podle výsledku zaokrouhli: $\sqrt{50} \doteq 7{,}1$.</li>
+  </ol>
+</div>
+
+U čísla menšího než 1 hledej rovnou mezi desetinnými čísly. Pozor, odmocnina z čísla mezi 0 a 1 je **větší** než to číslo: $\sqrt{0{,}25} = 0{,}5$ a $0{,}5 > 0{,}25$.
+
+Dvě čísla, z nichž jedno je odmocnina, porovnáš i bez zaokrouhlování. Obě umocni na druhou: z nezáporných čísel je větší to, které má větší druhou mocninu.
+
+<ResenyPriklad mocniny={{ typ: 'porovnej', a: '√50', b: '7,1' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Zajímavost: odhad, který se sám zpřesňuje</div>
+  <p>Už ve starověku znali trik, kterému se dnes říká Hérónova metoda. Vezmi odhad, třeba 7, a spočítej průměr čísel 7 a $\frac{50}{7}$: $\frac{1}{2} \cdot \left(7 + \frac{50}{7}\right) = \frac{99}{14} \doteq 7{,}0714$. Přesnější hodnota je $\sqrt{50} \doteq 7{,}0711$. Když trik zopakuješ s novým odhadem, bude výsledek ještě přesnější.</p>
+</div>
+
+## Čísla, která nejsou racionální
+
+Zkus na kalkulačce odmocninu ze dvou. Ukáže $1{,}4142135\ldots$ a dál pokračují další a další číslice. Kontrola: $1{,}41^2 = 1{,}9881$ a $1{,}42^2 = 2{,}0164$, takže $1{,}41 < \sqrt{2} < 1{,}42$.
+
+Číslice $\sqrt{2}$ nikdy neskončí a ani se pravidelně neopakují. Číslo $\sqrt{2}$ **nejde zapsat zlomkem**, a proto není racionální (téma 2.12). Takovým číslům se říká **iracionální**. Iracionální je druhá odmocnina z každého přirozeného čísla, které není druhou mocninou přirozeného čísla: $\sqrt{2}$, $\sqrt{3}$, $\sqrt{5}$, $\sqrt{50}$ … Racionální a iracionální čísla dohromady jsou **reálná čísla**.
+
+S iracionálními čísly se v praxi počítá přibližně. Odmocninu zaokrouhlíš na tolik míst, kolik potřebuješ, a výsledek píšeš se znakem ≐ (rovná se přibližně): $\sqrt{2} \doteq 1{,}41$.
+
+<ResenyPriklad mocniny={{ typ: 'odmocnina', x: '2', zaokrouhlit: 2 }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Pro zvídavé: proč $\sqrt{2}$ není zlomek</div>
+  <p>Kdyby $\sqrt{2}$ byl zlomek $\frac{p}{q}$ v základním tvaru, platilo by $p^2 = 2 \cdot q^2$. Číslo $p^2$ by bylo sudé, a tak i $p$ by bylo sudé. Pak je ale $p^2$ dělitelné čtyřmi, a proto by i $q^2$ a $q$ musely být sudé. Čitatel i jmenovatel sudé, to není základní tvar. Takový zlomek tedy nemůže existovat.</p>
+  <p>Přibližnou hodnotu $\sqrt{2}$ znali už v Babylonii před téměř 4 000 lety. Na hliněné tabulce je zapsaná v šedesátkové soustavě, převedeno: $1 + \frac{24}{60} + \frac{51}{60^2} + \frac{10}{60^3} \doteq 1{,}414213$. Dnešní hodnota je $\sqrt{2} \doteq 1{,}414214$. Liší se až na šestém desetinném místě.</p>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Mocniny a odmocniny</div>
+  <ol>
+    <li><strong>Mocnina:</strong> $a^2 = a \cdot a$ je obsah čtverce o straně $a$, $a^3 = a \cdot a \cdot a$ je objem krychle o hraně $a$.</li>
+    <li><strong>Nuly a desetinná místa:</strong> umocni číslo bez nul nebo bez desetinné čárky. Na druhou bude nul nebo desetinných míst dvakrát víc, na třetí třikrát víc.</li>
+    <li><strong>Zlomek:</strong> umocni zvlášť čitatele a jmenovatele. <strong>Záporné číslo</strong> v závorce: na druhou je kladné, na třetí záporné. Pozor: $-3^2 = -9$, ale $(-3)^2 = 9$.</li>
+    <li><strong>Odmocnina:</strong> $\sqrt{a}$ je nezáporné číslo, které dá na druhou $a$. Ze záporného čísla neexistuje. Nul i desetinných míst má poloviční počet. Výsledek ověř zkouškou.</li>
+    <li><strong>Odhad odmocniny:</strong> najdi sousední druhé mocniny: $49 < 50 < 64$, takže $7 < \sqrt{50} < 8$. Pak zkoušej desetiny a zaokrouhli: $\sqrt{50} \doteq 7{,}1$.</li>
+    <li><strong>Odhad mocniny:</strong> zaokrouhli základ a umocni zpaměti: $4{,}8^2 \doteq 5^2 = 25$. Výsledek z kalkulačky porovnej s odhadem.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nejdřív si rozmysli, jestli znáš stranu a hledáš obsah nebo objem (umocňuješ), nebo znáš obsah a hledáš stranu (odmocňuješ).
+
+<ResenyPriklad
+  nadpis="Úloha 1: Plot kolem pozemku"
+  uloha="Čtvercový pozemek má výměru 16 arů, tedy 1 600 m². Kolik metrů pletiva je potřeba na plot kolem celého pozemku?"
+  uvaha="Strana čtverce je druhá odmocnina z obsahu. Plot je obvod čtverce, tedy čtyři strany."
+  mocniny={{ typ: 'vypocet', zapis: '4 · √1600' }}
+  odpoved="Na plot je potřeba 160 m pletiva."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Dlaždice v kuchyni"
+  uloha="Čtvercová kuchyně má stranu 4 m. Podlahu vydláždíme čtvercovými dlaždicemi se stranou 20 cm. Kolik dlaždic potřebujeme?"
+  uvaha="Strana kuchyně je 400 cm. V jedné řadě je $400 : 20$ dlaždic a řad je stejně. Počet dlaždic v řadě proto umocníme na druhou."
+  mocniny={{ typ: 'vypocet', zapis: '(400 : 20)^2' }}
+  odpoved="Potřebujeme 400 dlaždic."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Akvárium"
+  uloha="Akvárium má tvar krychle s hranou 6 dm. Kolik litrů vody se do něj vejde? Jeden dm³ je jeden litr."
+  uvaha="Objem krychle je třetí mocnina hrany. Hrana je v decimetrech, objem vyjde v dm³, tedy v litrech."
+  mocniny={{ typ: 'vypocet', zapis: '6^3' }}
+  odpoved="Do akvária se vejde 216 litrů vody."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Šachovnice"
+  uloha="Šachovnice má 64 čtvercových políček, každé se stranou 2 cm. Jaký obsah má celá šachovnice?"
+  uvaha="Obsah jednoho políčka je druhá mocnina jeho strany. Políček je 64."
+  mocniny={{ typ: 'vypocet', zapis: '64 · 2^2' }}
+  odpoved="Šachovnice má obsah 256 cm²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Výměna pozemku"
+  uloha="Pan Sova měl čtvercový pozemek o výměře 3 600 m². Vyměnil ho za jiný čtvercový pozemek, který má stranu o 5 m delší. O kolik m² je nový pozemek větší?"
+  uvaha="Strana starého pozemku je odmocnina z výměry. Nová strana je o 5 m delší a nový obsah je její druhá mocnina. Rozdíl obsahů spočítáme odčítáním."
+  mocniny={{ typ: 'vypocet', zapis: '(√3600 + 5)^2 - 3600' }}
+  odpoved="Nový pozemek je větší o 625 m²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Záhon"
+  uloha="Čtvercový záhon má mít obsah 20 m². Jak dlouhá bude jeho strana? Výsledek zaokrouhli na desetiny metru."
+  uvaha="Strana čtverce je druhá odmocnina z obsahu. Číslo 20 není druhou mocninou celého čísla, odmocninu proto odhadneme a zaokrouhlíme."
+  mocniny={{ typ: 'odmocnina', x: '20', zaokrouhlit: 1 }}
+  odpoved="Strana záhonu bude přibližně 4,5 m."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Ve čtvrté úloze vyšlo 256 cm². Šachovnice má stranu $8 \cdot 2 = 16$ cm a $16^2 = 256$, výsledek sedí. V páté úloze se strana prodloužila jen o 5 m, a přesto přibylo 625 m². K původnímu čtverci 60 × 60 m totiž přibyly dva pruhy 60 × 5 m a v rohu malý čtverec 5 × 5 m: $2 \cdot 60 \cdot 5 + 5^2 = 625$.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Mocnina jako násobení mocnitelem.** &nbsp; $3^2 = 6$ &nbsp;✗<br />
+Mocnitel říká, kolik stejných činitelů násobíš: $3^2 = 3 \cdot 3 = 9$ ✓
+
+**2. Desetinná místa u mocniny.** &nbsp; $0{,}3^2 = 0{,}9$ &nbsp;✗<br />
+Výsledek má dvakrát víc desetinných míst než základ: $0{,}3^2 = 0{,}09$ ✓
+
+**3. Minus bez závorky.** &nbsp; $-3^2 = 9$ &nbsp;✗<br />
+Bez závorky se umocňuje jen trojka: $-3^2 = -9$ ✓. Záporné číslo umocníš v závorce: $(-3)^2 = 9$ ✓
+
+**4. Umocněný jen čitatel.** &nbsp; $\left(\frac{2}{3}\right)^2 = \frac{4}{3}$ &nbsp;✗<br />
+Umocní se čitatel i jmenovatel: $\left(\frac{2}{3}\right)^2 = \frac{4}{9}$ ✓
+
+**5. Třetí mocnina jako trojnásobek.** &nbsp; $2^3 = 6$ &nbsp;✗<br />
+Násobí se tři dvojky: $2^3 = 2 \cdot 2 \cdot 2 = 8$ ✓
+
+**6. Desetinná místa u odmocniny.** &nbsp; $\sqrt{0{,}9} = 0{,}3$ &nbsp;✗<br />
+Zkouška: $0{,}3^2 = 0{,}09$. Správně je $\sqrt{0{,}09} = 0{,}3$ ✓. Odmocnina z $0{,}9$ nevyjde přesně: $\sqrt{0{,}9} \doteq 0{,}95$ ✓
+
+**7. Odmocnina ze součtu.** &nbsp; $\sqrt{9 + 16} = 3 + 4$ &nbsp;✗<br />
+Nejdřív sečti, pak odmocni: $\sqrt{9 + 16} = \sqrt{25} = 5$ ✓. Rozdělit odmocninu jde jen u součinu.
+
+**8. Nuly u odmocniny.** &nbsp; $\sqrt{1600} = 400$ &nbsp;✗<br />
+Odmocnina má poloviční počet nul: $\sqrt{1600} = 40$ ✓, protože $40^2 = 1600$.
+
+**9. Odmocnina ze záporného čísla.** &nbsp; $\sqrt{-16} = -4$ &nbsp;✗<br />
+Platí $(-4)^2 = 16$, ne $-16$. Žádné číslo nedá na druhou záporný výsledek, a proto $\sqrt{-16}$ neexistuje.
+
+**10. Odmocnina jako polovina.** &nbsp; $\sqrt{50} \doteq 25$ &nbsp;✗<br />
+Odmocnina není polovina čísla. Hledáš číslo, které dá na druhou 50: $\sqrt{50} \doteq 7{,}1$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka umocní na druhou nebo na třetí, spočítá odmocninu, odhadne a zaokrouhlí odmocninu, která nevyjde přesně, a spočítá i příklad s více operacemi. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaMocniny client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Desetinné číslo piš s čárkou (`0,09`), záporné se znaménkem minus (`-8`), zlomek takto: `4/9`. Dvě čísla odděl středníkem: `7; 8`.
+
+<Procvicovani client:visible sada="mocniny" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od druhé mocniny po slovní úlohu.
+
+<KontrolniTest client:visible sada="mocniny" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04), <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>Násobení a dělení zlomků</a> (téma 2.07) a <a href={`${base}temata/pocitani-s-celymi-cisly/`}>Počítání s celými čísly</a> (téma 2.11)
+- **Souvisí:** <a href={`${base}temata/racionalni-cisla/`}>Racionální čísla</a> (téma 2.12). Tady jsi potkal/a první čísla, která racionální nejsou.
+- **Potom:** mocniny s jiným mocnitelem a zápis velkých a malých čísel pomocí mocnin deseti (téma 2.14), pořadí operací s různými typy čísel (téma 2.15) a Pythagorova věta (téma 2.24), ve které budeš druhé mocniny a odmocniny potřebovat v každém příkladu. Obsah čtverce a objem krychle se ti budou hodit u povrchu a objemu těles (témata 2.21 a 2.22).
