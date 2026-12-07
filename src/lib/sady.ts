@@ -13,6 +13,7 @@ import { generuj as genUlohy } from './generator-zlomky-ulohy.ts';
 import { generuj as genCela } from './generator-cela-cisla.ts';
 import { generuj as genCelaOperace } from './generator-cela-operace.ts';
 import { generuj as genRacionalni } from './generator-racionalni.ts';
+import { generuj as genMocniny } from './generator-mocniny.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -273,6 +274,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Záporné číslo piš se znaménkem minus (-3/4, -2,5), zlomek v základním tvaru, smíšené číslo s mezerou (-1 1/2), desetinné číslo s čárkou.',
+  },
+  mocniny: {
+    generuj: genMocniny,
+    popisUrovni: {
+      1: 'Druhá mocnina čísel do 30 a celých desítek a stovek, třetí mocnina čísel do 12, odmocnina z druhých mocnin, obsah čtverce a objem krychle.',
+      2: 'Mocniny desetinných čísel, zlomků a záporných čísel, odmocnina z desetinného čísla a zlomku, mezi kterými čísly leží odmocnina, platí rovnost?',
+      3: 'Zaokrouhlení odmocniny, odhad mocniny, porovnání s odmocninou, výpočty s mocninami a odmocninami a slovní úlohy.',
+    },
+    klic: 'procvicovani-mocniny',
+    dovednost: 'Druhou a třetí mocninu, druhou odmocninu i odhady ovládáš.',
+    test: [
+      { u: 1, typ: 'ctverec' },
+      { u: 1, typ: 'odmocnina' },
+      { u: 2, typ: 'desetinne' },
+      { u: 2, typ: 'zaporne' },
+      { u: 2, typ: 'odmocninaDes' },
+      { u: 2, typ: 'mezi' },
+      { u: 3, typ: 'zaokrouhli' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinné číslo piš s čárkou (0,09), záporné se znaménkem minus (-8), zlomek takto: 4/9. Dvě čísla odděl středníkem (7; 8). Zaokrouhlený výsledek piš se zadaným počtem desetinných míst.',
   },
 } satisfies Record<string, Sada>;
 

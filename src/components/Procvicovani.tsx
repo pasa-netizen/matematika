@@ -114,8 +114,8 @@ export function PoleOdpovedi({
       zakazano={zakazano}
       stitek={stitek}
       jednotka={p.slovni ? p.jednotka : undefined}
-      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'cela' : o.typ === 'poradiQ' ? 'q' : 'zlomek'}
-      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : o.typ === 'poradiQ' ? 'např. -3/4; -0,5; 1/3' : undefined}
+      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' || o.typ === 'mezi' ? 'cela' : o.typ === 'poradiQ' ? 'q' : 'zlomek'}
+      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : o.typ === 'poradiQ' ? 'např. -3/4; -0,5; 1/3' : o.typ === 'mezi' ? 'např. 7; 8' : undefined}
     />
   );
 }

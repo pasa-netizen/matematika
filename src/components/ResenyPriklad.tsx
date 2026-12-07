@@ -27,6 +27,7 @@ import { resCela, type OsaZadani, type ZadaniCela } from '../lib/cela-cisla';
 import OsaCelych, { textCislo } from './OsaCelych';
 import { doplnPostup as doplnCelaPostup, posun, prectiVypocet, resVypocet, type Doplneni } from '../lib/cela-operace';
 import { resQ, type ZadaniQ } from '../lib/racionalni';
+import { resM, type ZadaniM } from '../lib/mocniny';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -123,6 +124,8 @@ interface Props {
   celaDopln?: Doplneni;
   /** racionální čísla (téma 2.12), např. {{ typ: 'vypocet', zapis: '-1/2 + 1/3' }} nebo {{ typ: 'periodicke', x: '0,8(3)' }} */
   racionalni?: ZadaniQ;
+  /** mocniny a odmocniny (téma 2.13), např. {{ typ: 'mocnina', x: '0,3', n: 2 }} nebo {{ typ: 'odmocnina', x: '50', zaokrouhlit: 1 }} */
+  mocniny?: ZadaniM;
   nadpis?: string;
 }
 
@@ -146,7 +149,11 @@ export default function ResenyPriklad(props: Props) {
   let titulek: string[];
   let osa: OsaZadani | undefined;
   let osaPosun: { od: number; o: number } | undefined;
-  if (props.racionalni) {
+  if (props.mocniny) {
+    const x = resM(props.mocniny);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.racionalni) {
     const x = resQ(props.racionalni);
     r = x.r;
     titulek = x.titulek;
