@@ -5,6 +5,7 @@ import type { Znak } from './zlomky-zaklady.ts';
 import { jePrvocislo, prectiRozklad, prectiSeznam } from './delitelnost.ts';
 import { naRad, prectiDes, rovnaSe as rovnaSeDes, texD, texDesZlomek, type Des } from './desetinna.ts';
 import { prectiCelaCisla, seznamTex, type OsaZadani } from './cela-cisla.ts';
+import { prectiSeznamQ } from './racionalni.ts';
 
 export type Uroven = 1 | 2 | 3;
 
@@ -41,7 +42,9 @@ export type Odpoved =
   /** seznam celých čísel (i záporných), na pořadí nezáleží */
   | { typ: 'celaSeznam'; hodnoty: number[] }
   /** celá čísla seřazená v daném pořadí */
-  | { typ: 'poradi'; hodnoty: number[] };
+  | { typ: 'poradi'; hodnoty: number[] }
+  /** racionální čísla seřazená v daném pořadí, oddělená středníkem (téma 2.12) */
+  | { typ: 'poradiQ'; hodnoty: Zlomek[]; tex?: string };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -97,6 +100,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
+  if (o.typ === 'poradiQ') return zkontrolujPoradiQ(o.hodnoty, s);
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
@@ -228,6 +232,21 @@ function zkontrolujPoradi(spravne: number[], vstup: string): Hodnoceni {
   return { stav: 'spravne', zprava: 'Správně!' };
 }
 
+function zkontrolujPoradiQ(spravne: Zlomek[], vstup: string): Hodnoceni {
+  const p = prectiSeznamQ(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš čísla oddělená středníkem, třeba -3/4; -0,5; 1/3. Čárka je desetinná.' };
+  const h = p.map((x) => x.h);
+  if (h.length !== spravne.length) return { stav: 'spatne', zprava: `Seřadit máš ${cisel(spravne.length)}, ty jsi napsal/a ${h.length}. Čísla odděl středníkem.` };
+  const zbyva = [...spravne];
+  for (const x of h) {
+    const i = zbyva.findIndex((y) => rovnaSe(x, y));
+    if (i < 0) return { stav: 'spatne', zprava: 'Některé napsané číslo v zadání není. Opiš čísla přesně, třeba i jinak zapsaná (−3/4 nebo −0,75), a zkus to znovu.' };
+    zbyva.splice(i, 1);
+  }
+  if (!h.every((x, i) => rovnaSe(x, spravne[i]))) return { stav: 'spatne', zprava: 'Čísla jsou správná, ale pořadí ne. Zkus to znovu, nebo si nech poradit.' };
+  return { stav: 'spravne', zprava: 'Správně!' };
+}
+
 function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
   const p = prectiRozklad(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš rozklad jako součin, třeba 2 · 2 · 3 nebo 2*2*3.' };
@@ -247,6 +266,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
+  if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
   if (o.typ === 'rozklad') return `${o.cislo} = ${o.cinitele.join(' \\cdot ')}`;
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   if (o.typ === 'desetinne') return texD(o.hodnota);

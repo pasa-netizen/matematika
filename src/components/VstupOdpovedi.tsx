@@ -3,6 +3,7 @@ import Tex from './Tex';
 import { precti, tex } from '../lib/zlomky';
 import { prectiRozklad, prectiSeznam } from '../lib/delitelnost';
 import { prectiCelaCisla } from '../lib/cela-cisla';
+import { prectiSeznamQ, texQ } from '../lib/racionalni';
 
 interface Props {
   hodnota: string;
@@ -14,7 +15,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -22,7 +23,16 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
   const id = useId();
   const p = hodnota.trim() && cteni === 'zlomek' ? precti(hodnota) : null;
   let nahled = null;
-  if (hodnota.trim() && cteni !== 'zlomek') {
+  if (hodnota.trim() && cteni === 'q') {
+    const cisla = prectiSeznamQ(hodnota);
+    nahled = cisla ? (
+      <span>
+        Čtu: <Tex t={cisla.map(texQ).join(';\\; ')} />
+      </span>
+    ) : (
+      <span>Zatím nerozumím zápisu… Čísla odděl středníkem.</span>
+    );
+  } else if (hodnota.trim() && cteni !== 'zlomek') {
     const cisla = cteni === 'seznam' ? prectiSeznam(hodnota) : cteni === 'cela' ? prectiCelaCisla(hodnota) : prectiRozklad(hodnota);
     nahled = cisla ? (
       <span>

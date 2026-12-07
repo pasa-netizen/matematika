@@ -1,0 +1,342 @@
+---
+tema: "2.12"
+nazev: Racionální čísla, periodická čísla
+popis: Poznáš, která čísla jsou racionální, zakreslíš záporné zlomky a desetinná čísla na osu, porovnáš je, budeš s nimi počítat se znaménky a převedeš periodické číslo na zlomek.
+---
+import ModelRacionalni from '../../components/ModelRacionalni';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaRacionalni from '../../components/KalkulackaRacionalni';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>racionální číslo</strong> a zapsat ho různě: zlomkem, desetinným číslem, smíšeným číslem i <strong>periodickým číslem</strong>,</li>
+    <li>zakreslit <strong>záporné zlomky a desetinná čísla</strong> na číselnou osu a najít k nim <strong>opačné číslo</strong> a <strong>absolutní hodnotu</strong>,</li>
+    <li><strong>porovnat a seřadit</strong> racionální čísla, i když jsou záporná a zapsaná různě,</li>
+    <li><strong>sčítat, odčítat, násobit a dělit</strong> racionální čísla se znaménky,</li>
+    <li>převést <strong>periodické číslo na zlomek</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>počítat se zlomky</strong> (témata 2.06 a 2.07), převádět <strong>zlomky na desetinná čísla</strong> (téma 2.08) a znát <strong>pravidla pro znaménka</strong> u celých čísel (téma 2.11). V tomhle tématu to všechno spojíš dohromady.</p>
+</div>
+
+## Co je racionální číslo
+
+V zimě ukazuje teploměr $-2{,}5$ °C. Hladina rybníka za den klesla o $\frac{3}{4}$ cm, změna hladiny je tedy $-\frac{3}{4}$ cm. Taková čísla zatím nemáš kam zařadit: nejsou celá, a přitom jsou záporná.
+
+Z tématu 2.11 víš, že podíl dvou celých čísel nemusí být celé číslo. Třeba $7 : (-2) = -\frac{7}{2} = -3{,}5$. Zlomková čára znamená dělení, a proto každý takový podíl můžeš zapsat zlomkem. Čísla, která jdou zapsat zlomkem, se jmenují racionální.
+
+<div class="box box-postup">
+  <div class="box-title">Racionální čísla</div>
+  <p><strong>Racionální číslo</strong> je každé číslo, které můžeš zapsat zlomkem: v čitateli je <strong>celé číslo</strong>, ve jmenovateli <strong>přirozené číslo</strong>. Všechna racionální čísla dohromady značíme písmenem $\mathbb{Q}$. Název je z latinského <em>ratio</em>, poměr.</p>
+  <p>Patří sem přirozená čísla, celá čísla, kladné i záporné zlomky, desetinná čísla i periodická čísla.</p>
+</div>
+
+<div class="tabulka-obal">
+
+| Číslo | Je to | Zapsané zlomkem |
+|---|---|---|
+| $5$ | přirozené číslo | $5 = \frac{5}{1}$ |
+| $-4$ | celé číslo | $-4 = -\frac{4}{1}$ |
+| $-2{,}5$ | záporné desetinné číslo | $-2{,}5 = -\frac{25}{10} = -\frac{5}{2}$ |
+| $-1\frac{1}{3}$ | záporné smíšené číslo | $-1\frac{1}{3} = -\frac{4}{3}$ |
+| $0{,}\overline{3}$ | periodické číslo | $0{,}\overline{3} = \frac{1}{3}$ |
+
+</div>
+
+Každé přirozené číslo je celé a každé celé číslo je racionální. Racionální čísla jsou největší skupina čísel, kterou zatím znáš.
+
+Jedno racionální číslo jde zapsat mnoha způsoby: $-\frac{1}{2} = -\frac{2}{4} = -\frac{50}{100} = -0{,}5$. Všechny zápisy mají stejnou hodnotu a na číselné ose leží ve stejném bodě. Nejjednodušší je zlomek v **základním tvaru**.
+
+<div class="box">
+  <div class="box-title">Kam napsat minus u zlomku?</div>
+  <p>Zlomek je dělení, takže pro znaménko platí stejné pravidlo jako u dělení celých čísel: jedno záporné číslo dá záporný výsledek. Proto $-\frac{3}{4} = \frac{-3}{4} = \frac{3}{-4}$. Minus se obvykle píše <strong>před zlomkovou čáru</strong>, jmenovatel necháváme kladný.</p>
+  <p>Když je záporný čitatel i jmenovatel, zlomek je kladný: $\frac{-3}{-4} = \frac{3}{4}$.</p>
+</div>
+
+Převody mezi zlomkem a desetinným číslem znáš z tématu 2.08. U záporného čísla jen opíšeš minus a převedeš číslo bez něj:
+
+<ResenyPriklad racionalni={{ typ: 'naZlomek', x: '-0,75' }} />
+
+<ResenyPriklad racionalni={{ typ: 'naDesetinne', x: '-5/6' }} />
+
+## Racionální čísla na číselné ose
+
+Na ose leží kladná čísla vpravo od nuly a záporná vlevo, stejně jako u celých čísel. Zlomek zakreslíš tak, že každý celek rozdělíš na tolik dílů, kolik je ve jmenovateli. Číslo $-\frac{5}{3}$ leží o 5 třetin vlevo od nuly, tedy mezi $-2$ a $-1$.
+
+Vyzkoušej si to v modelu. Nastav čitatele (i záporného) a jmenovatele, nebo klikni na osu. Model ukáže i **opačné číslo** a **absolutní hodnotu**.
+
+<ModelRacionalni client:visible />
+
+Opačné číslo a absolutní hodnota fungují stejně jako u celých čísel. **Opačné číslo** leží na druhé straně od nuly, stejně daleko. Liší se jen znaménkem: k $-\frac{5}{3}$ je opačné číslo $\frac{5}{3}$. **Absolutní hodnota** je vzdálenost od nuly, takže nikdy není záporná: $\left|-\frac{5}{3}\right| = \frac{5}{3}$.
+
+<ResenyPriklad racionalni={{ typ: 'opacne', x: '-2 1/3' }} />
+
+<ResenyPriklad racionalni={{ typ: 'abs', x: '-2,5' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Záporné smíšené číslo</div>
+  <p>Minus patří k celému smíšenému číslu: $-2\frac{1}{3} = -\left(2 + \frac{1}{3}\right) = -\frac{7}{3}$. Na ose leží o třetinu <strong>vlevo</strong> od $-2$, tedy mezi $-3$ a $-2$. Není to $-2 + \frac{1}{3}$, to by bylo vpravo od $-2$.</p>
+</div>
+
+## Porovnávání
+
+Na ose je vždycky větší to číslo, které leží víc vpravo. Přepni model na **Porovnání** a zkus si to. Z toho plynou stejná pravidla jako u celých čísel:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: porovnání racionálních čísel</div>
+  <ol>
+    <li>Každé <strong>záporné číslo je menší</strong> než nula a než každé kladné číslo: $-\frac{1}{3} < 0{,}1$.</li>
+    <li>Ze dvou <strong>záporných čísel</strong> je větší to, které je <strong>blíž nule</strong>, tedy má menší absolutní hodnotu: $-\frac{1}{2} > -\frac{3}{4}$, protože $\frac{1}{2} < \frac{3}{4}$.</li>
+    <li>Absolutní hodnoty porovnáš jako dřív: zlomky převedeš na <strong>společného jmenovatele</strong>, nebo všechna čísla zapíšeš <strong>desetinným číslem</strong>.</li>
+  </ol>
+</div>
+
+<ResenyPriklad racionalni={{ typ: 'porovnej', a: '-3/4', b: '-2/3' }} />
+
+<ResenyPriklad racionalni={{ typ: 'porovnej', a: '-0,7', b: '-3/4' }} />
+
+Když máš seřadit víc čísel zapsaných různě, nejjednodušší je zapsat je všechna desetinným číslem. Pak hned vidíš, které je menší:
+
+<ResenyPriklad racionalni={{ typ: 'serad', cisla: ['1/3', '-0,7', '11/32', '-3/4', '0,34'] }} />
+
+## Sčítání a odčítání
+
+S racionálními čísly počítáš podle **stejných pravidel pro znaménka** jako s celými čísly. Jen místo celých čísel sčítáš zlomky nebo desetinná čísla. Zlomky nejdřív převedeš na společného jmenovatele, a pak se díváš na znaménka:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: sčítání a odčítání</div>
+  <ol>
+    <li><strong>Odečíst číslo</strong> je totéž jako přičíst číslo opačné. Dvě znaménka vedle sebe: stejná dají plus, různá mínus. $\frac{1}{2} - \left(-\frac{1}{4}\right) = \frac{1}{2} + \frac{1}{4}$.</li>
+    <li><strong>Stejná znaménka:</strong> sečti absolutní hodnoty a výsledku dej to společné znaménko.</li>
+    <li><strong>Různá znaménka:</strong> od větší absolutní hodnoty odečti menší. Výsledek dostane znaménko čísla s větší absolutní hodnotou.</li>
+  </ol>
+</div>
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '-1/2 + 1/3' }} />
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '1/4 - 2/3' }} />
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '-1/2 - (-3/4)' }} />
+
+S desetinnými čísly je to stejné. Zarovnáš je pod sebe podle desetinné čárky a znaménka řešíš jako u celých čísel:
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '-2,5 - 1,3' }} />
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '-201,42 + 184,24' }} />
+
+Když se v příkladu potká zlomek s desetinným číslem, převeď desetinné číslo na zlomek. Zlomky jsou vždycky přesné, kdežto zlomek jako $\frac{1}{3}$ by desetinným číslem vyšel periodický. A pozor na záporné smíšené číslo:
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '-2 4/5 + 1/2' }} />
+
+## Násobení a dělení
+
+Pravidlo pro znaménko zůstává: **stejná znaménka dají plus, různá mínus**. Čísla pak vynásobíš nebo vydělíš bez znamének, se zlomky jako v tématu 2.07, s desetinnými čísly jako v 6. ročníku.
+
+<div class="tabulka-obal">
+
+| Znaménka | Násobení | Dělení |
+|---|---|---|
+| kladné a kladné | $\frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}$ | $\frac{1}{2} : \frac{2}{3} = \frac{3}{4}$ |
+| záporné a záporné | $\left(-\frac{1}{2}\right) \cdot \left(-\frac{2}{3}\right) = \frac{1}{3}$ | $\left(-\frac{1}{2}\right) : \left(-\frac{2}{3}\right) = \frac{3}{4}$ |
+| kladné a záporné | $\frac{1}{2} \cdot \left(-\frac{2}{3}\right) = -\frac{1}{3}$ | $\frac{1}{2} : \left(-\frac{2}{3}\right) = -\frac{3}{4}$ |
+| záporné a kladné | $\left(-\frac{1}{2}\right) \cdot \frac{2}{3} = -\frac{1}{3}$ | $\left(-\frac{1}{2}\right) : \frac{2}{3} = -\frac{3}{4}$ |
+
+</div>
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '(-2/3) · 9/4' }} />
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '(-3/4) : (-9/8)' }} />
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '2,5 · (-0,4)' }} />
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '(-7,5) : 2,5' }} />
+
+**Převrácené číslo** k zápornému číslu je také záporné, protože jejich součin musí být 1. Převrácené číslo k $-\frac{1}{12}$ je $-12$, protože $\left(-\frac{1}{12}\right) \cdot (-12) = 1$. Proto dělit zlomkem $-\frac{2}{3}$ je totéž jako násobit číslem $-\frac{3}{2}$.
+
+Podíl dvou desetinných čísel někdy nevyjde jako konečné desetinné číslo. Pak počítej se zlomky:
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '1,2 : 1,44' }} />
+
+## Pořadí operací
+
+Pořadí operací je stejné jako u přirozených i celých čísel: **závorky, pak násobení a dělení, nakonec sčítání a odčítání**. Co zrovna nepočítáš, opiš beze změny.
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '(1/2 - 3/4) · (-4)' }} />
+
+<ResenyPriklad racionalni={{ typ: 'vypocet', zapis: '(3/4 - 1/3) · 4/5 + 1/6' }} />
+
+## Periodická čísla
+
+Z tématu 2.08 víš, že zlomek jde zapsat desetinným číslem dvojím způsobem. Buď dělení skončí a vyjde **konečné desetinné číslo**, nebo se začnou opakovat zbytky i číslice a vyjde **periodické číslo**. Nic jiného nastat nemůže: při dělení jmenovatelem je jen málo možných zbytků, takže se některý dřív nebo později zopakuje. Každé racionální číslo je proto buď konečné, nebo periodické desetinné číslo.
+
+<div class="box">
+  <div class="box-title">Ryze a neryze periodická čísla</div>
+  <p>Číslice, které se opakují, jsou <strong>perioda</strong> a píše se nad ně vodorovná čára. Když perioda začíná hned za desetinnou čárkou, je číslo <strong>ryze periodické</strong>: $\frac{9}{11} = 0{,}\overline{81}$, tedy $0{,}818181\ldots$</p>
+  <p>Když před periodou jsou ještě číslice, které se neopakují, je číslo <strong>neryze periodické</strong>. Neopakujícím se číslicím se říká <strong>předperioda</strong>: $\frac{11}{12} = 0{,}91\overline{6}$, tedy $0{,}916666\ldots$, předperioda je 91 a perioda 6.</p>
+  <p>Když nemůžeš psát čáru (v sešitě to jde, v kalkulačce na webu ne), napiš periodu do závorky: $0{,}91\overline{6}$ zapíšeš jako 0,91(6).</p>
+</div>
+
+### Periodické číslo na zlomek
+
+Teď obráceně: jaký zlomek je $0{,}\overline{3}$? Trik je v tom, že periodické číslo posuneš o celou periodu a odečteš. Označ hledané číslo $x$:
+
+- $x = 0{,}\overline{3}$, tedy $x = 0{,}3333\ldots$
+- Vynásob ho deseti, čárka se posune o jedno místo: $10x = 3{,}3333\ldots$
+- Za desetinnou čárkou mají obě čísla **stejné nekonečné číslice**. Když menší číslo od většího odečteš, číslice za čárkou se odečtou a zbude celé číslo: $3{,}\overline{3} - 0{,}\overline{3} = 3$.
+- Deset krát $x$ minus jednou $x$ je devět krát $x$. Takže $9x = 3$, a proto $x = \frac{3}{9} = \frac{1}{3}$.
+
+Přepni model na **Periodické číslo** a vyber si zlomek. Uvidíš, jak se opakující se číslice při odečtení odečtou.
+
+<ResenyPriklad racionalni={{ typ: 'periodicke', x: '0,(12)' }} />
+
+U neryze periodického čísla posuneš čárku dvakrát. Nejdřív hned před periodu, pak ještě o celou periodu. Za čárkou mají obě čísla zase stejné číslice:
+
+<ResenyPriklad racionalni={{ typ: 'periodicke', x: '0,8(3)' }} />
+
+Když si všimneš, jak vycházejí čísla v čitateli a ve jmenovateli, dostaneš zkratku:
+
+<div class="box box-postup">
+  <div class="box-title">Zkratka: periodické číslo na zlomek</div>
+  <ol>
+    <li><strong>Čitatel:</strong> číslo z číslic předperiody a periody, od kterého odečteš předperiodu. U ryze periodického čísla je v čitateli jen perioda.</li>
+    <li><strong>Jmenovatel:</strong> tolik <strong>devítek</strong>, kolik číslic má perioda, a za ně tolik <strong>nul</strong>, kolik číslic má předperioda.</li>
+    <li>Celou část připočti zvlášť a zlomek zkrať.</li>
+  </ol>
+  <p>$0{,}\overline{12} = \frac{12}{99} = \frac{4}{33}$ &nbsp;&nbsp; $0{,}8\overline{3} = \frac{83 - 8}{90} = \frac{75}{90} = \frac{5}{6}$</p>
+</div>
+
+<ResenyPriklad racionalni={{ typ: 'periodicke', x: '2,0(305)', metoda: 'pravidlo' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Zajímavost: kolik je $0{,}\overline{9}$?</div>
+  <p>Zkus zkratku na číslo $0{,}\overline{9} = 0{,}999\ldots$ Vyjde $\frac{9}{9} = 1$. Číslo $0{,}\overline{9}$ je opravdu přesně 1, jen jinak zapsané. Proto se perioda z devítek nepíše: místo $0{,}4\overline{9}$ napíšeš rovnou $0{,}5$.</p>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Racionální čísla</div>
+  <ol>
+    <li><strong>Racionální číslo</strong> jde zapsat zlomkem: celé číslo lomeno přirozeným. Minus píšeme před zlomek: $-\frac{3}{4} = \frac{-3}{4}$.</li>
+    <li><strong>Na ose:</strong> celek rozděl na tolik dílů, kolik je ve jmenovateli. Záporná čísla leží vlevo od nuly. Opačné číslo leží na druhé straně stejně daleko, absolutní hodnota je vzdálenost od nuly.</li>
+    <li><strong>Porovnání:</strong> záporné je menší než kladné. Ze dvou záporných je větší to blíž nule. Čísla převeď na společného jmenovatele nebo na desetinná čísla.</li>
+    <li><strong>Sčítání a odčítání:</strong> společný jmenovatel, pak pravidla pro znaménka jako u celých čísel. Odečíst číslo je totéž jako přičíst opačné.</li>
+    <li><strong>Násobení a dělení:</strong> stejná znaménka dají plus, různá mínus. Pak počítej bez znamének.</li>
+    <li><strong>Periodické číslo na zlomek:</strong> posuň čárku o celou periodu a odečti, nebo použij zkratku s devítkami. Výsledek ověř dělením.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nejdřív si ujasni, co je v úloze záporné číslo: teplota pod nulou, hloubka pod hladinou, pokles nebo dluh.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Teplota během dne"
+  uloha="Ráno ukazoval teploměr $-3{,}5$ °C. Do poledne se oteplilo o 5,2 °C a do večera se ochladilo o 4,1 °C. Kolik stupňů bylo večer?"
+  uvaha="Oteplení přičteme, ochlazení odečteme."
+  racionalni={{ typ: 'vypocet', zapis: '-3,5 + 5,2 - 4,1' }}
+  odpoved="Večer bylo $-2{,}4$ °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Potápěč"
+  uloha="Potápěč je v hloubce 12,5 m pod hladinou. Hladina je 0, takže jeho poloha je $-12{,}5$ m. Vystoupá o 4,75 m. Jakým číslem zapíšeš jeho polohu teď?"
+  uvaha="Výstup nahoru k poloze přičteme."
+  racionalni={{ typ: 'vypocet', zapis: '-12,5 + 4,75' }}
+  odpoved="Potápěč je v poloze $-7{,}75$ m, tedy 7,75 m pod hladinou."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Hladina rybníka"
+  uloha="V suchém létě klesala hladina rybníka každý den o $\frac{3}{4}$ cm. Jak se hladina změnila za 6 dní?"
+  uvaha="Změna za jeden den je $-\frac{3}{4}$ cm. Za 6 dní je to šestkrát víc."
+  racionalni={{ typ: 'vypocet', zapis: '6 · (-3/4)' }}
+  odpoved="Hladina se změnila o $-4\frac{1}{2}$ cm, klesla o 4,5 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Průměrná teplota"
+  uloha="Ranní teploty během čtyř dnů byly $-2{,}4$ °C, 1,8 °C, $-3{,}6$ °C a 0,6 °C. Jaká byla průměrná ranní teplota?"
+  uvaha="Průměr: všechny teploty sečteme a součet vydělíme počtem dnů."
+  racionalni={{ typ: 'vypocet', zapis: '(-2,4 + 1,8 + (-3,6) + 0,6) : 4' }}
+  odpoved="Průměrná ranní teplota byla $-0{,}9$ °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Účet v mínusu"
+  uloha="Lucie měla na účtu $-201{,}42$ Kč, byla tedy v mínusu. Babička jí poslala 184,24 Kč. Je teď v plusu, nebo v mínusu?"
+  uvaha="Peníze od babičky k zůstatku přičteme."
+  racionalni={{ typ: 'vypocet', zapis: '-201,42 + 184,24' }}
+  odpoved="Na účtu má $-17{,}18$ Kč, pořád je v mínusu."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Společný dluh"
+  uloha="Čtyři kamarádi mají společný dluh 37,60 Kč a rozdělí si ho rovným dílem. Jakým číslem zapíšeš stav peněz jednoho z nich?"
+  uvaha="Dluh zapíšeme záporným číslem $-37{,}6$ Kč a vydělíme ho čtyřmi."
+  racionalni={{ typ: 'vypocet', zapis: '(-37,6) : 4' }}
+  odpoved="Každý dluží 9,40 Kč, jeho stav je $-9{,}4$ Kč."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Potápěč vystoupal, ale méně, než kolik byl hluboko, a tak musí zůstat pod hladinou: $-7{,}75 < 0$. Babička poslala méně, než kolik Lucie dlužila, takže je pořád v mínusu. Když se hladina rybníka každý den snižuje, musí změna vyjít záporná.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Záporné smíšené číslo.** &nbsp; $-2\frac{1}{3} = -2 + \frac{1}{3}$ &nbsp;✗<br />
+Minus patří k celému smíšenému číslu, i ke zlomkové části: $-2\frac{1}{3} = -2 - \frac{1}{3} = -\frac{7}{3}$ ✓
+
+**2. Porovnání záporných čísel podle absolutní hodnoty.** &nbsp; $-\frac{3}{4} > -\frac{2}{3}$ &nbsp;✗<br />
+Sice $\frac{3}{4} > \frac{2}{3}$, ale u záporných čísel je to obráceně. Číslo $-\frac{3}{4}$ je dál od nuly, je menší: $-\frac{3}{4} < -\frac{2}{3}$ ✓
+
+**3. Minus ztracený při rozšiřování.** &nbsp; $-\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6}$ &nbsp;✗<br />
+Rozšířením se znaménko nemění: $-\frac{1}{2} + \frac{1}{3} = -\frac{3}{6} + \frac{2}{6} = -\frac{1}{6}$ ✓
+
+**4. Dvě záporná čísla v jednom zlomku.** &nbsp; $\frac{-3}{-4} = -\frac{3}{4}$ &nbsp;✗<br />
+Záporné děleno záporným je kladné: $\frac{-3}{-4} = \frac{3}{4}$ ✓
+
+**5. Znaménko u dělení.** &nbsp; $\left(-\frac{3}{4}\right) : \left(-\frac{9}{8}\right) = -\frac{2}{3}$ &nbsp;✗<br />
+Stejná znaménka dají plus: $\left(-\frac{3}{4}\right) : \left(-\frac{9}{8}\right) = \frac{2}{3}$ ✓
+
+**6. Desetinná místa u záporného čísla.** &nbsp; $(-0{,}5) \cdot 0{,}4 = -2$ &nbsp;✗<br />
+Znaménko je správně, ale činitelé mají dohromady dvě desetinná místa: $(-0{,}5) \cdot 0{,}4 = -0{,}20 = -0{,}2$ ✓
+
+**7. Periodické číslo jako konečné.** &nbsp; $0{,}\overline{3} = \frac{3}{10}$ &nbsp;✗<br />
+$\frac{3}{10} = 0{,}3$ jsou přesně tři desetiny. Perioda se opakuje donekonečna: $0{,}\overline{3} = \frac{3}{9} = \frac{1}{3}$ ✓
+
+**8. Předperioda ve zkratce.** &nbsp; $0{,}8\overline{3} = \frac{83}{99}$ &nbsp;✗<br />
+Číslice 8 se neopakuje. Od čísla 83 se odečte předperioda a ve jmenovateli je za devítkou jedna nula: $0{,}8\overline{3} = \frac{83 - 8}{90} = \frac{5}{6}$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka spočítá výpočet se zlomky, smíšenými i desetinnými čísly a se závorkami, porovná a seřadí čísla, převede zlomek na desetinné číslo a zpět a periodické číslo na zlomek. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaRacionalni client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Záporné číslo piš se znaménkem minus (`-3/4`, `-2,5`), smíšené číslo s mezerou (`-1 1/2`). Když řadíš čísla, odděl je středníkem: `-3/4; -0,5; 1/3`.
+
+<Procvicovani client:visible sada="racionalni" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od převodu záporného čísla po slovní úlohu.
+
+<KontrolniTest client:visible sada="racionalni" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/smisena-cisla-a-prevody/`}>Smíšená čísla a převody mezi zlomky a desetinnými čísly</a> (téma 2.08), <a href={`${base}temata/cela-cisla/`}>Celá čísla</a> (téma 2.10) a <a href={`${base}temata/pocitani-s-celymi-cisly/`}>Počítání s celými čísly</a> (téma 2.11)
+- **Souvisí:** <a href={`${base}temata/scitani-a-odcitani-zlomku/`}>sčítání a odčítání zlomků</a> (téma 2.06) a <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>násobení a dělení zlomků</a> (téma 2.07). Tady jsi s nimi počítal/a i se zápornými čísly.
+- **Potom:** druhá mocnina a odmocnina (téma 2.13), kde potkáš první čísla, která racionální nejsou, třeba odmocninu ze dvou. Dál pořadí operací s různými typy čísel (téma 2.15), procenta (téma 2.47) a lineární rovnice (téma 2.52), ve kterých budeš racionální čísla potřebovat v každém kroku.
