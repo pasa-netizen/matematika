@@ -4,6 +4,7 @@ import { precti, tex } from '../lib/zlomky';
 import { prectiRozklad, prectiSeznam } from '../lib/delitelnost';
 import { prectiCelaCisla } from '../lib/cela-cisla';
 import { prectiSeznamQ, texQ } from '../lib/racionalni';
+import { nahledVstupu } from '../lib/mocniny-deseti';
 
 interface Props {
   hodnota: string;
@@ -15,7 +16,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -23,7 +24,16 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
   const id = useId();
   const p = hodnota.trim() && cteni === 'zlomek' ? precti(hodnota) : null;
   let nahled = null;
-  if (hodnota.trim() && cteni === 'q') {
+  if (hodnota.trim() && cteni === 'md') {
+    const t = nahledVstupu(hodnota);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={t + (jednotka ? `\\ \\text{${jednotka}}` : '')} />
+      </span>
+    ) : (
+      <span>Zatím nerozumím zápisu… Mocninu piš 2^7, číslo s mocninou deseti 3,1*10^5.</span>
+    );
+  } else if (hodnota.trim() && cteni === 'q') {
     const cisla = prectiSeznamQ(hodnota);
     nahled = cisla ? (
       <span>

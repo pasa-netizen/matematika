@@ -2,23 +2,33 @@
 // s čísly a zlomky, každou stranu přesně vyhodnotí a zkontroluje, že vztah platí.
 // Části, které nejsou čistě číselné (text, otazník, proměnné), přeskočí.
 
-import { nsd } from './zlomky.ts';
-
+/** Přesné racionální číslo v BigInt: čísla jako 10²⁴ se nesmějí zaokrouhlit. */
 interface Q {
-  c: number;
-  j: number;
+  c: bigint;
+  j: bigint;
 }
 
-const q = (c: number, j = 1): Q => {
-  if (j === 0) throw new Error('dělení nulou');
-  if (j < 0) [c, j] = [-c, -j];
-  const d = nsd(c, j) || 1;
-  return { c: c / d, j: j / d };
+const absB = (x: bigint) => (x < 0n ? -x : x);
+function nsdB(a: bigint, b: bigint): bigint {
+  a = absB(a);
+  b = absB(b);
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+const q = (c: bigint | number, j: bigint | number = 1n): Q => {
+  let cc = BigInt(c);
+  let jj = BigInt(j);
+  if (jj === 0n) throw new Error('dělení nulou');
+  if (jj < 0n) [cc, jj] = [-cc, -jj];
+  const d = nsdB(cc, jj) || 1n;
+  return { c: cc / d, j: jj / d };
 };
+const P10 = (k: number) => 10n ** BigInt(k);
 const plus = (a: Q, b: Q) => q(a.c * b.j + b.c * a.j, a.j * b.j);
 const minus = (a: Q, b: Q) => q(a.c * b.j - b.c * a.j, a.j * b.j);
 const krat = (a: Q, b: Q) => q(a.c * b.c, a.j * b.j);
 const deleno = (a: Q, b: Q) => q(a.c * b.j, a.j * b.c);
+const naCislo = (a: Q) => Number(a.c) / Number(a.j);
 
 type Token =
   | { t: 'num'; v: Q }
@@ -72,7 +82,7 @@ function tokenizuj(s: string): Token[] {
     const m = s.slice(i).match(/^\d+(\.\d+)?/);
     if (m) {
       const [cele, des = ''] = m[0].split('.');
-      out.push({ t: 'num', v: q(Number(cele + des), 10 ** des.length) });
+      out.push({ t: 'num', v: q(BigInt(cele + des), P10(des.length)) });
       i += m[0].length;
       continue;
     }
@@ -106,10 +116,17 @@ interface Aritmetika<T> {
 }
 
 /** k-tá odmocnina z nezáporného celého čísla, když je celá, jinak null. */
-function celaOdmocnina(n: number, k: number): number | null {
-  const r = Math.round(n ** (1 / k));
-  for (const x of [r - 1, r, r + 1]) if (x >= 0 && x ** k === n) return x;
-  return null;
+function celaOdmocnina(n: bigint, k: number): bigint | null {
+  if (n < 2n) return n;
+  const K = BigInt(k);
+  // Newtonova metoda v celých číslech, start nad odmocninou
+  let x = 1n << BigInt(Math.ceil(n.toString(2).length / k) + 1);
+  for (;;) {
+    const y = ((K - 1n) * x + n / x ** (K - 1n)) / K;
+    if (y >= x) break;
+    x = y;
+  }
+  return x ** K === n ? x : null;
 }
 
 const PRESNE: Aritmetika<Q> = {
@@ -118,25 +135,24 @@ const PRESNE: Aritmetika<Q> = {
   minus,
   krat,
   deleno,
-  abs: (a) => q(Math.abs(a.c), a.j),
-  cele: (a) => (a.j === 1 ? a.c : null),
+  abs: (a) => q(absB(a.c), a.j),
+  cele: (a) => (a.j === 1n && absB(a.c) <= 1000n ? Number(a.c) : null),
   mocnina: (a, n) => {
     if (n < 0) return deleno(q(1), PRESNE.mocnina(a, -n));
-    let v = q(1);
-    for (let i = 0; i < n; i++) v = krat(v, a);
-    return v;
+    if (n > 200) throw new NelzeVyhodnotit('exponent');
+    return q(a.c ** BigInt(n), a.j ** BigInt(n));
   },
   odmocnina: (a, k) => {
-    if (a.c < 0 && k % 2 === 0) throw new Neexistuje();
-    const c = celaOdmocnina(Math.abs(a.c), k);
+    if (a.c < 0n && k % 2 === 0) throw new Neexistuje();
+    const c = celaOdmocnina(absB(a.c), k);
     const j = celaOdmocnina(a.j, k);
     if (c === null || j === null) throw new Iracionalni();
-    return q(a.c < 0 ? -c : c, j);
+    return q(a.c < 0n ? -c : c, j);
   },
 };
 
 const PRIBLIZNE: Aritmetika<number> = {
-  cislo: (v) => v.c / v.j,
+  cislo: (v) => naCislo(v),
   plus: (a, b) => a + b,
   minus: (a, b) => a - b,
   krat: (a, b) => a * b,
@@ -206,9 +222,9 @@ function vyhodnotTokeny<T>(tok: Token[], A: Aritmetika<T>): T {
   function zlomek(): T {
     // podporuje i \frac12 (dvě jednomístné číslice)
     const x = peek();
-    if (x?.t === 'num' && x.v.j === 1 && x.v.c >= 10 && x.v.c < 100) {
+    if (x?.t === 'num' && x.v.j === 1n && x.v.c >= 10n && x.v.c < 100n) {
       ber();
-      return A.cislo(q(Math.floor(x.v.c / 10), x.v.c % 10));
+      return A.cislo(q(x.v.c / 10n, x.v.c % 10n));
     }
     const a = argument();
     const b = argument();
@@ -223,9 +239,9 @@ function vyhodnotTokeny<T>(tok: Token[], A: Aritmetika<T>): T {
     const x = peek();
     if (x?.t === 'num') {
       // bez složených závorek patří k exponentu jen jedna číslice
-      if (x.v.j !== 1 || x.v.c > 9) throw new NelzeVyhodnotit('exponent');
+      if (x.v.j !== 1n || x.v.c > 9n) throw new NelzeVyhodnotit('exponent');
       ber();
-      n = x.v.c;
+      n = Number(x.v.c);
     } else n = A.cele(argument());
     if (n === null) throw new NelzeVyhodnotit('exponent');
     return A.mocnina(z, n);
@@ -246,7 +262,7 @@ function vyhodnotTokeny<T>(tok: Token[], A: Aritmetika<T>): T {
     if (x.t === 'frac') return zlomek();
     if (x.t === 'sqrt') {
       const y = peek();
-      if (y?.t === 'num' && y.v.j === 1 && y.v.c <= 9) {
+      if (y?.t === 'num' && y.v.j === 1n && y.v.c <= 9n) {
         ber();
         return A.odmocnina(A.cislo(y.v), x.k);
       }
@@ -282,9 +298,9 @@ export type Hodnota = { q: Q } | { f: number } | { nic: true };
 const jeNelze = (e: unknown) => e instanceof NelzeVyhodnotit || (e instanceof Error && e.message === 'dělení nulou');
 
 /** Vyhodnotí číselný výraz v LaTeXu přesně. Vrátí null, pokud výraz není čistě číselný nebo jeho hodnota není racionální. */
-export function vyhodnot(latex: string): Q | null {
+export function vyhodnot(latex: string): { c: number; j: number } | null {
   const h = vyhodnotHodnotu(latex);
-  return h && 'q' in h ? h.q : null;
+  return h && 'q' in h ? { c: Number(h.q.c), j: Number(h.q.j) } : null;
 }
 
 /** Vyhodnotí číselný výraz v LaTeXu, i s iracionálními odmocninami (pak přibližně). */
@@ -336,7 +352,7 @@ const VZTAHY: [RegExp, Vztah][] = [
 
 function platiPresne(a: Q, v: Vztah, b: Q): boolean {
   const d = a.c * b.j - b.c * a.j;
-  return platiRozdil(Math.sign(d), v);
+  return platiRozdil(d < 0n ? -1 : d > 0n ? 1 : 0, v);
 }
 
 function platiRozdil(znamenko: number, v: Vztah): boolean {
@@ -358,7 +374,7 @@ function platiRozdil(znamenko: number, v: Vztah): boolean {
   }
 }
 
-const priblizne = (h: { q: Q } | { f: number }) => ('q' in h ? h.q.c / h.q.j : h.f);
+const priblizne = (h: { q: Q } | { f: number }) => ('q' in h ? naCislo(h.q) : h.f);
 
 /** Vztah mezi dvěma hodnotami; s iracionální hodnotou porovnává přibližně (rozdíl pod 10⁻⁹ je rovnost). */
 function plati(a: Hodnota, v: Vztah, b: Hodnota): boolean {
@@ -381,21 +397,21 @@ function platiZaokrouhleni(h: Hodnota, prava: string): boolean | null {
   const m = prava.trim().match(/^(\d+)(?:\.(\d+))?$/);
   if (!m) return null;
   let u: Q;
-  if (m[2]) u = q(1, 10 ** m[2].length);
+  if (m[2]) u = q(1, P10(m[2].length));
   else {
     const nuly = m[1] === '0' ? 0 : m[1].length - m[1].replace(/0+$/, '').length;
-    u = q(10 ** nuly);
+    u = q(P10(nuly));
   }
-  const b = q(Number(m[1] + (m[2] ?? '')), 10 ** (m[2]?.length ?? 0));
+  const b = q(BigInt(m[1] + (m[2] ?? '')), P10(m[2]?.length ?? 0));
   if ('nic' in h) return false;
   if ('f' in h) {
     // iracionální číslo nikdy neleží přesně na hranici
-    const r = h.f - b.c / b.j;
-    const p = u.c / u.j / 2;
+    const r = h.f - naCislo(b);
+    const p = naCislo(u) / 2;
     return r >= -p && r < p;
   }
   const r = minus(h.q, b);
-  const pul = q(u.c, u.j * 2);
+  const pul = q(u.c, u.j * 2n);
   // −u/2 ≤ r < u/2
   return r.c * pul.j >= -pul.c * r.j && r.c * pul.j < pul.c * r.j;
 }
@@ -404,6 +420,9 @@ function platiZaokrouhleni(h: Hodnota, prava: string): boolean | null {
 function normalizuj(s: string): string {
   return s
     .replace(/\\begin\{[a-z]+\}(\{[^}]*\})?|\\end\{[a-z]+\}/g, ' ')
+    // zalomený řetěz rovností (aligned): „a &= b \\ &= c“ je pořád jeden řetěz a = b = c
+    .replace(/\\\\\s*&\s*(?=[=<>≐]|\\doteq|\\le|\\ge|\\ne)/g, ' ')
+    .replace(/&\s*(?=[=<>≐]|\\doteq|\\le|\\ge|\\ne)/g, '')
     .replace(/\\(left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, '')
     .replace(/\\(dfrac|tfrac)(?![a-zA-Z])/g, '\\frac')
     .replace(/\\[lr]?vert(?![a-zA-Z])/g, '|')
@@ -416,6 +435,8 @@ function normalizuj(s: string): string {
     .replace(/(\d) +(?=\d{3}(?!\d))/g, '$1')
     .replace(/\{,\}/g, '.')
     .replace(/(\d),(\d)/g, '$1.$2')
+    // desetinná část po trojicích: 2.488 32, 0.000 06
+    .replace(/\.(\d+)((?: \d{1,3})+)(?!\d)/g, (_m, a: string, b: string) => `.${a}${b.replace(/ /g, '')}`)
     .replace(/(\d+)\.(\d*)\\overline\{(\d+)\}/g, (_m, c: string, pred: string, per: string) => periodickeNaZlomek(c, pred, per))
     .replace(/−/g, '-');
 }

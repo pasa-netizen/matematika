@@ -21,6 +21,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.11 Počítání s celými čísly (+, −, ·, :) a slovní úlohy | hotovo |
 | 2.12 Racionální čísla, periodická čísla | hotovo |
 | 2.13 Druhá a třetí mocnina a druhá odmocnina, odhad | hotovo |
+| 2.14 Mocniny s přirozeným mocnitelem, zápis čísla pomocí mocnin deseti, velká a malá čísla | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

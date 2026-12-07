@@ -14,6 +14,7 @@ import { generuj as genCela } from './generator-cela-cisla.ts';
 import { generuj as genCelaOperace } from './generator-cela-operace.ts';
 import { generuj as genRacionalni } from './generator-racionalni.ts';
 import { generuj as genMocniny } from './generator-mocniny.ts';
+import { generuj as genMocninyDeseti } from './generator-mocniny-deseti.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -296,6 +297,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinné číslo piš s čárkou (0,09), záporné se znaménkem minus (-8), zlomek takto: 4/9. Dvě čísla odděl středníkem (7; 8). Zaokrouhlený výsledek piš se zadaným počtem desetinných míst.',
+  },
+  mocninyDeseti: {
+    generuj: genMocninyDeseti,
+    popisUrovni: {
+      1: 'Mocnina jako součin stejných činitelů, součin zapsaný mocninou, mocniny deseti, číslo z tvaru a · 10ⁿ, miliony a miliardy.',
+      2: 'Mocniny záporných a desetinných čísel a zlomků, pravidla pro počítání s mocninami, velká a malá čísla ve tvaru a · 10ⁿ, porovnávání, platí rovnost?',
+      3: 'Násobení, dělení, sčítání a odčítání čísel ve tvaru a · 10ⁿ, výpočty s mocninami a slovní úlohy.',
+    },
+    klic: 'procvicovani-mocniny-deseti',
+    dovednost: 'Mocniny s přirozeným mocnitelem i zápis velkých a malých čísel pomocí mocnin deseti ovládáš.',
+    test: [
+      { u: 1, typ: 'mocnina' },
+      { u: 1, typ: 'zTvaru' },
+      { u: 2, typ: 'znamenko' },
+      { u: 2, typ: 'pravidlo' },
+      { u: 2, typ: 'naTvar' },
+      { u: 2, typ: 'porovnej' },
+      { u: 3, typ: 'nasob' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Mocninu piš takto: 2^7, číslo ve tvaru a · 10ⁿ takto: 3,1*10^5 nebo 2*10^-3. Velká čísla můžeš psát s mezerami (310 000), desetinná s čárkou, zlomek takto: 8/27.',
   },
 } satisfies Record<string, Sada>;
 

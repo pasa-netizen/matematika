@@ -28,6 +28,7 @@ import OsaCelych, { textCislo } from './OsaCelych';
 import { doplnPostup as doplnCelaPostup, posun, prectiVypocet, resVypocet, type Doplneni } from '../lib/cela-operace';
 import { resQ, type ZadaniQ } from '../lib/racionalni';
 import { resM, type ZadaniM } from '../lib/mocniny';
+import { resMD, type ZadaniMD } from '../lib/mocniny-deseti';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -126,6 +127,8 @@ interface Props {
   racionalni?: ZadaniQ;
   /** mocniny a odmocniny (téma 2.13), např. {{ typ: 'mocnina', x: '0,3', n: 2 }} nebo {{ typ: 'odmocnina', x: '50', zaokrouhlit: 1 }} */
   mocniny?: ZadaniM;
+  /** mocniny s přirozeným mocnitelem a mocniny deseti (téma 2.14), např. {{ typ: 'pravidlo', zapis: '2^3 · 2^4' }} nebo {{ typ: 'naTvar', x: '620 000 000' }} */
+  mocninyDeseti?: ZadaniMD;
   nadpis?: string;
 }
 
@@ -149,7 +152,11 @@ export default function ResenyPriklad(props: Props) {
   let titulek: string[];
   let osa: OsaZadani | undefined;
   let osaPosun: { od: number; o: number } | undefined;
-  if (props.mocniny) {
+  if (props.mocninyDeseti) {
+    const x = resMD(props.mocninyDeseti);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.mocniny) {
     const x = resM(props.mocniny);
     r = x.r;
     titulek = x.titulek;

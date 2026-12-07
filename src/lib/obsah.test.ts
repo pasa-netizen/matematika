@@ -56,6 +56,16 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(zkontrolujTex('\\sqrt{-16} = -4')[0].plati, false);
   assert.equal(zkontrolujTex('S = 7^2 = 49\\ \\text{cm}^2')[0].plati, true);
   assert.equal(zkontrolujTex('\\begin{gathered} 2^2 = 4 \\\\ 3^2 = 9 \\end{gathered}').length, 2);
+  // velká a malá čísla (téma 2.14): přesně i nad 2^53, desetinná místa po trojicích
+  assert.equal(zkontrolujTex('5{,}97 \\cdot 10^{24} = 5\\,970\\,000\\,000\\,000\\,000\\,000\\,000\\,000')[0].plati, true);
+  assert.equal(zkontrolujTex('10^{24} + 1 = 10^{24}')[0].plati, false);
+  assert.equal(zkontrolujTex('2^{53} + 1 = 9\\,007\\,199\\,254\\,740\\,993')[0].plati, true);
+  assert.equal(zkontrolujTex('3 \\cdot 10^{-4} = 0{,}0003')[0].plati, true);
+  assert.equal(zkontrolujTex('0{,}000\\,006 = 6 \\cdot 10^{-6}')[0].plati, true);
+  assert.equal(zkontrolujTex('1{,}2^5 = 2{,}488\\,32')[0].plati, true);
+  assert.equal(zkontrolujTex('2^3 \\cdot 2^4 = 2^{3 + 4} = 2^7').every((k) => k.plati), true);
+  assert.equal(zkontrolujTex('(2^2)^3 = 2^6 = 72')[1].plati, false);
+  assert.equal(zkontrolujTex('10^{-3} > 10^{-5}')[0].plati, true);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {

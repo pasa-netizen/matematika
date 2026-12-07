@@ -6,6 +6,7 @@ import { jePrvocislo, prectiRozklad, prectiSeznam } from './delitelnost.ts';
 import { naRad, prectiDes, rovnaSe as rovnaSeDes, texD, texDesZlomek, type Des } from './desetinna.ts';
 import { prectiCelaCisla, seznamTex, type OsaZadani } from './cela-cisla.ts';
 import { prectiSeznamQ } from './racionalni.ts';
+import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
 
@@ -46,7 +47,13 @@ export type Odpoved =
   /** racionální čísla seřazená v daném pořadí, oddělená středníkem (téma 2.12) */
   | { typ: 'poradiQ'; hodnoty: Zlomek[]; tex?: string }
   /** dvě po sobě jdoucí celá čísla, mezi kterými leží odmocnina (téma 2.13) */
-  | { typ: 'mezi'; a: number; b: number };
+  | { typ: 'mezi'; a: number; b: number }
+  /** přesné číslo zapsané bez mocniny deseti, i velké nebo s mnoha desetinnými místy, např. „310000“, „-0.0003“ (téma 2.14) */
+  | { typ: 'presne'; hodnota: string }
+  /** číslo ve tvaru a · 10ⁿ, kde 1 ≤ a < 10; a zapsané jako „3.1“ (téma 2.14) */
+  | { typ: 'vedecky'; a: string; n: number }
+  /** jedna mocnina s daným základem, např. 2⁷ (téma 2.14) */
+  | { typ: 'mocnina'; zaklad: number; n: number };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -104,6 +111,9 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
   if (o.typ === 'poradiQ') return zkontrolujPoradiQ(o.hodnoty, s);
   if (o.typ === 'mezi') return zkontrolujMezi(o.a, o.b, s);
+  if (o.typ === 'presne') return zkontrolujPresne(o.hodnota, s);
+  if (o.typ === 'vedecky') return zkontrolujVedecky(o.a, o.n, s);
+  if (o.typ === 'mocnina') return zkontrolujMocninu(o.zaklad, o.n, s);
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
@@ -259,6 +269,54 @@ function zkontrolujMezi(a: number, b: number, vstup: string): Hodnoceni {
   return { stav: 'spatne', zprava: 'To není správně. Umocni obě svá čísla na druhou: číslo pod odmocninou musí ležet mezi výsledky. Zkus to znovu.' };
 }
 
+const SPRAVNE: Hodnoceni = { stav: 'spravne', zprava: 'Správně!' };
+
+function zkontrolujPresne(spravne: string, vstup: string): Hodnoceni {
+  const h = prectiCislo(spravne)!;
+  const x = prectiCislo(vstup);
+  if (x) return rovnaR(x, h) ? SPRAVNE : { stav: 'spatne', zprava: SPATNE };
+  const v = prectiVed(vstup);
+  const m = prectiMocninu(vstup);
+  const jinak = v ? vedHodnota(v) : m ? mocR(r(m.zaklad), m.n) : null;
+  if (!jinak) return { stav: 'neplatne', zprava: 'Napiš číslo, třeba 310 000 nebo 0,000 3. Desetinná čárka, mezery mezi trojicemi číslic můžeš psát.' };
+  if (rovnaR(jinak, h)) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale napiš číslo celé, bez mocniny, třeba 310 000.' };
+  return { stav: 'spatne', zprava: SPATNE };
+}
+
+function zkontrolujVedecky(a: string, n: number, vstup: string): Hodnoceni {
+  const h = vedHodnota({ a: prectiCislo(a)!, n });
+  const v = prectiVed(vstup);
+  if (!v) {
+    const x = prectiCislo(vstup);
+    if (!x) return { stav: 'neplatne', zprava: 'Napiš číslo ve tvaru a · 10^n, třeba 3,1 · 10^5 nebo 3,1*10^5. Malé číslo se záporným mocnitelem: 2*10^-3.' };
+    if (rovnaR(x, h)) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale zapiš ji ve tvaru a · 10^n, třeba 3,1*10^5.' };
+    return { stav: 'spatne', zprava: SPATNE };
+  }
+  if (rovnaR(vedHodnota(v), h)) {
+    if (!jeNormovany(v)) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale číslo před mocninou deseti musí být aspoň 1 a menší než 10. Uprav ho a změň mocnitel.' };
+    return SPRAVNE;
+  }
+  if (rovnaR(v.a, prectiCislo(a)!)) {
+    return { stav: 'spatne', zprava: 'Číslo před mocninou sedí, mocnitel ne. Spočítej znovu, o kolik míst se posouvá desetinná čárka (malé číslo má mocnitel záporný).' };
+  }
+  return { stav: 'spatne', zprava: SPATNE };
+}
+
+function zkontrolujMocninu(zaklad: number, n: number, vstup: string): Hodnoceni {
+  const h = mocR(r(zaklad), n);
+  const m = prectiMocninu(vstup);
+  if (m) {
+    if (m.zaklad === BigInt(zaklad) && m.n === n) return SPRAVNE;
+    if (rovnaR(mocR(r(m.zaklad), m.n), h)) return { stav: 'zkratit', zprava: `Hodnota sedí, ale výsledek má být mocnina se základem ${zaklad}.` };
+    if (m.zaklad === BigInt(zaklad)) return { stav: 'spatne', zprava: 'Základ sedí, mocnitel ne. Při násobení mocnitele sčítáš, při dělení odčítáš, u mocniny mocniny je násobíš.' };
+    return { stav: 'spatne', zprava: SPATNE };
+  }
+  const x = prectiCislo(vstup) ?? (prectiVed(vstup) ? vedHodnota(prectiVed(vstup)!) : null);
+  if (!x) return { stav: 'neplatne', zprava: 'Mocninu piš takto: 2^7. Záporný základ v závorce: (-2)^5.' };
+  if (rovnaR(x, h)) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale zapiš výsledek jako jednu mocninu, třeba 2^7.' };
+  return { stav: 'spatne', zprava: SPATNE };
+}
+
 function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
   const p = prectiRozklad(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš rozklad jako součin, třeba 2 · 2 · 3 nebo 2*2*3.' };
@@ -281,6 +339,9 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
   if (o.typ === 'rozklad') return `${o.cislo} = ${o.cinitele.join(' \\cdot ')}`;
   if (o.typ === 'mezi') return p.reseni[p.reseni.length - 1].reseni.zaverTex ?? `${o.a};\\; ${o.b}`;
+  if (o.typ === 'presne') return texR(prectiCislo(o.hodnota)!);
+  if (o.typ === 'vedecky') return texVed({ a: prectiCislo(o.a)!, n: o.n });
+  if (o.typ === 'mocnina') return texMocB(BigInt(o.zaklad), o.n);
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   if (o.typ === 'desetinne') return texD(o.hodnota);
   if (o.typ === 'desZlomek') return texDesZlomek(o.hodnota);
@@ -303,5 +364,6 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);
   if (o.typ === 'desZlomek') return !!r.zaverTex && r.zaverTex.endsWith(texDesZlomek(o.hodnota));
   if (o.typ === 'mezi') return !!r.zaverTex && r.zaverTex.startsWith(`${o.a} < `) && r.zaverTex.endsWith(` < ${o.b}`);
+  if (o.typ === 'presne' || o.typ === 'vedecky' || o.typ === 'mocnina') return !!r.zaverTex && r.zaverTex.endsWith(`= ${texSpravne(p)}`);
   return !!r.zaverTex;
 }
