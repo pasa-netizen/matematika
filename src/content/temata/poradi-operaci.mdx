@@ -1,0 +1,276 @@
+---
+tema: "2.15"
+nazev: Pořadí operací s různými typy čísel
+popis: Spočítáš příklad s více operacemi ve správném pořadí, i se závorkami, mocninami, zlomkovou čarou, zlomky a desetinnými čísly najednou.
+---
+import ModelPoradi from '../../components/ModelPoradi';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaPoradi from '../../components/KalkulackaPoradi';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>spočítat příklad s více operacemi ve správném <strong>pořadí</strong>: závorky, mocniny a odmocniny, násobení a dělení, sčítání a odčítání,</li>
+    <li>počítat operace stejné úrovně <strong>zleva doprava</strong> a závorky <strong>od vnitřní k vnější</strong>, i hranaté a složené,</li>
+    <li>poznat, že <strong>zlomková čára</strong> a <strong>odmocnina</strong> fungují jako závorka,</li>
+    <li>počítat v jednom příkladu se <strong>zlomky i desetinnými čísly</strong> a vybrat, na jaký tvar je převést,</li>
+    <li>zapsat <strong>slovní úlohu</strong> jedním výpočtem se závorkami a vyřešit ho.</li>
+  </ul>
+  <p>Měl/a bys umět počítat s <strong>celými čísly</strong> (téma 2.11), <strong>zlomky</strong> (témata 2.06 a 2.07), <strong>desetinnými čísly</strong> (téma 2.04) a znát <strong>druhou mocninu a odmocninu</strong> (téma 2.13).</p>
+</div>
+
+## Proč záleží na pořadí
+
+Na pokladně kupuješ mléko za 20 Kč a tři rohlíky po 4 Kč. Kolik zaplatíš? Rohlíky stojí $3 \cdot 4 = 12$ Kč a s mlékem $20 + 12 = 32$ Kč. Celý výpočet zapíšeš jedním řádkem: $20 + 3 \cdot 4 = 32$.
+
+Kdybys počítal/a prostě zleva, vyšlo by $20 + 3 = 23$ a pak $23 \cdot 4 = 92$ korun. To je nesmysl: čtyřikrát bys platil/a i mléko. Aby každý spočítal stejný zápis stejně, platí dohoda o **pořadí operací**. Matematici ji nijak neodvozují, je to prostě úmluva, kterou používají všichni, i kalkulačky.
+
+<div class="box box-postup">
+  <div class="box-title">Pořadí operací</div>
+  <ol>
+    <li><strong>Závorky:</strong> co je v závorce, počítej první.</li>
+    <li><strong>Mocniny a odmocniny.</strong></li>
+    <li><strong>Násobení a dělení</strong>, mezi sebou zleva doprava.</li>
+    <li><strong>Sčítání a odčítání</strong>, mezi sebou zleva doprava.</li>
+  </ol>
+  <p>Co zrovna nepočítáš, opiš do dalšího řádku beze změny.</p>
+</div>
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '20 + 3 · 4' }} />
+
+Vyzkoušej si to v modelu. Klikni na znaménko operace, kterou bys spočítal/a jako první. Když vybereš správně, model ji spočítá. Když ne, vysvětlí ti proč. Začni prvním příkladem a postupně přejdi k těžším.
+
+<ModelPoradi client:visible />
+
+### Operace stejné úrovně: zleva doprava
+
+Násobení a dělení jsou si rovné, žádné nemá přednost. Počítají se v tom pořadí, v jakém jsou napsané, tedy zleva doprava. Stejně tak sčítání a odčítání.
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '12 : 3 · 2' }} />
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '10 - 3 + 2' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Násobení nepředbíhá dělení</div>
+  <p>Školní pomůcka „nejdřív násobení, pak dělení“ neplatí. Kdybys v příkladu $12 : 3 \cdot 2$ nejdřív násobil/a, vyšlo by $12 : 6 = 2$, a to je špatně. Správně je $12 : 3 \cdot 2 = 4 \cdot 2 = 8$. Stejně tak sčítání nepředbíhá odčítání: $10 - 3 + 2 = 7 + 2 = 9$.</p>
+</div>
+
+## Závorky
+
+Závorkou pořadí změníš. Co je v závorce, se počítá první, i když je to sčítání. Uvnitř závorky přitom platí stejné pořadí jako všude jinde.
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '20 - (8 - 3) · 2' }} />
+
+### Závorky v závorkách
+
+Když je potřeba závorku dát do další závorky, používají se kvůli přehlednosti různé druhy: uvnitř kulaté $(\ )$, kolem nich hranaté $[\ ]$ a kolem nich složené $\{\ \}$. Počítá se **od nejvnitřnější závorky ven**. Na druhu závorky nezáleží, jen pomáhá poznat, která patří ke které.
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '[2 · (3 + 4)] - 5' }} />
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '{3 - [5 - (7 + 1)] · 2} · (-5) + 2' }} />
+
+### Doplň závorky
+
+Závorkou můžeš výsledek pořádně změnit. Bez závorky je $2 + 3 \cdot 4 = 14$, se závorkou $(2 + 3) \cdot 4 = 20$. Proto se v úlohách objevuje i opačný úkol: doplnit závorky tak, aby vyšlo dané číslo.
+
+<ResenyPriklad poradi={{ typ: 'zavorky', reseni: '(2 + 3) · 4' }} />
+
+## Mocniny a odmocniny
+
+Mocnina je zkrácený zápis násobení, proto se počítá dřív než násobení a dělení. Teprve pak přijde na řadu násobení a nakonec sčítání a odčítání.
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '1 - 2 · 3^4' }} />
+
+Mocnitel patří jen k číslu, u kterého je napsaný. Když se má umocnit celý výsledek závorky, musí být mocnitel za závorkou: $(3 + 5)^2 = 8^2 = 64$, kdežto $3 + 5^2 = 3 + 25 = 28$.
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Minus a mocnina</div>
+  <p>Zápis $-3^2$ znamená „opačné číslo k $3^2$“. Mocnina má přednost, a tak se umocní jen trojka: $-3^2 = -9$. Záporné číslo umocníš, jen když je v závorce: $(-3)^2 = (-3) \cdot (-3) = 9$. Stejně to počítají i kalkulačky.</p>
+</div>
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '-3^2 + (-3)^2' }} />
+
+Odmocnina funguje jako závorka: co je pod ní, spočítej nejdřív, a teprve pak odmocni.
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '√(9 + 16) - 2^3 : 4' }} />
+
+## Zlomková čára jako závorka
+
+Zlomková čára znamená dělení: $\frac{6}{3} = 6 : 3$. Když je nad ní nebo pod ní výpočet, funguje čára jako závorka. Nejdřív spočítej zvlášť, co je nad čarou (čitatel), a zvlášť, co je pod ní (jmenovatel). Teprve pak dělíš nebo krátíš.
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '(2 + 4)/(5 - 2)' }} />
+
+Kdybys stejný příklad psal/a do jednoho řádku, musel/a bys obě části dát do závorek: $(2 + 4) : (5 - 2) = 6 : 3 = 2$. Stejně se počítá i se zlomky nad čarou a pod ní. Takovému zlomku se říká složený zlomek (téma 2.07).
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '(1/5 - 2/3)/(-4)' }} />
+
+## Různé typy čísel v jednom příkladu
+
+Pořadí operací je pro všechna čísla stejné: celá, desetinná, zlomky i smíšená. Když jsou ale v jednom příkladu zlomky i desetinná čísla, nejdřív je převeď **na stejný tvar** (téma 2.08). Máš dvě možnosti:
+
+- **Všechno na zlomky.** To jde vždycky, protože každé desetinné číslo se dá zapsat zlomkem: $0{,}5 = \frac{1}{2}$, $0{,}75 = \frac{3}{4}$.
+- **Všechno na desetinná čísla.** To jde jen tehdy, když mají zlomky konečný desetinný zápis: $\frac{3}{4} = 0{,}75$. U zlomku $\frac{1}{3} = 0{,}\overline{3}$ to nejde, proto pak počítej se zlomky.
+
+Stejný příklad můžeš spočítat oběma způsoby. Výsledek musí vyjít stejně:
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '0,5 + 3/4 · 2', prevod: 'des' }} />
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '0,5 + 3/4 · 2', prevod: 'zlomek' }} />
+
+Smíšené číslo převeď na nepravý zlomek. Se smíšeným číslem se nedá rovnou násobit ani dělit.
+
+<ResenyPriklad poradi={{ typ: 'vypocet', zapis: '2 1/2 · 0,4 - 1/3' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Kdy se vyplatí co</div>
+  <p>Jsou-li v příkladu zlomky jako $\frac{1}{3}$, $\frac{1}{6}$ nebo $\frac{2}{7}$, počítej se zlomky. Jsou-li tam jen „hezké“ zlomky jako $\frac{1}{2}$, $\frac{1}{4}$ nebo $\frac{3}{5}$ a hodně desetinných čísel, bývá rychlejší převést zlomky na desetinná čísla. Když si nevíš rady, převeď všechno na zlomky. To funguje vždycky.</p>
+</div>
+
+### Když si můžeš pomoct
+
+U sčítání a násobení na pořadí čísel nezáleží, a tak si je můžeš přeskládat, aby se ti počítalo snadněji: $25 \cdot 7 \cdot 4 = 25 \cdot 4 \cdot 7 = 100 \cdot 7 = 700$. A když stejné číslo násobíš dvěma různými čísly a výsledky sčítáš, můžeš ho vytknout před závorku: $4{,}7 \cdot 13 + 4{,}7 \cdot 87 = 4{,}7 \cdot (13 + 87) = 4{,}7 \cdot 100 = 470$.
+
+U odčítání a dělení to nejde. $12 : 3 \cdot 2 = 8$, ale $12 : (3 \cdot 2) = 2$. Když si nejsi jistý/á, počítej poctivě podle pořadí operací.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak spočítat příklad s více operacemi</div>
+  <ol>
+    <li><strong>Převeď čísla na stejný tvar,</strong> když jsou v příkladu zlomky i desetinná čísla. Smíšená čísla převeď na nepravé zlomky.</li>
+    <li><strong>Závorky</strong> počítej od nejvnitřnější. Zlomková čára a odmocnina fungují jako závorka.</li>
+    <li><strong>Mocniny a odmocniny.</strong> Pozor: $-3^2 = -9$, ale $(-3)^2 = 9$.</li>
+    <li><strong>Násobení a dělení</strong> zleva doprava.</li>
+    <li><strong>Sčítání a odčítání</strong> zleva doprava.</li>
+    <li>V každém řádku počítej jen jednu úroveň a zbytek <strong>opiš</strong>. Nakonec zlomek zkrať na základní tvar.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+U slovních úloh se vyplatí nejdřív sestavit celý výpočet jedním zápisem. Rozmysli si, co se má spočítat dřív, a dej to do závorky. Pak počítej podle pořadí operací. Zkus každou úlohu nejdřív vyřešit sám/sama.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Nákup"
+  uloha="Koupíš 3 rohlíky po 4,50 Kč a mléko za 21,90 Kč. Platíš stokorunou. Kolik ti vrátí?"
+  uvaha="Nejdřív zjistíš cenu celého nákupu: $3 \cdot 4{,}50 + 21{,}90$. Celou cenu odečteš od stovky, proto ji dáš do závorky."
+  poradi={{ typ: 'vypocet', zapis: '100 - (3 · 4,5 + 21,9)' }}
+  odpoved="Prodavač ti vrátí 64,60 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Teplota"
+  uloha="Ráno bylo −4 °C. Pak se tři hodiny oteplovalo, každou hodinu o 2 °C. Večer se ochladilo o 5 °C. Kolik stupňů bylo večer?"
+  uvaha="Za tři hodiny se oteplilo o $3 \cdot 2$ °C. K ranní teplotě oteplení přičteš a ochlazení odečteš. Násobení se spočítá první i bez závorky."
+  poradi={{ typ: 'vypocet', zapis: '-4 + 3 · 2 - 5' }}
+  odpoved="Večer byly −3 °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Plot kolem zahrady"
+  uloha="Zahrada má tvar obdélníku 25 m × 14 m. Kolem celé zahrady bude plot, jen branka široká 2 m zůstane bez plotu. Metr plotu stojí 350 Kč. Kolik bude plot stát?"
+  uvaha="Obvod obdélníku je $2 \cdot (25 + 14)$ m. Plot je o branku kratší. Celou délku plotu (v hranaté závorce) vynásobíš cenou za metr."
+  poradi={{ typ: 'vypocet', zapis: '[2 · (25 + 14) - 2] · 350' }}
+  odpoved="Plot bude stát 26 600 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Pizza"
+  uloha="Kamarádi si objednali 2 pizzy. Petr snědl $\frac{3}{4}$ pizzy, Jana 0,5 pizzy. Zbytek si rovným dílem rozdělili Tom a Eva. Kolik pizzy snědl Tom?"
+  uvaha="Petr s Janou snědli $\frac{3}{4} + 0{,}5$ pizzy. To odečteš od dvou pizz a zbytek vydělíš dvěma. Zlomek $\frac{3}{4}$ jde snadno zapsat jako $0{,}75$."
+  poradi={{ typ: 'vypocet', zapis: '[2 - (3/4 + 0,5)] : 2' }}
+  odpoved="Tom snědl 0,375 pizzy, tedy $\frac{3}{8}$ pizzy."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Trávník"
+  uloha="Čtvercová zahrada má stranu 12 m. Uprostřed je čtvercový záhon se stranou 5 m, zbytek zahrady je trávník. Kolik m² má trávník?"
+  uvaha="Obsah čtverce je druhá mocnina strany. Od obsahu zahrady odečteš obsah záhonu. Mocniny se spočítají první, takže závorky nejsou potřeba."
+  poradi={{ typ: 'vypocet', zapis: '12^2 - 5^2' }}
+  odpoved="Trávník má 119 m²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Z přijímaček"
+  uloha="Vypočtěte, kolikrát je součet čísel 16 a 4 větší než druhá odmocnina ze součinu čísel 16 a 4."
+  uvaha="Kolikrát je jedno číslo větší než druhé, zjistíš dělením. Součet $16 + 4$ musí být v závorce, aby se dělil celý. Součin $16 \cdot 4$ je pod odmocninou."
+  poradi={{ typ: 'vypocet', zapis: '(16 + 4) : √(16 · 4)' }}
+  odpoved="Součet je 2,5krát větší."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Průměrná teplota"
+  uloha="V pondělí bylo v poledne −3 °C, v úterý 2 °C a ve středu 4 °C. Jaká byla průměrná polední teplota?"
+  uvaha="Průměr dostaneš tak, že všechna čísla sečteš a součet vydělíš jejich počtem. Bez závorky by se třemi vydělila jen středeční teplota."
+  poradi={{ typ: 'vypocet', zapis: '(-3 + 2 + 4) : 3' }}
+  odpoved="Průměrná polední teplota byla 1 °C."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>V první úloze nákup stál $3 \cdot 4{,}5 + 21{,}9 = 35{,}4$ Kč. Kdo zapomene závorku, spočítá $100 - 3 \cdot 4{,}5 + 21{,}9 = 108{,}4$ a měl by dostat zpátky víc, než zaplatil. To nejde. Ve čtvrté úloze snědli Petr s Janou $1{,}25$ pizzy, na Toma a Evu zbylo $0{,}75$ pizzy, každému polovina z toho.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Počítání jen zleva doprava.** &nbsp; $2 + 3 \cdot 4 = 20$ &nbsp;✗<br />
+Násobení má přednost před sčítáním: $2 + 3 \cdot 4 = 2 + 12 = 14$ ✓
+
+**2. Násobení před dělením.** &nbsp; $12 : 3 \cdot 2 = 2$ &nbsp;✗<br />
+Násobení a dělení jsou si rovné, počítej zleva: $12 : 3 \cdot 2 = 4 \cdot 2 = 8$ ✓
+
+**3. Sčítání před odčítáním.** &nbsp; $10 - 3 + 2 = 5$ &nbsp;✗<br />
+I sčítání a odčítání jsou si rovné: $10 - 3 + 2 = 7 + 2 = 9$ ✓
+
+**4. Násobení „přes“ závorku.** &nbsp; $8 : 2 \cdot (2 + 2) = 1$ &nbsp;✗<br />
+Po závorce zbude $8 : 2 \cdot 4$ a to se počítá zleva: $8 : 2 \cdot (2 + 2) = 8 : 2 \cdot 4 = 4 \cdot 4 = 16$ ✓
+
+**5. Zapomenutý zbytek příkladu.** &nbsp; $80 - (30 - 10) = 20$ &nbsp;✗<br />
+Spočítaná závorka je jen mezivýsledek. Co nepočítáš, opiš: $80 - (30 - 10) = 80 - 20 = 60$ ✓
+
+**6. Minus před závorkou.** &nbsp; $20 - (8 - 3) = 20 - 8 - 3 = 9$ &nbsp;✗<br />
+Odečítá se celý výsledek závorky: $20 - (8 - 3) = 20 - 5 = 15$ ✓
+
+**7. Minus a mocnina.** &nbsp; $-3^2 = 9$ &nbsp;✗<br />
+Umocňuje se jen trojka: $-3^2 = -9$ ✓. Záporné číslo umocni v závorce: $(-3)^2 = 9$ ✓
+
+**8. Umocnění každého čísla zvlášť.** &nbsp; $(2 + 3)^2 = 2^2 + 3^2 = 13$ &nbsp;✗<br />
+Nejdřív závorka, pak mocnina: $(2 + 3)^2 = 5^2 = 25$ ✓
+
+**9. Zlomková čára bez závorky.** &nbsp; $\frac{2 + 4}{2} = 2 + 2 = 4$ &nbsp;✗<br />
+Čára funguje jako závorka, dělí se celý čitatel: $\frac{2 + 4}{2} = \frac{6}{2} = 3$ ✓
+
+**10. Zaokrouhlený zlomek.** &nbsp; $\frac{1}{3} + 0{,}5 = 0{,}3 + 0{,}5 = 0{,}8$ &nbsp;✗<br />
+Třetina není $0{,}3$. Převeď desetinné číslo na zlomek: $\frac{1}{3} + 0{,}5 = \frac{1}{3} + \frac{1}{2} = \frac{2}{6} + \frac{3}{6} = \frac{5}{6}$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka ho spočítá krok za krokem podle pořadí operací. Zvládne závorky všech druhů, mocniny, odmocniny, zlomkovou čáru, zlomky, smíšená i desetinná čísla. Když jsou v příkladu zlomky i desetinná čísla, můžeš si vybrat, na co je převést. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaPoradi client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Výsledek můžeš zapsat celým číslem, desetinným číslem s čárkou (`2,5`), zlomkem (`3/4`) nebo smíšeným číslem (`1 1/2`). U úlohy „doplň závorky“ opiš levou stranu i se závorkami, třeba `(2 + 3) * 4`.
+
+<Procvicovani client:visible sada="poradi" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od jednoduchého pořadí po slovní úlohu.
+
+<KontrolniTest client:visible sada="poradi" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/pocitani-s-celymi-cisly/`}>Počítání s celými čísly</a> (téma 2.11), <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>Násobení a dělení zlomků</a> (téma 2.07), <a href={`${base}temata/smisena-cisla-a-prevody/`}>Převody mezi zlomky a desetinnými čísly</a> (téma 2.08) a <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá a třetí mocnina a odmocnina</a> (téma 2.13)
+- **Souvisí:** <a href={`${base}temata/racionalni-cisla/`}>Racionální čísla</a> (téma 2.12) a <a href={`${base}temata/mocniny-velka-a-mala-cisla/`}>Mocniny a velká a malá čísla</a> (téma 2.14), kde se pořadí operací hodí u výpočtů s mocninami deseti.
+- **Potom:** výrazy s proměnnou (téma 2.49), kde budeš dosazovat do výrazů a počítat jejich hodnotu přesně podle pořadí operací, procenta (téma 2.47) a lineární rovnice (téma 2.52).

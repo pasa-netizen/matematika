@@ -5,6 +5,7 @@ import { prectiRozklad, prectiSeznam } from '../lib/delitelnost';
 import { prectiCelaCisla } from '../lib/cela-cisla';
 import { prectiSeznamQ, texQ } from '../lib/racionalni';
 import { nahledVstupu } from '../lib/mocniny-deseti';
+import { nahledP } from '../lib/poradi';
 
 interface Props {
   hodnota: string;
@@ -16,7 +17,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -24,7 +25,16 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
   const id = useId();
   const p = hodnota.trim() && cteni === 'zlomek' ? precti(hodnota) : null;
   let nahled = null;
-  if (hodnota.trim() && cteni === 'md') {
+  if (hodnota.trim() && cteni === 'vyraz') {
+    const t = nahledP(hodnota);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={t} />
+      </span>
+    ) : (
+      <span>Zatím nerozumím zápisu… Násobení piš *, dělení :, závorky ( ), [ ] nebo {'{ }'}.</span>
+    );
+  } else if (hodnota.trim() && cteni === 'md') {
     const t = nahledVstupu(hodnota);
     nahled = t ? (
       <span>

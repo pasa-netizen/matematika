@@ -424,6 +424,9 @@ function normalizuj(s: string): string {
     .replace(/\\\\\s*&\s*(?=[=<>≐]|\\doteq|\\le|\\ge|\\ne)/g, ' ')
     .replace(/&\s*(?=[=<>≐]|\\doteq|\\le|\\ge|\\ne)/g, '')
     .replace(/\\(left|right|big|Big|bigg|Bigg)(?![a-zA-Z])/g, '')
+    // složené závorky \{ … \} jsou při počítání obyčejné závorky
+    .replace(/\\\{/g, '(')
+    .replace(/\\\}/g, ')')
     .replace(/\\(dfrac|tfrac)(?![a-zA-Z])/g, '\\frac')
     .replace(/\\[lr]?vert(?![a-zA-Z])/g, '|')
     .replace(/\\(mathbf|boldsymbol|textbf|underline|boxed)\{(\d*)\}/g, '$2')

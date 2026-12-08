@@ -6,6 +6,7 @@ import { jePrvocislo, prectiRozklad, prectiSeznam } from './delitelnost.ts';
 import { naRad, prectiDes, rovnaSe as rovnaSeDes, texD, texDesZlomek, type Des } from './desetinna.ts';
 import { prectiCelaCisla, seznamTex, type OsaZadani } from './cela-cisla.ts';
 import { prectiSeznamQ } from './racionalni.ts';
+import { zkontrolujZavorky } from './poradi.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -53,7 +54,11 @@ export type Odpoved =
   /** číslo ve tvaru a · 10ⁿ, kde 1 ≤ a < 10; a zapsané jako „3.1“ (téma 2.14) */
   | { typ: 'vedecky'; a: string; n: number }
   /** jedna mocnina s daným základem, např. 2⁷ (téma 2.14) */
-  | { typ: 'mocnina'; zaklad: number; n: number };
+  | { typ: 'mocnina'; zaklad: number; n: number }
+  /** číslo v jakémkoli zápisu: celé, desetinné, zlomek v základním tvaru, smíšené číslo; tex je výsledek, jak ho ukáže postup (téma 2.15) */
+  | { typ: 'hodnota'; hodnota: Zlomek; tex: string }
+  /** doplnění závorek do zadání tak, aby vyšel cíl; tex je jedno správné řešení (téma 2.15) */
+  | { typ: 'zavorky'; zadani: string; cil: Zlomek; tex: string };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -114,6 +119,8 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'presne') return zkontrolujPresne(o.hodnota, s);
   if (o.typ === 'vedecky') return zkontrolujVedecky(o.a, o.n, s);
   if (o.typ === 'mocnina') return zkontrolujMocninu(o.zaklad, o.n, s);
+  if (o.typ === 'hodnota') return zkontrolujHodnotu(o.hodnota, s);
+  if (o.typ === 'zavorky') return zkontrolujZavorky(o.zadani, o.cil, s);
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
@@ -317,6 +324,21 @@ function zkontrolujMocninu(zaklad: number, n: number, vstup: string): Hodnoceni 
   return { stav: 'spatne', zprava: SPATNE };
 }
 
+/** Číslo v jakémkoli zápisu; zlomek musí být v základním tvaru. */
+function zkontrolujHodnotu(spravne: Zlomek, vstup: string): Hodnoceni {
+  const p = precti(vstup);
+  if (!p) return { stav: 'neplatne', zprava: 'Napiš jedno číslo: celé (12), desetinné (0,25), zlomek (3/4) nebo smíšené číslo (1 1/2).' };
+  if (!rovnaSe(p.hodnota, spravne)) return { stav: 'spatne', zprava: SPATNE };
+  if (p.zapis === 'smisene' && p.zlomkovaCast) {
+    if (p.zlomkovaCast.c >= p.zlomkovaCast.j) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale ve smíšeném čísle musí být zlomek menší než 1.' };
+    if (!jeZakladniTvar(p.zlomkovaCast)) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale zlomek ve smíšeném čísle ještě zkrať.' };
+  }
+  if (p.zapis === 'zlomek' && !jeZakladniTvar(p.hodnota)) {
+    return { stav: 'zkratit', zprava: p.hodnota.c % p.hodnota.j === 0 ? 'Hodnota sedí, ale vyjde celé číslo. Napiš ho bez zlomku.' : 'Hodnota sedí, ale zlomek ještě zkrať na základní tvar.' };
+  }
+  return SPRAVNE;
+}
+
 function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
   const p = prectiRozklad(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš rozklad jako součin, třeba 2 · 2 · 3 nebo 2*2*3.' };
@@ -342,6 +364,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'presne') return texR(prectiCislo(o.hodnota)!);
   if (o.typ === 'vedecky') return texVed({ a: prectiCislo(o.a)!, n: o.n });
   if (o.typ === 'mocnina') return texMocB(BigInt(o.zaklad), o.n);
+  if (o.typ === 'hodnota' || o.typ === 'zavorky') return o.tex;
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   if (o.typ === 'desetinne') return texD(o.hodnota);
   if (o.typ === 'desZlomek') return texDesZlomek(o.hodnota);
@@ -364,6 +387,8 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);
   if (o.typ === 'desZlomek') return !!r.zaverTex && r.zaverTex.endsWith(texDesZlomek(o.hodnota));
   if (o.typ === 'mezi') return !!r.zaverTex && r.zaverTex.startsWith(`${o.a} < `) && r.zaverTex.endsWith(` < ${o.b}`);
+  if (o.typ === 'hodnota') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.tex}`);
+  if (o.typ === 'zavorky') return r.zaverTex === o.tex;
   if (o.typ === 'presne' || o.typ === 'vedecky' || o.typ === 'mocnina') return !!r.zaverTex && r.zaverTex.endsWith(`= ${texSpravne(p)}`);
   return !!r.zaverTex;
 }

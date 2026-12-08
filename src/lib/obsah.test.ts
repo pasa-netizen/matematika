@@ -66,6 +66,12 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(zkontrolujTex('2^3 \\cdot 2^4 = 2^{3 + 4} = 2^7').every((k) => k.plati), true);
   assert.equal(zkontrolujTex('(2^2)^3 = 2^6 = 72')[1].plati, false);
   assert.equal(zkontrolujTex('10^{-3} > 10^{-5}')[0].plati, true);
+  // pořadí operací (téma 2.15): hranaté a složené závorky, zlomková čára
+  assert.equal(zkontrolujTex('\\{3 - [5 - (7 + 1)] \\cdot 2\\} \\cdot (-5) + 2 = -43')[0].plati, true);
+  assert.equal(zkontrolujTex('\\left\\{2 \\cdot \\left[\\frac{1}{2} + 1\\right]\\right\\} = 3')[0].plati, true);
+  assert.equal(zkontrolujTex('\\{1 + 1\\} \\cdot 3 = 4')[0].plati, false);
+  assert.equal(zkontrolujTex('\\frac{2 + 4}{5 - 2} = 2')[0].plati, true);
+  assert.equal(zkontrolujTex('12 : 3 \\cdot 2 = 2')[0].plati, false);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {

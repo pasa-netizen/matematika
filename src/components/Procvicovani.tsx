@@ -114,8 +114,8 @@ export function PoleOdpovedi({
       zakazano={zakazano}
       stitek={stitek}
       jednotka={p.slovni ? p.jednotka : undefined}
-      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' || o.typ === 'mezi' ? 'cela' : o.typ === 'poradiQ' ? 'q' : o.typ === 'presne' || o.typ === 'vedecky' || o.typ === 'mocnina' ? 'md' : 'zlomek'}
-      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : o.typ === 'poradiQ' ? 'např. -3/4; -0,5; 1/3' : o.typ === 'mezi' ? 'např. 7; 8' : o.typ === 'presne' ? 'např. 310 000' : o.typ === 'vedecky' ? 'např. 3,1*10^5' : o.typ === 'mocnina' ? 'např. 2^7' : undefined}
+      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' || o.typ === 'mezi' ? 'cela' : o.typ === 'poradiQ' ? 'q' : o.typ === 'presne' || o.typ === 'vedecky' || o.typ === 'mocnina' ? 'md' : o.typ === 'zavorky' ? 'vyraz' : 'zlomek'}
+      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'hodnota' ? 'např. 12, 2,5 nebo 3/4' : o.typ === 'zavorky' ? 'např. (2 + 3) * 4' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : o.typ === 'poradiQ' ? 'např. -3/4; -0,5; 1/3' : o.typ === 'mezi' ? 'např. 7; 8' : o.typ === 'presne' ? 'např. 310 000' : o.typ === 'vedecky' ? 'např. 3,1*10^5' : o.typ === 'mocnina' ? 'např. 2^7' : undefined}
     />
   );
 }
