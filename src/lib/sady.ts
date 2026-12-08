@@ -15,6 +15,7 @@ import { generuj as genCelaOperace } from './generator-cela-operace.ts';
 import { generuj as genRacionalni } from './generator-racionalni.ts';
 import { generuj as genMocniny } from './generator-mocniny.ts';
 import { generuj as genMocninyDeseti } from './generator-mocniny-deseti.ts';
+import { generuj as genPoradi } from './generator-poradi.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -319,6 +320,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Mocninu piš takto: 2^7, číslo ve tvaru a · 10ⁿ takto: 3,1*10^5 nebo 2*10^-3. Velká čísla můžeš psát s mezerami (310 000), desetinná s čárkou, zlomek takto: 8/27.',
+  },
+  poradi: {
+    generuj: genPoradi,
+    popisUrovni: {
+      1: 'Násobení a dělení před sčítáním a odčítáním, operace stejné úrovně zleva doprava, jedna závorka, jednoduchá desetinná čísla.',
+      2: 'Mocniny a odmocniny, záporná čísla, hranaté závorky, zlomky, platí rovnost? a doplň závorky.',
+      3: 'Zlomky i desetinná čísla v jednom příkladu, zlomková čára s výpočtem, složené závorky, mocniny zlomků a slovní úlohy.',
+    },
+    klic: 'procvicovani-poradi',
+    dovednost: 'Pořadí operací s různými typy čísel ovládáš.',
+    test: [
+      { u: 1, typ: 'prednost' },
+      { u: 1, typ: 'zleva' },
+      { u: 2, typ: 'mocniny' },
+      { u: 2, typ: 'zaporna' },
+      { u: 2, typ: 'vnorene' },
+      { u: 3, typ: 'smisene' },
+      { u: 3, typ: 'slozeny' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledek můžeš zapsat celým číslem, desetinným číslem s čárkou (2,5), zlomkem v základním tvaru (3/4) nebo smíšeným číslem (1 1/2). Záporné číslo piš se znaménkem minus (-8).',
   },
 } satisfies Record<string, Sada>;
 

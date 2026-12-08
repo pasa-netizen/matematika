@@ -29,6 +29,7 @@ import { doplnPostup as doplnCelaPostup, posun, prectiVypocet, resVypocet, type 
 import { resQ, type ZadaniQ } from '../lib/racionalni';
 import { resM, type ZadaniM } from '../lib/mocniny';
 import { resMD, type ZadaniMD } from '../lib/mocniny-deseti';
+import { resP, type ZadaniP } from '../lib/poradi';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -129,6 +130,8 @@ interface Props {
   mocniny?: ZadaniM;
   /** mocniny s přirozeným mocnitelem a mocniny deseti (téma 2.14), např. {{ typ: 'pravidlo', zapis: '2^3 · 2^4' }} nebo {{ typ: 'naTvar', x: '620 000 000' }} */
   mocninyDeseti?: ZadaniMD;
+  /** pořadí operací s různými typy čísel (téma 2.15), např. {{ typ: 'vypocet', zapis: '2 + 3 · 4' }} nebo {{ typ: 'zavorky', reseni: '(2 + 3) · 4' }} */
+  poradi?: ZadaniP;
   nadpis?: string;
 }
 
@@ -152,7 +155,11 @@ export default function ResenyPriklad(props: Props) {
   let titulek: string[];
   let osa: OsaZadani | undefined;
   let osaPosun: { od: number; o: number } | undefined;
-  if (props.mocninyDeseti) {
+  if (props.poradi) {
+    const x = resP(props.poradi);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.mocninyDeseti) {
     const x = resMD(props.mocninyDeseti);
     r = x.r;
     titulek = x.titulek;

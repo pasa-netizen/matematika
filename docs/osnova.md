@@ -37,7 +37,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.12 | Racionální čísla, periodická čísla | **7.** | – | 7. | 7. | ZV9-001, ZV9-002 | K, G, I |
 | 2.13 | Druhá a třetí mocnina a druhá odmocnina, odhad | **8.** | 8. | 8. | 8. | ZV9-003 | K, G, I |
 | 2.14 | Mocniny s přirozeným mocnitelem, zápis čísla pomocí mocnin deseti, velká a malá čísla | **8.** | 8. | 8. | 8. | ZV9-003 | K, G, I |
-| 2.15 | Pořadí operací s různými typy čísel | **6.–8.** | 8. | průběžně | průběžně | ZV9-003 | G |
+| 2.15 | Pořadí operací s různými typy čísel | **6.–8.** | 8. | průběžně | průběžně | ZV9-003 | K, G, I |
 
 ## Měření a výpočty
 
