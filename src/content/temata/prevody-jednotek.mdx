@@ -1,0 +1,282 @@
+---
+tema: "2.16"
+nazev: Převody jednotek délky, obsahu a objemu; čtení stupnic
+popis: Převedeš délku, obsah i objem na jinou jednotku, poradíš si se složenými údaji, palci a mílemi a přečteš hodnotu na pravítku, teploměru, odměrném válci, váze i úhloměru, i mezi čárkami.
+---
+import ModelJednotky from '../../components/ModelJednotky';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaJednotky from '../../components/KalkulackaJednotky';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li><strong>přečíst hodnotu ze stupnice</strong> pravítka, teploměru, odměrného válce, váhy a úhloměru, i když ukazatel stojí <strong>mezi čárkami</strong>,</li>
+    <li>převádět jednotky <strong>délky</strong> (km, m, dm, cm, mm) pomocí převodních schodů,</li>
+    <li>převádět jednotky <strong>obsahu</strong> (km², ha, a, m², dm², cm², mm²) a <strong>objemu</strong> (m³, dm³, cm³, hl, l, dl, ml) a vysvětlit, proč je schod 100, nebo 1 000,</li>
+    <li>pracovat se <strong>složenými údaji</strong> jako 2 m 35 cm, porovnávat a sčítat údaje v různých jednotkách,</li>
+    <li>převést <strong>palce, stopy, yardy a míle</strong> na metrické jednotky, když znáš převodní vztah.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>násobit a dělit desetinná čísla 10, 100 a 1 000</strong> posunem desetinné čárky (téma 2.04).</p>
+</div>
+
+## Čtení stupnic
+
+Teploměr za oknem, odměrka v kuchyni, váha v obchodě: všude čteš číslo ze **stupnice**. Popsaná bývá jen některá čárka. Hodnotu ostatních čárek si musíš dopočítat.
+
+Mezi dvěma sousedními čárkami je **dílek**. Nejdřív zjisti, kolik jeden dílek znamená. Jinak hodnotu přečteš špatně, protože dílek nemusí být vždycky 1.
+
+<div class="box box-postup">
+  <div class="box-title">Jak přečíst stupnici</div>
+  <ol>
+    <li>Najdi dvě sousední <strong>popsané</strong> hodnoty a spočítej dílky (mezery) mezi nimi.</li>
+    <li><strong>Hodnota dílku</strong> = rozdíl popsaných hodnot : počet dílků.</li>
+    <li>Od nejbližší nižší popsané hodnoty přičti tolik dílků, kolik jich ukazatel ukazuje navíc.</li>
+  </ol>
+</div>
+
+<ResenyPriklad mereni={{ typ: 'stupnice', s: { nastroj: 'teplomer', od: '-10', dilek: '2', dilku: 25, popis: 5, hodnota: '26', jednotka: '°C' } }} />
+
+### Mezi čárkami
+
+Ukazatel se nemusí zastavit přesně na čárce. Když stojí **uprostřed** mezi dvěma čárkami, přičti ještě **půl dílku**. Hladinu v odměrném válci čti v místě, kde je voda uprostřed, ne u stěny, kde se trochu zvedá.
+
+<ResenyPriklad mereni={{ typ: 'stupnice', s: { nastroj: 'valec', od: '0', dilek: '10', dilku: 30, popis: 5, hodnota: '135', jednotka: 'ml' } }} />
+
+Na pravítku je 1 cm rozdělený na 10 dílků. Jeden dílek je tedy $1 : 10 = 0{,}1$ cm, tedy 1 mm. Na úhloměru je popsaná každá desítka stupňů a mezi popsanými čarami je 10 dílků po $1^\circ$. Skutečný úhloměr mívá dvě stupnice proti sobě. Čti tu, která začíná nulou na rameni, od kterého úhel měříš.
+
+<ResenyPriklad mereni={{ typ: 'stupnice', s: { nastroj: 'uhlomer', od: '0', dilek: '1', dilku: 180, popis: 10, hodnota: '54', jednotka: '°' } }} />
+
+Vyzkoušej si to sám/sama. V modelu přepni na **Stupnice**, vyber měřidlo a posuvníkem hýbej ukazatelem. Nejdřív hodnotu přečti, pak si ji zkontroluj tlačítkem.
+
+<ModelJednotky client:visible vychozi="stupnice" />
+
+## Jednotky délky
+
+Cesta do školy měří 3,5 km. Kolik je to metrů? Kilometr je tisíc metrů, a tak $3{,}5\ \text{km} = 3{,}5 \cdot 1\,000\ \text{m} = 3\,500\ \text{m}$. Kilo znamená tisíc, deci desetinu, centi setinu a mili tisícinu. Odtud jsou převodní vztahy:
+
+$$1\ \text{km} = 1\,000\ \text{m} \qquad 1\ \text{m} = 10\ \text{dm} \qquad 1\ \text{dm} = 10\ \text{cm} \qquad 1\ \text{cm} = 10\ \text{mm}$$
+
+Jednotky si představ jako **schody** od největší po nejmenší. Kudy půjdeš, napoví pravidlo:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo převodu</div>
+  <ul>
+    <li><strong>Na menší jednotku</strong> (schody dolů) <strong>násobíš</strong>. Menších jednotek je víc, vyjde větší číslo.</li>
+    <li><strong>Na větší jednotku</strong> (schody nahoru) <strong>dělíš</strong>. Větších jednotek je méně, vyjde menší číslo.</li>
+    <li>Přes víc schodů se převodní čísla násobí: $1\ \text{m} = 10\ \text{dm} = 100\ \text{cm} = 1\,000\ \text{mm}$.</li>
+  </ul>
+</div>
+
+<ResenyPriklad mereni={{ typ: 'prevod', x: '3,5 km', na: 'cm' }} />
+
+<ResenyPriklad mereni={{ typ: 'prevod', x: '250 cm', na: 'm' }} />
+
+Násobení a dělení číslem 10, 100 nebo 1 000 je jen posun desetinné čárky o tolik míst, kolik má převodní číslo nul. Převody si vyzkoušej na schodech: vyber, z jaké jednotky a na jakou převádíš, a napiš číslo.
+
+<ModelJednotky client:visible />
+
+### Složené údaje
+
+Výšku nebo délku často zapisujeme dvěma jednotkami: 1 m 52 cm. Na jednu jednotku ji převedeš tak, že převedeš každou část zvlášť a sečteš je. Pozor na nuly: $5\ \text{cm} = 0{,}05\ \text{m}$, a ne $0{,}5\ \text{m}$.
+
+<ResenyPriklad mereni={{ typ: 'slozeny', x: '3 m 5 cm', na: 'm' }} />
+
+Opačně údaj rozložíš na celé větší jednotky a zbytek v menších jednotkách:
+
+<ResenyPriklad mereni={{ typ: 'rozloz', x: '1250 m', na: ['km', 'm'] }} />
+
+## Jednotky obsahu
+
+Obsah měříme čtverečky. Čtverec se stranou 1 dm má obsah $1\ \text{dm}^2$. Když ho rozdělíš na čtverečky se stranou 1 cm, vejde se jich tam 10 řad po 10, tedy $10 \cdot 10 = 100$. Proto $1\ \text{dm}^2 = 100\ \text{cm}^2$. U obsahu je každý schod **100**:
+
+$$1\ \text{m}^2 = 100\ \text{dm}^2 \qquad 1\ \text{dm}^2 = 100\ \text{cm}^2 \qquad 1\ \text{cm}^2 = 100\ \text{mm}^2$$
+
+Pro pole, zahrady a stavební parcely se používají **ar** (a) a **hektar** (ha). Ar je čtverec se stranou 10 m, hektar čtverec se stranou 100 m. I tady je každý schod 100:
+
+$$1\ \text{km}^2 = 100\ \text{ha} \qquad 1\ \text{ha} = 100\ \text{a} \qquad 1\ \text{a} = 100\ \text{m}^2$$
+
+<ResenyPriklad mereni={{ typ: 'prevod', x: '250 cm2', na: 'm2' }} />
+
+<ResenyPriklad mereni={{ typ: 'prevod', x: '2,5 ha', na: 'm2' }} />
+
+## Jednotky objemu
+
+Objem měříme krychličkami. Krychle s hranou 1 dm se dá rozdělit na krychličky s hranou 1 cm: 10 vrstev po 100 krychličkách, tedy $10 \cdot 10 \cdot 10 = 1\,000$. U objemu je každý schod **1 000**:
+
+$$1\ \text{m}^3 = 1\,000\ \text{dm}^3 \qquad 1\ \text{dm}^3 = 1\,000\ \text{cm}^3 \qquad 1\ \text{cm}^3 = 1\,000\ \text{mm}^3$$
+
+U tekutin se objem měří v **litrech**. Litr je přesně krychlový decimetr a mililitr krychlový centimetr. K tomu se hodí hektolitr a decilitr:
+
+$$1\ \text{l} = 1\ \text{dm}^3 \qquad 1\ \text{ml} = 1\ \text{cm}^3 \qquad 1\ \text{hl} = 100\ \text{l} \qquad 1\ \text{l} = 10\ \text{dl} = 1\,000\ \text{ml}$$
+
+<ResenyPriklad mereni={{ typ: 'prevod', x: '1,5 l', na: 'cm3' }} />
+
+<ResenyPriklad mereni={{ typ: 'prevod', x: '350 ml', na: 'dm3' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Délka 10, obsah 100, objem 1 000</div>
+  <p>Mezi metrem a decimetrem je 10, ale mezi $\text{m}^2$ a $\text{dm}^2$ je 100 a mezi $\text{m}^3$ a $\text{dm}^3$ je 1 000. Mocnina u jednotky ti napoví: $10^2 = 100$, $10^3 = 1\,000$. Než začneš převádět, podívej se, jestli jde o délku, obsah, nebo objem.</p>
+</div>
+
+## Porovnávání a počítání s údaji
+
+Údaje porovnáš a sečteš, až budou ve **stejné jednotce**. Nejvýhodnější je převést je na tu menší, pak obvykle vyjdou celá čísla.
+
+<ResenyPriklad mereni={{ typ: 'porovnej', a: '0,5 km', b: '480 m' }} />
+
+<ResenyPriklad mereni={{ typ: 'operace', a: '1,2 m', op: '+', b: '35 cm', na: 'cm' }} />
+
+## Palce, stopy a míle
+
+Ve Spojených státech a ve Velké Británii se dodnes používají jednotky jiné soustavy: **palec** (anglicky inch, značka in), **stopa** (foot, ft), **yard** (yd) a **míle** (mile, mi). Od roku 1959 jsou přesně dané v metrech:
+
+$$1\ \text{in} = 2{,}54\ \text{cm} \qquad 1\ \text{ft} = 12\ \text{in} = 30{,}48\ \text{cm} \qquad 1\ \text{yd} = 3\ \text{ft} = 0{,}9144\ \text{m} \qquad 1\ \text{mi} = 1\,760\ \text{yd} = 1\,609{,}344\ \text{m}$$
+
+Převodní vztahy se nemusíš učit nazpaměť. V úloze je dostaneš. Postup je stejný jako u schodů: na menší jednotku násobíš, na větší dělíš.
+
+<ResenyPriklad mereni={{ typ: 'prevod', x: '12 in', na: 'cm' }} />
+
+<ResenyPriklad mereni={{ typ: 'prevod', x: '76,2 cm', na: 'in' }} />
+
+Když převod nevychází přesně, výsledek zaokrouhli: $1\ \text{mi} \doteq 1{,}6\ \text{km}$.
+
+### Odhad bez metru
+
+Když nemáš metr, můžeš délku **odhadnout** vlastní mírou: krokem, pídí (rozpětím dlaně) nebo délkou chodidla. Takové jednotky nejsou stejné pro každého, proto se jim říká nestandardní. Stačí si ale jednou změřit, kolik měří tvůj krok. Měří-li třeba 60 cm a chodbu přejdeš na 25 kroků, je chodba dlouhá asi $25 \cdot 60\ \text{cm} = 1\,500\ \text{cm} = 15\ \text{m}$.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak převést jednotku</div>
+  <ol>
+    <li><strong>Poznej veličinu:</strong> délka (schod 10, mezi km a m 1 000), obsah (schod 100), nebo objem (schod 1 000, $1\ \text{l} = 1\ \text{dm}^3$, $1\ \text{ml} = 1\ \text{cm}^3$).</li>
+    <li><strong>Najdi převodní číslo</strong> po schodech od větší jednotky k menší.</li>
+    <li><strong>Na menší jednotku násob, na větší děl.</strong> Desetinná čárka se posune o tolik míst, kolik má převodní číslo nul.</li>
+    <li><strong>Zkontroluj smysl:</strong> v menších jednotkách musí vyjít větší číslo.</li>
+    <li>Složený údaj převeď po částech a sečti. Údaje porovnávej a sčítej až ve stejné jednotce.</li>
+    <li>U stupnice nejdřív urči <strong>hodnotu dílku</strong>: rozdíl popsaných hodnot : počet dílků.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Než začneš počítat, převeď všechny údaje na stejnou jednotku.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Běh na hřišti"
+  uloha="Ovál na hřišti měří 400 m. Kolik kilometrů uběhneš, když oběhneš 10 kol?"
+  uvaha="Za 10 kol uběhneš $10 \cdot 400 = 4\,000$ metrů. Metry převedeš na kilometry."
+  mereni={{ typ: 'prevod', x: '4000 m', na: 'km' }}
+  odpoved="Uběhneš 4 km."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Zahrada"
+  uloha="Zahrada má tvar obdélníku 25 m × 40 m. Kolik arů má zahrada?"
+  uvaha="Obsah obdélníku je $25 \cdot 40 = 1\,000$ m². Ar je čtverec 10 m × 10 m, tedy 100 m²."
+  mereni={{ typ: 'prevod', x: '1000 m2', na: 'a' }}
+  odpoved="Zahrada má 10 arů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Pití na oslavu"
+  uloha="Na oslavu jste koupili 6 láhví limonády po 1,5 l a 4 plechovky džusu po 330 ml. Kolik litrů pití to je dohromady?"
+  uvaha="Láhve: $6 \cdot 1{,}5 = 9$ l. Plechovky: $4 \cdot 330 = 1\,320$ ml. Sečíst je můžeš, až budou obě množství v litrech."
+  mereni={{ typ: 'operace', a: '9 l', op: '+', b: '1320 ml', na: 'l' }}
+  odpoved="Dohromady je to 10,32 l pití."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Stuha"
+  uloha="Stuha je dlouhá 5 m. Odstřihneš z ní 8 kusů po 35 cm. Kolik centimetrů stuhy zbude?"
+  uvaha="Odstřižené kusy měří $8 \cdot 35 = 280$ cm. Od délky stuhy je odečteš, ale nejdřív musí být obě délky ve stejné jednotce."
+  mereni={{ typ: 'operace', a: '5 m', op: '-', b: '280 cm', na: 'cm' }}
+  odpoved="Zbude 220 cm stuhy."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Pole"
+  uloha="Pole má rozlohu 3,5 ha. Kolik je to metrů čtverečních?"
+  uvaha="Hektar je čtverec 100 m × 100 m, tedy $100 \cdot 100 = 10\,000$ m²."
+  mereni={{ typ: 'prevod', x: '3,5 ha', na: 'm2' }}
+  odpoved="Pole má 35 000 m²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Televize"
+  uloha="Úhlopříčka televize je 55 palců. Kolik je to centimetrů? Počítej s tím, že 1 palec = 2,54 cm."
+  uvaha="Palec je větší než centimetr, a tak počet palců vynásobíš převodním vztahem."
+  mereni={{ typ: 'prevod', x: '55 in', na: 'cm' }}
+  odpoved="Úhlopříčka měří 139,7 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Výška letu"
+  uloha="Pilot hlásí výšku 33 000 stop. Kolik je to metrů? Počítej s tím, že 1 stopa = 30,48 cm."
+  uvaha="Nejdřív zjistíš výšku v centimetrech a pak ji převedeš na metry."
+  mereni={{ typ: 'prevod', x: '33000 ft', na: 'm' }}
+  odpoved="Letadlo letí ve výšce 10 058,4 m, tedy asi 10 km."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Ve třetí úloze je 1 320 ml víc než litr, ale méně než dva litry. Proto musí vyjít $1{,}32\ \text{l}$, a ne $13{,}2$ ani $0{,}132$ litru. V šesté úloze je palec asi dva a půl centimetru, takže centimetrů musí vyjít asi dva a půlkrát víc než palců. Kdo by dělil, dostal by $55 : 2{,}54 \doteq 21{,}65$ cm, a to je na televizi málo.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Obsah po desítkách.** &nbsp; $1\ \text{m}^2 = 10\ \text{dm}^2$ &nbsp;✗<br />
+U obsahu je schod 100: $1\ \text{m}^2 = 100\ \text{dm}^2$ ✓
+
+**2. Objem po desítkách nebo stovkách.** &nbsp; $1\ \text{m}^3 = 100\ \text{dm}^3$ &nbsp;✗<br />
+U objemu je schod 1 000: $1\ \text{m}^3 = 1\,000\ \text{dm}^3$ ✓
+
+**3. Opačný směr.** &nbsp; $350\ \text{cm} = 35\,000\ \text{m}$ &nbsp;✗<br />
+Na větší jednotku se dělí, vyjde menší číslo: $350\ \text{cm} = 3{,}5\ \text{m}$ ✓
+
+**4. Chybějící nula ve složeném údaji.** &nbsp; $3\ \text{m}\ 5\ \text{cm} = 3{,}5\ \text{m}$ &nbsp;✗<br />
+5 cm jsou 5 setin metru: $3\ \text{m}\ 5\ \text{cm} = 3{,}05\ \text{m}$ ✓
+
+**5. Sčítání bez převodu.** &nbsp; $2\ \text{m} + 35\ \text{cm} = 37\ \text{cm}$ &nbsp;✗<br />
+Nejdřív stejná jednotka: $2\ \text{m} + 35\ \text{cm} = 200\ \text{cm} + 35\ \text{cm} = 235\ \text{cm}$ ✓
+
+**6. Hektar jako tisíc.** &nbsp; $1\ \text{ha} = 1\,000\ \text{m}^2$ &nbsp;✗<br />
+Hektar je čtverec 100 m × 100 m: $1\ \text{ha} = 10\,000\ \text{m}^2$ ✓
+
+**7. Litr a centimetr krychlový.** &nbsp; $1\ \text{l} = 1\ \text{cm}^3$ &nbsp;✗<br />
+Litr je krychlový decimetr: $1\ \text{l} = 1\ \text{dm}^3 = 1\,000\ \text{cm}^3$ ✓
+
+**8. Každý dílek za 1.** Popsané jsou hodnoty 20 a 30, mezi nimi 5 dílků. Ukazatel stojí 3 dílky za dvacítkou. Kdo počítá každý dílek za 1, přečte 23 °C ✗<br />
+Dílek je $(30 - 20) : 5 = 2$, teploměr ukazuje $20 + 3 \cdot 2 = 26$ °C ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní převod, třeba z domácího úkolu. Kalkulačka ukáže převodní vztah po schodech i výpočet. Umí i složené údaje (2 m 35 cm), palce, stopy, yardy a míle a porovná dva údaje v různých jednotkách. Nejvíc se naučíš, když převod nejdřív uděláš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaJednotky client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`2,5`), velké číslo můžeš psát s mezerami (`25 000`).
+
+<Procvicovani client:visible sada="jednotky" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od čtení stupnice po slovní úlohu.
+
+<KontrolniTest client:visible sada="jednotky" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04), kde se naučíš posouvat desetinnou čárku při násobení a dělení 10, 100 a 1 000, a <a href={`${base}temata/desetinna-cisla/`}>Desetinná čísla</a> (téma 2.03) se zápisem údajů jako 2 m 35 cm desetinným číslem.
+- **Souvisí:** <a href={`${base}temata/mocniny-velka-a-mala-cisla/`}>Mocniny a velká a malá čísla</a> (téma 2.14): předpony kilo, mili a další jsou mocniny deseti.
+- **Potom:** čas a jeho jednotky (téma 2.17), obvod a obsah čtverce a obdélníku (téma 2.18), objem krychle a kvádru (téma 2.21), kde budeš výsledky převádět na vhodné jednotky, a úhly a měření úhloměrem (téma 2.27).

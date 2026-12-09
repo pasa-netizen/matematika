@@ -23,6 +23,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.13 Druhá a třetí mocnina a druhá odmocnina, odhad | hotovo |
 | 2.14 Mocniny s přirozeným mocnitelem, zápis čísla pomocí mocnin deseti, velká a malá čísla | hotovo |
 | 2.15 Pořadí operací s různými typy čísel | hotovo |
+| 2.16 Převody jednotek délky, obsahu a objemu; čtení stupnic | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

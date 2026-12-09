@@ -30,6 +30,8 @@ import { resQ, type ZadaniQ } from '../lib/racionalni';
 import { resM, type ZadaniM } from '../lib/mocniny';
 import { resMD, type ZadaniMD } from '../lib/mocniny-deseti';
 import { resP, type ZadaniP } from '../lib/poradi';
+import { resJ, type StupniceZadani, type ZadaniJ } from '../lib/jednotky';
+import Stupnice from './Stupnice';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -132,6 +134,8 @@ interface Props {
   mocninyDeseti?: ZadaniMD;
   /** pořadí operací s různými typy čísel (téma 2.15), např. {{ typ: 'vypocet', zapis: '2 + 3 · 4' }} nebo {{ typ: 'zavorky', reseni: '(2 + 3) · 4' }} */
   poradi?: ZadaniP;
+  /** převody jednotek a čtení stupnic (téma 2.16), např. {{ typ: 'prevod', x: '3,5 km', na: 'm' }} */
+  mereni?: ZadaniJ;
   nadpis?: string;
 }
 
@@ -155,7 +159,13 @@ export default function ResenyPriklad(props: Props) {
   let titulek: string[];
   let osa: OsaZadani | undefined;
   let osaPosun: { od: number; o: number } | undefined;
-  if (props.poradi) {
+  let stupnice: StupniceZadani | undefined;
+  if (props.mereni) {
+    const x = resJ(props.mereni);
+    r = x.r;
+    titulek = x.titulek;
+    stupnice = x.stupnice;
+  } else if (props.poradi) {
     const x = resP(props.poradi);
     r = x.r;
     titulek = x.titulek;
@@ -380,6 +390,7 @@ export default function ResenyPriklad(props: Props) {
           popis={`Číselná osa: začátek na ${textCislo(osaPosun.od)}, posun o ${Math.abs(osaPosun.o)} ${osaPosun.o < 0 ? 'doleva' : 'doprava'}.`}
         />
       )}
+      {stupnice && <Stupnice s={stupnice} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>

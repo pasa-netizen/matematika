@@ -6,6 +6,7 @@ import VstupOdpovedi from './VstupOdpovedi';
 import VolbaZnaku from './VolbaZnaku';
 import VolbaAnoNe from './VolbaAnoNe';
 import OsaCelych from './OsaCelych';
+import Stupnice from './Stupnice';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
 import { tex, type Hodnoceni } from '../lib/zlomky';
@@ -73,6 +74,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
           <TextSMat text={p.slovni} />
         </p>
         <OsaZadani p={p} />
+        {p.stupnice && <Stupnice s={p.stupnice} />}
       </>
     );
   }
@@ -80,7 +82,8 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
     <>
       {p.pokyn && <p class="zadani-pokyn">{p.pokyn}</p>}
       <OsaZadani p={p} />
-      <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />
+      {p.stupnice && <Stupnice s={p.stupnice} />}
+      {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
 }
@@ -113,9 +116,9 @@ export function PoleOdpovedi({
       onOdeslat={onOdeslat}
       zakazano={zakazano}
       stitek={stitek}
-      jednotka={p.slovni ? p.jednotka : undefined}
-      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' || o.typ === 'mezi' ? 'cela' : o.typ === 'poradiQ' ? 'q' : o.typ === 'presne' || o.typ === 'vedecky' || o.typ === 'mocnina' ? 'md' : o.typ === 'zavorky' ? 'vyraz' : 'zlomek'}
-      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'hodnota' ? 'např. 12, 2,5 nebo 3/4' : o.typ === 'zavorky' ? 'např. (2 + 3) * 4' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : o.typ === 'poradiQ' ? 'např. -3/4; -0,5; 1/3' : o.typ === 'mezi' ? 'např. 7; 8' : o.typ === 'presne' ? 'např. 310 000' : o.typ === 'vedecky' ? 'např. 3,1*10^5' : o.typ === 'mocnina' ? 'např. 2^7' : undefined}
+      jednotka={p.slovni || o.typ === 'velicina' ? p.jednotka : undefined}
+      cteni={o.typ === 'seznam' || o.typ === 'rozklad' ? o.typ : o.typ === 'celaSeznam' || o.typ === 'poradi' || o.typ === 'mezi' ? 'cela' : o.typ === 'poradiQ' ? 'q' : o.typ === 'presne' || o.typ === 'vedecky' || o.typ === 'mocnina' ? 'md' : o.typ === 'zavorky' ? 'vyraz' : o.typ === 'velicina' ? 'jednotky' : 'zlomek'}
+      placeholder={o.typ === 'cislo' ? 'např. 12' : o.typ === 'velicina' ? 'např. 2,5' : o.typ === 'hodnota' ? 'např. 12, 2,5 nebo 3/4' : o.typ === 'zavorky' ? 'např. (2 + 3) * 4' : o.typ === 'seznam' ? 'např. 1, 2, 4' : o.typ === 'rozklad' ? 'např. 2*2*3' : o.typ === 'desetinne' ? 'např. 3,25' : o.typ === 'desZlomek' ? 'např. 45/100' : o.typ === 'smisene' ? 'např. 2 3/4' : o.typ === 'nepravy' ? 'např. 11/4' : o.typ === 'celaSeznam' || o.typ === 'poradi' ? 'např. -2, 0, 3' : o.typ === 'poradiQ' ? 'např. -3/4; -0,5; 1/3' : o.typ === 'mezi' ? 'např. 7; 8' : o.typ === 'presne' ? 'např. 310 000' : o.typ === 'vedecky' ? 'např. 3,1*10^5' : o.typ === 'mocnina' ? 'např. 2^7' : undefined}
     />
   );
 }

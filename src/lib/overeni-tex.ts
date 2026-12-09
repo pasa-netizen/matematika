@@ -478,11 +478,77 @@ export interface Kontrola {
   plati: boolean;
 }
 
+// ---------------------------------------------------------------------------
+// Jednotky délky, obsahu a objemu (téma 2.16)
+//
+// Údaj s jednotkou (2{,}5\ \text{km}, 3\text{ cm}^2, 1\text{ l}) se převede na metry, m² nebo m³
+// a porovná se ve dvou „soustavách“: s metrem jednou a s metrem sedmkrát delším (L = 7). Když
+// rovnost platí v obou, sedí i hodnota, i druh veličiny (1 m = 1 m² v druhé soustavě neplatí,
+// protože 7 ≠ 49). Když má jednotku jen jedna strana (S = 7^2 = 49 cm²), jednotky se vynechají.
+
+/** Jednotky: [značka, kolik je to metrů (m², m³), mocnina délky]. */
+const JEDNOTKY_OVERENI: [string, Q, number][] = [
+  ['nm', q(1, P10(9)), 1],
+  ['µm', q(1, P10(6)), 1],
+  ['mm', q(1, 1000), 1],
+  ['cm', q(1, 100), 1],
+  ['dm', q(1, 10), 1],
+  ['m', q(1), 1],
+  ['dam', q(10), 1],
+  ['hm', q(100), 1],
+  ['km', q(1000), 1],
+  // palec, stopa, yard, míle (mezinárodní, od roku 1959 přesně)
+  ['in', q(254, 10000), 1],
+  ['ft', q(3048, 10000), 1],
+  ['yd', q(9144, 10000), 1],
+  ['mi', q(1609344, 1000), 1],
+  ['a', q(100), 2],
+  ['ha', q(10000), 2],
+  ['ml', q(1, P10(6)), 3],
+  ['cl', q(1, P10(5)), 3],
+  ['dl', q(1, P10(4)), 3],
+  ['l', q(1, 1000), 3],
+  ['hl', q(1, 10), 3],
+];
+const DELKOVE = new Set(['nm', 'µm', 'mm', 'cm', 'dm', 'm', 'dam', 'hm', 'km', 'in', 'ft', 'yd', 'mi']);
+
+/** Jednotka podle zápisu „cm“, „cm²“, „m^3“ (mocnina jen u délkových jednotek), nebo null. */
+function jednotkaOvereni(zn: string, mocnina: number): { f: Q; p: number } | null {
+  const j = JEDNOTKY_OVERENI.find((x) => x[0] === zn);
+  if (!j) return null;
+  if (mocnina === 1) return { f: j[1], p: j[2] };
+  if (!DELKOVE.has(zn)) return null;
+  return { f: q(j[1].c ** BigInt(mocnina), j[1].j ** BigInt(mocnina)), p: mocnina };
+}
+
+/** \text{ cm}^2, \text{ m²}, \mathrm{l} … nahradí značkou ⟦i⟧; jiný text nechá být. */
+function oznacJednotky(s: string, nalezene: { f: Q; p: number }[]): string {
+  return s.replace(/\\(?:text|mathrm)\{\s*([a-zµ]+)([²³]?)\s*\}(?:\s*\^\s*(?:\{\s*([23])\s*\}|([23])))?/g, (cela, zn: string, horni: string, e1?: string, e2?: string) => {
+    const mocnina = horni === '²' ? 2 : horni === '³' ? 3 : Number(e1 ?? e2 ?? 1);
+    const j = jednotkaOvereni(zn, mocnina);
+    if (!j) return cela;
+    nalezene.push(j);
+    return ` ⟦${nalezene.length - 1}⟧ `;
+  });
+}
+
+/** Strana s jednotkami jako výraz: 2 ⟦m⟧ 35 ⟦cm⟧ → 2 · (1) + 35 · (1/100); L je délka metru. */
+function dosadJednotky(s: string, nalezene: { f: Q; p: number }[], L: number | null): string {
+  return s.replace(/⟦(\d+)⟧(\s*(?=\d))?/g, (_m, i: string, dalsi?: string) => {
+    // složený údaj (2 m 35 cm) bez jednotek nedává smysl
+    if (L === null) return dalsi ? ' ⟦?⟧ ' : ' ';
+    const j = nalezene[Number(i)];
+    const f = krat(j.f, q(BigInt(L) ** BigInt(j.p)));
+    return ` \\cdot (${f.c} / ${f.j})${dalsi ? ' + ' : ' '}`;
+  });
+}
+
 /** Najde v LaTeXu všechny ověřitelné vztahy a vyhodnotí je. */
 export function zkontrolujTex(latex: string): Kontrola[] {
   const vysledky: Kontrola[] = [];
   // \text{…} uvnitř výrazu bereme jako oddělovač, kromě „ z “ (to znamená násobení)
-  const casti = prepisZbytky(normalizuj(latex)).split(new RegExp(ODDELOVACE.source, 'g'));
+  const nalezene: { f: Q; p: number }[] = [];
+  const casti = oznacJednotky(prepisZbytky(normalizuj(latex)), nalezene).split(new RegExp(ODDELOVACE.source, 'g'));
   for (const cast of casti) {
     // rozdělit podle vztahů
     const strany: string[] = [];
@@ -509,18 +575,48 @@ export function zkontrolujTex(latex: string): Kontrola[] {
       }
     }
     strany.push(akt);
-    const hodnoty = strany.map((s) => (s.trim() ? vyhodnotHodnotu(s) : null));
+    const sJednotkou = strany.map((s) => /⟦\d+⟧/.test(s));
+    const hodnoty = strany.map((s) => (s.trim() ? vyhodnotHodnotu(dosadJednotky(s, nalezene, null)) : null));
+    /** hodnota strany s jednotkami převedenými na metry, když je metr dlouhý L */
+    const sL = (i: number, L: number) => vyhodnotHodnotu(dosadJednotky(strany[i], nalezene, L));
+    const popis = (s: string) => s.replace(/⟦(\d+)⟧/g, '[jednotka]').trim();
     for (let k = 0; k < vztahy.length; k++) {
       const a = hodnoty[k];
       const b = hodnoty[k + 1];
       if (vztahy[k] === '≐') {
+        const m = strany[k + 1].match(/^\s*([\d.\s]+?)\s*⟦(\d+)⟧\s*$/);
+        if (sJednotkou[k] && m) {
+          // levá strana převedená na jednotku pravé strany
+          const j = nalezene[Number(m[2])];
+          const a1 = sL(k, 1);
+          const a7 = sL(k, 7);
+          if (!a1 || !a7 || !('q' in a1) || !('q' in a7)) continue;
+          const v1 = deleno(a1.q, j.f);
+          const v7 = deleno(a7.q, krat(j.f, q(7n ** BigInt(j.p))));
+          const ok = platiPresne(v1, '=', v7) && platiZaokrouhleni({ q: v1 }, normalizujCislo(m[1]));
+          vysledky.push({ vlevo: popis(strany[k]), vztah: '≐', vpravo: popis(strany[k + 1]), plati: !!ok });
+          continue;
+        }
         if (!a) continue;
         const ok = platiZaokrouhleni(a, normalizujCislo(strany[k + 1]));
-        if (ok !== null) vysledky.push({ vlevo: strany[k].trim(), vztah: '≐', vpravo: strany[k + 1].trim(), plati: ok });
+        if (ok !== null) vysledky.push({ vlevo: popis(strany[k]), vztah: '≐', vpravo: popis(strany[k + 1]), plati: ok });
+        continue;
+      }
+      if (sJednotkou[k] && sJednotkou[k + 1]) {
+        const a1 = sL(k, 1);
+        const b1 = sL(k + 1, 1);
+        if (!a1 || !b1) continue;
+        let ok = plati(a1, vztahy[k], b1);
+        if (vztahy[k] !== '!=') {
+          const a7 = sL(k, 7);
+          const b7 = sL(k + 1, 7);
+          ok = ok && !!a7 && !!b7 && plati(a7, vztahy[k], b7);
+        }
+        vysledky.push({ vlevo: popis(strany[k]), vztah: vztahy[k], vpravo: popis(strany[k + 1]), plati: ok });
         continue;
       }
       if (!a || !b) continue;
-      vysledky.push({ vlevo: strany[k].trim(), vztah: vztahy[k], vpravo: strany[k + 1].trim(), plati: plati(a, vztahy[k], b) });
+      vysledky.push({ vlevo: popis(strany[k]), vztah: vztahy[k], vpravo: popis(strany[k + 1]), plati: plati(a, vztahy[k], b) });
     }
   }
   return vysledky;
