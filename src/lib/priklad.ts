@@ -8,6 +8,7 @@ import { prectiCelaCisla, seznamTex, type OsaZadani } from './cela-cisla.ts';
 import { prectiSeznamQ } from './racionalni.ts';
 import { zkontrolujZavorky } from './poradi.ts';
 import { prectiJednotku, prectiUdaj, type StupniceZadani } from './jednotky.ts';
+import type { ObrazekP } from './pythagoras.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -93,6 +94,8 @@ export interface Priklad {
   osa?: OsaZadani;
   /** stupnice měřidla nakreslená u zadání (téma 2.16) */
   stupnice?: StupniceZadani;
+  /** obrázek k Pythagorově větě: trojúhelník, obdélník, čtvercová síť (téma 2.24) */
+  obrazek?: ObrazekP;
   napoveda: string;
 }
 

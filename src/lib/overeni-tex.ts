@@ -598,7 +598,8 @@ export function zkontrolujTex(latex: string): Kontrola[] {
           continue;
         }
         if (!a) continue;
-        const ok = platiZaokrouhleni(a, normalizujCislo(strany[k + 1]));
+        // jednotka jen vpravo (\sqrt{29} \doteq 5{,}4\ \text{cm}): porovnají se čísla
+        const ok = platiZaokrouhleni(a, normalizujCislo(m && !sJednotkou[k] ? m[1] : strany[k + 1]));
         if (ok !== null) vysledky.push({ vlevo: popis(strany[k]), vztah: '≐', vpravo: popis(strany[k + 1]), plati: ok });
         continue;
       }

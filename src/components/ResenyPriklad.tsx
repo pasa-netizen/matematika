@@ -32,6 +32,8 @@ import { resMD, type ZadaniMD } from '../lib/mocniny-deseti';
 import { resP, type ZadaniP } from '../lib/poradi';
 import { resJ, type StupniceZadani, type ZadaniJ } from '../lib/jednotky';
 import Stupnice from './Stupnice';
+import ObrazekPyth from './ObrazekPyth';
+import { resPy, type ObrazekP, type ZadaniPy } from '../lib/pythagoras';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -136,6 +138,10 @@ interface Props {
   poradi?: ZadaniP;
   /** převody jednotek a čtení stupnic (téma 2.16), např. {{ typ: 'prevod', x: '3,5 km', na: 'm' }} */
   mereni?: ZadaniJ;
+  /** Pythagorova věta (téma 2.24), např. {{ typ: 'prepona', a: '6', b: '8', jednotka: 'cm' }} */
+  pythagoras?: ZadaniPy;
+  /** u Pythagorovy věty: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazek?: ObrazekP | false;
   nadpis?: string;
 }
 
@@ -160,7 +166,13 @@ export default function ResenyPriklad(props: Props) {
   let osa: OsaZadani | undefined;
   let osaPosun: { od: number; o: number } | undefined;
   let stupnice: StupniceZadani | undefined;
-  if (props.mereni) {
+  let obrazek: ObrazekP | undefined;
+  if (props.pythagoras) {
+    const x = resPy(props.pythagoras);
+    r = x.r;
+    titulek = x.titulek;
+    obrazek = props.obrazek === false ? undefined : props.obrazek ?? x.obrazek;
+  } else if (props.mereni) {
     const x = resJ(props.mereni);
     r = x.r;
     titulek = x.titulek;
@@ -391,6 +403,7 @@ export default function ResenyPriklad(props: Props) {
         />
       )}
       {stupnice && <Stupnice s={stupnice} />}
+      {obrazek && <ObrazekPyth o={obrazek} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>

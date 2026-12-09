@@ -7,6 +7,7 @@ import VolbaZnaku from './VolbaZnaku';
 import VolbaAnoNe from './VolbaAnoNe';
 import OsaCelych from './OsaCelych';
 import Stupnice from './Stupnice';
+import ObrazekPyth from './ObrazekPyth';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
 import { tex, type Hodnoceni } from '../lib/zlomky';
@@ -75,6 +76,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         </p>
         <OsaZadani p={p} />
         {p.stupnice && <Stupnice s={p.stupnice} />}
+        {p.obrazek && <ObrazekPyth o={p.obrazek} />}
       </>
     );
   }
@@ -83,6 +85,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.pokyn && <p class="zadani-pokyn">{p.pokyn}</p>}
       <OsaZadani p={p} />
       {p.stupnice && <Stupnice s={p.stupnice} />}
+      {p.obrazek && <ObrazekPyth o={p.obrazek} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );

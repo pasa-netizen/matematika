@@ -17,6 +17,7 @@ import { generuj as genMocniny } from './generator-mocniny.ts';
 import { generuj as genMocninyDeseti } from './generator-mocniny-deseti.ts';
 import { generuj as genPoradi } from './generator-poradi.ts';
 import { generuj as genJednotky } from './generator-jednotky.ts';
+import { generuj as genPythagoras } from './generator-pythagoras.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -365,6 +366,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5), velké číslo můžeš psát s mezerami (25 000).',
+  },
+  pythagoras: {
+    generuj: genPythagoras,
+    popisUrovni: {
+      1: 'Přepona a odvěsna, když výsledek vyjde celé číslo, délka úsečky ve čtvercové síti, obsahy čtverců nad stranami.',
+      2: 'Odmocnina nevyjde přesně a zaokrouhluješ, desetinná čísla, obrácená věta: je trojúhelník pravoúhlý?',
+      3: 'Úhlopříčka obdélníku a čtverce, výška rovnoramenného a rovnostranného trojúhelníku, různé jednotky a slovní úlohy.',
+    },
+    klic: 'procvicovani-pythagoras',
+    dovednost: 'Pythagorovu větu ovládáš.',
+    test: [
+      { u: 1, typ: 'prepona' },
+      { u: 1, typ: 'odvesna' },
+      { u: 1, typ: 'mrizka' },
+      { u: 2, typ: 'zaokrouhli' },
+      { u: 2, typ: 'desetinne' },
+      { u: 2, typ: 'pravouhly' },
+      { u: 3, typ: 'vyska' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (9,4). Zaokrouhluj až výsledek, ne mezivýsledky.',
   },
 } satisfies Record<string, Sada>;
 

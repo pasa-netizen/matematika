@@ -1,0 +1,315 @@
+---
+tema: "2.24"
+nazev: Pythagorova věta
+popis: Vypočítáš přeponu i odvěsnu pravoúhlého trojúhelníku, obrácenou větou poznáš, jestli je trojúhelník pravoúhlý, a spočítáš úhlopříčku obdélníku, výšku trojúhelníku, délku žebříku i velikost obrazovky v palcích.
+---
+import ModelPythagoras from '../../components/ModelPythagoras';
+import ObrazekPyth from '../../components/ObrazekPyth';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaPythagoras from '../../components/KalkulackaPythagoras';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat v pravoúhlém trojúhelníku <strong>odvěsny</strong> a <strong>přeponu</strong>,</li>
+    <li>vysvětlit <strong>Pythagorovu větu</strong> pomocí obsahů čtverců nad stranami,</li>
+    <li>vypočítat <strong>přeponu</strong> ze dvou odvěsen a <strong>odvěsnu</strong> z přepony a druhé odvěsny, i když odmocnina nevyjde přesně,</li>
+    <li>rozhodnout <strong>obrácenou větou</strong>, jestli je trojúhelník pravoúhlý,</li>
+    <li>použít větu na <strong>úhlopříčku</strong> obdélníku a čtverce, <strong>výšku</strong> rovnoramenného trojúhelníku a ve <strong>slovních úlohách</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>druhou mocninu a odmocninu</strong> a odmocninu <strong>zaokrouhlit</strong> (téma 2.13). U úloh s různými jednotkami se hodí <strong>převody jednotek</strong> (téma 2.16).</p>
+</div>
+
+## Pravoúhlý trojúhelník
+
+Pythagorova věta platí jen v **pravoúhlém trojúhelníku**, tedy v trojúhelníku, který má jeden úhel pravý ($90^\circ$). Strany takového trojúhelníku mají svá jména:
+
+<ObrazekPyth o={{ typ: 'trojuhelnik', a: 4, b: 3, popisky: ['odvěsna a', 'odvěsna b', 'přepona c'], vrcholy: true }} popis="Pravoúhlý trojúhelník ABC s pravým úhlem u vrcholu C. Odvěsny a a b svírají pravý úhel, přepona c leží proti němu." />
+
+<div class="box box-postup">
+  <div class="box-title">Odvěsny a přepona</div>
+  <ul>
+    <li><strong>Odvěsny</strong> jsou dvě strany, které svírají pravý úhel. Obvykle je značíme $a$ a $b$.</li>
+    <li><strong>Přepona</strong> je strana, která leží proti pravému úhlu. Značíme ji $c$. Přepona je vždy <strong>nejdelší</strong> strana pravoúhlého trojúhelníku.</li>
+  </ul>
+</div>
+
+Písmena nejsou důležitá. V trojúhelníku $KLM$ s pravým úhlem u vrcholu $M$ je přeponou strana $m$ a odvěsnami $k$ a $l$. Vždycky si nejdřív najdi pravý úhel. Přepona leží naproti němu.
+
+## Pythagorova věta
+
+Na výletě ujdeš 3 km rovně na východ a pak 4 km rovně na sever. Jak daleko jsi vzdušnou čarou od místa, odkud jsi vyšel/vyšla? Cesta na východ a cesta na sever svírají pravý úhel. Hledaná vzdálenost je přepona pravoúhlého trojúhelníku s odvěsnami 3 km a 4 km.
+
+Nakresli nad každou stranou trojúhelníku čtverec. Čtverec nad odvěsnou 3 má obsah $3^2 = 9$, čtverec nad odvěsnou 4 má obsah $4^2 = 16$. Když čtverec nad přeponou poskládáš ze čtverečků, vyjde jich přesně $9 + 16 = 25$. Přepona je proto dlouhá 5 km, protože $5^2 = 25$.
+
+<ObrazekPyth o={{ typ: 'ctverce', a: 3, b: 4, popisky: ['9', '16', '25'] }} popis="Pravoúhlý trojúhelník s odvěsnami 3 a 4. Čtverce nad odvěsnami mají obsahy 9 a 16, čtverec nad přeponou 25." />
+
+Platí to pro každý pravoúhlý trojúhelník, nejen pro tenhle:
+
+<div class="box box-postup">
+  <div class="box-title">Pythagorova věta</div>
+  <p>V každém pravoúhlém trojúhelníku je <strong>obsah čtverce nad přeponou roven součtu obsahů čtverců nad oběma odvěsnami</strong>.</p>
+  <p>Jinak řečeno: druhá mocnina délky přepony se rovná součtu druhých mocnin délek obou odvěsen:</p>
+  <p>$$c^2 = a^2 + b^2$$</p>
+</div>
+
+Vyzkoušej si to v modelu. Měň odvěsny a sleduj obsahy čtverců. Ať nastavíš cokoli, čtverec nad přeponou má vždy obsah jako oba menší čtverce dohromady.
+
+<ModelPythagoras client:visible />
+
+### Proč věta platí
+
+Vezmi čtyři stejné pravoúhlé trojúhelníky s odvěsnami $a$, $b$ a přeponou $c$ a polož je do čtverce o straně $a + b$. Jde to dvěma způsoby. V prvním složení zbudou volné dva čtverce o obsazích $a^2$ a $b^2$. Ve druhém složení zbude uprostřed jeden šikmý čtverec o obsahu $c^2$.
+
+Oba velké čtverce jsou stejně velké a obsahují stejné čtyři trojúhelníky. Volné místo musí mít proto v obou stejný obsah: $a^2 + b^2 = c^2$. Přepni model na **Důkaz** a přepínej mezi oběma složeními.
+
+<div class="box box-tip">
+  <div class="box-title">💡 Zajímavost: věta je starší než Pythagoras</div>
+  <p>Věta nese jméno řeckého učence Pythagora ze Samu, který žil v 6. století před naším letopočtem. Pravoúhlé trojúhelníky s celočíselnými stranami ale znali už mnohem dřív v Mezopotámii. Babylonská hliněná tabulka Plimpton 322 z doby kolem roku 1800 před naším letopočtem obsahuje tabulku takových čísel. Například v jejím 11. řádku jsou čísla 45 a 75, a opravdu $45^2 + 60^2 = 75^2$.</p>
+  <p>Kdo větu poprvé dokázal, nevíme. Pythagoras sám nic nenapsal. Nejstarší dochovaný důkaz je v Eukleidových <em>Základech</em> (kolem roku 300 před naším letopočtem). Dnes jsou známy stovky různých důkazů.</p>
+</div>
+
+## Výpočet přepony
+
+Když znáš obě odvěsny, dosadíš je do věty a dostaneš druhou mocninu přepony. Přepona je její druhá odmocnina:
+
+$$c = \sqrt{a^2 + b^2}$$
+
+<ResenyPriklad pythagoras={{ typ: 'prepona', a: '6', b: '8', jednotka: 'cm' }} />
+
+Odmocnina často nevyjde přesně. Pak ji spočítej na kalkulačce a zaokrouhli. Kalkulačka dnes patří k výpočtu běžně. Odhadem si ale ověř, že výsledek dává smysl (téma 2.13).
+
+<ResenyPriklad pythagoras={{ typ: 'prepona', a: '5,2', b: '7,8', jednotka: 'cm' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Nejdřív umocni, pak sečti, nakonec odmocni</div>
+  <p>Odmocnina ze součtu není součet odmocnin. Přepona trojúhelníku s odvěsnami 6 a 8 není $6 + 8 = 14$, ale $\sqrt{6^2 + 8^2} = \sqrt{100} = 10$. A nezapomeň na poslední krok: $100$ je druhá mocnina přepony, ne přepona.</p>
+</div>
+
+## Výpočet odvěsny
+
+Když znáš přeponu a jednu odvěsnu, hledáš druhou odvěsnu. Z věty $c^2 = a^2 + b^2$ plyne, že $a^2 = c^2 - b^2$. Druhou mocninu odvěsny tedy dostaneš **odečtením**:
+
+$$a = \sqrt{c^2 - b^2}$$
+
+<ResenyPriklad pythagoras={{ typ: 'odvesna', c: '10', b: '6', jednotka: 'cm' }} />
+
+<ResenyPriklad pythagoras={{ typ: 'odvesna', c: '4,8', b: '1,5', jednotka: 'm' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo: přepona, nebo odvěsna?</div>
+  <ul>
+    <li>Hledáš <strong>přeponu</strong> (nejdelší stranu): druhé mocniny odvěsen <strong>sečti</strong>.</li>
+    <li>Hledáš <strong>odvěsnu</strong>: od druhé mocniny přepony druhou mocninu známé odvěsny <strong>odečti</strong>.</li>
+    <li>Kontrola: přepona musí vyjít delší než každá odvěsna, odvěsna kratší než přepona.</li>
+  </ul>
+</div>
+
+## Obrácená věta: je trojúhelník pravoúhlý?
+
+Věta platí i obráceně. Když pro strany trojúhelníku platí $c^2 = a^2 + b^2$, musí být trojúhelník pravoúhlý. Díky tomu poznáš pravý úhel jen z délek stran, bez úhloměru.
+
+<div class="box box-postup">
+  <div class="box-title">Obrácená Pythagorova věta</div>
+  <p>Jestliže pro délky stran trojúhelníku platí $c^2 = a^2 + b^2$, je trojúhelník <strong>pravoúhlý</strong> a $c$ je jeho přepona. Pravý úhel leží proti straně $c$.</p>
+  <ol>
+    <li>Najdi <strong>nejdelší</strong> stranu. Jen ta může být přeponou.</li>
+    <li>Spočítej druhou mocninu nejdelší strany a součet druhých mocnin dvou kratších stran.</li>
+    <li>Když se rovnají, trojúhelník je pravoúhlý. Když ne, pravoúhlý není.</li>
+  </ol>
+</div>
+
+<ResenyPriklad pythagoras={{ typ: 'pravouhly', strany: ['60', '11', '61'], jednotka: 'cm' }} />
+
+<ResenyPriklad pythagoras={{ typ: 'pravouhly', strany: ['5', '6', '7'], jednotka: 'cm' }} />
+
+Když jsou strany v různých jednotkách, nejdřív je převeď na stejnou jednotku. Jinak porovnáváš nesmysly.
+
+<ResenyPriklad pythagoras={{ typ: 'pravouhly', strany: ['60 cm', '110 mm', '6,1 dm'] }} />
+
+Přepni model na **Je pravoúhlý?** a měň délky stran. Když je druhá mocnina nejdelší strany větší než součet druhých mocnin dvou kratších, je úhel proti nejdelší straně tupý. Když je menší, jsou všechny úhly ostré.
+
+## Pythagorejské trojice
+
+Některé pravoúhlé trojúhelníky mají všechny strany celočíselné. Trojici přirozených čísel $a$, $b$, $c$, pro kterou platí $a^2 + b^2 = c^2$, se říká **pythagorejská trojice**. Ty nejznámější se vyplatí poznat, protože se v úlohách objevují často:
+
+<div class="tabulka-obal">
+
+| Trojice | Ověření |
+|---|---|
+| 3, 4, 5 | $3^2 + 4^2 = 9 + 16 = 25 = 5^2$ |
+| 5, 12, 13 | $5^2 + 12^2 = 25 + 144 = 169 = 13^2$ |
+| 8, 15, 17 | $8^2 + 15^2 = 64 + 225 = 289 = 17^2$ |
+| 7, 24, 25 | $7^2 + 24^2 = 49 + 576 = 625 = 25^2$ |
+| 20, 21, 29 | $20^2 + 21^2 = 400 + 441 = 841 = 29^2$ |
+
+</div>
+
+Když všechna tři čísla trojice vynásobíš stejným číslem, dostaneš zase pythagorejskou trojici. Z trojice 3, 4, 5 tak vznikne 6, 8, 10 ($6^2 + 8^2 = 36 + 64 = 100 = 10^2$) nebo 30, 40, 50.
+
+<div class="box box-tip">
+  <div class="box-title">💡 Lano s dvanácti uzly</div>
+  <p>Traduje se, že staří Egypťané vytyčovali na stavbách pravý úhel lanem, které bylo uzly rozdělené na 12 stejných dílů. Lano napnuli do trojúhelníku se stranami 3, 4 a 5 dílů ($3 + 4 + 5 = 12$). Protože $3^2 + 4^2 = 5^2$, je podle obrácené věty úhel mezi stranami 3 a 4 pravý. Přímý doklad, že to Egypťané takhle opravdu dělali, ale chybí. Zedníci a truhláři trik 3, 4, 5 používají dodnes, třeba s metrem: 30 cm, 40 cm a 50 cm.</p>
+</div>
+
+## Kde se věta hodí
+
+Pravoúhlý trojúhelník se skrývá v mnoha útvarech. Stačí ho najít.
+
+### Úhlopříčka obdélníku a čtverce
+
+Úhlopříčka rozdělí obdélník na dva pravoúhlé trojúhelníky. Strany obdélníku jsou odvěsny, úhlopříčka je přepona:
+
+<ResenyPriklad pythagoras={{ typ: 'uhlopricka', a: '40', b: '30', jednotka: 'm' }} />
+
+U čtverce jsou obě odvěsny stejné. Úhlopříčka čtverce se stranou 5 cm je $\sqrt{5^2 + 5^2} = \sqrt{50}$. Obecně platí $u = \sqrt{a^2 + a^2} = \sqrt{2 \cdot a^2} = a \cdot \sqrt{2}$. Úhlopříčka čtverce je tedy asi $1{,}41$krát delší než jeho strana: $\sqrt{50} = 5\sqrt{2} \doteq 7{,}1$.
+
+<ResenyPriklad pythagoras={{ typ: 'uhlopricka', a: '5', jednotka: 'cm' }} />
+
+### Výška rovnoramenného a rovnostranného trojúhelníku
+
+Výška na základnu rozdělí rovnoramenný trojúhelník na dva shodné pravoúhlé trojúhelníky. Přeponou je **rameno**, odvěsnami jsou výška a **polovina základny**. Na polovinu se často zapomíná.
+
+<ResenyPriklad pythagoras={{ typ: 'vyska', zaklad: '10', rameno: '13', jednotka: 'cm' }} />
+
+Rovnostranný trojúhelník je rovnoramenný trojúhelník, jehož základna je stejně dlouhá jako ramena:
+
+<ResenyPriklad pythagoras={{ typ: 'vyskaRovnostranny', a: '6', jednotka: 'cm' }} />
+
+### Úsečka ve čtvercové síti
+
+Šikmou úsečku ve čtvercové síti pravítkem změřit nemusíš. Je přeponou pravoúhlého trojúhelníku, jehož odvěsny vedou po čarách sítě. Stačí spočítat čtverečky:
+
+<ResenyPriklad pythagoras={{ typ: 'mrizka', dx: 2, dy: 5 }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Pythagorova věta</div>
+  <ol>
+    <li><strong>Najdi pravý úhel.</strong> Strany u něj jsou odvěsny, strana naproti je přepona (nejdelší strana). Ve složitějším útvaru si pravoúhlý trojúhelník nakresli.</li>
+    <li><strong>Přepona:</strong> $c^2 = a^2 + b^2$, takže $c = \sqrt{a^2 + b^2}$. Umocni, sečti, odmocni.</li>
+    <li><strong>Odvěsna:</strong> $a^2 = c^2 - b^2$, takže $a = \sqrt{c^2 - b^2}$. Umocni, odečti, odmocni.</li>
+    <li><strong>Jednotky:</strong> všechny délky musí být ve stejné jednotce. Zaokrouhluj až výsledek.</li>
+    <li><strong>Kontrola:</strong> přepona musí být delší než obě odvěsny. Výsledek porovnej s odhadem.</li>
+    <li><strong>Obrácená věta:</strong> když pro nejdelší stranu platí $c^2 = a^2 + b^2$, je trojúhelník pravoúhlý. Když neplatí, pravoúhlý není.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nejdřív si nakresli obrázek a najdi pravoúhlý trojúhelník. Pak rozhodni, jestli hledáš přeponu, nebo odvěsnu.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Žebřík"
+  uloha="Žebřík dlouhý 5 m je opřený o svislou zeď. Jeho pata stojí 1,4 m od zdi. Do jaké výšky žebřík na zdi dosáhne?"
+  uvaha="Zeď a zem svírají pravý úhel. Žebřík je přepona ($c = 5$ m), vzdálenost paty od zdi je odvěsna ($b = 1{,}4$ m). Hledáme druhou odvěsnu, výšku na zdi."
+  pythagoras={{ typ: 'odvesna', c: '5', b: '1,4', jednotka: 'm' }}
+  obrazek={{ typ: 'trojuhelnik', a: 1.4, b: 4.8, popisky: ['1,4 m', 'v = ?', '5 m'] }}
+  odpoved="Žebřík dosáhne do výšky 4,8 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Padací most"
+  uloha="Padací most hradu je dlouhý 3 m. Řetěz vede od konce mostu k hřídeli, která je ve výšce 4 m nad místem, kde je most připevněný. Jak dlouhý musí řetěz být, když na upevnění potřebujeme ještě 30 cm navíc?"
+  uvaha="Spuštěný most a zeď hradu svírají pravý úhel. Most (3 m) a výška hřídele (4 m) jsou odvěsny, řetěz je přepona."
+  pythagoras={{ typ: 'prepona', a: '3', b: '4', jednotka: 'm' }}
+  obrazek={{ typ: 'trojuhelnik', a: 3, b: 4, popisky: ['most 3 m', '4 m', 'řetěz = ?'] }}
+  odpoved="Řetěz musí být dlouhý $5 + 0{,}3 = 5{,}3$ m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Zkratka přes park"
+  uloha="Park má tvar obdélníku 40 m × 30 m. Z jednoho rohu do protějšího můžeš jít kolem dvou stran, nebo rovnou cestou úhlopříčkou. O kolik metrů je cesta úhlopříčkou kratší?"
+  uvaha="Úhlopříčka je přepona pravoúhlého trojúhelníku, jehož odvěsny jsou strany parku. Cesta kolem parku měří $40 + 30 = 70$ m."
+  pythagoras={{ typ: 'uhlopricka', a: '40', b: '30', jednotka: 'm' }}
+  odpoved="Cesta úhlopříčkou měří 50 m. Je kratší o $40 + 30 - 50 = 20$ m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Obrazovka v palcích"
+  uloha="Obrazovka televize má šířku 88,6 cm a výšku 49,8 cm. Velikost obrazovky se udává délkou úhlopříčky v palcích. Jeden palec je 2,54 cm. Kolik palců má tahle obrazovka?"
+  uvaha="Úhlopříčka obrazovky je přepona pravoúhlého trojúhelníku se šířkou a výškou jako odvěsnami. Nakonec ji převedeme na palce."
+  pythagoras={{ typ: 'televize', sirka: '88,6', vyska: '49,8' }}
+  odpoved="Obrazovka má úhlopříčku 40 palců."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Upoutaný balon"
+  uloha="Balon je upoutaný na napnutém laně dlouhém 200 m. Vznáší se přesně nad místem, které je 25 m od kolíku, ke kterému je lano přivázané. Jak vysoko balon letí? Výsledek zaokrouhli na desetiny metru."
+  uvaha="Výška balonu a vzdálenost na zemi svírají pravý úhel. Lano je přepona, hledaná výška je odvěsna."
+  pythagoras={{ typ: 'odvesna', c: '200', b: '25', jednotka: 'm' }}
+  obrazek={{ typ: 'trojuhelnik', a: 25, b: 198.4, popisky: ['25 m', 'v = ?', '200 m'] }}
+  odpoved="Balon letí ve výšce asi 198,4 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Střecha"
+  uloha="Střecha domu má v řezu tvar rovnoramenného trojúhelníku. Dům je široký 10 m a krokve (ramena trojúhelníku) jsou dlouhé 6,5 m. Jak vysoká je střecha? Výsledek zaokrouhli na desetiny metru."
+  uvaha="Výška střechy rozdělí trojúhelník na dva pravoúhlé trojúhelníky. Přeponou je krokev, odvěsnami výška a polovina šířky domu."
+  pythagoras={{ typ: 'vyska', zaklad: '10', rameno: '6,5', jednotka: 'm' }}
+  odpoved="Střecha je vysoká asi 4,2 m."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>V první úloze vyšla výška 4,8 m. To je méně než délka žebříku 5 m, jak má být: odvěsna je vždy kratší než přepona. V páté úloze je balon jen o kousek níž, než je délka lana. Kolík je totiž blízko a lano stojí skoro svisle. Ve třetí úloze je úhlopříčka 50 m kratší než cesta kolem 70 m, ale delší než každá strana parku.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Odvěsny jen sečtené.** &nbsp; $\sqrt{6^2 + 8^2} = 6 + 8$ &nbsp;✗<br />
+Odmocnina ze součtu není součet. Nejdřív umocni a sečti, pak odmocni: $\sqrt{6^2 + 8^2} = \sqrt{100} = 10$ ✓
+
+**2. Zapomenutá odmocnina.** &nbsp; $\sqrt{6^2 + 8^2} = 100$ &nbsp;✗<br />
+Číslo 100 je druhá mocnina přepony: $c^2 = 100$. Přepona je $c = \sqrt{100} = 10$ ✓
+
+**3. Odvěsna se sčítáním.** &nbsp; $\sqrt{10^2 + 6^2} = 8$ &nbsp;✗<br />
+U odvěsny se odčítá: $\sqrt{10^2 - 6^2} = \sqrt{64} = 8$ ✓. Kontrola: odvěsna musí být kratší než přepona 10.
+
+**4. Špatně zvolená přepona.** &nbsp; $5^2 + 13^2 = 12^2$ &nbsp;✗<br />
+Přepona je nejdelší strana, tedy 13: $13^2 = 5^2 + 12^2$ ✓. Trojúhelník se stranami 5, 12, 13 je pravoúhlý.
+
+**5. Věta v trojúhelníku, který není pravoúhlý.** &nbsp; $7^2 = 5^2 + 6^2$ &nbsp;✗<br />
+Pythagorova věta platí jen v pravoúhlém trojúhelníku. Trojúhelník se stranami 5, 6, 7 pravoúhlý není, a proto rovnost neplatí: $49 \neq 61$.
+
+**6. Různé jednotky.** &nbsp; strany 60 cm, 110 mm, 6,1 dm: $110^2 = 60^2 + 6{,}1^2$ &nbsp;✗<br />
+Nejdřív převeď na stejnou jednotku: 60 cm, 11 cm, 61 cm. Pak $61^2 = 60^2 + 11^2$ ✓, trojúhelník je pravoúhlý.
+
+**7. Zaokrouhlené zadání.** &nbsp; odvěsny 2,6 a 3,4: $\sqrt{2{,}6^2 + 3{,}4^2} \doteq 4{,}2$ &nbsp;✗<br />
+Takhle vyjde, když zadání zaokrouhlíš na $3$ a $3$. Počítej s přesnými čísly a zaokrouhli až výsledek: $\sqrt{2{,}6^2 + 3{,}4^2} = \sqrt{18{,}32} \doteq 4{,}3$ ✓
+
+**8. Celá základna místo poloviny.** &nbsp; výška rovnoramenného trojúhelníku se základnou 10 a rameny 13: $\sqrt{13^2 - 10^2} = 12$ &nbsp;✗<br />
+Odvěsnou je polovina základny, tedy 5: $\sqrt{13^2 - 5^2} = \sqrt{144} = 12$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka spočítá přeponu, odvěsnu nebo výšku rovnoramenného trojúhelníku a rozhodne, jestli je trojúhelník pravoúhlý. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaPythagoras client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`9,4`). Odmocninu klidně spočítej na kalkulačce, zaokrouhli ale až výsledek.
+
+<Procvicovani client:visible sada="pythagoras" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od výpočtu přepony po slovní úlohu.
+
+<KontrolniTest client:visible sada="pythagoras" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá a třetí mocnina a druhá odmocnina, odhad</a> (téma 2.13) a <a href={`${base}temata/prevody-jednotek/`}>Převody jednotek délky, obsahu a objemu</a> (téma 2.16)
+- **Souvisí:** trojúhelník a jeho výšky (téma 2.28) a obsah trojúhelníku (téma 2.19). Výšku, kterou umíš spočítat Pythagorovou větou, tam dosadíš do vzorce pro obsah.
+- **Potom:** povrch jehlanu (téma 2.26), kde Pythagorovou větou spočítáš výšku stěny, Thaletova kružnice (téma 2.34), vzdálenost dvou bodů v soustavě souřadnic (téma 2.37), podobnost trojúhelníků (téma 2.38) a goniometrické funkce (téma 2.39).
