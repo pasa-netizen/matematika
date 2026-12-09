@@ -6,6 +6,7 @@ import { prectiCelaCisla } from '../lib/cela-cisla';
 import { prectiSeznamQ, texQ } from '../lib/racionalni';
 import { nahledVstupu } from '../lib/mocniny-deseti';
 import { nahledP } from '../lib/poradi';
+import { nahledJ, prectiJednotku } from '../lib/jednotky';
 
 interface Props {
   hodnota: string;
@@ -17,7 +18,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -25,7 +26,17 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
   const id = useId();
   const p = hodnota.trim() && cteni === 'zlomek' ? precti(hodnota) : null;
   let nahled = null;
-  if (hodnota.trim() && cteni === 'vyraz') {
+  if (hodnota.trim() && cteni === 'jednotky') {
+    const t = nahledJ(jednotka && hodnota.trim().endsWith(jednotka) ? hodnota.trim().slice(0, -jednotka.length) : hodnota);
+    const jt = jednotka ? prectiJednotku(jednotka)?.tex ?? `\\text{${jednotka}}` : '';
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={/\\text/.test(t) || !jt ? t : `${t}\\ ${jt}`} />
+      </span>
+    ) : (
+      <span>Zatím nerozumím zápisu… Napiš číslo, desetinnou čárku piš jako 2,5.</span>
+    );
+  } else if (hodnota.trim() && cteni === 'vyraz') {
     const t = nahledP(hodnota);
     nahled = t ? (
       <span>
@@ -71,31 +82,45 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
       );
     } else nahled = <span>Zatím nerozumím zápisu…</span>;
   }
+  const sJednotkou = cteni === 'jednotky' && !!jednotka;
+  const pole = (
+    <input
+      id={id}
+      class="input"
+      type="text"
+      inputMode="text"
+      autoComplete="off"
+      autoCapitalize="off"
+      spellcheck={false}
+      placeholder={placeholder}
+      value={hodnota}
+      disabled={zakazano}
+      autoFocus={autoFocus}
+      onInput={(e) => onZmena((e.target as HTMLInputElement).value)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' && onOdeslat) {
+          e.preventDefault();
+          onOdeslat();
+        }
+      }}
+    />
+  );
   return (
     <div class="vstup-odpovedi">
       <label for={id} class="visually-hidden">
         {stitek}
+        {sJednotkou ? ` (v ${jednotka})` : ''}
       </label>
-      <input
-        id={id}
-        class="input"
-        type="text"
-        inputMode="text"
-        autoComplete="off"
-        autoCapitalize="off"
-        spellcheck={false}
-        placeholder={placeholder}
-        value={hodnota}
-        disabled={zakazano}
-        autoFocus={autoFocus}
-        onInput={(e) => onZmena((e.target as HTMLInputElement).value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && onOdeslat) {
-            e.preventDefault();
-            onOdeslat();
-          }
-        }}
-      />
+      {sJednotkou ? (
+        <div class="vstup-s-jednotkou">
+          {pole}
+          <span class="vstup-jednotka" aria-hidden="true">
+            {jednotka}
+          </span>
+        </div>
+      ) : (
+        pole
+      )}
       <div class="nahled" aria-live="polite">
         {nahled}
       </div>

@@ -72,6 +72,26 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(zkontrolujTex('\\{1 + 1\\} \\cdot 3 = 4')[0].plati, false);
   assert.equal(zkontrolujTex('\\frac{2 + 4}{5 - 2} = 2')[0].plati, true);
   assert.equal(zkontrolujTex('12 : 3 \\cdot 2 = 2')[0].plati, false);
+  // jednotky délky, obsahu a objemu (téma 2.16): hodnota i druh veličiny
+  const plati = (t: string) => { const k = zkontrolujTex(t); return k.length > 0 && k.every((x) => x.plati); };
+  assert.equal(plati('2{,}5\\ \\text{km} = 2\\,500\\ \\text{m}'), true);
+  assert.equal(plati('2{,}5\\ \\text{km} = 250\\ \\text{m}'), false);
+  assert.equal(plati('1\\text{ m}^2 = 100\\text{ dm}^2 = 10\\,000\\text{ cm}^2'), true);
+  assert.equal(plati('1\\text{ m}^2 = 100\\text{ cm}^2'), false);
+  assert.equal(plati('1\\text{ m} = 1\\text{ m}^2'), false);
+  assert.equal(plati('1\\text{ m}^3 = 1\\,000\\text{ l}'), true);
+  assert.equal(plati('1\\text{ l} = 1\\text{ dm}^3 \\qquad 1\\text{ ml} = 1\\text{ cm}^3'), true);
+  assert.equal(plati('1\\text{ ha} = 100\\text{ a} = 10\\,000\\text{ m²}'), true);
+  assert.equal(plati('1\\text{ km}^2 = 100\\text{ ha}'), true);
+  assert.equal(plati('2\\text{ m } 35\\text{ cm} = 2{,}35\\text{ m}'), true);
+  assert.equal(plati('2\\text{ m } 5\\text{ cm} = 2{,}5\\text{ m}'), false);
+  assert.equal(plati('3\\text{ cm} \\cdot 4\\text{ cm} = 12\\text{ cm}^2'), true);
+  assert.equal(plati('0{,}5\\text{ km} > 480\\text{ m}'), true);
+  assert.equal(plati('1\\text{ mi} = 1\\,609{,}344\\text{ m}'), true);
+  assert.equal(plati('1\\text{ mi} \\doteq 1{,}6\\text{ km}'), true);
+  assert.equal(plati('1\\text{ mi} \\doteq 1{,}7\\text{ km}'), false);
+  assert.equal(plati('12\\text{ in} = 1\\text{ ft} = 30{,}48\\text{ cm}'), true);
+  assert.equal(plati('S = 7^2 = 49\\ \\text{cm}^2'), true);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {

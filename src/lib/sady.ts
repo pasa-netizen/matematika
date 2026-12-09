@@ -16,6 +16,7 @@ import { generuj as genRacionalni } from './generator-racionalni.ts';
 import { generuj as genMocniny } from './generator-mocniny.ts';
 import { generuj as genMocninyDeseti } from './generator-mocniny-deseti.ts';
 import { generuj as genPoradi } from './generator-poradi.ts';
+import { generuj as genJednotky } from './generator-jednotky.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -342,6 +343,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledek můžeš zapsat celým číslem, desetinným číslem s čárkou (2,5), zlomkem v základním tvaru (3/4) nebo smíšeným číslem (1 1/2). Záporné číslo piš se znaménkem minus (-8).',
+  },
+  jednotky: {
+    generuj: genJednotky,
+    popisUrovni: {
+      1: 'Čtení stupnice na pravítku, teploměru, odměrném válci, váze a úhloměru, hodnota dílku, převody délky mezi sousedními jednotkami.',
+      2: 'Převody délky, obsahu a objemu (i litry a dm³), složené údaje jako 2 m 35 cm, porovnání údajů v různých jednotkách.',
+      3: 'Čtení mezi dílky, velké převody obsahu a objemu (km², ha, m³, ml), palce, stopy a míle, sčítání údajů a slovní úlohy.',
+    },
+    klic: 'procvicovani-jednotky',
+    dovednost: 'Převody jednotek a čtení stupnic ovládáš.',
+    test: [
+      { u: 1, typ: 'stupnice' },
+      { u: 1, typ: 'delka' },
+      { u: 2, typ: 'obsah' },
+      { u: 2, typ: 'objem' },
+      { u: 2, typ: 'slozeny' },
+      { u: 3, typ: 'interpolace' },
+      { u: 3, typ: 'anglicke' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5), velké číslo můžeš psát s mezerami (25 000).',
   },
 } satisfies Record<string, Sada>;
 

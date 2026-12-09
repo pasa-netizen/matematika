@@ -7,6 +7,7 @@ import { naRad, prectiDes, rovnaSe as rovnaSeDes, texD, texDesZlomek, type Des }
 import { prectiCelaCisla, seznamTex, type OsaZadani } from './cela-cisla.ts';
 import { prectiSeznamQ } from './racionalni.ts';
 import { zkontrolujZavorky } from './poradi.ts';
+import { prectiJednotku, prectiUdaj, type StupniceZadani } from './jednotky.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -58,7 +59,9 @@ export type Odpoved =
   /** číslo v jakémkoli zápisu: celé, desetinné, zlomek v základním tvaru, smíšené číslo; tex je výsledek, jak ho ukáže postup (téma 2.15) */
   | { typ: 'hodnota'; hodnota: Zlomek; tex: string }
   /** doplnění závorek do zadání tak, aby vyšel cíl; tex je jedno správné řešení (téma 2.15) */
-  | { typ: 'zavorky'; zadani: string; cil: Zlomek; tex: string };
+  | { typ: 'zavorky'; zadani: string; cil: Zlomek; tex: string }
+  /** údaj v dané jednotce, např. „3500“ (cm); jednotka je id z jednotky.ts, nebo jen text (°C, g); tex je výsledek s jednotkou, jak ho ukáže postup (téma 2.16) */
+  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -88,6 +91,8 @@ export interface Priklad {
   jednotka?: string;
   /** číselná osa nakreslená u zadání (téma 2.10) */
   osa?: OsaZadani;
+  /** stupnice měřidla nakreslená u zadání (téma 2.16) */
+  stupnice?: StupniceZadani;
   napoveda: string;
 }
 
@@ -121,6 +126,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'mocnina') return zkontrolujMocninu(o.zaklad, o.n, s);
   if (o.typ === 'hodnota') return zkontrolujHodnotu(o.hodnota, s);
   if (o.typ === 'zavorky') return zkontrolujZavorky(o.zadani, o.cil, s);
+  if (o.typ === 'velicina') return zkontrolujVelicinu(o.hodnota, o.jednotka, s);
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
@@ -339,6 +345,22 @@ function zkontrolujHodnotu(spravne: Zlomek, vstup: string): Hodnoceni {
   return SPRAVNE;
 }
 
+/** Údaj v jednotce: stačí číslo, jednotku žák může připsat (3500, 3 500 cm). */
+function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string): Hodnoceni {
+  const h = prectiCislo(spravne)!;
+  const j = prectiJednotku(jednotka);
+  const nazev = j ? j.text : jednotka;
+  const x = prectiCislo(vstup) ?? (vstup.endsWith(jednotka) ? prectiCislo(vstup.slice(0, -jednotka.length)) : null);
+  if (x) return rovnaR(x, h) ? SPRAVNE : { stav: 'spatne', zprava: SPATNE };
+  const u = prectiUdaj(vstup);
+  if (!u) return { stav: 'neplatne', zprava: `Napiš číslo, třeba 3 500 nebo 0,25. Jednotku ${nazev} psát nemusíš.` };
+  if (j && u.j.id === j.id) return rovnaR(u.x, h) ? SPRAVNE : { stav: 'spatne', zprava: SPATNE };
+  if (j && u.j.druh === j.druh && rovnaR(r(u.x.c * u.j.f.c * j.f.j, u.x.j * u.j.f.j * j.f.c), h)) {
+    return { stav: 'zkratit', zprava: `Hodnota sedí, ale výsledek napiš v ${j.text}.` };
+  }
+  return { stav: 'spatne', zprava: j && u.j.id !== j.id ? `${SPATNE} Výsledek má být v ${j.text}.` : SPATNE };
+}
+
 function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
   const p = prectiRozklad(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš rozklad jako součin, třeba 2 · 2 · 3 nebo 2*2*3.' };
@@ -364,7 +386,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'presne') return texR(prectiCislo(o.hodnota)!);
   if (o.typ === 'vedecky') return texVed({ a: prectiCislo(o.a)!, n: o.n });
   if (o.typ === 'mocnina') return texMocB(BigInt(o.zaklad), o.n);
-  if (o.typ === 'hodnota' || o.typ === 'zavorky') return o.tex;
+  if (o.typ === 'hodnota' || o.typ === 'zavorky' || o.typ === 'velicina') return o.tex;
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   if (o.typ === 'desetinne') return texD(o.hodnota);
   if (o.typ === 'desZlomek') return texDesZlomek(o.hodnota);
@@ -389,6 +411,7 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'mezi') return !!r.zaverTex && r.zaverTex.startsWith(`${o.a} < `) && r.zaverTex.endsWith(` < ${o.b}`);
   if (o.typ === 'hodnota') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.tex}`);
   if (o.typ === 'zavorky') return r.zaverTex === o.tex;
+  if (o.typ === 'velicina') return !!r.zaverTex && /(=|\\doteq) /.test(r.zaverTex) && r.zaverTex.endsWith(` ${o.tex}`);
   if (o.typ === 'presne' || o.typ === 'vedecky' || o.typ === 'mocnina') return !!r.zaverTex && r.zaverTex.endsWith(`= ${texSpravne(p)}`);
   return !!r.zaverTex;
 }
