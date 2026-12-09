@@ -92,6 +92,13 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(plati('1\\text{ mi} \\doteq 1{,}7\\text{ km}'), false);
   assert.equal(plati('12\\text{ in} = 1\\text{ ft} = 30{,}48\\text{ cm}'), true);
   assert.equal(plati('S = 7^2 = 49\\ \\text{cm}^2'), true);
+  // Pythagorova věta (téma 2.24): zaokrouhlená odmocnina s jednotkou jen vpravo
+  assert.equal(plati('c = \\sqrt{29} \\doteq 5{,}4\\ \\text{cm}'), true);
+  assert.equal(plati('c = \\sqrt{29} \\doteq 5{,}3\\ \\text{cm}'), false);
+  assert.equal(plati('c^2 = 6^2 + 8^2 = 36 + 64 = 100'), true);
+  assert.equal(plati('\\sqrt{6^2 + 8^2} = 6 + 8'), false);
+  assert.equal(plati('65^2 \\neq 60^2 + 11^2'), true);
+  assert.equal(plati('61^2 \\neq 60^2 + 11^2'), false);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {

@@ -812,3 +812,45 @@ p {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* obrázky k Pythagorově větě (ObrazekPyth.tsx, téma 2.24) */
+.obrazek-pyth {
+  margin: 8px auto 12px;
+  text-align: center;
+}
+.obrazek-pyth svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.obrazek-pyth text {
+  font-family: var(--font);
+  font-size: 14px;
+  fill: var(--ink-2);
+}
+.obrazek-pyth .op-nezname {
+  fill: var(--accent);
+  font-weight: 700;
+}
+.op-plocha {
+  fill: var(--frac-a-soft);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.op-tvar {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.op-zvyrazneni {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.op-vyska {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
