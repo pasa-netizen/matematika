@@ -8,6 +8,8 @@ import VolbaAnoNe from './VolbaAnoNe';
 import OsaCelych from './OsaCelych';
 import Stupnice from './Stupnice';
 import ObrazekPyth from './ObrazekPyth';
+import JizdniRad from './JizdniRad';
+import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
 import { tex, type Hodnoceni } from '../lib/zlomky';
@@ -77,6 +79,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         <OsaZadani p={p} />
         {p.stupnice && <Stupnice s={p.stupnice} />}
         {p.obrazek && <ObrazekPyth o={p.obrazek} />}
+        {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
       </>
     );
   }
@@ -86,6 +89,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       <OsaZadani p={p} />
       {p.stupnice && <Stupnice s={p.stupnice} />}
       {p.obrazek && <ObrazekPyth o={p.obrazek} />}
+      {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
@@ -112,6 +116,21 @@ export function PoleOdpovedi({
     return <VolbaZnaku hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} leva={o.leva} prava={o.prava} stitek={stitek} />;
   }
   if (o.typ === 'anoNe') return <VolbaAnoNe hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
+  if (o.typ === 'cas' || o.typ === 'doba') {
+    const jedna = o.typ === 'doba' && o.jednotky.length === 1 ? jednotkaC(o.jednotky[0]) : null;
+    return (
+      <VstupOdpovedi
+        hodnota={hodnota}
+        onZmena={onZmena}
+        onOdeslat={onOdeslat}
+        zakazano={zakazano}
+        stitek={stitek}
+        jednotka={jedna ? jedna.zn ?? jedna.tvary![2] : undefined}
+        cteni={o.typ}
+        placeholder={o.typ === 'cas' ? 'např. 17.25' : jedna ? 'např. 150' : `např. ${ukazkaDoby(o.jednotky)}`}
+      />
+    );
+  }
   return (
     <VstupOdpovedi
       hodnota={hodnota}

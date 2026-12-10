@@ -7,6 +7,7 @@ import { prectiSeznamQ, texQ } from '../lib/racionalni';
 import { nahledVstupu } from '../lib/mocniny-deseti';
 import { nahledP } from '../lib/poradi';
 import { nahledJ, prectiJednotku } from '../lib/jednotky';
+import { nahledC } from '../lib/cas';
 
 interface Props {
   hodnota: string;
@@ -18,7 +19,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -26,7 +27,17 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
   const id = useId();
   const p = hodnota.trim() && cteni === 'zlomek' ? precti(hodnota) : null;
   let nahled = null;
-  if (hodnota.trim() && cteni === 'jednotky') {
+  if (hodnota.trim() && (cteni === 'cas' || cteni === 'doba')) {
+    const h = hodnota.trim();
+    const t = nahledC(jednotka && h.endsWith(jednotka) ? h.slice(0, -jednotka.length) : h, cteni);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={/\\text/.test(t) || !jednotka ? t : `${t}\\ \\text{${jednotka}}`} />
+      </span>
+    ) : (
+      <span>{cteni === 'cas' ? 'Zatím nerozumím zápisu… Piš hodiny a minuty, třeba 17.25 nebo 7:05.' : 'Zatím nerozumím zápisu… Piš číslo a jednotku, třeba 2 h 35 min.'}</span>
+    );
+  } else if (hodnota.trim() && cteni === 'jednotky') {
     const t = nahledJ(jednotka && hodnota.trim().endsWith(jednotka) ? hodnota.trim().slice(0, -jednotka.length) : hodnota);
     const jt = jednotka ? prectiJednotku(jednotka)?.tex ?? `\\text{${jednotka}}` : '';
     nahled = t ? (
@@ -82,7 +93,7 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
       );
     } else nahled = <span>Zatím nerozumím zápisu…</span>;
   }
-  const sJednotkou = cteni === 'jednotky' && !!jednotka;
+  const sJednotkou = (cteni === 'jednotky' || cteni === 'doba') && !!jednotka;
   const pole = (
     <input
       id={id}

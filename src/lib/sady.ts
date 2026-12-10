@@ -18,6 +18,7 @@ import { generuj as genMocninyDeseti } from './generator-mocniny-deseti.ts';
 import { generuj as genPoradi } from './generator-poradi.ts';
 import { generuj as genJednotky } from './generator-jednotky.ts';
 import { generuj as genPythagoras } from './generator-pythagoras.ts';
+import { generuj as genCas } from './generator-cas.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -366,6 +367,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5), velké číslo můžeš psát s mezerami (25 000).',
+  },
+  cas: {
+    generuj: genCas,
+    popisUrovni: {
+      1: 'Jízdní řád (jak dlouho pojedu, kterým spojem, zpoždění), kolik času uplyne mezi dvěma časy, čas plus a minus doba, rozvrh hodin.',
+      2: 'Převody mezi sousedními jednotkami (rok, měsíc, týden, den, h, min, s), čtvrt, půl a desetina hodiny, údaj jako 2 h 35 min na minuty a zpět.',
+      3: 'Časová pásma, desetinné hodiny (2,4 h = 2 h 24 min), převody přes víc jednotek, dny mezi daty, přestupný rok, čas přes půlnoc a slovní úlohy.',
+    },
+    klic: 'procvicovani-cas',
+    dovednost: 'Počítání s časem, jízdní řády i časová pásma ovládáš.',
+    test: [
+      { u: 1, typ: 'jizdniRad' },
+      { u: 1, typ: 'doba' },
+      { u: 2, typ: 'prevod' },
+      { u: 2, typ: 'slozeny' },
+      { u: 2, typ: 'rozloz' },
+      { u: 3, typ: 'pasma' },
+      { u: 3, typ: 'desetinne' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Denní dobu piš s tečkou nebo dvojtečkou (17.25 nebo 17:25), dobu s jednotkami (2 h 35 min). Když je u políčka jednotka, stačí číslo.',
   },
   pythagoras: {
     generuj: genPythagoras,

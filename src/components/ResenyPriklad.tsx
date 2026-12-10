@@ -34,6 +34,8 @@ import { resJ, type StupniceZadani, type ZadaniJ } from '../lib/jednotky';
 import Stupnice from './Stupnice';
 import ObrazekPyth from './ObrazekPyth';
 import { resPy, type ObrazekP, type ZadaniPy } from '../lib/pythagoras';
+import { resC, type JizdniRadZadani, type ZadaniC } from '../lib/cas';
+import JizdniRad from './JizdniRad';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -142,6 +144,10 @@ interface Props {
   pythagoras?: ZadaniPy;
   /** u Pythagorovy věty: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazek?: ObrazekP | false;
+  /** čas (téma 2.17), např. {{ typ: 'doba', od: '7.45', do: '10.20' }} nebo {{ typ: 'prevod', x: '2 h 15 min', na: 'min' }} */
+  cas?: ZadaniC;
+  /** jízdní řád u zadání (téma 2.17) */
+  jizdniRad?: JizdniRadZadani;
   nadpis?: string;
 }
 
@@ -167,7 +173,11 @@ export default function ResenyPriklad(props: Props) {
   let osaPosun: { od: number; o: number } | undefined;
   let stupnice: StupniceZadani | undefined;
   let obrazek: ObrazekP | undefined;
-  if (props.pythagoras) {
+  if (props.cas) {
+    const x = resC(props.cas);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.pythagoras) {
     const x = resPy(props.pythagoras);
     r = x.r;
     titulek = x.titulek;
@@ -404,6 +414,7 @@ export default function ResenyPriklad(props: Props) {
       )}
       {stupnice && <Stupnice s={stupnice} />}
       {obrazek && <ObrazekPyth o={obrazek} />}
+      {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>

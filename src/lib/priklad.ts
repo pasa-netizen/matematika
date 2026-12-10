@@ -9,6 +9,7 @@ import { prectiSeznamQ } from './racionalni.ts';
 import { zkontrolujZavorky } from './poradi.ts';
 import { prectiJednotku, prectiUdaj, type StupniceZadani } from './jednotky.ts';
 import type { ObrazekP } from './pythagoras.ts';
+import { textCas, zkontrolujCas, zkontrolujDobu, type JizdniRadZadani } from './cas.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -62,7 +63,11 @@ export type Odpoved =
   /** doplnění závorek do zadání tak, aby vyšel cíl; tex je jedno správné řešení (téma 2.15) */
   | { typ: 'zavorky'; zadani: string; cil: Zlomek; tex: string }
   /** údaj v dané jednotce, např. „3500“ (cm); jednotka je id z jednotky.ts, nebo jen text (°C, g); tex je výsledek s jednotkou, jak ho ukáže postup (téma 2.16) */
-  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string };
+  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string }
+  /** denní doba v minutách od půlnoci, např. 17.25 (téma 2.17) */
+  | { typ: 'cas'; min: number; tex: string }
+  /** doba v daných jednotkách času; hodnota je v sekundách (u roků a měsíců v měsících), např. 2 h 35 min (téma 2.17) */
+  | { typ: 'doba'; hodnota: string; jednotky: string[]; tex: string };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -96,6 +101,8 @@ export interface Priklad {
   stupnice?: StupniceZadani;
   /** obrázek k Pythagorově větě: trojúhelník, obdélník, čtvercová síť (téma 2.24) */
   obrazek?: ObrazekP;
+  /** jízdní řád u zadání (téma 2.17) */
+  jizdniRad?: JizdniRadZadani;
   napoveda: string;
 }
 
@@ -130,6 +137,8 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'hodnota') return zkontrolujHodnotu(o.hodnota, s);
   if (o.typ === 'zavorky') return zkontrolujZavorky(o.zadani, o.cil, s);
   if (o.typ === 'velicina') return zkontrolujVelicinu(o.hodnota, o.jednotka, s);
+  if (o.typ === 'cas') return zkontrolujCas(o.min, s);
+  if (o.typ === 'doba') return zkontrolujDobu(o.hodnota, o.jednotky, s);
   if (o.typ === 'rozklad') return zkontrolujRozklad(o.cislo, s);
   if (o.typ === 'desetinne') return zkontrolujDesetinne(o.hodnota, o.mist, s);
   if (o.typ === 'desZlomek') return zkontrolujDesZlomek(o.hodnota, s);
@@ -389,7 +398,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'presne') return texR(prectiCislo(o.hodnota)!);
   if (o.typ === 'vedecky') return texVed({ a: prectiCislo(o.a)!, n: o.n });
   if (o.typ === 'mocnina') return texMocB(BigInt(o.zaklad), o.n);
-  if (o.typ === 'hodnota' || o.typ === 'zavorky' || o.typ === 'velicina') return o.tex;
+  if (o.typ === 'hodnota' || o.typ === 'zavorky' || o.typ === 'velicina' || o.typ === 'cas' || o.typ === 'doba') return o.tex;
   if (o.typ === 'tvar') return `\\frac{${o.hodnota.c}}{${o.hodnota.j}}`;
   if (o.typ === 'desetinne') return texD(o.hodnota);
   if (o.typ === 'desZlomek') return texDesZlomek(o.hodnota);
@@ -415,6 +424,8 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'hodnota') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.tex}`);
   if (o.typ === 'zavorky') return r.zaverTex === o.tex;
   if (o.typ === 'velicina') return !!r.zaverTex && /(=|\\doteq) /.test(r.zaverTex) && r.zaverTex.endsWith(` ${o.tex}`);
+  if (o.typ === 'cas') return !!r.zaverTex && new RegExp(`(?<![\\d.])${textCas(o.min).replace('.', '\\.')}(?!\\d)`).test(r.zaverTex);
+  if (o.typ === 'doba') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.tex}`);
   if (o.typ === 'presne' || o.typ === 'vedecky' || o.typ === 'mocnina') return !!r.zaverTex && r.zaverTex.endsWith(`= ${texSpravne(p)}`);
   return !!r.zaverTex;
 }
