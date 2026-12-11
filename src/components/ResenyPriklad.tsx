@@ -42,6 +42,8 @@ import GrafUmernosti from './GrafUmernosti';
 import { resUm, type GrafZadani, type ZadaniUm } from '../lib/umernost';
 import ProcentovyPruh from './ProcentovyPruh';
 import { resPr, type PruhZadani, type ZadaniPr } from '../lib/procenta';
+import { resV, type DruhVzoru, type ZadaniV } from '../lib/vyrazy';
+import VzorObrazek from './VzorObrazek';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -160,6 +162,10 @@ interface Props {
   umernost?: ZadaniUm;
   /** procenta a promile (téma 2.47), např. {{ typ: 'cast', z: '350 Kč', p: '20' }} nebo {{ typ: 'zmena', z: '1 250 Kč', p: '12', smer: 'sniz' }} */
   procenta?: ZadaniPr;
+  /** výrazy s proměnnou (téma 2.49), např. {{ typ: 'hodnota', vyraz: '3a + 5', hodnoty: { a: '4' } }} */
+  vyrazy?: ZadaniV;
+  /** rostoucí vzor nakreslený u zadání: první tři obrázky (téma 2.49) */
+  vzor?: DruhVzoru;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
   pruh?: boolean;
   /** u rozdělení v poměru: obrázek s dílky (výchozí ano), nebo false */
@@ -192,7 +198,11 @@ export default function ResenyPriklad(props: Props) {
   let dilky: DilkyZadani | undefined;
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
-  if (props.procenta) {
+  if (props.vyrazy) {
+    const x = resV(props.vyrazy);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.procenta) {
     const x = resPr(props.procenta);
     r = x.r;
     titulek = x.titulek;
@@ -452,6 +462,7 @@ export default function ResenyPriklad(props: Props) {
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}
       {pruh && <ProcentovyPruh p={pruh} />}
+      {props.vzor && <VzorObrazek druh={props.vzor} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>

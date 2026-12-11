@@ -1002,3 +1002,37 @@ p {
 .pruh-proc text {
   font-family: var(--font);
 }
+
+/* rostoucí vzory ze sirek, stolů a čtverečků (VzorObrazek.tsx, téma 2.49) */
+.vzor-obr svg {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+.vzor-jeden {
+  margin: 8px auto;
+}
+.vzor-jeden svg {
+  width: 100%;
+  margin: 0 auto;
+}
+.vzor-rada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 12px 0;
+}
+.vzor-rada figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+.vzor-rada figcaption {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  margin-top: 4px;
+}

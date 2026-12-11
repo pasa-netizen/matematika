@@ -29,6 +29,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.45 Poměr, rozdělení v poměru, měřítko plánu a mapy | hotovo |
 | 2.46 Přímá a nepřímá úměrnost, trojčlenka | hotovo |
 | 2.47 Procenta: procentová část, základ, počet procent, promile | hotovo |
+| 2.49 Výrazy s proměnnou: hodnota výrazu, zápis situace výrazem | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

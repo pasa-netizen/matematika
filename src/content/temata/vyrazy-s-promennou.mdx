@@ -1,0 +1,326 @@
+---
+tema: "2.49"
+nazev: "Výrazy s proměnnou: hodnota výrazu, zápis situace výrazem"
+popis: Pochopíš, co je proměnná a výraz, spočítáš hodnotu výrazu dosazením i pro záporná čísla a zlomky, zapíšeš situaci ze života výrazem a najdeš výraz pro rostoucí vzor ze sirek.
+---
+import ModelVyrazy from '../../components/ModelVyrazy';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaVyrazy from '../../components/KalkulackaVyrazy';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vysvětlit, co je <strong>proměnná</strong> a <strong>výraz s proměnnou</strong>, a správně ho zapsat ($3a$, $2(x + 1)$, $x^2$),</li>
+    <li>spočítat <strong>hodnotu výrazu</strong> dosazením, i když dosazuješ záporné číslo, zlomek nebo desetinné číslo,</li>
+    <li>doplnit <strong>tabulku hodnot</strong> a poznat, kdy výraz <strong>nemá smysl</strong>,</li>
+    <li><strong>zapsat situaci výrazem</strong>: „o 5 větší“, „dvojnásobek“, cenu nákupu, obvod obrazce, i s více proměnnými,</li>
+    <li>najít výraz pro <strong>rostoucí vzor</strong> a ověřit dosazením, že dva různé zápisy dávají totéž.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>pořadí operací</strong> (téma 2.15) a počítat se <strong>zápornými čísly</strong> (téma 2.11). Po dosazení totiž počítáš obyčejný číselný příklad.</p>
+</div>
+
+## Písmeno místo čísla
+
+Sešit stojí 18 Kč. Eva kupuje 2 sešity, Ondra 5 a Kim 7. Každý počítá stejně, jen s jiným počtem sešitů:
+
+<div class="box box-postup">
+  <div class="box-title">Tři nákupy, jeden výpočet</div>
+  <ul>
+    <li>Eva: $18 \cdot 2 = 36$ Kč</li>
+    <li>Ondra: $18 \cdot 5 = 90$ Kč</li>
+    <li>Kim: $18 \cdot 7 = 126$ Kč</li>
+  </ul>
+  <p>Kdo koupí $n$ sešitů, zaplatí $18 \cdot n$ korun. Písmeno $n$ zastupuje počet sešitů, který se mění. Jedním zápisem tak popíšeš všechny nákupy najednou.</p>
+</div>
+
+<div class="box box-postup">
+  <div class="box-title">Proměnná a výraz</div>
+  <ul>
+    <li><strong>Číselný výraz</strong> obsahuje jen čísla a znaky operací, třeba $18 \cdot 5$ nebo $2 \cdot (3 + 4)$.</li>
+    <li>Když v číselném výrazu nahradíš jedno nebo více čísel písmenem, vznikne <strong>výraz s proměnnou</strong>, třeba $18 \cdot n$ nebo $2 \cdot (a + b)$.</li>
+    <li><strong>Proměnná</strong> je písmeno, které zastupuje číslo. Za proměnnou můžeš dosazovat různá čísla: přirozená, záporná, zlomky i desetinná čísla.</li>
+  </ul>
+</div>
+
+Výrazy s proměnnou jsi už potkal/a, i když se tak nejmenovaly. Vzorec pro obvod obdélníku $o = 2 \cdot (a + b)$ obsahuje výraz $2 \cdot (a + b)$ s proměnnými $a$ a $b$.
+
+### Jak se výrazy píšou
+
+<div class="box box-tip">
+  <div class="box-title">💡 Znak násobení se vynechává</div>
+  <ul>
+    <li>Mezi číslem a proměnnou se tečka nepíše: $18 \cdot n$ zapíšeš jako $18n$, $3 \cdot a$ jako $3a$.</li>
+    <li>Mezi dvěma proměnnými taky ne: $a \cdot b$ je $ab$. Ani před závorkou: $2 \cdot (x + 1)$ je $2(x + 1)$.</li>
+    <li>Číslo se píše před proměnnou: $3a$, ne $a3$.</li>
+    <li>Mezi dvěma čísly tečka zůstává. Zápis $34$ je číslo třicet čtyři, ne $3 \cdot 4$.</li>
+  </ul>
+</div>
+
+## Hodnota výrazu
+
+Kolik zaplatí ten, kdo koupí 4 sešity? Stačí za $n$ **dosadit** číslo 4: $18n = 18 \cdot 4 = 72$ Kč. Číslo 72 je **hodnota výrazu** $18n$ pro $n = 4$.
+
+<div class="box box-postup">
+  <div class="box-title">Hodnota výrazu</div>
+  <p>Když do výrazu dosadíš za všechny proměnné konkrétní čísla a provedeš všechny operace, dostaneš <strong>hodnotu výrazu</strong> pro tato čísla. Pro jiná čísla vyjde jiná hodnota.</p>
+  <ol>
+    <li>Opiš výraz a místo každé proměnné napiš dosazené číslo.</li>
+    <li>Kde se násobilo bez znaménka, napiš tečku: $3a$ pro $a = 4$ je $3 \cdot 4$.</li>
+    <li>Pak počítej jako obyčejný příklad podle pořadí operací: závorky, mocniny, násobení a dělení, sčítání a odčítání.</li>
+  </ol>
+</div>
+
+<ResenyPriklad vyrazy={{ typ: 'hodnota', vyraz: '3a + 5', hodnoty: { a: '4' } }} />
+
+Mocnina má přednost před násobením i po dosazení. Výraz $4x^2 + 8$ pro $x = 3$:
+
+<ResenyPriklad vyrazy={{ typ: 'hodnota', vyraz: '4x^2 + 8', hodnoty: { x: '3' } }} />
+
+Vyzkoušej si dosazování v modelu. Vyber výraz a posuvníkem měň $x$, i do záporných čísel. Sleduj, jak se mění hodnota výrazu.
+
+<ModelVyrazy client:visible vychozi="dosazeni" />
+
+### Záporná čísla dosazuj do závorky
+
+Záporné číslo dosazuj vždycky do závorky. Bez ní by se minus spojilo s tím, co stojí před ním, a výsledek by byl jiný. Nejvíc chyb vzniká, když je před proměnnou minus.
+
+<ResenyPriklad vyrazy={{ typ: 'hodnota', vyraz: '-2x + 5', hodnoty: { x: '-3' } }} />
+
+Výraz $-b$ znamená **číslo opačné** k $b$. Když je $b$ záporné, je $-b$ kladné: pro $b = -1$ je $-b = -(-1) = 1$. Proto ani $-b$ nemusí být záporné číslo.
+
+<ResenyPriklad vyrazy={{ typ: 'hodnota', vyraz: 'a - b', hodnoty: { a: '2', b: '-1' } }} />
+
+U mocniny pozor, co se umocňuje. Ve výrazu $-2x^2$ se umocňuje jen $x$, a teprve pak se násobí číslem $-2$:
+
+<ResenyPriklad vyrazy={{ typ: 'hodnota', vyraz: '-2x^2', hodnoty: { x: '-3' } }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ $2x^2$ není totéž co $(2x)^2$</div>
+  <p>Ve výrazu $2x^2$ se umocňuje jen $x$. Ve výrazu $(2x)^2$ se umocňuje celá závorka. Pro $x = 3$ je $2 \cdot 3^2 = 2 \cdot 9 = 18$, ale $(2 \cdot 3)^2 = 6^2 = 36$. Podobně $-x^2$ pro $x = -3$ je $-(-3)^2 = -9$, protože mocnina má přednost před minus.</p>
+</div>
+
+### Dvě proměnné, zlomky a desetinná čísla
+
+Když má výraz víc proměnných, dosadíš za každou její číslo:
+
+<ResenyPriklad vyrazy={{ typ: 'hodnota', vyraz: '3c - 2d', hodnoty: { c: '2', d: '-1' } }} />
+
+Dosazovat můžeš i zlomky a desetinná čísla. Zlomková čára funguje jako závorka: nejdřív spočítáš, co je nad ní.
+
+<ResenyPriklad vyrazy={{ typ: 'hodnota', vyraz: '(a + b)/2', hodnoty: { a: '3', b: '1/2' } }} />
+
+### Tabulka hodnot
+
+Chceš vidět, jak se hodnota výrazu mění? Dosaď několik čísel po sobě a zapiš výsledky do tabulky. Sleduj, že s každým zvětšením $u$ o jedna se hodnota výrazu $5 + 2u$ zvětší o 2.
+
+<ResenyPriklad vyrazy={{ typ: 'tabulka', vyraz: '5 + 2u', promenna: 'u', hodnoty: ['-2', '-1', '0', '2', '3'] }} />
+
+### Kdy výraz nemá smysl
+
+Za proměnnou můžeš dosadit skoro každé číslo. Výjimka je, když by se dělilo nulou. Nulou dělit nelze, a pro takové číslo výraz **nemá smysl**.
+
+<ResenyPriklad vyrazy={{ typ: 'smysl', vyraz: '12/(x - 3)' }} />
+
+## Zápis situace výrazem
+
+Opačná cesta: ze slov uděláš výraz. Čti zadání po částech a každou část přelož do matematiky.
+
+<div class="box box-tip">
+  <div class="box-title">Slovník: ze slov do výrazu</div>
+  <ul>
+    <li>o 5 větší než $x$: $x + 5$ · o 5 menší než $x$: $x - 5$</li>
+    <li>3krát větší než $x$, trojnásobek $x$: $3x$ · polovina $x$: $\frac{x}{2}$</li>
+    <li>součet $a$ a $b$: $a + b$ · rozdíl $a$ a $b$: $a - b$ · součin: $ab$ · podíl: $a : b$, tedy $\frac{a}{b}$</li>
+    <li>druhá mocnina $x$: $x^2$ · číslo opačné k $x$: $-x$</li>
+    <li>dvojnásobek součtu $a$ a $b$: $2(a + b)$, ale součet dvojnásobku $a$ a čísla $b$: $2a + b$</li>
+  </ul>
+</div>
+
+Petr má o 5 jedniček z matematiky víc než Karel. Petr má $p$ jedniček. Kolik jich má Karel? Když má Petr o 5 víc, má Karel o 5 méně: $p - 5$. Pozor na pořadí, $5 - p$ je něco jiného.
+
+<ResenyPriklad
+  vyrazy={{
+    typ: 'zapis',
+    casti: [
+      { text: 'Polovina čísla $m$:', vyraz: 'm/2' },
+      { text: 'O 1 větší: k polovině přičti 1.', vyraz: 'm/2 + 1' },
+    ],
+    vyraz: 'm/2 + 1',
+    zkouska: { m: '10' },
+    popisZkousky: 'polovina deseti je 5 a o 1 víc je 6',
+  }}
+  nadpis="Zapiš výrazem číslo o 1 větší než polovina čísla m"
+/>
+
+Na pořadí slov záleží. „Dvojnásobek rozdílu čísla $x$ a čísla 3“ je $2(x - 3)$, ale „rozdíl dvojnásobku čísla $x$ a čísla 3“ je $2x - 3$. Pro $x = 10$ vyjde $2 \cdot (10 - 3) = 14$, ale $2 \cdot 10 - 3 = 17$.
+
+### Situace s více proměnnými
+
+Vstupenka do zoo stojí pro dospělého $a$ Kč a pro dítě $d$ Kč. Rodina se dvěma dospělými a třemi dětmi zaplatí $2a + 3d$ korun. Každá veličina, která se může měnit, dostane své písmeno.
+
+<ResenyPriklad
+  vyrazy={{
+    typ: 'zapis',
+    casti: [
+      { text: 'Dva dospělí zaplatí $2a$, tři děti $3d$.', vyraz: '2a' },
+      { text: 'Dohromady:', vyraz: '2a + 3d' },
+    ],
+    vyraz: '2a + 3d',
+    zkouska: { a: '200', d: '120' },
+    popisZkousky: 'dospělý 200 Kč, dítě 120 Kč',
+  }}
+  nadpis="Kolik zaplatí rodina se 2 dospělými a 3 dětmi"
+/>
+
+## Rostoucí vzory
+
+Ze sirek skládáš čtverce do řady. Sousední čtverce mají jednu sirku společnou. Kolik sirek potřebuješ na 100 čtverců? Kreslit sto čtverců se nechce. Lepší je najít pravidlo a zapsat ho výrazem.
+
+V modelu posouvej číslo obrázku $n$. Oranžově se ukáže, co přibylo. Vyzkoušej i další vzory.
+
+<ModelVyrazy client:visible vychozi="vzory" />
+
+<ResenyPriklad vyrazy={{ typ: 'vzor', druh: 'ctverce' }} vzor="ctverce" />
+
+Teď už stačí dosadit. Na 100 čtverců potřebuješ $3 \cdot 100 + 1 = 301$ sirek.
+
+Stejný vzor jde vidět různě, a tak vzniknou různé výrazy. U písmena T ze čtverečků můžeš počítat sloupec a dvě ramena, $n + (n - 1) + (n - 1)$, nebo tři ramena po $n$ bez dvou čtverečků navíc, $3n - 2$. Rovnají se? Dosaď do obou stejná čísla:
+
+<ResenyPriklad vyrazy={{ typ: 'rovnost', a: '3n - 2', b: 'n + (n - 1) + (n - 1)', cisla: ['1', '2', '10'] }} vzor="T" />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Zkouška dosazením</div>
+  <p>Když si nejsi jistý/á, jestli je výraz správně, dosaď za proměnnou konkrétní číslo a porovnej se situací. Zkoušej i nulu a záporná čísla, ne jen 1, 2, 3. Jedno číslo, pro které výrazy vyjdou různě, stačí k důkazu, že se nerovnají.</p>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Výrazy s proměnnou krok za krokem</div>
+  <ol>
+    <li><strong>Zápis:</strong> číslo píšeš před proměnnou a tečku mezi číslem a proměnnou vynecháš: $3a$, $ab$, $2(x + 1)$.</li>
+    <li><strong>Dosazení:</strong> místo proměnné napiš číslo. Kde se násobilo bez znaménka, doplň tečku. Záporné číslo a zlomek, který umocňuješ, dej do závorky.</li>
+    <li><strong>Výpočet:</strong> počítej podle pořadí operací. Mocnina má přednost před násobením i před minus.</li>
+    <li><strong>Smysl:</strong> když by se po dosazení dělilo nulou, výraz pro to číslo nemá smysl.</li>
+    <li><strong>Zápis situace:</strong> čti po částech, každou část přelož („o 5 větší“ je $+ 5$, „dvojnásobek“ je $2 \cdot$). Co se počítá celé, dej do závorky.</li>
+    <li><strong>Kontrola:</strong> dosaď do výrazu konkrétní číslo a ověř, že výsledek odpovídá situaci.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Taxi"
+  uloha="Taxi účtuje 50 Kč za nástup a 28 Kč za každý ujetý kilometr. Napiš výraz pro cenu jízdy dlouhé $k$ km a spočítej, kolik stojí jízda dlouhá 12 km."
+  uvaha="Za $k$ kilometrů zaplatíš $28k$ Kč, k tomu nástup. Cena jízdy je $50 + 28k$ korun. Do výrazu dosadíme $k = 12$."
+  vyrazy={{ typ: 'hodnota', vyraz: '50 + 28k', hodnoty: { k: '12' } }}
+  odpoved="Cena jízdy je $50 + 28k$ korun. Jízda dlouhá 12 km stojí 386 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Prkna"
+  uloha="Truhlář připravuje tři druhy prken. Prkno prvního druhu měří $x$ cm. Prkno druhého druhu je o 3 cm kratší než dvojnásobek prvního. Prkno třetího druhu je $y$krát delší než první. Prken prvního a druhého druhu je po 7 kusech, třetího druhu 2 kusy. Zapiš výrazem celkovou délku všech prken."
+  vyrazy={{
+    typ: 'zapis',
+    casti: [
+      { text: 'Délky prken: první $x$, druhé $2x - 3$, třetí $xy$. Sedm prken prvního druhu:', vyraz: '7x' },
+      { text: 'Sedm prken druhého druhu. Délku dej do závorky, násobí se celá:', vyraz: '7(2x - 3)' },
+      { text: 'Dvě prkna třetího druhu a všechno sečti:', vyraz: '7x + 7(2x - 3) + 2xy' },
+    ],
+    vyraz: '7x + 7(2x - 3) + 2xy',
+    zkouska: { x: '50', y: '2' },
+    popisZkousky: '7 prken po 50 cm, 7 po 97 cm a 2 po 100 cm',
+  }}
+  odpoved="Celková délka prken je $7x + 7(2x - 3) + 2xy$ centimetrů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Sirky"
+  uloha="Jana skládá ze sirek čtverce do řady jako na obrázku. Má 73 sirek a chce je použít všechny. Kolik čtverců postaví?"
+  vzor="ctverce"
+  vyrazy={{ typ: 'vzor', druh: 'ctverce', pocet: 73 }}
+  odpoved="Jana postaví 24 čtverců."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Teplota"
+  uloha="V USA se teplota udává ve stupních Fahrenheita. Z teploty $t$ ve stupních Celsia je spočítáš výrazem $1{,}8t + 32$. Kolik stupňů Fahrenheita je 25 °C?"
+  vyrazy={{ typ: 'hodnota', vyraz: '1,8t + 32', hodnoty: { t: '25' } }}
+  odpoved="25 °C je 77 °F."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Obdélník"
+  uloha="Obdélník má délku $a$ cm a šířku o 3 cm kratší. Zapiš výrazem jeho obvod."
+  vyrazy={{
+    typ: 'zapis',
+    casti: [
+      { text: 'Šířka je o 3 cm kratší než délka:', vyraz: 'a - 3' },
+      { text: 'Obvod jsou dvě délky a dvě šířky. Šířku dej do závorky, protože se násobí celá:', vyraz: '2a + 2(a - 3)' },
+    ],
+    vyraz: '2a + 2(a - 3)',
+    zkouska: { a: '10' },
+    popisZkousky: 'obdélník 10 cm × 7 cm má obvod 34 cm',
+  }}
+  odpoved="Obvod obdélníku je $2a + 2(a - 3)$ centimetrů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Stoly"
+  uloha="Na oslavu se staví čtvercové stoly do řady jako na obrázku. Kolik židlí se vejde kolem 15 stolů?"
+  vzor="stoly"
+  vyrazy={{ typ: 'vzor', druh: 'stoly', n: 15 }}
+  odpoved="Kolem 15 stolů se vejde 32 židlí."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Minus před záporným číslem.** Výraz $-b$ pro $b = -1$: kdo si myslí, že $-b$ je vždycky záporné, napíše $-(-1) = -1$ ✗<br />
+Opačné číslo k $-1$ je $1$: $-(-1) = 1$ ✓
+
+**2. Umocnění i čísla před proměnnou.** Výraz $-2x^2$ pro $x = -3$: kdo umocní celý součin, napíše $-2 \cdot (-3)^2 = 36$ ✗<br />
+Umocňuje se jen dosazené číslo, v závorce: $-2 \cdot (-3)^2 = -2 \cdot 9 = -18$ ✓
+
+**3. Umocnění celého součinu.** Výraz $2x^2$ pro $x = 3$ není $6^2 = 36$. Umocňuje se jen $x$: $2 \cdot 3^2 = 18$ ✓. Celý součin se umocňuje jen se závorkou, $(2x)^2$.
+
+**4. Ztracená tečka.** Výraz $3a$ pro $a = 4$ znamená $3 \cdot 4 = 12$, ne číslo třicet čtyři. Po dosazení tečku mezi čísla vždycky doplň.
+
+**5. Prohozené pořadí v rozdílu.** „O 5 menší než $p$“ je $p - 5$, ne $5 - p$. Zkouška pro $p = 10$: $10 - 5 = 5$ ✓, ale $5 - 10 = -5$, a to menší než 10 o pět není.
+
+**6. Chybějící závorka u výrazu.** Obdélník má strany $b$ a $b + 2$. Obsah je $b(b + 2)$, se závorkou. Bez ní by $b \cdot b + 2$ znamenalo něco jiného: pro $b = 3$ je $3 \cdot (3 + 2) = 15$ ✓, ale $3 \cdot 3 + 2 = 11$.
+
+**7. Jen přirozená čísla.** Proměnná může být i nula, záporné číslo nebo zlomek. Když zkoušíš, jestli dva výrazy platí stejně, dosazuj i taková čísla.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní výraz, třeba z domácího úkolu. Kalkulačka spočítá hodnotu výrazu pro daná čísla, doplní tabulku hodnot, nebo porovná dva výrazy dosazením. Ke každému výsledku ukáže postup.
+
+<KalkulackaVyrazy client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Výraz piš normálně, třeba `2x - 3` nebo `(a + b)/2`. Násobení můžeš vynechat (`3x`), mocninu piš `x^2`. Pole pod odpovědí ukáže, jak ji web čte.
+
+<Procvicovani client:visible sada="vyrazy" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od dosazení přirozeného čísla přes tabulku hodnot po rostoucí vzor a situaci s více proměnnými.
+
+<KontrolniTest client:visible sada="vyrazy" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/poradi-operaci/`}>Pořadí operací s různými typy čísel</a> (téma 2.15), protože po dosazení počítáš obyčejný příklad, a <a href={`${base}temata/pocitani-s-celymi-cisly/`}>Počítání s celými čísly</a> (téma 2.11) kvůli dosazování záporných čísel.
+- **Souvisí:** <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá a třetí mocnina</a> (téma 2.13) a <a href={`${base}temata/prima-a-neprima-umernost/`}>přímá úměrnost</a> (téma 2.46), kde je $y = kx$ také výraz s proměnnou.
+- **Potom:** mnohočleny (téma 2.50), kde se naučíš výrazy upravovat a zjednodušovat, třeba ukázat, že $n + (n - 1) + (n - 1) = 3n - 2$, a lineární rovnice (téma 2.52), kde budeš hledat číslo, pro které má výraz danou hodnotu.
