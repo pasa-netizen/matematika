@@ -10,6 +10,8 @@ import Stupnice from './Stupnice';
 import ObrazekPyth from './ObrazekPyth';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
+import VolbaMoznosti from './VolbaMoznosti';
+import GrafUmernosti from './GrafUmernosti';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
@@ -82,6 +84,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.obrazek && <ObrazekPyth o={p.obrazek} />}
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
         {p.dilky && <Dilky d={p.dilky} />}
+        {p.graf && <GrafUmernosti g={p.graf} />}
       </>
     );
   }
@@ -93,6 +96,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.obrazek && <ObrazekPyth o={p.obrazek} />}
       {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
       {p.dilky && <Dilky d={p.dilky} />}
+      {p.graf && <GrafUmernosti g={p.graf} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
@@ -119,6 +123,20 @@ export function PoleOdpovedi({
     return <VolbaZnaku hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} leva={o.leva} prava={o.prava} stitek={stitek} />;
   }
   if (o.typ === 'anoNe') return <VolbaAnoNe hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
+  if (o.typ === 'volba') return <VolbaMoznosti moznosti={o.moznosti} hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
+  if (o.typ === 'hodnoty') {
+    return (
+      <VstupOdpovedi
+        hodnota={hodnota}
+        onZmena={onZmena}
+        onOdeslat={onOdeslat}
+        zakazano={zakazano}
+        stitek={stitek}
+        cteni="hodnoty"
+        placeholder={o.hodnoty.length === 1 ? 'např. 12 nebo 2,5' : o.hodnoty.length === 2 ? 'např. 48; 84' : 'např. 48; 84; 2,5'}
+      />
+    );
+  }
   if (o.typ === 'pomer' || o.typ === 'casti') {
     return (
       <VstupOdpovedi

@@ -958,3 +958,25 @@ p {
     height: 32px;
   }
 }
+
+/* graf úměrnosti (GrafUmernosti.tsx, téma 2.46) */
+.graf-um {
+  margin: 12px auto;
+  max-width: 420px;
+}
+.graf-um svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.graf-um text {
+  font-family: var(--font);
+}
+/* výběr jedné z možností (VolbaMoznosti.tsx, téma 2.46) */
+.volba-moznosti button {
+  font-size: 0.95rem;
+}
+.volba-moznosti button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

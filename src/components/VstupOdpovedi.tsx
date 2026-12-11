@@ -9,6 +9,7 @@ import { nahledP } from '../lib/poradi';
 import { nahledJ, prectiJednotku } from '../lib/jednotky';
 import { nahledC } from '../lib/cas';
 import { nahledPom } from '../lib/pomer';
+import { prectiHodnoty, texHodnoty } from '../lib/umernost';
 
 interface Props {
   hodnota: string;
@@ -20,7 +21,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -36,6 +37,15 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
       </span>
     ) : (
       <span>{cteni === 'pomer' ? 'Zatím nerozumím zápisu… Členy poměru odděl dvojtečkou, třeba 3 : 4.' : 'Zatím nerozumím zápisu… Čísla odděl středníkem, třeba 21; 35.'}</span>
+    );
+  } else if (hodnota.trim() && cteni === 'hodnoty') {
+    const h = prectiHodnoty(hodnota);
+    nahled = h ? (
+      <span>
+        Čtu: <Tex t={texHodnoty(h).replace(/;\\ /g, ';\\; ')} />
+      </span>
+    ) : (
+      <span>Zatím nerozumím zápisu… Čísla odděl středníkem, třeba 48; 2,5.</span>
     );
   } else if (hodnota.trim() && (cteni === 'cas' || cteni === 'doba')) {
     const h = hodnota.trim();

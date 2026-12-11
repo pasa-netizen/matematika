@@ -11,6 +11,7 @@ import { prectiJednotku, prectiUdaj, type StupniceZadani } from './jednotky.ts';
 import type { ObrazekP } from './pythagoras.ts';
 import { textCas, zkontrolujCas, zkontrolujDobu, type JizdniRadZadani } from './cas.ts';
 import { zkontrolujCasti, zkontrolujPomer, type DilkyZadani } from './pomer.ts';
+import { zkontrolujHodnoty, type GrafZadani } from './umernost.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -72,7 +73,11 @@ export type Odpoved =
   /** poměr, např. 3 : 2 nebo 2 : 3 : 5; hodnoty jako „3“, „0.5“; v základním tvaru, u měřítka s jedničkou (téma 2.45) */
   | { typ: 'pomer'; hodnoty: string[]; meritko?: boolean; tex: string }
   /** části celku v daném pořadí oddělené středníkem, např. 21; 35 (téma 2.45) */
-  | { typ: 'casti'; hodnoty: string[]; tex: string };
+  | { typ: 'casti'; hodnoty: string[]; tex: string }
+  /** výběr jedné z možností (tlačítka); odpověď je index možnosti (téma 2.46) */
+  | { typ: 'volba'; moznosti: string[]; spravne: number }
+  /** chybějící hodnoty tabulky v daném pořadí oddělené středníkem, např. 48; 84 (téma 2.46) */
+  | { typ: 'hodnoty'; hodnoty: string[]; tex: string };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -110,6 +115,8 @@ export interface Priklad {
   jizdniRad?: JizdniRadZadani;
   /** celek rozdělený na dílky podle poměru (téma 2.45) */
   dilky?: DilkyZadani;
+  /** graf úměrnosti u zadání (téma 2.46) */
+  graf?: GrafZadani;
   napoveda: string;
 }
 
@@ -133,6 +140,12 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
       : { stav: 'spatne', zprava: 'To není správně. Zkus to znovu, nebo si nech poradit.' };
   }
 
+  if (o.typ === 'volba') {
+    const i = Number(s);
+    if (!s || !Number.isInteger(i) || i < 0 || i >= o.moznosti.length) return { stav: 'neplatne', zprava: 'Vyber jednu z možností.' };
+    return i === o.spravne ? { stav: 'spravne', zprava: 'Správně!' } : { stav: 'spatne', zprava: 'To není správně. Zkus to znovu, nebo si nech poradit.' };
+  }
+  if (o.typ === 'hodnoty') return zkontrolujHodnoty(o.hodnoty, s);
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
@@ -399,6 +412,8 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'porovnani') return p.reseni[p.reseni.length - 1].reseni.zaverTex ?? o.znak;
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
+  if (o.typ === 'volba') return `\\text{${o.moznosti[o.spravne]}}`;
+  if (o.typ === 'hodnoty') return o.tex;
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
@@ -425,6 +440,8 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   }
   if (o.typ === 'porovnani') return !!r.zaverTex && r.zaverTex.includes(` ${o.znak} `);
   if (o.typ === 'anoNe') return !!r.zaverTex && r.zaverTex.startsWith(o.ano ? '\\text{Ano' : '\\text{Ne');
+  if (o.typ === 'volba') return !!r.zaverTex && r.zaverTex.startsWith(`\\text{${o.moznosti[o.spravne]}`);
+  if (o.typ === 'hodnoty') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);

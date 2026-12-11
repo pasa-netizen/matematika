@@ -1,0 +1,245 @@
+---
+tema: "2.46"
+nazev: "Přímá a nepřímá úměrnost, trojčlenka"
+popis: Poznáš přímou a nepřímou úměrnost ze situace, z tabulky i z grafu, doplníš tabulku, spočítáš koeficient a vyřešíš úlohy trojčlenkou, i složenou.
+---
+import ModelUmernost from '../../components/ModelUmernost';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaUmernost from '../../components/KalkulackaUmernost';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat, jestli dvě veličiny tvoří <strong>přímou úměrnost</strong>, <strong>nepřímou úměrnost</strong>, nebo ani jedno, a umět to zdůvodnit,</li>
+    <li>z tabulky spočítat <strong>koeficient</strong> úměrnosti, zapsat <strong>rovnici</strong> a doplnit chybějící hodnoty,</li>
+    <li>přečíst údaje z <strong>grafu</strong> přímé a nepřímé úměrnosti,</li>
+    <li>vyřešit slovní úlohu <strong>trojčlenkou</strong> se šipkami i „přes jednotku“ a výsledek zkontrolovat,</li>
+    <li>rozdělit <strong>složenou trojčlenku</strong> na dvě jednoduché.</li>
+  </ul>
+  <p>Měl/a bys umět pracovat s <strong>poměrem a úměrou</strong> (téma 2.45), hlavně pravidlo „součin vnějších členů se rovná součinu vnitřních“, a počítat s <strong>desetinnými čísly</strong> (téma 2.04).</p>
+</div>
+
+## Dvě veličiny, které na sobě závisejí
+
+Jeden jogurt stojí 8 Kč. Dva jogurty stojí 16 Kč, tři 24 Kč. Cena **závisí** na počtu jogurtů: když se změní počet, změní se i cena. Takových dvojic veličin potkáš spoustu: doba jízdy a ujetá vzdálenost, počet dělníků a doba práce, věk a výška.
+
+Matematika si všímá, **jak** se druhá veličina mění. Dva případy jsou tak časté, že mají vlastní jméno: přímá a nepřímá úměrnost. Rozpoznáš je podle otázky **„kolikrát?“**.
+
+## Přímá úměrnost
+
+Vezmi dvakrát víc jogurtů a zaplatíš dvakrát víc: $2 \cdot 8 = 16$ Kč. Vezmi třikrát víc a zaplatíš třikrát víc: $3 \cdot 8 = 24$ Kč. Podíl ceny a počtu kusů je pořád stejný, $16 : 2 = 24 : 3 = 8$. To je cena jednoho jogurtu.
+
+<div class="box box-postup">
+  <div class="box-title">Přímá úměrnost</div>
+  <ul>
+    <li><strong>Kolikrát se zvětší (zmenší) jedna veličina, tolikrát se zvětší (zmenší) i druhá.</strong></li>
+    <li>Podíl $y : x$ je ve všech dvojicích stejný. Tomuto číslu říkáme <strong>koeficient přímé úměrnosti</strong> a značíme ho $k$.</li>
+    <li>Rovnice přímé úměrnosti je $y = k \cdot x$. U jogurtů je $k = 8$ a $y = 8 \cdot x$.</li>
+    <li><strong>Grafem</strong> je přímka (nebo její část), která prochází <strong>počátkem</strong> soustavy souřadnic, bodem $[0; 0]$. Když může $x$ být jen celé číslo (kusy), tvoří graf jednotlivé body, které na takové přímce leží.</li>
+  </ul>
+</div>
+
+Jestli tabulka ukazuje přímou úměrnost, poznáš podle podílů:
+
+<ResenyPriklad umernost={{ typ: 'rozpoznej', x: '1; 2; 3; 4; 5; 6', y: '8; 16; 24; 32; 40; 48', hlavicky: ['x (ks)', 'y (Kč)'], graf: { xMax: 7, yMax: 60, krokX: 1, krokY: 10, cara: false, popisX: 'ks', popisY: 'Kč' } }} />
+
+Vyzkoušej si to v modelu. Posuvníkem nastav cenu jednoho kusu a počet kusů. Sleduj tabulku i graf: body leží na přímce, která vychází z počátku. Nejdřív zkus cenu spočítat sám/sama.
+
+<ModelUmernost client:visible />
+
+Když v tabulce některé hodnoty chybí, spočítej z úplného sloupce koeficient $k$ a dosaď do rovnice. Kilogram pomerančů stojí stále stejně:
+
+<ResenyPriklad umernost={{ typ: 'tabulka', druh: 'prima', x: '0,5; 2; 3,5; 5; 10', y: '12; ?; ?; 120; ?', hlavicky: ['x (kg)', 'y (Kč)'], graf: { xMax: 10, yMax: 240, krokX: 1, krokY: 40, cara: true, popisX: 'kg', popisY: 'Kč' } }} />
+
+## Nepřímá úměrnost
+
+Obdélník má obsah 24 cm². Když je dlouhý 2 cm, musí být široký 12 cm. Když je dlouhý 4 cm, tedy dvakrát víc, stačí šířka 6 cm, tedy dvakrát méně. Délka se zvětšuje a šířka se **stejným dílem** zmenšuje. Součin délky a šířky je pořád obsah: $2 \cdot 12 = 4 \cdot 6 = 24$.
+
+<div class="box box-postup">
+  <div class="box-title">Nepřímá úměrnost</div>
+  <ul>
+    <li><strong>Kolikrát se zvětší (zmenší) jedna veličina, tolikrát se druhá zmenší (zvětší).</strong> Hodnoty se mění v převrácených poměrech.</li>
+    <li>Součin $x \cdot y$ je ve všech dvojicích stejný. Je to <strong>koeficient nepřímé úměrnosti</strong> $k$.</li>
+    <li>Rovnice nepřímé úměrnosti je $y = \frac{k}{x}$. U obdélníku je $k = 24$ a $y = \frac{24}{x}$.</li>
+    <li><strong>Grafem</strong> je křivka, které se říká <strong>hyperbola</strong> (přesněji rovnoosá hyperbola). Neprochází počátkem a nikdy se nedotkne os.</li>
+  </ul>
+</div>
+
+<ResenyPriklad umernost={{ typ: 'rozpoznej', x: '1; 2; 3; 4; 6; 8; 12; 24', y: '24; 12; 8; 6; 4; 3; 2; 1', hlavicky: ['délka', 'šířka'], graf: { xMax: 24, yMax: 24, krokX: 2, krokY: 2, cara: true, popisX: 'cm', popisY: 'cm' } }} />
+
+V modelu přepni na **Nepřímá**. Měň délku obdélníku a sleduj, jak se mění jeho šířka, součin a bod na hyperbole.
+
+<ModelUmernost client:visible vychozi="neprima" />
+
+Tabulku nepřímé úměrnosti doplníš podobně, jen místo násobení dělíš. Dvě cukrářky upečou várku dortíků za 3 hodiny. Za jak dlouho ji upeče jedna, tři, čtyři nebo pět cukrářek, když pracují stejně rychle?
+
+<ResenyPriklad umernost={{ typ: 'tabulka', druh: 'neprima', x: '1; 2; 3; 4; 5', y: '?; 3; ?; ?; ?', hlavicky: ['cukrářky', 'doba (h)'], graf: { xMax: 6, yMax: 6, krokX: 1, krokY: 1, cara: true, popisX: 'cukrářky', popisY: 'h' } }} />
+
+### Ani přímá, ani nepřímá
+
+Ne každá závislost je úměrnost. Taxík si účtuje nástupní poplatek 60 Kč a 30 Kč za každý kilometr. Delší jízda je dražší, ale jízda na 2 km nestojí dvakrát víc než jízda na 1 km:
+
+<ResenyPriklad umernost={{ typ: 'rozpoznej', x: '1; 2; 4', y: '90; 120; 180', hlavicky: ['x (km)', 'y (Kč)'] }} />
+
+Podobně je to s věkem a výškou dítěte nebo s věkem Petra a jeho maminky. Starší dítě bývá vyšší, ale dvakrát starší dítě není dvakrát vyšší. Věta „čím víc, tím víc“ tedy na přímou úměrnost **nestačí**. Vždycky se zeptej „kolikrát?“.
+
+## Trojčlenka
+
+Úlohy, ve kterých jsou dvě veličiny přímo nebo nepřímo úměrné, znáš **tři údaje** a hledáš **čtvrtý**, se řeší **trojčlenkou**. Je to postup, který vede k úměře, tedy rovnosti dvou poměrů (téma 2.45).
+
+<div class="box box-postup">
+  <div class="box-title">Jak řešit trojčlenku</div>
+  <ol>
+    <li><strong>Rozhodni, o jakou úměrnost jde.</strong> Zeptej se: když se první veličina zvětší dvakrát, zvětší se druhá také dvakrát (přímá), nebo se dvakrát zmenší (nepřímá)?</li>
+    <li><strong>Zapiš údaje pod sebe:</strong> stejné veličiny do jednoho sloupce, ve stejných jednotkách. Neznámou $x$ dej vpravo dolů.</li>
+    <li><strong>Nakresli šipky.</strong> Vpravo šipku od $x$ nahoru. U přímé úměrnosti míří druhá šipka <strong>stejným</strong> směrem, u nepřímé <strong>opačným</strong>.</li>
+    <li><strong>Sestav úměru.</strong> Každý poměr začíná u paty šipky a končí u hrotu.</li>
+    <li><strong>Vypočítej $x$:</strong> součin vnějších členů se rovná součinu vnitřních členů.</li>
+    <li><strong>Zkontroluj:</strong> dává výsledek smysl? Ověř ho „přes jednotku“, nebo součinem.</li>
+  </ol>
+</div>
+
+V prádelně vypere 5 praček za den 260 kg prádla. Kolik prádla by vypralo 7 praček? Víc praček vypere víc prádla, a to „kolikrát, tolikrát“:
+
+<ResenyPriklad umernost={{ typ: 'trojclenka', druh: 'prima', a1: '5 praček', b1: '260 kg', a2: '7 praček', duvod: 'Kolikrát víc praček, tolikrát víc vypraného prádla: přímá úměrnost.' }} />
+
+Rybník napájený dvěma potůčky se naplní za 3 dny. Za jak dlouho by se naplnil, kdyby do něj teklo pět stejných potůčků? Víc potůčků naplní rybník rychleji:
+
+<ResenyPriklad umernost={{ typ: 'trojclenka', druh: 'neprima', a1: '2 potůčky', b1: '3 dny', a2: '5 potůčků', x: 'dne', duvod: 'Kolikrát víc potůčků, tolikrát kratší doba: nepřímá úměrnost.' }} />
+
+### Přes jednotku
+
+Trojčlenku můžeš vyřešit i úvahou **přes jednotku**. U přímé úměrnosti nejdřív zjistíš, kolik připadá na jeden kus, a pak násobíš. Když 3 kg jablek stojí 54 Kč, pak 1 kg stojí $54 : 3 = 18$ Kč a 7 kg stojí $18 \cdot 7 = 126$ Kč.
+
+U nepřímé úměrnosti se ptáš, jak dlouho by práce trvala **jednomu**. Sklizeň jahod zvládne 40 brigádníků za 3 dny. Jeden brigádník by ji sklízel čtyřicetkrát déle, $3 \cdot 40 = 120$ dní. Aby byla hotová za 1 den, je potřeba 120 brigádníků.
+
+### Složená trojčlenka
+
+Někdy se mění **dvě veličiny najednou**. Dva kombajny sklidí za 4 hodiny 12 ha pšenice. Kolik sklidí tři kombajny za 7 hodin? Takovou složenou trojčlenku rozdělíš na dvě jednoduché: nejdřív změníš jen počet kombajnů, potom jen dobu.
+
+<ResenyPriklad umernost={{ typ: 'slozena', radek1: ['2 kombajny', '4 h', '12 ha'], radek2: ['3 kombajny', '7 h'], druhy: ['prima', 'prima'], duvody: ['Víc kombajnů sklidí víc.', 'Za delší dobu se sklidí víc.'] }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Úměrnost platí jen za stejných podmínek</div>
+  <p>Trojčlenka předpokládá, že se nic jiného nemění: dělníci pracují pořád stejně rychle, auto jede stále stejnou rychlostí, kilogram stojí pořád stejně. Ve skutečnosti to tak být nemusí. Sto dělníků postaví zeď rychleji než deset, ale tisíc dělníků by si u jedné zdi spíš překáželo. Proto se v úlohách píše „pracují stejně rychle“ nebo „jede stálou rychlostí“.</p>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Přímá a nepřímá úměrnost</div>
+  <ol>
+    <li><strong>Rozpoznání:</strong> zeptej se „kolikrát?“. Kolikrát víc, tolikrát víc je přímá úměrnost. Kolikrát víc, tolikrát méně je nepřímá. „Čím víc, tím víc“ nestačí.</li>
+    <li><strong>Z tabulky:</strong> stejné podíly $y : x$ znamenají přímou úměrnost, stejné součiny $x \cdot y$ nepřímou.</li>
+    <li><strong>Rovnice:</strong> přímá $y = k \cdot x$, nepřímá $y = \frac{k}{x}$. Koeficient $k$ spočítáš z jedné známé dvojice.</li>
+    <li><strong>Graf:</strong> přímá úměrnost je přímka počátkem, nepřímá je hyperbola.</li>
+    <li><strong>Trojčlenka:</strong> zápis pod sebe, šipky (přímá stejně, nepřímá opačně), úměra od paty šipek, součin vnějších = součin vnitřních.</li>
+    <li><strong>Kontrola:</strong> přes jednotku (přímá), součinem (nepřímá) a selským rozumem: má výsledek vyjít větší, nebo menší?</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Výlet autem"
+  uloha="Auto ujede za 3 hodiny 240 km. Kolik kilometrů ujede za 7 hodin, když nezmění rychlost?"
+  uvaha="Při stálé rychlosti ujede auto za kolikrát delší dobu tolikrát delší dráhu."
+  umernost={{ typ: 'trojclenka', druh: 'prima', a1: '3 h', b1: '240 km', a2: '7 h', duvod: 'Kolikrát delší doba, tolikrát delší dráha: přímá úměrnost.' }}
+  odpoved="Auto ujede za 7 hodin 560 km."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Stahování souboru"
+  uloha="Rychlostí 25 Mb/s se soubor stahuje 240 sekund. Jak dlouho se bude stahovat rychlostí 100 Mb/s?"
+  uvaha="Čtyřikrát rychlejší připojení stáhne stejný soubor za čtyřikrát kratší dobu."
+  umernost={{ typ: 'trojclenka', druh: 'neprima', a1: '25 Mb/s', b1: '240 s', a2: '100 Mb/s', duvod: 'Kolikrát vyšší rychlost, tolikrát kratší doba: nepřímá úměrnost.' }}
+  odpoved="Soubor se stáhne za 60 sekund, tedy za minutu."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Svatební šaty"
+  uloha="Švadlena by ušila šaty za 7 dní, kdyby jim věnovala 2 hodiny denně. Svatba je ale už za 4 dny. Kolik hodin denně musí šít?"
+  uvaha="Na šaty je potřeba stále stejně hodin práce. Čím méně dní, tím víc hodin denně, a to „kolikrát, tolikrát“."
+  umernost={{ typ: 'trojclenka', druh: 'neprima', a1: '7 dní', b1: '2 h', a2: '4 dny', duvod: 'Kolikrát méně dní, tolikrát víc hodin denně: nepřímá úměrnost.' }}
+  odpoved="Švadlena musí šít 3,5 hodiny denně."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Sušené houby"
+  uloha="Z 5 kg čerstvých hub zbude po usušení 600 g sušených. Na zimu chceš mít 1 800 g sušených hub. Kolik kilogramů čerstvých hub potřebuješ?"
+  uvaha="Hledáš čerstvé houby, a tak je dáme do pravého sloupce. Kolikrát víc sušených hub chceš, tolikrát víc čerstvých potřebuješ."
+  umernost={{ typ: 'trojclenka', druh: 'prima', a1: '600 g', b1: '5 kg', a2: '1 800 g', duvod: 'Kolikrát víc sušených hub, tolikrát víc čerstvých: přímá úměrnost.' }}
+  odpoved="Potřebuješ 15 kg čerstvých hub."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Krmivo na farmě"
+  uloha="Krmivo na farmě mělo 12 kozám vystačit na 20 dní. Po 5 dnech přibylo 8 koz. Na kolik dní ještě zbylé krmivo vystačí?"
+  uvaha="Po 5 dnech zbývá krmivo, které by 12 kozám vystačilo na $20 - 5 = 15$ dní. Teď ho ale jí $12 + 8 = 20$ koz."
+  umernost={{ typ: 'trojclenka', druh: 'neprima', a1: '12 koz', b1: '15 dní', a2: '20 koz', duvod: 'Kolikrát víc koz, tolikrát méně dní: nepřímá úměrnost.' }}
+  odpoved="Zbylé krmivo vystačí ještě na 9 dní."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Výplata dělníků"
+  uloha="Pět dělníků dostalo za 5 dní práce dohromady 20 000 Kč. Kolik korun dostane osm dělníků za 8 dní, když každý dostane za den stejně?"
+  uvaha="Mění se dvě veličiny: počet dělníků i počet dní. Je to složená trojčlenka."
+  umernost={{ typ: 'slozena', radek1: ['5 dělníků', '5 dní', '20000 Kč'], radek2: ['8 dělníků', '8 dní'], druhy: ['prima', 'prima'], duvody: ['Víc dělníků dostane víc peněz.', 'Za víc dní dostanou víc peněz.'] }}
+  odpoved="Osm dělníků dostane za 8 dní 51 200 Kč."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Než začneš počítat, odhadni, jestli má výsledek vyjít větší, nebo menší než známý údaj. Ve druhé úloze je připojení rychlejší, a tak musí stahování trvat <strong>kratší</strong> dobu než 240 s. Kdyby ti vyšlo 960 s, máš šipky obráceně. Ve čtvrté úloze chceš víc sušených hub než 600 g, a tak potřebuješ víc čerstvých než 5 kg.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Šipky ve špatném směru u nepřímé úměrnosti.** Tři dělníci udělají práci za 12 dní. Kdo nakreslí obě šipky stejně, spočítá pro čtyři dělníky $12 \cdot \frac{4}{3} = 16$ dní. Čtyři dělníci by pak pracovali déle než tři, a to nedává smysl.<br />
+Víc dělníků potřebuje méně času, šipky míří opačně: $12 \cdot \frac{3}{4} = 9$ dní ✓
+
+**2. Obrácená úměra u přímé úměrnosti.** Pět praček vypere 260 kg. Kdo sestaví úměru od hrotu šipky, spočítá pro sedm praček $260 \cdot \frac{5}{7} \doteq 185{,}7$ kg, tedy méně prádla než u pěti praček.<br />
+Víc praček vypere víc, zlomek musí být větší než 1: $260 \cdot \frac{7}{5} = 364$ kg ✓
+
+**3. „Čím víc, tím víc“ místo „kolikrát, tolikrát“.** Taxík s nástupním poplatkem 60 Kč a cenou 30 Kč za kilometr: jízda na 1 km stojí 90 Kč. Jízda na 4 km ale nestojí čtyřikrát víc, tedy 360 Kč. Stojí $60 + 4 \cdot 30 = 180$ Kč ✓. Cena roste, ale přímá úměrnost to není.
+
+**4. Různé jednotky pod sebou.** Turista ujde za 30 minut 1,5 km. Za 2 hodiny neujde $\frac{1{,}5\ \text{km} \cdot 2\ \text{h}}{30\ \text{min}} = 0{,}1\ \text{km}$ &nbsp;✗<br />
+Nejdřív převeď: $2\ \text{h} = 120\ \text{min}$, a pak $\frac{1{,}5 \cdot 120}{30} = 6$ km ✓
+
+**5. Nepřímá úměrnost odčítáním.** Šest dělníků udělá práci za 10 dní. Kdo počítá „o tři dělníky méně, tak o tři dny déle“, dostane 13 dní. U nepřímé úměrnosti ale platí „kolikrát“: poloviční počet dělníků potřebuje dvojnásobnou dobu, $10 \cdot 2 = 20$ dní ✓
+
+**6. Úměrnost i tam, kde už neplatí.** Jeden malíř vymaluje pokoj za 6 hodin. Šest set malířů by ho nevymalovalo za $6 : 600 = 0{,}01$ hodiny, tedy za 36 sekund. Trojčlenka platí jen za stejných podmínek, a tolik lidí by se do pokoje ani nevešlo.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka vyřeší trojčlenku se šipkami, rozdělí složenou trojčlenku na dvě jednoduché, doplní tabulku přímé nebo nepřímé úměrnosti a úplnou tabulku umí i rozpoznat. Ke každému výsledku ukáže postup. Druh úměrnosti ale vybíráš ty: kalkulačka za tebe nerozhodne, jestli víc dělníků pracuje kratší, nebo delší dobu.
+
+<KalkulackaUmernost client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. U otázky na druh úměrnosti klikni na správnou možnost. Chybějící čísla v tabulce piš oddělená středníkem (`48; 2,5`). Když je jednotka u políčka, stačí napsat číslo.
+
+<Procvicovani client:visible sada="umernost" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od rozpoznání úměrnosti přes graf po složenou trojčlenku.
+
+<KontrolniTest client:visible sada="umernost" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/pomer-a-meritko/`}>Poměr, rozdělení v poměru, měřítko plánu a mapy</a> (téma 2.45), protože trojčlenka končí úměrou, a <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04).
+- **Souvisí:** <a href={`${base}temata/cas/`}>Čas, převody jednotek, jízdní řády</a> (téma 2.17): dráha při stálé rychlosti je přímo úměrná času a doba jízdy nepřímo úměrná rychlosti.
+- **Potom:** procenta (téma 2.47), která se dají počítat trojčlenkou, funkce a graf závislosti (téma 2.57), přímá úměrnost jako lineární funkce (téma 2.58), nepřímá úměrnost jako funkce (téma 2.59) a slovní úlohy o pohybu a společné práci (téma 2.53).
