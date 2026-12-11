@@ -44,6 +44,8 @@ import ProcentovyPruh from './ProcentovyPruh';
 import { resPr, type PruhZadani, type ZadaniPr } from '../lib/procenta';
 import { resV, type DruhVzoru, type ZadaniV } from '../lib/vyrazy';
 import VzorObrazek from './VzorObrazek';
+import { resMn, type DlazdiceZadani, type ZadaniMn } from '../lib/mnohocleny';
+import DlazdiceObrazek from './Dlazdice';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -166,6 +168,10 @@ interface Props {
   vyrazy?: ZadaniV;
   /** rostoucí vzor nakreslený u zadání: první tři obrázky (téma 2.49) */
   vzor?: DruhVzoru;
+  /** mnohočleny (téma 2.50), např. {{ typ: 'uprav', zapis: '(x + 2)(x - 1)' }} */
+  mnohocleny?: ZadaniMn;
+  /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
+  dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
   pruh?: boolean;
   /** u rozdělení v poměru: obrázek s dílky (výchozí ano), nebo false */
@@ -198,7 +204,11 @@ export default function ResenyPriklad(props: Props) {
   let dilky: DilkyZadani | undefined;
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
-  if (props.vyrazy) {
+  if (props.mnohocleny) {
+    const x = resMn(props.mnohocleny);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.vyrazy) {
     const x = resV(props.vyrazy);
     r = x.r;
     titulek = x.titulek;
@@ -463,6 +473,7 @@ export default function ResenyPriklad(props: Props) {
       {graf && <GrafUmernosti g={graf} />}
       {pruh && <ProcentovyPruh p={pruh} />}
       {props.vzor && <VzorObrazek druh={props.vzor} />}
+      {props.dlazdice && <DlazdiceObrazek d={props.dlazdice} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>

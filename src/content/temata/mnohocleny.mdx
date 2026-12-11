@@ -1,0 +1,313 @@
+---
+tema: "2.50"
+nazev: "Mnohočleny: sčítání, odčítání, násobení, dělení jednočlenem; pravidla pro mocniny"
+popis: Poznáš jednočlen a mnohočlen, sečteš podobné členy, budeš sčítat, odčítat, násobit i dělit mnohočleny a používat pravidla pro mocniny. Každou úpravu si můžeš ukázat na algebraických dlaždicích.
+---
+import ModelMnohocleny from '../../components/ModelMnohocleny';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaMnohocleny from '../../components/KalkulackaMnohocleny';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>jednočlen</strong> a <strong>mnohočlen</strong>, určit jeho členy, koeficienty a <strong>podobné členy</strong>,</li>
+    <li><strong>sčítat a odčítat</strong> mnohočleny, i když je před závorkou minus,</li>
+    <li>násobit, dělit a umocňovat jednočleny podle <strong>pravidel pro mocniny</strong> a zjednodušit mocninný výraz,</li>
+    <li><strong>násobit</strong> mnohočlen jednočlenem i mnohočlenem a <strong>dělit</strong> mnohočlen jednočlenem,</li>
+    <li>ukázat si úpravy na <strong>algebraických dlaždicích</strong>, aby bylo vidět, proč fungují.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>výrazy s proměnnou</strong> (téma 2.49), <strong>mocniny</strong> (téma 2.14) a počítat se <strong>zápornými čísly</strong> (téma 2.11).</p>
+</div>
+
+## Jednočlen a mnohočlen
+
+V obchodě vybaluješ ovoce. V první bedně jsou 3 jablka a 2 hrušky, ve druhé 4 jablka. Dohromady máš 7 jablek a 2 hrušky. Jablka sečteš s jablky, ale „9 kusů ovoce“ by nikomu nepomohlo: jablka s hruškami se nesčítají.
+
+Když označíš jablko $j$ a hrušku $h$, zapíšeš totéž výrazem: $3j + 2h + 4j = 7j + 2h$. Stejně se počítá s mnohočleny.
+
+<div class="box box-postup">
+  <div class="box-title">Jednočlen, mnohočlen, podobné členy</div>
+  <ul>
+    <li><strong>Jednočlen</strong> je číslo, proměnná, nebo jejich součin, třeba $3x$, $-6ab$, $y$, $x^2$, $-29$ nebo $6$. Číslo v jednočlenu je jeho <strong>koeficient</strong>: $-6ab$ má koeficient $-6$, $y$ má koeficient 1.</li>
+    <li><strong>Mnohočlen</strong> je jednočlen, nebo součet jednočlenů, třeba $3x^2 - 5x + 2$. Jednočleny jsou jeho <strong>členy</strong>, znaménko před členem patří k němu. Mnohočlen se dvěma členy je <strong>dvojčlen</strong> ($x + 2$), se třemi <strong>trojčlen</strong>.</li>
+    <li><strong>Podobné členy</strong> mají stejné proměnné se stejnými mocniteli. Liší se nejvýš koeficientem: $3x^2$ a $-5x^2$ jsou podobné, $3x^2$ a $3x$ ne.</li>
+    <li><strong>Stupeň</strong> mnohočlenu s jednou proměnnou je nejvyšší mocnitel proměnné. Mnohočlen $3x^2 - 5x + 2$ je druhého stupně.</li>
+  </ul>
+</div>
+
+### Algebraické dlaždice
+
+Mnohočlen si můžeš poskládat z dlaždic. **Velký čtverec** má stranu $x$, jeho obsah je $x^2$. **Obdélník** má strany $x$ a 1, jeho obsah je $x$. **Malý čtverec** má stranu 1 a obsah 1. Zelené dlaždice jsou kladné, červené šrafované záporné. Strana $x$ schválně není násobkem jedničky: $x$ může být jakékoli číslo.
+
+<ResenyPriklad mnohocleny={{ typ: 'dlazdice', t: { a: 2, b: -3, c: 1 } }} dlazdice={{ typ: 'skupiny', skupiny: [{ a: 2, b: -3, c: 1 }] }} />
+
+Každý tvar je jeden druh členu. Proto se sčítají jen dlaždice stejného tvaru, tedy jen podobné členy.
+
+## Sčítání a odčítání mnohočlenů
+
+Dva mnohočleny sečteš tak, že dáš jejich dlaždice dohromady. Stejné tvary k sobě. Zelená a červená dlaždice stejného tvaru se **vynulují**, protože dají dohromady nulu: $x - x = 0$.
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(x^2 + 2x - 3) + (2x^2 - 3x + 5)' }} dlazdice={{ typ: 'skupiny', skupiny: [{ a: 1, b: 2, c: -3 }, { a: 2, b: -3, c: 5 }], op: '+', popisky: true }} />
+
+U písmena T ze čtverečků (téma 2.49) vyšly dva výrazy, $n + (n - 1) + (n - 1)$ a $3n - 2$. Dosazováním jsi zjistil/a, že dávají stejná čísla. Teď to ukážeš úpravou:
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: 'n + (n - 1) + (n - 1)' }} />
+
+Vyzkoušej si to v modelu. Nastav dva mnohočleny a sleduj, které dlaždice se vynulují. Přepni i na odčítání.
+
+<ModelMnohocleny client:visible vychozi="scitani" />
+
+### Minus před závorkou: opačný mnohočlen
+
+Odečíst číslo je totéž jako přičíst opačné číslo: $3 - 7 = 3 + (-7)$. S mnohočleny je to stejné. **Odečíst mnohočlen znamená přičíst opačný mnohočlen.** Opačný mnohočlen má u každého členu opačné znaménko. U dlaždic to znamená otočit každou dlaždici na opačnou barvu.
+
+<div class="box box-postup">
+  <div class="box-title">Odstranění závorek</div>
+  <ul>
+    <li>Před závorkou je <strong>+</strong>: členy v závorce jen opiš. $+(x^2 - 2x + 2) = x^2 - 2x + 2$</li>
+    <li>Před závorkou je <strong>−</strong>: změň znaménko u <strong>každého</strong> členu v závorce. $-(x^2 - 2x + 2) = -x^2 + 2x - 2$</li>
+  </ul>
+</div>
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(2x^2 - x + 4) - (x^2 - 2x + 2)' }} dlazdice={{ typ: 'skupiny', skupiny: [{ a: 2, b: -1, c: 4 }, { a: 1, b: -2, c: 2 }], op: '-', popisky: true }} />
+
+Stejně se počítá s více proměnnými. Podobné jsou jen členy se stejnými písmeny: $3a$ a $-a$ ano, $3a$ a $2b$ ne.
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(3a - 2b + 1) - (a + 4b - 3)' }} />
+
+Když jsou závorky v sobě, odstraňuj je postupně od té vnitřní:
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '5 - [2x - (x - 3)]' }} />
+
+## Pravidla pro mocniny s proměnnou
+
+Mocnina je součin stejných činitelů. Z toho plynou pravidla, která znáš z tématu 2.14. S písmeny platí úplně stejně:
+
+<ResenyPriklad mnohocleny={{ typ: 'pravidlo', druh: 'soucin', m: 3, n: 2 }} />
+
+<ResenyPriklad mnohocleny={{ typ: 'pravidlo', druh: 'podil', m: 5, n: 2 }} />
+
+<ResenyPriklad mnohocleny={{ typ: 'pravidlo', druh: 'mocnina', m: 2, n: 3 }} />
+
+<ResenyPriklad mnohocleny={{ typ: 'pravidlo', druh: 'soucinu', m: 1, n: 3 }} />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidla pro mocniny</div>
+  <ul>
+    <li>Součin mocnin se stejným základem: mocnitele sečti, $a^m \cdot a^n = a^{m+n}$.</li>
+    <li>Podíl mocnin se stejným základem: mocnitele odečti, $a^m : a^n = a^{m-n}$ (pro $a \neq 0$ a $m > n$).</li>
+    <li>Mocnina mocniny: mocnitele vynásob, $(a^m)^n = a^{m \cdot n}$.</li>
+    <li>Mocnina součinu: umocni každého činitele, $(ab)^n = a^n b^n$.</li>
+    <li>Samotné písmeno je první mocnina: $a = a^1$.</li>
+  </ul>
+  <p>Pro <strong>součet</strong> mocnin žádné takové pravidlo není. Sečíst jde jen podobné členy: $x^2 + x^2 = 2x^2$, ale $x^2 + x^3$ už dál upravit nejde.</p>
+</div>
+
+### Násobení, dělení a umocnění jednočlenů
+
+Jednočleny násobíš tak, že vynásobíš zvlášť koeficienty a zvlášť mocniny se stejným základem. Na pořadí činitelů nezáleží.
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '2a^2b * 3ab^3' }} />
+
+Při dělení koeficienty vyděl a mocnitele odečti. Nulou dělit nelze, a tak žádná proměnná v děliteli nesmí být nula.
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '12a^5b^2 : 4a^2b' }} />
+
+Při umocnění jednočlenu umocni každého činitele, i koeficient a jeho znaménko:
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(-2a^2b)^3' }} />
+
+V delším mocninném výrazu nejdřív umocni, pak násob a děl zleva doprava:
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(2a^2)^3 * a : 4a^5' }} />
+
+Hodnotu mocninného výrazu spočítáš nejsnáz tak, že ho nejdřív zjednodušíš. Pak se dosazuje do mnohem kratšího výrazu:
+
+<ResenyPriklad mnohocleny={{ typ: 'hodnota', zapis: 'a^7 : a^4 * a', hodnoty: { a: '-2' } }} />
+
+## Násobení mnohočlenu jednočlenem
+
+Zahrada má tvar obdélníku se stranami $2x$ a $3x + 4$ metrů. Obsah je součin stran, $2x(3x + 4)$. Na obrázku z dlaždic je vidět, že obsah se skládá ze dvou částí: $2x \cdot 3x$ a $2x \cdot 4$.
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '2x(3x + 4)' }} dlazdice={{ typ: 'obdelnik', radek: { x: 2, c: 0 }, sloupec: { x: 3, c: 4 }, popisky: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Roznásobení závorky</div>
+  <p>Jednočlenem vynásob <strong>každý</strong> člen v závorce, i se znaménkem: $a(b + c) = ab + ac$. Když je před součinem minus, patří k jednočlenu: $-2(x - 3) = -2x + 6$.</p>
+</div>
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(4a - 3b^2) * 5a^2b^3' }} />
+
+## Násobení mnohočlenu mnohočlenem
+
+Obdélník se stranami $x + 2$ a $x - 1$ složený z dlaždic ukazuje, co se při násobení děje. Každý díl svislé strany se potká s každým dílem vodorovné strany a vznikne jedna dlaždice uvnitř. Záporný díl strany obrátí barvu svého řádku nebo sloupce.
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(x + 2)(x - 1)', zkouska: true }} dlazdice={{ typ: 'obdelnik', radek: { x: 1, c: 2 }, sloupec: { x: 1, c: -1 }, popisky: true }} />
+
+V modelu nastav strany obdélníku a sleduj, jak se mění dlaždice uvnitř i výsledek.
+
+<ModelMnohocleny client:visible vychozi="nasobeni" />
+
+<div class="box box-postup">
+  <div class="box-title">Násobení mnohočlenů</div>
+  <p>Vynásob <strong>každý člen</strong> prvního mnohočlenu <strong>každým členem</strong> druhého a součiny sečti. Pak sečti podobné členy. Dva dvojčleny dají čtyři součiny, trojčlen a dvojčlen šest.</p>
+</div>
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(3x + 4y)(2x + 5y)' }} />
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(x^2 - 2x + 3)(x + 1)' }} />
+
+## Dělení mnohočlenu jednočlenem
+
+Dělení je opak násobení. Znáš obsah obdélníku, třeba $2x^2 + 6x$, a jednu jeho stranu $2x$. Druhá strana je podíl. Z dlaždic složíš obdélník s levou stranou $2x$ a přečteš horní stranu: $x + 3$.
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(2x^2 + 6x) : 2x' }} dlazdice={{ typ: 'obdelnik', radek: { x: 2, c: 0 }, sloupec: { x: 1, c: 3 }, popisky: true }} />
+
+<ModelMnohocleny client:visible vychozi="deleni" />
+
+<div class="box box-postup">
+  <div class="box-title">Dělení jednočlenem</div>
+  <p>Jednočlenem vyděl <strong>každý</strong> člen mnohočlenu: koeficienty vyděl, u mocnin se stejným základem odečti mocnitele. Dělitel nesmí být nula, a tak u výsledku napiš i podmínku, třeba $x \neq 0$.</p>
+</div>
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '(12x^3 - 8x^2 + 12x) : 4x' }} />
+
+## Více úprav v jednom výrazu
+
+V delším výrazu postupuj po krocích: nejdřív roznásob a odstraň závorky, pak sečti podobné členy. Nedělej víc úprav najednou, právě při velkých skocích vzniká nejvíc chyb.
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '3(4 + x) - 2x + 8(x + 2)', zkouska: true }} />
+
+<ResenyPriklad mnohocleny={{ typ: 'uprav', zapis: '2x(x - 3) - (x^2 + 5x)' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Zkouška dosazením</div>
+  <p>Výsledek si ověříš snadno: dosaď za proměnnou nějaké číslo do zadání i do výsledku. Musí vyjít stejně. Třeba pro $x = 2$ je $3 \cdot (4 + 2) - 2 \cdot 2 + 8 \cdot (2 + 2) = 46$ a $9 \cdot 2 + 28 = 46$. Když vyjde něco jiného, je v úpravě chyba.</p>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Mnohočleny krok za krokem</div>
+  <ol>
+    <li><strong>Závorky se součiny:</strong> roznásob. Jednočlenem každý člen v závorce, mnohočlenem každý člen s každým.</li>
+    <li><strong>Dělení jednočlenem:</strong> vyděl každý člen, mocnitele odečti. Napiš podmínku, že dělitel není nula.</li>
+    <li><strong>Jednočleny:</strong> koeficienty zvlášť, mocniny se stejným základem zvlášť. Při násobení mocnitele sečti, při dělení odečti, u mocniny mocniny vynásob.</li>
+    <li><strong>Závorky se znaménkem:</strong> před + jen opiš, před − změň znaménko u každého členu (přičti opačný mnohočlen).</li>
+    <li><strong>Podobné členy:</strong> seskup je a sečti jejich koeficienty. Proměnné a mocnitele opiš.</li>
+    <li><strong>Výsledek</strong> zapiš od nejvyšší mocniny a ověř ho dosazením.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Zahrada"
+  uloha="Čtvercová zahrada má stranu $x$ metrů. Každou stranu prodloužíme o 2 m. O kolik čtverečních metrů se zvětší obsah zahrady?"
+  uvaha="Nová zahrada je čtverec se stranou $x + 2$, její obsah je $(x + 2)(x + 2)$. Od něj odečteme původní obsah $x^2$."
+  mnohocleny={{ typ: 'uprav', zapis: '(x + 2)(x + 2) - x^2' }}
+  odpoved="Obsah se zvětší o $4x + 4$ čtverečních metrů. Pro zahradu se stranou 10 m je to o 44 m²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Kino"
+  uloha="Lístek do kina stojí $x$ Kč a popcorn $y$ Kč. Do kina jde 25 žáků a každý si koupí lístek i popcorn. Paní učitelka si koupí jen lístek. Kolik korun zaplatí všichni dohromady? Zapiš upraveným výrazem."
+  uvaha="Jeden žák zaplatí $x + y$ korun, 25 žáků $25(x + y)$. K tomu lístek paní učitelky $x$."
+  mnohocleny={{ typ: 'uprav', zapis: '25(x + y) + x' }}
+  odpoved="Všichni zaplatí $26x + 25y$ korun."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Obdélník"
+  uloha="Obdélník má délku $(2a + 3)$ cm a šířku $(a - 1)$ cm. Zapiš mnohočlenem jeho obsah."
+  uvaha="Obsah obdélníku je součin délky a šířky. Obě strany jsou dvojčleny, a tak je dáme do závorek."
+  mnohocleny={{ typ: 'uprav', zapis: '(2a + 3)(a - 1)' }}
+  odpoved="Obsah obdélníku je $2a^2 + a - 3$ cm²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Kvádr"
+  uloha="Kvádr má podstavu tvaru čtverce se stranou $x$ cm a výšku o 2 cm větší. Zapiš mnohočlenem jeho objem."
+  uvaha="Objem je součin tří hran: $x$, $x$ a $x + 2$. Obsah podstavy je $x \cdot x = x^2$."
+  mnohocleny={{ typ: 'uprav', zapis: 'x^2(x + 2)' }}
+  odpoved="Objem kvádru je $x^3 + 2x^2$ cm³."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Rám obrazu"
+  uloha="Obraz má tvar čtverce se stranou $x$ dm. Kolem něj je rám široký 2 dm. Zapiš mnohočlenem obsah samotného rámu."
+  uvaha="Obraz i s rámem je čtverec se stranou $x + 4$, protože rám je z obou stran. Od jeho obsahu odečteme obsah obrazu $x^2$."
+  mnohocleny={{ typ: 'uprav', zapis: '(x + 4)(x + 4) - x^2' }}
+  odpoved="Rám má obsah $8x + 16$ dm²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Tři čísla"
+  uloha="Tři po sobě jdoucí celá čísla jsou $n$, $n + 1$ a $n + 2$. Od součinu prvního a třetího čísla odečti druhou mocninu prostředního čísla. Co vyjde?"
+  uvaha="Součin prvního a třetího čísla je $n(n + 2)$, druhá mocnina prostředního $(n + 1)(n + 1)$."
+  mnohocleny={{ typ: 'uprav', zapis: 'n(n + 2) - (n + 1)(n + 1)' }}
+  odpoved="Vždycky vyjde $-1$, ať začneš jakýmkoli číslem. Třeba pro 4, 5, 6 je $4 \cdot 6 - 5^2 = 24 - 25 = -1$."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Sčítání nepodobných členů.** &nbsp; $3x + 2y = 5xy$ &nbsp;✗<br />
+Sečíst jde jen podobné členy. Výraz $3x + 2y$ už dál upravit nejde. Podobně u mocnin: $3x + 2x = 5x^2$ &nbsp;✗, správně $3x + 2x = 5x$ ✓, mocnitel se nemění.
+
+**2. Minus před závorkou jen u prvního členu.** &nbsp; $12 - (5 + x) = 12 - 5 + x$ &nbsp;✗<br />
+Minus mění znaménko u každého členu v závorce: $12 - (5 + x) = 12 - 5 - x = 7 - x$ ✓
+
+**3. Násobení jen prvního členu nebo chyba v počítání.** &nbsp; $3(x + 2) = 3x + 2$ &nbsp;✗ &nbsp; $6(x + 2) = 6x + 14$ &nbsp;✗<br />
+Jednočlenem vynásob každý člen: $6(x + 2) = 6x + 12$ ✓
+
+**4. Mocnitele se při násobení násobí.** &nbsp; $a^3 \cdot a^2 = a^6$ &nbsp;✗<br />
+Při násobení mocnin se stejným základem mocnitele sčítáš: $a^3 \cdot a^2 = a^5$ ✓. Násobí se jen u mocniny mocniny: $(a^3)^2 = a^6$ ✓
+
+**5. Součet mocnin jako jedna mocnina.** &nbsp; $x^2 + x^2 = x^4$ &nbsp;✗<br />
+Sčítáš podobné členy, mocnitel zůstává: $x^2 + x^2 = 2x^2$ ✓
+
+**6. Koeficient zapomenutý v mocnině.** &nbsp; $(2a)^3 = 2a^3$ &nbsp;✗<br />
+Umocni každého činitele, i číslo: $(2a)^3 = 2^3 \cdot a^3 = 8a^3$ ✓
+
+**7. Jen dva součiny místo čtyř.** &nbsp; $(x + 1)(x + 1) = x^2 + 1$ &nbsp;✗<br />
+Každý člen s každým: $(x + 1)(x + 1) = x^2 + x + x + 1 = x^2 + 2x + 1$ ✓. Na obrázku z dlaždic jsou vidět i dva obdélníky $x$.
+
+**8. Dělení jen prvního členu.** &nbsp; $(6x^2 + 4x) : 2x = 3x + 4x$ &nbsp;✗<br />
+Jednočlenem vyděl každý člen: $(6x^2 + 4x) : 2x = 3x + 2$ ✓ pro $x \neq 0$.
+
+**9. Velký skok.** &nbsp; $3(4 + x) - 2x + 8(x + 2) = 20 + 7x$ &nbsp;✗<br />
+Kdo chce všechno najednou, snadno se splete. Po krocích: $3(4 + x) - 2x + 8(x + 2) = 12 + 3x - 2x + 8x + 16 = 9x + 28$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní výraz, třeba z domácího úkolu. Kalkulačka ho upraví po krocích a na konci udělá zkoušku dosazením. V režimu *Hodnota* výraz nejdřív zjednoduší a pak do něj dosadí. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaMnohocleny client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (dlaždice a podobné členy), *Na cestě* a *Splněno*. Výsledek piš upravený, bez závorek a se sečtenými podobnými členy, třeba `3x^2 - x + 2`. Mocninu piš se stříškou (`a^5`), násobení můžeš vynechat (`6ab`). Pole pod odpovědí ukáže, jak ji web čte.
+
+<Procvicovani client:visible sada="mnohocleny" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od dlaždic a podobných členů přes pravidla pro mocniny a dělení jednočlenem po násobení mnohočlenů a delší úpravy.
+
+<KontrolniTest client:visible sada="mnohocleny" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/vyrazy-s-promennou/`}>Výrazy s proměnnou</a> (téma 2.49), kde jsi výrazy sestavoval/a a dosazoval/a do nich, a <a href={`${base}temata/mocniny-velka-a-mala-cisla/`}>Mocniny s přirozeným mocnitelem</a> (téma 2.14), kde jsou pravidla pro mocniny s čísly.
+- **Souvisí:** <a href={`${base}temata/pocitani-s-celymi-cisly/`}>Počítání s celými čísly</a> (téma 2.11), protože u znamének počítáš se zápornými koeficienty, a <a href={`${base}temata/poradi-operaci/`}>pořadí operací</a> (téma 2.15).
+- **Potom:** vytýkání a vzorce $(a \pm b)^2$, $a^2 - b^2$ (téma 2.51), kde mnohočlen naopak rozložíš na součin, a lineární rovnice (téma 2.52), kde se úpravy mnohočlenů použijí při řešení.

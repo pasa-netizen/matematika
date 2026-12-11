@@ -2,6 +2,8 @@
 // s čísly a zlomky, každou stranu přesně vyhodnotí a zkontroluje, že vztah platí.
 // Části, které nejsou čistě číselné (text, otazník, proměnné), přeskočí.
 
+import { porovnejTex } from './mnohocleny.ts';
+
 /** Přesné racionální číslo v BigInt: čísla jako 10²⁴ se nesmějí zaokrouhlit. */
 interface Q {
   c: bigint;
@@ -634,8 +636,13 @@ function rovnostPostupnych(a: string[], b: string[], nalezene: Rozmer[]): boolea
   return true;
 }
 
-/** Najde v LaTeXu všechny ověřitelné vztahy a vyhodnotí je. */
-export function zkontrolujTex(latex: string): Kontrola[] {
+/**
+ * Najde v LaTeXu všechny ověřitelné vztahy a vyhodnotí je.
+ * volby.promenne: ověřuje i rovnosti mnohočlenů se stejnými proměnnými na obou stranách
+ * (3x + 2x = 5x, (x + 2)(x − 1) = x² + x − 2). Zapíná se jen tam, kde rovnost s proměnnými
+ * znamená úpravu výrazu (téma 2.50), ne rovnici nebo vzorec.
+ */
+export function zkontrolujTex(latex: string, volby: { promenne?: boolean } = {}): Kontrola[] {
   const vysledky: Kontrola[] = [];
   // \text{…} uvnitř výrazu bereme jako oddělovač, kromě „ z “ (to znamená násobení)
   const nalezene: Rozmer[] = [];
@@ -734,7 +741,13 @@ export function zkontrolujTex(latex: string): Kontrola[] {
         vysledky.push({ vlevo: popis(strany[k]), vztah: vztahy[k], vpravo: popis(strany[k + 1]), plati: ok });
         continue;
       }
-      if (!a || !b) continue;
+      if (!a || !b) {
+        if (volby.promenne && (vztahy[k] === '=' || vztahy[k] === '!=') && !sJednotkou[k] && !sJednotkou[k + 1]) {
+          const r = porovnejTex(strany[k], strany[k + 1]);
+          if (r !== null) vysledky.push({ vlevo: popis(strany[k]), vztah: vztahy[k], vpravo: popis(strany[k + 1]), plati: vztahy[k] === '=' ? r : !r });
+        }
+        continue;
+      }
       vysledky.push({ vlevo: popis(strany[k]), vztah: vztahy[k], vpravo: popis(strany[k + 1]), plati: plati(a, vztahy[k], b) });
     }
   }

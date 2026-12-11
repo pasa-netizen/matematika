@@ -15,6 +15,7 @@ import GrafUmernosti from './GrafUmernosti';
 import SitProcent from './SitProcent';
 import ProcentovyPruh from './ProcentovyPruh';
 import VzorObrazek from './VzorObrazek';
+import DlazdiceObrazek from './Dlazdice';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
@@ -91,12 +92,17 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.sit && <SitProcent s={p.sit} />}
         {p.pruh && <ProcentovyPruh p={p.pruh} />}
         {p.vzor && <VzorObrazek druh={p.vzor} />}
+        {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
       </>
     );
   }
   return (
     <>
-      {p.pokyn && <p class="zadani-pokyn">{p.pokyn}</p>}
+      {p.pokyn && (
+        <p class="zadani-pokyn">
+          <TextSMat text={p.pokyn} />
+        </p>
+      )}
       <OsaZadani p={p} />
       {p.stupnice && <Stupnice s={p.stupnice} />}
       {p.obrazek && <ObrazekPyth o={p.obrazek} />}
@@ -106,6 +112,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.sit && <SitProcent s={p.sit} />}
       {p.pruh && <ProcentovyPruh p={p.pruh} />}
       {p.vzor && <VzorObrazek druh={p.vzor} />}
+        {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
@@ -145,6 +152,9 @@ export function PoleOdpovedi({
         placeholder={o.hodnoty.length === 1 ? 'např. 12 nebo 2,5' : o.hodnoty.length === 2 ? 'např. 48; 84' : 'např. 48; 84; 2,5'}
       />
     );
+  }
+  if (o.typ === 'mnohoclen') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="mnohoclen" placeholder="např. 3x^2 - x + 2" />;
   }
   if (o.typ === 'vyraz') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="promenna" placeholder="např. 2x - 3" />;
@@ -295,7 +305,7 @@ export default function Procvicovani({ vychoziUroven = 1, sada = 'scitani' }: { 
           <div class={`fb fb-${hodnoceni.stav}`} role="status">
             <span aria-hidden="true">{hodnoceni.stav === 'spravne' ? '✓' : hodnoceni.stav === 'zkratit' ? '!' : '✗'}</span>
             <span>
-              {hodnoceni.zprava}
+              <TextSMat text={hodnoceni.zprava} />
               {vyreseno && p.odpoved.typ === 'zlomek' && p.odpoved.hodnota.j !== 1 && Math.abs(p.odpoved.hodnota.c) > p.odpoved.hodnota.j && (
                 <>
                   {' '}

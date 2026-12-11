@@ -88,7 +88,7 @@ function normalizuj(s: string): string {
     .trim();
 }
 
-function tokeny(vstup: string): Tok[] {
+function tokeny(vstup: string, maxMocnitel = 6): Tok[] {
   const s = normalizuj(vstup);
   const out: Tok[] = [];
   let i = 0;
@@ -117,10 +117,11 @@ function tokeny(vstup: string): Tok[] {
       i += m[0].length;
       continue;
     }
-    m = zbytek.match(/^\^\s*(?:\{\s*(\d{1,2})\s*\}|(\d))/);
+    // dvojmístný mocnitel bez závorky (a^12) jen tam, kde mocnitel smí být větší než 9 (mnohočleny)
+    m = zbytek.match(maxMocnitel > 9 ? /^\^\s*(?:\{\s*(\d{1,2})\s*\}|(\d{1,2}))/ : /^\^\s*(?:\{\s*(\d{1,2})\s*\}|(\d))/);
     if (m) {
       const n = Number(m[1] ?? m[2]);
-      if (n < 1 || n > 6) throw new ChybaV('Mocnitel musí být přirozené číslo nejvýš 6.');
+      if (n < 1 || n > maxMocnitel) throw new ChybaV(`Mocnitel musí být přirozené číslo nejvýš ${maxMocnitel}.`);
       out.push({ t: '^', n });
       i += m[0].length;
       continue;
@@ -150,8 +151,12 @@ const zacinaAtomem = (x: Tok | undefined) => !!x && (x.t === 'v' || x.t === 'otv
  * Přečte výraz: „3a + 5“, „2(x + 4)“, „x^2 - 3x“, „-2x^2“, „(a + b)/2“, „3 * a - 2b“.
  * Násobení bez znaménka (2a, xy, 2(x + 1)) váže víc než ostatní operace, jako jeden člen.
  */
-export function prectiVyraz(vstup: string): UzelV {
-  const tok = tokeny(vstup);
+/**
+ * volby.maxMocnitel: největší mocnitel (výchozí 6); volby.delitelJednoclen: „: 2x“ znamená dělení
+ * celým jednočlenem 2x, jak se píše u mnohočlenů (téma 2.50), místo odmítnutí jako nejasného zápisu.
+ */
+export function prectiVyraz(vstup: string, volby: { maxMocnitel?: number; delitelJednoclen?: boolean } = {}): UzelV {
+  const tok = tokeny(vstup, volby.maxMocnitel);
   if (!tok.length) throw new ChybaV('Napiš výraz.');
   let i = 0;
   const peek = () => tok[i];
@@ -172,7 +177,7 @@ export function prectiVyraz(vstup: string): UzelV {
       if (x?.t === 'op' && (x.v === '·' || x.v === ':')) {
         ber();
         const b = unarni();
-        if (x.v === ':' && b.t === 'o' && b.impl) throw new ChybaV(`Zápis s dělením „: ${texV(b)}“ je nejasný. Napiš závorku, třeba x : (2a).`);
+        if (x.v === ':' && b.t === 'o' && b.impl && !volby.delitelJednoclen) throw new ChybaV(`Zápis s dělením „: ${texV(b)}“ je nejasný. Napiš závorku, třeba x : (2a).`);
         u = { t: 'o', op: x.v, a: u, b };
         continue;
       }

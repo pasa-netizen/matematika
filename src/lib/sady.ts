@@ -23,6 +23,7 @@ import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
 import { generuj as genProcenta } from './generator-procenta.ts';
 import { generuj as genVyrazy } from './generator-vyrazy.ts';
+import { generuj as genMnohocleny } from './generator-mnohocleny.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -503,6 +504,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výraz piš s proměnnou, třeba 2x - 3 nebo (a + b)/2; násobení můžeš vynechat (3x) nebo psát hvězdičkou. Více čísel odděl středníkem, zlomek piš 3/4.',
+  },
+  mnohocleny: {
+    generuj: genMnohocleny,
+    popisUrovni: {
+      1: 'Mnohočlen z algebraických dlaždic, sčítání a odčítání mnohočlenů z dlaždic, obsah obdélníku z dlaždic, sčítání podobných členů a pojmy (člen, koeficient, stupeň).',
+      2: 'Sčítání a odčítání mnohočlenů, násobení, dělení a umocnění jednočlenů, pravidla pro mocniny, mnohočlen krát jednočlen, dělení jednočlenem a dvojčlen krát dvojčlen s obrázkem.',
+      3: 'Násobení mnohočlenů i se dvěma proměnnými, zjednodušení výrazů s více závorkami, mocninné výrazy a jejich hodnota a slovní úlohy.',
+    },
+    klic: 'procvicovani-mnohocleny',
+    dovednost: 'Mnohočleny ovládáš: umíš je sčítat, odčítat, násobit i dělit jednočlenem a používáš pravidla pro mocniny.',
+    test: [
+      { u: 1, typ: 'dlazdiceSecti' },
+      { u: 1, typ: 'podobne' },
+      { u: 2, typ: 'scitani' },
+      { u: 2, typ: 'pravidla' },
+      { u: 2, typ: 'kratJednoclen' },
+      { u: 2, typ: 'deleno' },
+      { u: 3, typ: 'kratMn' },
+      { u: 3, typ: 'zjednodus' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledek napiš upravený, bez závorek a se sečtenými podobnými členy. Mocninu piš se stříškou: 3x^2 - x + 2, a^5. Násobení můžeš vynechat (6ab).',
   },
 } satisfies Record<string, Sada>;
 
