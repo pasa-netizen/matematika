@@ -9,6 +9,7 @@ import OsaCelych from './OsaCelych';
 import Stupnice from './Stupnice';
 import ObrazekPyth from './ObrazekPyth';
 import JizdniRad from './JizdniRad';
+import Dilky from './Dilky';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
@@ -80,6 +81,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.stupnice && <Stupnice s={p.stupnice} />}
         {p.obrazek && <ObrazekPyth o={p.obrazek} />}
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
+        {p.dilky && <Dilky d={p.dilky} />}
       </>
     );
   }
@@ -90,6 +92,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.stupnice && <Stupnice s={p.stupnice} />}
       {p.obrazek && <ObrazekPyth o={p.obrazek} />}
       {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
+      {p.dilky && <Dilky d={p.dilky} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
@@ -116,6 +119,20 @@ export function PoleOdpovedi({
     return <VolbaZnaku hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} leva={o.leva} prava={o.prava} stitek={stitek} />;
   }
   if (o.typ === 'anoNe') return <VolbaAnoNe hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
+  if (o.typ === 'pomer' || o.typ === 'casti') {
+    return (
+      <VstupOdpovedi
+        hodnota={hodnota}
+        onZmena={onZmena}
+        onOdeslat={onOdeslat}
+        zakazano={zakazano}
+        stitek={stitek}
+        jednotka={o.typ === 'casti' ? p.jednotka : undefined}
+        cteni={o.typ}
+        placeholder={o.typ === 'casti' ? (o.hodnoty.length === 3 ? 'např. 8; 48; 24' : 'např. 21; 35') : o.meritko ? 'např. 1 : 50 000' : o.hodnoty.length === 3 ? 'např. 2 : 3 : 5' : 'např. 3 : 4'}
+      />
+    );
+  }
   if (o.typ === 'cas' || o.typ === 'doba') {
     const jedna = o.typ === 'doba' && o.jednotky.length === 1 ? jednotkaC(o.jednotky[0]) : null;
     return (

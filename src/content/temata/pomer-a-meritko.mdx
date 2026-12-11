@@ -1,0 +1,327 @@
+---
+tema: "2.45"
+nazev: "Poměr, rozdělení v poměru, měřítko plánu a mapy"
+popis: Zapíšeš poměr a upravíš ho na základní tvar, rozdělíš celek v daném poměru, zvětšíš a zmenšíš číslo v poměru, vyřešíš úměru a z mapy spočítáš skutečnou vzdálenost.
+---
+import ModelPomer from '../../components/ModelPomer';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaPomer from '../../components/KalkulackaPomer';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>zapsat <strong>poměr</strong> ze situace ve správném pořadí a upravit ho na <strong>základní tvar</strong>, i když v něm jsou desetinná čísla, zlomky nebo různé jednotky,</li>
+    <li><strong>rozdělit celek</strong> v daném poměru pomocí dílků a dopočítat celek nebo druhou část ze známé části,</li>
+    <li><strong>zvětšit a zmenšit</strong> číslo v daném poměru, třeba upravit recept na jiný počet porcí,</li>
+    <li>poznat, že se dva poměry rovnají, a vyřešit <strong>úměru</strong> s neznámým členem,</li>
+    <li>pracovat s <strong>měřítkem plánu a mapy</strong>: spočítat skutečnou vzdálenost, vzdálenost na mapě i měřítko samotné.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>krátit a rozšiřovat zlomky</strong> (téma 2.05), najít <strong>největší společný dělitel</strong> (téma 2.02) a <strong>převádět jednotky délky</strong> (téma 2.16).</p>
+</div>
+
+## Co je poměr
+
+Ve třídě je 12 dívek a 6 chlapců. Porovnat je můžeš dvěma způsoby. **O kolik** je dívek víc? $12 - 6 = 6$, dívek je o 6 víc. **Kolikrát** je dívek víc? $12 : 6 = 2$, dívek je dvakrát víc. Porovnání podílem, tedy „kolikrát“, se zapisuje **poměrem**: dívky a chlapci jsou v poměru 12 : 6.
+
+<div class="box box-postup">
+  <div class="box-title">Poměr</div>
+  <ul>
+    <li>Poměr dvou kladných čísel $a$ a $b$ píšeme $a : b$ a čteme „$a$ ku $b$“. Číslo $a$ je <strong>první člen</strong> poměru, $b$ je <strong>druhý člen</strong>.</li>
+    <li>Členy píšeš ve stejném <strong>pořadí</strong>, v jakém o nich mluvíš. Poměr chlapců k dívkám je 6 : 12, ne 12 : 6.</li>
+    <li>Poměr porovnává veličiny ve <strong>stejných jednotkách</strong>. Délky 2 m a 40 cm musíš nejdřív převést, třeba na centimetry.</li>
+    <li>Poměr můžeš zapsat i jako zlomek: $3 : 4 = \frac{3}{4}$.</li>
+  </ul>
+</div>
+
+Poměr potkáš na etiketě sirupu („ředit vodou v poměru 1 : 7“), v receptu, při míchání barvy nebo betonu i na každé mapě. Poměr 1 : 7 u sirupu říká, že na **jeden díl** sirupu připadá **sedm dílů** vody. Dílem může být kelímek, hrnek nebo celá láhev, jen musí být pokaždé stejně velký.
+
+Když poměr obrátíš, dostaneš **převrácený poměr**: k poměru $5 : 7$ je převrácený poměr $7 : 5$. Pořadí je důležité. Sirup s vodou v poměru 7 : 1 by nikdo pít nechtěl.
+
+## Rozšiřování, krácení a základní tvar
+
+Poměr se chová jako zlomek. Když oba členy **vynásobíš** stejným číslem (různým od nuly), poměr **rozšíříš**. Když je stejným číslem **vydělíš**, poměr **zkrátíš**. Hodnota poměru se tím nezmění: $2 : 5 = 4 : 10$, protože $2 : 5 = 0{,}4$ a $4 : 10 = 0{,}4$.
+
+<div class="box box-postup">
+  <div class="box-title">Základní tvar poměru</div>
+  <ul>
+    <li>Poměr je v <strong>základním tvaru</strong>, když jsou jeho členy <strong>přirozená čísla</strong> a jsou <strong>nesoudělná</strong> (nemají společného dělitele kromě 1).</li>
+    <li>Na základní tvar ho jedním krokem zkrátíš <strong>největším společným dělitelem</strong> členů.</li>
+    <li>Desetinná čísla a zlomky nejdřív odstraň <strong>rozšířením</strong>: desetinná čísla číslem 10, 100 …, zlomky společným jmenovatelem.</li>
+  </ul>
+</div>
+
+<ResenyPriklad pomer={{ typ: 'zakladni', pomer: '24 : 36' }} />
+
+<ResenyPriklad pomer={{ typ: 'zakladni', pomer: '0,6 : 3/2' }} />
+
+<ResenyPriklad pomer={{ typ: 'zakladni', pomer: '2 m : 40 cm' }} />
+
+Často znáš poměr a hledáš jeden člen jiného, stejného poměru. Zjisti, **kolikrát** se změnil známý člen, a stejně změň i ten druhý:
+
+<ResenyPriklad pomer={{ typ: 'dopln', pomer: '3 : 4', na: '12 : ?' }} />
+
+### Kdy se dva poměry rovnají
+
+Dva poměry se rovnají, když mají stejný základní tvar. Rychlejší je **křížové pravidlo**: zapiš poměry vedle sebe a porovnej součin vnějších členů (prvního a posledního) se součinem vnitřních členů (dvou prostředních).
+
+<ResenyPriklad pomer={{ typ: 'rovnost', a: '15 : 24', b: '20 : 32' }} />
+
+## Zvětšení a zmenšení v poměru
+
+Recept na 6 porcí potřebuje 120 g mouky. Kolik mouky dáš na 10 porcí? Na jednu porci připadá $120 : 6 = 20$ g a na deset porcí $20 \cdot 10 = 200$ g. Množství mouky se změnilo v poměru **nový počet porcí : původní počet porcí**, tedy 10 : 6.
+
+<div class="box box-postup">
+  <div class="box-title">Změna čísla v poměru a : b</div>
+  <ul>
+    <li><strong>První člen</strong> poměru patří k <strong>novému</strong> číslu, <strong>druhý</strong> k <strong>původnímu</strong>.</li>
+    <li>Původní číslo vyděl druhým členem (to je jeden dílek) a vynásob prvním členem. Zkráceně: vynásob ho zlomkem $\frac{a}{b}$.</li>
+    <li>Když je $a > b$, číslo se <strong>zvětší</strong>. Když je $a < b$, číslo se <strong>zmenší</strong>.</li>
+  </ul>
+</div>
+
+<ResenyPriklad pomer={{ typ: 'zmena', x: '300', pomer: '5 : 3' }} />
+
+<ResenyPriklad pomer={{ typ: 'zmena', x: '400', pomer: '3 : 4' }} />
+
+## Rozdělení celku v daném poměru
+
+Petr a Pavel našli 56 kuliček a rozdělí si je v poměru 3 : 5, protože Pavel jich pomáhal sbírat víc. Kolik dostane každý? Představ si kuličky rozdělené na **stejné dílky**. Petr dostane 3 dílky, Pavel 5 dílků, dohromady $3 + 5 = 8$ dílků.
+
+<div class="box box-postup">
+  <div class="box-title">Jak rozdělit celek v poměru</div>
+  <ol>
+    <li><strong>Sečti členy poměru.</strong> To je počet stejných dílků.</li>
+    <li><strong>Celek vyděl počtem dílků.</strong> Dostaneš velikost jednoho dílku.</li>
+    <li><strong>Každou část spočítej:</strong> velikost dílku vynásob jejím členem poměru.</li>
+    <li><strong>Zkouška:</strong> části dají dohromady celek.</li>
+  </ol>
+</div>
+
+<ResenyPriklad pomer={{ typ: 'rozdel', celek: '56', pomer: '3 : 5', popisky: ['Petr', 'Pavel'] }} />
+
+Vyzkoušej si to v modelu. Posuvníky nastav členy poměru a celek. Pak poměr rozšiř: dílků bude víc, ale každý bude menší, a tak části zůstanou stejné. Nejdřív zkus výsledek spočítat sám/sama.
+
+<ModelPomer client:visible />
+
+Poměr může mít i **tři nebo víc členů**. Takový poměr se jmenuje **postupný**. Dělí se úplně stejně:
+
+<ResenyPriklad pomer={{ typ: 'rozdel', celek: '1080', pomer: '2 : 3 : 4' }} />
+
+### Když znáš jen jednu část
+
+Chlapců a dívek je ve třídě v poměru 3 : 4 a chlapců je 12. Kolik je dívek? Chlapci mají 3 dílky, a tak jeden dílek je $12 : 3 = 4$ děti. Dívky mají 4 dílky:
+
+<ResenyPriklad pomer={{ typ: 'dil', pomer: '3 : 4', znamy: 0, hodnota: '12', hledany: 1, nazvy: ['chlapci', 'dívky'] }} />
+
+Stejně postupuješ, když znáš **rozdíl** částí. Rozdíl odpovídá rozdílu členů poměru: v poměru 5 : 3 je to $5 - 3 = 2$ dílky.
+
+### Spojení dvou poměrů
+
+Na drobenku se míchá mouka s cukrem v poměru 2 : 1 a cukr s máslem v poměru 3 : 1. Cukr je v obou poměrech, ale jednou má 1 dílek a podruhé 3 dílky. Poměry proto nejdřív rozšiř tak, aby měl cukr v obou stejný počet dílků:
+
+<ResenyPriklad pomer={{ typ: 'spoj', a: '2 : 1', b: '3 : 1', nazvy: ['mouka', 'cukr', 'máslo'] }} />
+
+## Úměra
+
+Rovnost dvou poměrů, třeba $3 : 4 = 9 : 12$, se jmenuje **úměra**. Čísla na krajích (3 a 12) jsou **vnější členy**, dvě čísla uprostřed (4 a 9) jsou **vnitřní členy**.
+
+<div class="box box-postup">
+  <div class="box-title">Úměra</div>
+  <ul>
+    <li>V úměře $a : b = c : d$ se <strong>součin vnějších členů rovná součinu vnitřních členů</strong>: $a \cdot d = b \cdot c$. Například $3 \cdot 12 = 4 \cdot 9$.</li>
+    <li>Když jeden člen neznáš, označ ho $x$. Ze součinů ho dopočítáš: součin dvojice, kterou znáš celou, vyděl známým členem druhé dvojice.</li>
+    <li>Výsledek ověř zkouškou: dosaď $x$ a porovnej součiny.</li>
+  </ul>
+</div>
+
+<ResenyPriklad pomer={{ typ: 'umera', zapis: '3 : x = 27 : 18' }} />
+
+Úměra je základ **trojčlenky**, se kterou budeš počítat úlohy s přímou a nepřímou úměrností (téma 2.46).
+
+## Měřítko plánu a mapy
+
+Mapa i plán jsou zmenšený obraz skutečnosti. O kolik je obraz zmenšený, říká **měřítko**: poměr **délky na mapě** ke **skutečné délce**, obojí ve stejných jednotkách. Měřítko se píše s jedničkou na prvním místě.
+
+<div class="box box-postup">
+  <div class="box-title">Měřítko 1 : n</div>
+  <ul>
+    <li>Měřítko $1 : 50\,000$ znamená, že <strong>1 cm na mapě je 50 000 cm ve skutečnosti</strong>, tedy 500 m.</li>
+    <li><strong>Skutečná vzdálenost</strong> = vzdálenost na mapě · n. Výsledek převeď na metry nebo kilometry: $1\ \text{m} = 100\ \text{cm}$, $1\ \text{km} = 100\,000\ \text{cm}$.</li>
+    <li><strong>Vzdálenost na mapě</strong> = skutečná vzdálenost (převedená na cm) : n.</li>
+    <li><strong>Měřítko</strong> zjistíš z obou délek: převeď je na stejné jednotky, zapiš poměr mapa : skutečnost a vyděl oba členy délkou na mapě.</li>
+  </ul>
+</div>
+
+<ResenyPriklad pomer={{ typ: 'skutecnost', meritko: '1 : 50 000', mapa: '4 cm', na: 'km' }} />
+
+<ResenyPriklad pomer={{ typ: 'mapa', meritko: '1 : 50 000', skutecnost: '5 km' }} />
+
+<ResenyPriklad pomer={{ typ: 'urcit', mapa: '6 cm', skutecnost: '3 km' }} />
+
+Kolik je 1 cm na mapě v různých měřítkách? Ukazuje to tabulka. Čísla jsou z porovnání měřítek na české Wikipedii (Měřítko mapy), plány bytů a domů se kreslí třeba v měřítku 1 : 50 nebo 1 : 100.
+
+<div class="tabulka-obal">
+<table>
+<thead><tr><th>Měřítko</th><th>1 cm na mapě je ve skutečnosti</th><th>Kde ho potkáš</th></tr></thead>
+<tbody>
+<tr><td>1 : 50</td><td>50 cm</td><td>plán bytu</td></tr>
+<tr><td>1 : 100</td><td>1 m</td><td>plán domu</td></tr>
+<tr><td>1 : 10 000</td><td>100 m</td><td>plán města</td></tr>
+<tr><td>1 : 25 000</td><td>250 m</td><td>podrobná mapa okolí</td></tr>
+<tr><td>1 : 50 000</td><td>500 m</td><td>turistická mapa</td></tr>
+<tr><td>1 : 100 000</td><td>1 km</td><td>turistická mapa většího území</td></tr>
+<tr><td>1 : 1 000 000</td><td>10 km</td><td>mapa státu</td></tr>
+</tbody>
+</table>
+</div>
+
+Na mapách bývá kromě čísla i **grafické měřítko**: úsečka rozdělená na díly, u kterých je napsaná skutečná vzdálenost. Hodí se, když se mapa zvětší nebo zmenší, třeba na kopírce nebo na displeji. Grafické měřítko se změní stejně jako mapa, a tak pořád platí. Číselné měřítko by po zvětšení přestalo platit.
+
+V modelu přepni na **Měřítko**. Vyber měřítko, posuvníkem nastav délku na mapě a sleduj, jak dlouhá je trasa ve skutečnosti.
+
+<ModelPomer client:visible vychozi="meritko" />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Velké a malé měřítko</div>
+  <p>Měřítko je poměr, tedy vlastně zlomek. Zlomek $\frac{1}{50\,000}$ je větší než $\frac{1}{1\,000\,000}$, a tak má turistická mapa 1 : 50 000 <strong>větší</strong> měřítko než mapa státu 1 : 1 000 000. Čím větší je číslo za dvojtečkou, tím <strong>menší</strong> je měřítko a tím méně podrobností na mapě uvidíš. Zeměpisci řadí mapy do 1 : 200 000 mezi mapy velkého měřítka.</p>
+</div>
+
+Měřítko může obraz i **zvětšovat**. Obrázky hmyzu v atlasu nebo výkresy malých součástek bývají třeba v měřítku 5 : 1: obraz je pětkrát větší než skutečnost a jednička je na druhém místě. Skutečnou délku pak dostaneš dělením: $4\ \text{cm} : 5 = 0{,}8\ \text{cm}$.
+
+Země je kulatá, a tak mapa velkého území (Evropy nebo celého světa) nemůže mít měřítko všude úplně stejné. U plánů a turistických map je ten rozdíl tak malý, že s ním počítat nemusíš.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak počítat s poměrem</div>
+  <ol>
+    <li><strong>Zápis:</strong> členy ve stejném pořadí jako ve větě, veličiny ve stejných jednotkách.</li>
+    <li><strong>Základní tvar:</strong> desetinná čísla a zlomky odstraň rozšířením, pak zkrať největším společným dělitelem.</li>
+    <li><strong>Rozdělení celku:</strong> počet dílků = součet členů, dílek = celek : počet dílků, část = dílek · člen.</li>
+    <li><strong>Známá část:</strong> dílek = známá část : její člen (nebo rozdíl : rozdíl členů), pak násob.</li>
+    <li><strong>Zvětšení a zmenšení:</strong> nové číslo = původní číslo · $\frac{a}{b}$, první člen patří k novému číslu.</li>
+    <li><strong>Úměra:</strong> součin vnějších členů = součin vnitřních členů.</li>
+    <li><strong>Měřítko 1 : n:</strong> skutečnost = mapa · n, mapa = skutečnost : n. Počítej v centimetrech a pak převeď.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Ovocný nápoj"
+  uloha="Koncentrát ovocné šťávy se ředí vodou v poměru 1 : 9. Kolik litrů koncentrátu a kolik litrů vody potřebuješ na 5 litrů nápoje?"
+  uvaha="Nápoj má $1 + 9 = 10$ dílků. Celých 5 litrů rozdělíme v poměru 1 : 9."
+  pomer={{ typ: 'rozdel', celek: '5', pomer: '1 : 9', popisky: ['koncentrát', 'voda'] }}
+  odpoved="Potřebuješ 0,5 l koncentrátu a 4,5 l vody."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Výdělek podle hodin"
+  uloha="Na společné práci odpracoval jeden brigádník 36 hodin a druhý 40 hodin. O výdělek 11 400 Kč se rozdělí v poměru odpracovaných hodin. Kolik dostane každý?"
+  uvaha="Výdělek rozdělíme v poměru 36 : 40. Jeden dílek je výdělek za jednu hodinu."
+  pomer={{ typ: 'rozdel', celek: '11400', pomer: '36 : 40' }}
+  odpoved="První brigádník dostane 5 400 Kč, druhý 6 000 Kč. Za hodinu si oba vydělali 150 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Výprodej"
+  uloha="Při výprodeji snížil obchodník cenu všeho zboží v poměru 3 : 4. Tričko teď stojí 120 Kč. Kolik stálo před zlevněním?"
+  uvaha="Nová a původní cena jsou v poměru 3 : 4. Nová cena má 3 dílky, původní 4 dílky."
+  pomer={{ typ: 'dil', pomer: '3 : 4', znamy: 0, hodnota: '120', hledany: 1, nazvy: ['nová cena', 'původní cena'] }}
+  odpoved="Tričko stálo před zlevněním 160 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Úhly trojúhelníku"
+  uloha="Velikosti vnitřních úhlů trojúhelníku jsou v poměru 2 : 3 : 5. Jak velké jsou? Součet vnitřních úhlů trojúhelníku je 180°."
+  uvaha="Součet 180° rozdělíme v postupném poměru 2 : 3 : 5."
+  pomer={{ typ: 'rozdel', celek: '180', pomer: '2 : 3 : 5' }}
+  odpoved="Úhly mají 36°, 54° a 90°. Trojúhelník je pravoúhlý."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Turistická trasa"
+  uloha="Trasa výletu měří na turistické mapě v měřítku 1 : 25 000 celkem 12 cm. Kolik kilometrů ujdeš?"
+  uvaha="Skutečná délka je 25 000krát větší než délka na mapě."
+  pomer={{ typ: 'skutecnost', meritko: '1 : 25 000', mapa: '12 cm', na: 'km' }}
+  odpoved="Ujdeš 3 km."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Plánek pozemku"
+  uloha="Na oplocení čtvercového pozemku bylo potřeba 74 m pletiva. Jak dlouhá je jedna strana pozemku na plánku v měřítku 1 : 500?"
+  uvaha="Čtverec má čtyři stejné strany, jedna strana měří $74 : 4 = 18{,}5$ m. Tu převedeme podle měřítka."
+  pomer={{ typ: 'mapa', meritko: '1 : 500', skutecnost: '18,5 m', kde: 'na plánu' }}
+  odpoved="Strana pozemku je na plánku dlouhá 3,7 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Mravenec v atlasu"
+  uloha="Mravenec dlouhý 0,8 cm je v atlasu hmyzu nakreslený jako 4 cm. V jakém měřítku je obrázek?"
+  uvaha="Obrázek je větší než skutečnost, jde o zvětšení. Měřítko je poměr délky na obrázku ke skutečné délce."
+  pomer={{ typ: 'urcit', mapa: '4 cm', skutecnost: '0,8 cm', kde: 'na obrázku' }}
+  odpoved="Obrázek je v měřítku 5 : 1, je pětkrát větší než skutečný mravenec."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>U rozdělení vždy sečti části: musí vyjít celek. Ve třetí úloze musí být původní cena <strong>vyšší</strong> než nová, protože zboží zlevnilo. U měřítka si výsledek ověř odhadem: na mapě 1 : 25 000 je 1 cm čtvrt kilometru, a tak 12 cm jsou 3 km. Kdyby ti vyšlo 300 km, zapomněl/a jsi převést centimetry na kilometry.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Členy v opačném pořadí.** Dívek je 12, chlapců 18. Poměr dívek k chlapcům není $12 : 18 = 3 : 2$ &nbsp;✗<br />
+Pořadí členů je stejné jako ve větě: $12 : 18 = 2 : 3$ ✓
+
+**2. Různé jednotky.** &nbsp; $2\ \text{m} : 40\ \text{cm} = 2 : 40 = 1 : 20$ &nbsp;✗<br />
+Nejdřív převeď na stejné jednotky: $2\ \text{m} : 40\ \text{cm} = 200 : 40 = 5 : 1$ ✓
+
+**3. Rozšíření jen jednoho členu.** &nbsp; $3 : 4 = 6 : 4$ &nbsp;✗<br />
+Oba členy se násobí stejným číslem: $3 : 4 = 6 : 8$ ✓
+
+**4. Dělení celku členem místo součtem.** Kdo dělí 56 kuliček v poměru 3 : 5 a jako dílek vezme 56 : 5, dostane necelé kuličky a části nedají celek. Dílků je $3 + 5 = 8$, a tak jeden dílek je $56 : 8 = 7$ ✓
+
+**5. Zvětšení obráceně.** Číslo 300 zvětšené v poměru 5 : 3 není $300 \cdot \frac{3}{5} = 500$ &nbsp;✗<br />
+První člen patří k novému číslu: $300 \cdot \frac{5}{3} = 500$ ✓
+
+**6. Zapomenutý převod jednotek u měřítka.** &nbsp; $4\ \text{cm} \cdot 50\,000 = 200\,000\ \text{km}$ &nbsp;✗<br />
+Násobíš centimetry, vyjdou centimetry: $4\ \text{cm} \cdot 50\,000 = 200\,000\ \text{cm} = 2\ \text{km}$ ✓
+
+**7. Obsah podle měřítka.** Na plánu 1 : 100 je čtverec o straně 1 cm. Jeho skutečný obsah není $1\ \text{cm}^2 \cdot 100 = 1\ \text{m}^2$ &nbsp;✗<br />
+Ve skutečnosti má strana 1 m, obsah je $1\ \text{m} \cdot 1\ \text{m} = 1\ \text{m}^2 = 10\,000\ \text{cm}^2$, tedy $100 \cdot 100 = 10\,000$krát víc ✓
+
+**8. Výsledek zápasu se nekrátí.** Zápas skončil 6 : 2. To není totéž jako 3 : 1, i když jsou poměry počtů gólů stejné. Výsledek zápasu říká, kolik gólů padlo, a ten se krátit nesmí.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka upraví poměr na základní tvar, rozdělí celek v poměru, zvětší nebo zmenší číslo, vyřeší úměru a spočítá úlohy s měřítkem. Ke každému výsledku ukáže postup. Nejvíc se naučíš, když příklad nejdřív spočítáš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaPomer client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Poměr piš s dvojtečkou (`3 : 4`), měřítko s jedničkou (`1 : 50 000`), více částí odděl středníkem (`21; 35`). Když je jednotka u políčka, stačí napsat číslo.
+
+<Procvicovani client:visible sada="pomer" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od zápisu poměru po měřítko a úměru.
+
+<KontrolniTest client:visible sada="pomer" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>Rozšiřování, krácení a porovnávání zlomků</a> (téma 2.05), protože poměr se krátí a rozšiřuje stejně jako zlomek, <a href={`${base}temata/nsn-a-nsd/`}>Největší společný dělitel a nejmenší společný násobek</a> (téma 2.02) pro základní tvar a spojování poměrů a <a href={`${base}temata/prevody-jednotek/`}>Převody jednotek délky, obsahu a objemu</a> (téma 2.16) pro měřítko.
+- **Souvisí:** <a href={`${base}temata/slovni-ulohy-se-zlomky/`}>Slovní úlohy se zlomky</a> (téma 2.09): rozdělení v poměru 3 : 5 znamená, že první část jsou $\frac{3}{8}$ celku.
+- **Potom:** přímá a nepřímá úměrnost a trojčlenka (téma 2.46), procenta (téma 2.47) a v 9. ročníku podobnost trojúhelníků (téma 2.38), kde se poměr délek a měřítko vrátí.

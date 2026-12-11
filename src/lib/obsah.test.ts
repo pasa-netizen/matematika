@@ -113,6 +113,23 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(plati('\\text{7.45} + 2\\ \\text{h}\\ 35\\ \\text{min} = \\text{10.25}'), false);
   assert.equal(plati('155 : 60 = 2\\ (\\text{zb.}\\ 35)'), true);
   assert.equal(plati('155 : 60 = 2\\ (\\text{zb.}\\ 25)'), false);
+  // poměr (téma 2.45): dvojčlenný jako podíl, postupný po složkách, podíl veličin bez jednotek
+  assert.equal(plati('24 : 36 = (24 : 12) : (36 : 12) = 2 : 3'), true);
+  assert.equal(plati('24 : 36 = 3 : 2'), false);
+  assert.equal(plati('12 : 18 : 30 = (12 : 6) : (18 : 6) : (30 : 6) = 2 : 3 : 5'), true);
+  assert.equal(plati('12 : 18 : 30 = 2 : 3 : 6'), false);
+  assert.equal(plati('4 : 6 : 10 = 2 : 3'), false);
+  assert.equal(plati('6 : 3 : 1 \\neq 6 : 3 : 2'), true);
+  assert.equal(plati('\\frac{3}{4} : \\frac{5}{6} = 9 : 10'), true);
+  assert.equal(plati('0{,}6 : 2 = (0{,}6 \\cdot 10) : (2 \\cdot 10) = 6 : 20'), true);
+  assert.equal(plati('2\\ \\text{m} : 40\\ \\text{cm} = 5 : 1'), true);
+  assert.equal(plati('2\\ \\text{m} : 40\\ \\text{cm} = 1 : 20'), false);
+  assert.equal(plati('6\\ \\text{cm} : 3\\ \\text{km} = 1 : 50\\,000'), true);
+  assert.equal(plati('1\\ \\text{cm} : 500\\ \\text{m} = 1 : 5\\,000'), false);
+  assert.equal(plati('2\\ \\text{m} : 40\\ \\text{cm} : 1\\ \\text{m} = 10 : 2 : 5'), true);
+  assert.equal(plati('4\\ \\text{cm} \\cdot 50\\,000 = 200\\,000\\ \\text{cm} = 2\\ \\text{km}'), true);
+  assert.equal(plati('48 : 4 : 2 = 6'), true);
+  assert.equal(plati('2 \\cdot 3 = 6\\ \\text{cm}^2'), true);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {

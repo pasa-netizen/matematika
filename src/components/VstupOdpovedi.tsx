@@ -8,6 +8,7 @@ import { nahledVstupu } from '../lib/mocniny-deseti';
 import { nahledP } from '../lib/poradi';
 import { nahledJ, prectiJednotku } from '../lib/jednotky';
 import { nahledC } from '../lib/cas';
+import { nahledPom } from '../lib/pomer';
 
 interface Props {
   hodnota: string;
@@ -19,7 +20,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -27,7 +28,16 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
   const id = useId();
   const p = hodnota.trim() && cteni === 'zlomek' ? precti(hodnota) : null;
   let nahled = null;
-  if (hodnota.trim() && (cteni === 'cas' || cteni === 'doba')) {
+  if (hodnota.trim() && (cteni === 'pomer' || cteni === 'casti')) {
+    const t = nahledPom(hodnota, cteni);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={cteni === 'casti' && jednotka ? t.split(';\\; ').map((x) => `${x}\\ \\text{${jednotka}}`).join(';\\; ') : t} />
+      </span>
+    ) : (
+      <span>{cteni === 'pomer' ? 'Zatím nerozumím zápisu… Členy poměru odděl dvojtečkou, třeba 3 : 4.' : 'Zatím nerozumím zápisu… Čísla odděl středníkem, třeba 21; 35.'}</span>
+    );
+  } else if (hodnota.trim() && (cteni === 'cas' || cteni === 'doba')) {
     const h = hodnota.trim();
     const t = nahledC(jednotka && h.endsWith(jednotka) ? h.slice(0, -jednotka.length) : h, cteni);
     nahled = t ? (
