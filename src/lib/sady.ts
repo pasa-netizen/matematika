@@ -20,6 +20,7 @@ import { generuj as genJednotky } from './generator-jednotky.ts';
 import { generuj as genPythagoras } from './generator-pythagoras.ts';
 import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
+import { generuj as genUmernost } from './generator-umernost.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -434,6 +435,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Poměr piš s dvojtečkou v základním tvaru (3 : 4), měřítko s jedničkou (1 : 50 000). Více částí odděl středníkem (21; 35). Když je u políčka jednotka, stačí číslo.',
+  },
+  umernost: {
+    generuj: genUmernost,
+    popisUrovni: {
+      1: 'Poznáš přímou a nepřímou úměrnost ze situace, doplníš tabulku přímé úměrnosti a vyřešíš jednoduchou trojčlenku.',
+      2: 'Rozpoznáš úměrnost z tabulky a zdůvodníš to, doplníš tabulku nepřímé úměrnosti, čteš z grafu a sám/sama určíš druh úměrnosti v trojčlence.',
+      3: 'Trojčlenka s převodem jednotek, složená trojčlenka a slovní úlohy o více krocích.',
+    },
+    klic: 'procvicovani-umernost',
+    dovednost: 'Přímou a nepřímou úměrnost i trojčlenku ovládáš.',
+    test: [
+      { u: 1, typ: 'rozpoznej' },
+      { u: 1, typ: 'prima' },
+      { u: 1, typ: 'neprima' },
+      { u: 2, typ: 'tabulka2' },
+      { u: 2, typ: 'graf' },
+      { u: 2, typ: 'troj' },
+      { u: 3, typ: 'slozena' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. U výběru klikni na správnou možnost. Více čísel odděl středníkem (48; 84), desetinnou čárku piš normálně. Když je u políčka jednotka, stačí číslo.',
   },
 } satisfies Record<string, Sada>;
 

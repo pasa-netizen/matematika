@@ -38,6 +38,8 @@ import { resC, type JizdniRadZadani, type ZadaniC } from '../lib/cas';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
 import { resPom, type DilkyZadani, type ZadaniPom } from '../lib/pomer';
+import GrafUmernosti from './GrafUmernosti';
+import { resUm, type GrafZadani, type ZadaniUm } from '../lib/umernost';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -152,6 +154,8 @@ interface Props {
   jizdniRad?: JizdniRadZadani;
   /** poměr a měřítko (téma 2.45), např. {{ typ: 'rozdel', celek: '56', pomer: '3 : 5' }} nebo {{ typ: 'skutecnost', meritko: '1 : 50 000', mapa: '4 cm', na: 'km' }} */
   pomer?: ZadaniPom;
+  /** přímá a nepřímá úměrnost, trojčlenka (téma 2.46), např. {{ typ: 'trojclenka', druh: 'prima', a1: '5 praček', b1: '260 kg', a2: '7 praček' }} */
+  umernost?: ZadaniUm;
   /** u rozdělení v poměru: obrázek s dílky (výchozí ano), nebo false */
   dilky?: boolean;
   nadpis?: string;
@@ -180,7 +184,13 @@ export default function ResenyPriklad(props: Props) {
   let stupnice: StupniceZadani | undefined;
   let obrazek: ObrazekP | undefined;
   let dilky: DilkyZadani | undefined;
-  if (props.pomer) {
+  let graf: GrafZadani | undefined;
+  if (props.umernost) {
+    const x = resUm(props.umernost);
+    r = x.r;
+    titulek = x.titulek;
+    graf = x.graf;
+  } else if (props.pomer) {
     const x = resPom(props.pomer);
     r = x.r;
     titulek = x.titulek;
@@ -428,6 +438,7 @@ export default function ResenyPriklad(props: Props) {
       {obrazek && <ObrazekPyth o={obrazek} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
+      {graf && <GrafUmernosti g={graf} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>
