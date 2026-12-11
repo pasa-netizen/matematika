@@ -854,3 +854,59 @@ p {
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
 }
+
+/* jízdní řád (JizdniRad.tsx, téma 2.17) */
+.jizdni-rad {
+  margin: 12px 0;
+}
+.jizdni-rad figcaption {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+.jr-pozn,
+.jr-legenda {
+  color: var(--ink-3);
+  font-size: 0.82rem;
+}
+.jr-legenda {
+  margin: 4px 0 0;
+}
+.jr-obal {
+  overflow-x: auto;
+}
+.jr-obal table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.jr-obal th,
+.jr-obal td {
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+}
+.jr-obal thead th {
+  background: var(--bg-sunk);
+  white-space: nowrap;
+}
+.jr-obal tbody th {
+  text-align: left;
+  font-weight: 600;
+  background: var(--bg-elev);
+}
+.jr-obal td {
+  text-align: center;
+  white-space: nowrap;
+}
+.jr-nestavi {
+  color: var(--ink-3);
+}
+@media (max-width: 400px) {
+  .jr-obal table {
+    font-size: 0.8rem;
+  }
+  .jr-obal th,
+  .jr-obal td {
+    padding: 3px 4px;
+  }
+}

@@ -1,0 +1,336 @@
+---
+tema: "2.17"
+nazev: "Čas: převody jednotek, jízdní řády, časová pásma"
+popis: Převedeš hodiny na minuty i naopak, spočítáš, kolik času uplyne mezi dvěma časy i přes půlnoc, vyčteš z jízdního řádu, kdy přijedeš, a zjistíš, kolik je hodin v Tokiu nebo v New Yorku.
+---
+import ModelCas from '../../components/ModelCas';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import JizdniRad from '../../components/JizdniRad';
+import KalkulackaCas from '../../components/KalkulackaCas';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+export const rad = {
+  nadpis: 'Praha – Kolín – Pardubice',
+  stanice: ['Praha hl. n.', 'Praha-Libeň', 'Český Brod', 'Kolín', 'Přelouč', 'Pardubice hl. n.'],
+  spoje: [
+    { nazev: 'Os 5201', casy: [372, 380, 401, 418, 444, 458] },
+    { nazev: 'R 891', casy: [405, null, null, 441, null, 469] },
+    { nazev: 'Os 5203', casy: [432, 440, 461, 478, 504, 518] },
+  ],
+};
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>převádět <strong>jednotky času</strong>: roky, měsíce, týdny, dny, hodiny, minuty a sekundy, i <strong>části hodiny</strong> (čtvrt, půl, desetina),</li>
+    <li>zapsat údaj jako <strong>2 h 35 min</strong> v minutách a naopak, i <strong>desetinnou hodinu</strong> (2,4 h = 2 h 24 min),</li>
+    <li>spočítat, <strong>kolik času uplyne</strong> mezi dvěma časy (i přes půlnoc), a přičíst nebo odečíst dobu k času,</li>
+    <li>vyčíst z <strong>jízdního řádu</strong> a rozvrhu, kdy kam dojedeš a jak dlouho to trvá,</li>
+    <li>převést čas do jiného <strong>časového pásma</strong> a poznat <strong>přestupný rok</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>dělit se zbytkem</strong> a počítat s desetinnými čísly (téma 2.04).</p>
+</div>
+
+## Jednotky času
+
+Přestávka trvá 10 minut, film 2 hodiny, prázdniny dva měsíce. U délky (téma 2.16) je mezi sousedními jednotkami vždycky 10, 100 nebo 1 000. **U času ne.** Hodina má 60 minut a den 24 hodin:
+
+$$1\ \text{h} = 60\ \text{min} \qquad 1\ \text{min} = 60\ \text{s} \qquad 1\ \text{den} = 24\ \text{h} \qquad 1\ \text{týden} = 7\ \text{dní} \qquad 1\ \text{rok} = 12\ \text{měsíců}$$
+
+Hodina, minuta a sekunda mají značky **h**, **min** a **s**. Den, týden, měsíc a rok píšeme slovem. Rok má 365 dní, přestupný 366. Měsíce mají 28 až 31 dní, a tak roky ani měsíce na dny přesně nepřevedeš, dokud nevíš, o které měsíce jde.
+
+Pravidlo převodu je stejné jako u délky:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo převodu</div>
+  <ul>
+    <li><strong>Na menší jednotku násobíš</strong>, vyjde větší číslo: $2\ \text{h} = 2 \cdot 60\ \text{min} = 120\ \text{min}$.</li>
+    <li><strong>Na větší jednotku dělíš</strong>, vyjde menší číslo: $180\ \text{min} = 180 : 60\ \text{h} = 3\ \text{h}$.</li>
+    <li>Přes víc schodů se převodní čísla násobí: $1\ \text{h} = 60 \cdot 60\ \text{s} = 3\,600\ \text{s}$, $1\ \text{den} = 24 \cdot 60\ \text{min} = 1\,440\ \text{min}$.</li>
+    <li>Násobíš a dělíš 60, 24 nebo 7, a tak <strong>nestačí posunout desetinnou čárku</strong>. Musíš opravdu počítat.</li>
+  </ul>
+</div>
+
+<ResenyPriklad cas={{ typ: 'prevod', x: '2,5 h', na: 'min' }} />
+
+<ResenyPriklad cas={{ typ: 'prevod', x: '150 min', na: 'h' }} />
+
+### Části hodiny
+
+Čtvrt hodiny je čtvrtina z 60 minut: $\frac{1}{4} \cdot 60 = 15$, tedy 15 minut. Stejně spočítáš půl hodiny ($\frac{1}{2} \cdot 60 = 30$ min), tři čtvrtě hodiny ($\frac{3}{4} \cdot 60 = 45$ min) i desetinu hodiny ($0{,}1 \cdot 60 = 6$ min).
+
+<ResenyPriklad cas={{ typ: 'prevod', x: '3/4 h', na: 'min' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ 1,5 hodiny není 1 hodina 50 minut</div>
+  <p>Půl hodiny je 30 minut, a tak $1{,}5\ \text{h} = 1\ \text{h}\ 30\ \text{min} = 90\ \text{min}$. Číslice za desetinnou čárkou nejsou minuty. Jsou to desetiny hodiny a každá desetina má 6 minut.</p>
+</div>
+
+## Údaje ve více jednotkách
+
+Doba se často píše dvěma jednotkami: 2 h 15 min. Na minuty ji převedeš tak, že hodiny převedeš na minuty a přičteš zbylé minuty.
+
+<ResenyPriklad cas={{ typ: 'prevod', x: '2 h 15 min', na: 'min' }} />
+
+Opačně pomůže **dělení se zbytkem**. Kolik celých hodin se vejde do 135 minut? $135 : 60 = 2\ (\text{zb.}\ 15)$. Podíl jsou celé hodiny, zbytek zůstane v minutách.
+
+<ResenyPriklad cas={{ typ: 'rozloz', x: '135 min', na: ['h', 'min'] }} />
+
+U tří jednotek děl postupně: nejdřív sekundy 60 (zbytek jsou sekundy), pak minuty 60 (zbytek jsou minuty).
+
+<ResenyPriklad cas={{ typ: 'rozloz', x: '4000 s', na: ['h', 'min', 's'] }} />
+
+Kalkulačky a sportovní měření ukazují čas často jako **desetinnou hodinu**. Celé hodiny nech a desetinnou část vynásob 60:
+
+<ResenyPriklad cas={{ typ: 'rozloz', x: '2,4 h', na: ['h', 'min'] }} />
+
+## Denní doba a kolik času uplyne
+
+Čas na hodinách píšeme podle pravidel pravopisu s **tečkou**: 7.45, 18.05, 0.30. Norma pro úpravu písemností (ČSN 01 6910) dovoluje i **dvojtečku**, jakou vidíš na mobilu a v jízdních řádech: 7:45. Obojí je správně. Hodiny před desátou se píšou jednou číslicí, minuty vždycky dvěma: 7.05, ne 7.5. Počítáme od 0.00 do 23.59, takže pět hodin odpoledne je 17.00. Půlnoc je 24.00 jednoho dne a zároveň 0.00 dalšího dne.
+
+Kolik času uplyne od 7.45 do 10.20? Odečíst to jako desetinná čísla nejde, hodina nemá 100 minut. Spolehlivě to spočítáš **po skocích přes celou hodinu**:
+
+<div class="box box-postup">
+  <div class="box-title">Jak spočítat, kolik času uplyne</div>
+  <ol>
+    <li>Skoč od prvního času do <strong>nejbližší celé hodiny</strong>.</li>
+    <li>Skoč po <strong>celých hodinách</strong>, dokud nejsi v hodině druhého času.</li>
+    <li>Přičti <strong>zbylé minuty</strong>.</li>
+    <li>Skoky sečti. Když minut vyjde 60 a víc, udělej z 60 minut hodinu.</li>
+  </ol>
+</div>
+
+<ResenyPriklad cas={{ typ: 'doba', od: '7.45', do: '10.20' }} />
+
+Když je druhý čas menší než první, je mezi nimi **půlnoc**. Počítej do půlnoci a od půlnoci zvlášť:
+
+<ResenyPriklad cas={{ typ: 'doba', od: '22.40', do: '6.15' }} />
+
+Vyzkoušej si to na časové ose. Posuvníky nastav začátek a konec. Model nakreslí skoky a sečte je. Nejdřív zkus výsledek odhadnout a spočítat sám/sama.
+
+<ModelCas client:visible />
+
+### Čas plus a minus doba
+
+Vlak odjíždí ve 14.35 a jede 2 h 50 min. Kdy přijede? Přičti zvlášť hodiny a zvlášť minuty. Když minut vyjde 60 a víc, 60 minut je jedna hodina navíc.
+
+<ResenyPriklad cas={{ typ: 'posun', cas: '14.35', op: '+', o: '2 h 50 min' }} />
+
+Při odčítání může minut chybět. Pak jednu hodinu **rozměň** na 60 minut, podobně jako desítku při písemném odčítání:
+
+<ResenyPriklad cas={{ typ: 'posun', cas: '9.10', op: '-', o: '1 h 25 min' }} />
+
+## Jízdní řád
+
+V jízdním řádu jsou obvykle **stanice v řádcích a spoje ve sloupcích**. V každém políčku je čas, kdy spoj ve stanici je. Svislá čára znamená, že spoj stanicí projíždí a nezastaví. Rychlík R 891 tak staví jen v Praze, Kolíně a Pardubicích.
+
+<JizdniRad j={rad} />
+
+Potřebuješ být v Kolíně nejpozději v 7.30. V řádku Kolín najdi příjezdy: Os 5201 v 6.58, R 891 v 7.21, Os 5203 v 7.58. Stihnou to první dva, pozdější z nich je R 891. V řádku Praha hl. n. vyčteš jeho odjezd: 6.45. Jak dlouho pak pojedeš? Najdi odjezd a příjezd ve stejném sloupci a spočítej, kolik času uplyne:
+
+<ResenyPriklad cas={{ typ: 'doba', od: '6.45', do: '7.21' }} />
+
+Úplně stejně se čte **rozvrh hodin**, program výletu nebo televizní program. Nejdřív najdi, který řádek a sloupec potřebuješ, a pak počítej s časy.
+
+## Časová pásma
+
+Když je v Praze poledne, v Tokiu je už večer a v New Yorku ráno. Země se otočí jednou za 24 hodin, tedy o $360 : 24 = 15$ stupňů za hodinu. Slunce proto vychází nejdřív na východě a místa dál na východ mají víc hodin. Svět je rozdělený na **časová pásma**. Ideální pásmo je pruh široký 15° a sousední pásma se liší o hodinu. Skutečné hranice pásem ale vedou většinou po hranicích států.
+
+Základem je **UTC**, světový koordinovaný čas. Ostatní pásma se popisují posunem proti UTC: Tokio má UTC+9, New York v zimě UTC−5. My máme **středoevropský čas** (SEČ) UTC+1. Od poslední neděle v březnu do poslední neděle v říjnu platí v Česku **letní čas** (SELČ) UTC+2. Některé země mají posun i o půl hodiny, třeba Indie UTC+5:30.
+
+<div class="tabulka-obal">
+<table>
+<thead><tr><th>Město</th><th>v lednu</th><th>v červenci</th></tr></thead>
+<tbody>
+<tr><td>Los Angeles</td><td>UTC−8</td><td>UTC−7</td></tr>
+<tr><td>New York</td><td>UTC−5</td><td>UTC−4</td></tr>
+<tr><td>Londýn</td><td>UTC</td><td>UTC+1</td></tr>
+<tr><td>Praha</td><td>UTC+1</td><td>UTC+2</td></tr>
+<tr><td>Moskva</td><td>UTC+3</td><td>UTC+3</td></tr>
+<tr><td>Dubaj</td><td>UTC+4</td><td>UTC+4</td></tr>
+<tr><td>Dillí</td><td>UTC+5:30</td><td>UTC+5:30</td></tr>
+<tr><td>Peking</td><td>UTC+8</td><td>UTC+8</td></tr>
+<tr><td>Tokio</td><td>UTC+9</td><td>UTC+9</td></tr>
+<tr><td>Sydney</td><td>UTC+11</td><td>UTC+10</td></tr>
+</tbody>
+</table>
+</div>
+
+V Sydney je to obráceně než u nás: leží na jižní polokouli, a tak tam mají léto v lednu a letní čas platí v zimě našeho roku.
+
+<div class="box box-postup">
+  <div class="box-title">Jak převést čas do jiného pásma</div>
+  <ol>
+    <li>Zjisti posun obou míst proti UTC (v úloze ho obvykle dostaneš).</li>
+    <li><strong>Rozdíl</strong> = posun cíle − posun místa, kde čas znáš.</li>
+    <li>Kladný rozdíl přičti (cíl je dál na východ), záporný odečti (cíl je na západ).</li>
+    <li>Když přejdeš přes půlnoc, změní se i <strong>den</strong>.</li>
+  </ol>
+</div>
+
+<ResenyPriklad cas={{ typ: 'pasmo', cas: '10.00', z: 'praha', na: 'tokio' }} />
+
+<ResenyPriklad cas={{ typ: 'pasmo', cas: '12.00', z: 'praha', na: 'newyork' }} />
+
+Kdo letí stále na východ, musí si hodinky každou chvíli posunout dopředu. Někde to ale skončit musí. Na druhé straně Země, zhruba po 180. poledníku v Tichém oceánu, vede **datová hranice**. Kdo ji přeletí směrem na západ, přeskočí jeden den v kalendáři, kdo na východ, prožije jedno datum dvakrát.
+
+V modelu přepni na **Pásma**. Posuvníkem nastav čas v Praze a sleduj, kolik je hodin ve světě a kde už je zítra.
+
+<ModelCas client:visible vychozi="pasma" />
+
+## Kalendář a přestupný rok
+
+Kolik dní mají měsíce? Leden, březen, květen, červenec, srpen, říjen a prosinec mají 31 dní, duben, červen, září a listopad 30 dní a únor 28 dní, v přestupném roce 29. Pomůže **pravidlo kloubů**: sevři ruku v pěst a počítej měsíce po kloubech a důlcích mezi nimi. Měsíce na kloubech mají 31 dní, v důlcích méně. Po posledním kloubu (červenec) začni znovu od prvního (srpen).
+
+Rok trvá skoro přesně 365 a čtvrt dne. Každý čtvrtý rok se proto přidá 29. únor. Takový rok je **přestupný** a má 366 dní. Protože to není přesně čtvrt dne, platí výjimka:
+
+<div class="box box-postup">
+  <div class="box-title">Přestupný rok</div>
+  <ul>
+    <li>Rok dělitelný <strong>4</strong> je přestupný (2024, 2028).</li>
+    <li>Výjimka: rok dělitelný <strong>100</strong> přestupný není (1900, 2100),</li>
+    <li>ledaže je dělitelný i <strong>400</strong> (2000 přestupný byl).</li>
+  </ul>
+</div>
+
+<ResenyPriklad cas={{ typ: 'prestupny', rok: 1900 }} />
+
+Kolik dní uplyne mezi dvěma daty? Spočítej dny do konce prvního měsíce, přičti celé měsíce mezi tím a dny z posledního měsíce:
+
+<ResenyPriklad cas={{ typ: 'dny', od: '15. 3.', do: '2. 5.', rok: 2027 }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak počítat s časem</div>
+  <ol>
+    <li><strong>Převodní vztahy:</strong> $1\ \text{h} = 60\ \text{min}$, $1\ \text{min} = 60\ \text{s}$, $1\ \text{den} = 24\ \text{h}$, $1\ \text{týden} = 7\ \text{dní}$, $1\ \text{rok} = 12\ \text{měsíců}$. Na menší jednotku násob, na větší děl.</li>
+    <li><strong>Více jednotek:</strong> na menší jednotku převeď po částech a sečti, zpátky děl se zbytkem. Desetinnou část hodiny vynásob 60.</li>
+    <li><strong>Kolik času uplyne:</strong> skoky do celé hodiny, po celých hodinách a zbylé minuty. Přes půlnoc počítej do 24.00 a od 0.00.</li>
+    <li><strong>Čas plus doba:</strong> zvlášť hodiny a zvlášť minuty, 60 minut je hodina, 24 hodin je den.</li>
+    <li><strong>Jízdní řád:</strong> stanice v řádcích, spoje ve sloupcích, čára znamená, že spoj nestaví.</li>
+    <li><strong>Časová pásma:</strong> rozdíl = posun cíle − posun výchozího místa. Na východ přičítej, na západ odečítej, hlídej datum.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Rozvrh"
+  uloha="Vyučování začíná v 8.00. Hodina trvá 45 minut, přestávky 10 minut, jen po 2. hodině je velká přestávka 20 minut. V kolik hodin skončí 4. hodina?"
+  uvaha="Čtyři hodiny trvají $4 \cdot 45 = 180$ min. Mezi nimi jsou tři přestávky: $10 + 20 + 10 = 40$ min. Celkem $180 + 40 = 220$ min, tedy $220\ \text{min} = 3\ \text{h}\ 40\ \text{min}$. To přičteme k začátku vyučování."
+  cas={{ typ: 'posun', cas: '8.00', op: '+', o: '3 h 40 min' }}
+  odpoved="Čtvrtá hodina skončí v 11.40."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Vlakem do Pardubic"
+  uloha="Nastoupíš v Českém Brodě do vlaku Os 5201 a jedeš do Pardubic. Jak dlouho pojedeš? Použij jízdní řád výše."
+  uvaha="Ve sloupci Os 5201 najdeme odjezd z Českého Brodu (6.41) a příjezd do Pardubic hl. n. (7.38)."
+  cas={{ typ: 'doba', od: '6.41', do: '7.38' }}
+  odpoved="Pojedeš 57 minut."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Film"
+  uloha="Film začíná v 19.40 a trvá 145 minut. V kolik hodin skončí?"
+  uvaha="Délku filmu zapíšeme v hodinách a minutách: $145 : 60 = 2\ (\text{zb.}\ 25)$, tedy $145\ \text{min} = 2\ \text{h}\ 25\ \text{min}$."
+  cas={{ typ: 'posun', cas: '19.40', op: '+', o: '2 h 25 min' }}
+  odpoved="Film skončí ve 22.05."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Let do New Yorku"
+  uloha="Letadlo odlétá z Prahy v lednu v 10.15 a let trvá 9 h 20 min. V kolik hodin místního času přistane v New Yorku? V Praze platí UTC+1, v New Yorku UTC−5."
+  uvaha="Nejdřív spočítáme přílet podle pražského času: $\text{10.15} + 9\ \text{h}\ 20\ \text{min} = \text{19.35}$. Teď tento čas převedeme do newyorského pásma."
+  cas={{ typ: 'pasmo', cas: '19.35', z: 'praha', na: 'newyork' }}
+  odpoved="Letadlo přistane ve 13.35 newyorského času. Let trval přes 9 hodin, ale na hodinkách v New Yorku je jen o 3 h 20 min víc, než bylo při odletu v Praze."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Videohovor do Tokia"
+  uloha="Kamarád v Tokiu chce mít hovor v 19.00 svého času. Kolik bude v tu chvíli hodin v Praze? Je leden: Tokio má UTC+9, Praha UTC+1."
+  uvaha="Teď známe čas v Tokiu a hledáme čas v Praze. Praha je na západ od Tokia, takže tam bude méně hodin."
+  cas={{ typ: 'pasmo', cas: '19.00', z: 'tokio', na: 'praha' }}
+  odpoved="V Praze bude 11.00 dopoledne."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Sekundy za den"
+  uloha="Kolik sekund má jeden den?"
+  uvaha="Den má 24 hodin, hodina 60 minut a minuta 60 sekund. Převodní čísla vynásobíme."
+  cas={{ typ: 'prevod', x: '1 den', na: 's' }}
+  odpoved="Den má 86 400 sekund."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Prázdniny"
+  uloha="Kolik dní uplyne od 27. června do 1. září 2027?"
+  uvaha="Červen má 30 dní, červenec i srpen 31 dní."
+  cas={{ typ: 'dny', od: '27. 6.', do: '1. 9.', rok: 2027 }}
+  odpoved="Uplyne 66 dní."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Ve čtvrté úloze letadlo letí na západ, proti směru otáčení Země. Na hodinkách v cíli proto ubude méně času, než kolik let trval. Kdyby ti vyšlo, že přistane v New Yorku kolem 1.35 v noci, přičetl/a jsi rozdíl pásem místo odečtení. U třetí úlohy si výsledek ověř odhadem: film trvá skoro dvě a půl hodiny, a tak musí skončit kolem desáté večer.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Desetinná čárka jako minuty.** &nbsp; $1{,}5\ \text{h} = 1\ \text{h}\ 50\ \text{min}$ &nbsp;✗<br />
+Půl hodiny je 30 minut: $1{,}5\ \text{h} = 1\ \text{h}\ 30\ \text{min}$ ✓
+
+**2. Hodina jako sto minut.** &nbsp; $2\ \text{h} = 200\ \text{min}$ &nbsp;✗<br />
+Hodina má 60 minut: $2\ \text{h} = 120\ \text{min}$ ✓
+
+**3. Odčítání časů jako desetinných čísel.** Kdo odečte 10.20 − 7.45 jako desetinná čísla, dostane 2,75, tedy $\text{10.20} - \text{7.45} = 2\ \text{h}\ 75\ \text{min}$ &nbsp;✗<br />
+Po skocích přes celou hodinu: $\text{10.20} - \text{7.45} = 2\ \text{h}\ 35\ \text{min}$ ✓
+
+**4. Víc než 60 minut na hodinách.** 14.35 + 50 min = 14.85 ✗<br />
+85 minut je 1 h 25 min: $\text{14.35} + 50\ \text{min} = \text{15.25}$ ✓
+
+**5. Časové pásmo opačně.** V Praze je 10.00, Tokio má o 8 h víc. Kdo odečte, dostane 2.00 ✗<br />
+Tokio je na východ, hodiny se přičítají: $\text{10.00} + 8\ \text{h} = \text{18.00}$ ✓
+
+**6. Přes půlnoc.** Od 22.00 do 2.00 není 2 − 22 = −20 hodin ✗<br />
+Do půlnoci jsou 2 h a od půlnoci 2 h: $(\text{24.00} - \text{22.00}) + \text{2.00} = 4\ \text{h}$ ✓
+
+**7. Rok jako 52 týdnů.** &nbsp; $1\ \text{rok} = 52\ \text{týdnů}$ &nbsp;✗<br />
+$52 \cdot 7 = 364$, rok má 365 dní: $365\ \text{dní} = 52\ \text{týdnů}\ 1\ \text{den}$ ✓
+
+**8. Každý čtvrtý rok přestupný.** Rok 1900 je dělitelný 4, a přesto přestupný nebyl ✗<br />
+Rok dělitelný 100 přestupný není, ledaže je dělitelný 400: rok 2000 přestupný byl ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka převede jednotky času, spočítá, kolik času uplyne, přičte dobu k času a převede čas do jiného pásma. Ke každému výsledku ukáže postup. Nejvíc se naučíš, když příklad nejdřív spočítáš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaCas client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Denní dobu piš s tečkou nebo dvojtečkou (`17.25` nebo `17:25`), dobu s jednotkami (`2 h 35 min`). Když je jednotka u políčka, stačí napsat číslo.
+
+<Procvicovani client:visible sada="cas" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od jízdního řádu po časová pásma.
+
+<KontrolniTest client:visible sada="cas" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/prevody-jednotek/`}>Převody jednotek délky, obsahu a objemu</a> (téma 2.16), kde převádíš po schodech 10, 100 a 1 000, a <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04) pro desetinné hodiny.
+- **Souvisí:** <a href={`${base}temata/cela-cisla/`}>Celá čísla</a> (téma 2.10): posun UTC−5 je záporné číslo a rozdíl posunů počítáš jako rozdíl celých čísel. <a href={`${base}temata/delitelnost/`}>Dělitelnost</a> (téma 2.01) pomůže s přestupným rokem.
+- **Potom:** přímá úměrnost a trojčlenka (téma 2.46) a slovní úlohy o pohybu (téma 2.53), kde budeš počítat rychlost, dráhu a čas.

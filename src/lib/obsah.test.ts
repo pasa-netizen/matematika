@@ -99,6 +99,20 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(plati('\\sqrt{6^2 + 8^2} = 6 + 8'), false);
   assert.equal(plati('65^2 \\neq 60^2 + 11^2'), true);
   assert.equal(plati('61^2 \\neq 60^2 + 11^2'), false);
+  // čas (téma 2.17): jednotky času, složené údaje, denní doba \text{7.45}
+  assert.equal(plati('1\\ \\text{h} = 60\\ \\text{min} = 3\\,600\\ \\text{s}'), true);
+  assert.equal(plati('1\\ \\text{h} = 100\\ \\text{min}'), false);
+  assert.equal(plati('1\\ \\text{den} = 24\\ \\text{h} \\qquad 1\\ \\text{týden} = 7\\ \\text{dní}'), true);
+  assert.equal(plati('1\\ \\text{rok} = 12\\ \\text{měsíců}'), true);
+  assert.equal(plati('1\\ \\text{rok} = 12\\ \\text{dní}'), false);
+  assert.equal(plati('1\\ \\text{h} = 1\\ \\text{m}'), false);
+  assert.equal(plati('2\\ \\text{h}\\ 35\\ \\text{min} = 155\\ \\text{min}'), true);
+  assert.equal(plati('9\\ \\text{h}\\ 80\\ \\text{min} - 7\\ \\text{h}\\ 45\\ \\text{min} = 2\\ \\text{h}\\ 35\\ \\text{min}'), true);
+  assert.equal(plati('\\frac{3}{4}\\ \\text{h} = 45\\ \\text{min}'), true);
+  assert.equal(plati('\\text{10.20} - \\text{7.45} = 2\\ \\text{h}\\ 35\\ \\text{min}'), true);
+  assert.equal(plati('\\text{7.45} + 2\\ \\text{h}\\ 35\\ \\text{min} = \\text{10.25}'), false);
+  assert.equal(plati('155 : 60 = 2\\ (\\text{zb.}\\ 35)'), true);
+  assert.equal(plati('155 : 60 = 2\\ (\\text{zb.}\\ 25)'), false);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {
