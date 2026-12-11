@@ -1,0 +1,292 @@
+---
+tema: "2.47"
+nazev: "Procenta: procentová část, základ, počet procent, promile"
+popis: Pochopíš, co je procento a promile, spočítáš procentovou část, základ i počet procent, zvládneš slevy, zdražení a změny o procenta a převedeš procenta na zlomek nebo desetinné číslo.
+---
+import ModelProcenta from '../../components/ModelProcenta';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaProcenta from '../../components/KalkulackaProcenta';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vysvětlit, co je <strong>procento</strong> a <strong>promile</strong>, a převést procenta na zlomek nebo desetinné číslo a zpátky,</li>
+    <li>poznat v úloze <strong>základ</strong>, <strong>procentovou část</strong> a <strong>počet procent</strong>,</li>
+    <li>spočítat kteroukoli z těchto tří veličin přes 1 %, desetinným číslem, zlomkem nebo trojčlenkou,</li>
+    <li>vyřešit úlohy o <strong>slevě a zdražení</strong>, najít <strong>původní cenu</strong> a zjistit, <strong>o kolik procent</strong> se něco změnilo,</li>
+    <li>poradit si s více změnami po sobě a s úlohami o několika krocích.</li>
+  </ul>
+  <p>Měl/a bys umět počítat s <strong>desetinnými čísly</strong> (téma 2.04) a se <strong>zlomkem z čísla</strong> (téma 2.09). Hodí se i <strong>trojčlenka</strong> (téma 2.46).</p>
+</div>
+
+## Co je procento
+
+V obchodě visí cedule „Sleva 20 %“, na jogurtu stojí „3 % tuku“ a telefon hlásí „baterie 45 %“. Všude jde o totéž: o **část celku** vyjádřenou **ze sta**. Slovo procento pochází z latinského *per centum*, „ze sta“, „na sto“.
+
+<div class="box box-postup">
+  <div class="box-title">Procento</div>
+  <ul>
+    <li><strong>Jedno procento (1 %) je setina celku:</strong> $1\,\% = \frac{1}{100} = 0{,}01$.</li>
+    <li><strong>Celek je 100 %:</strong> $100\,\% = \frac{100}{100} = 1$.</li>
+    <li>Počet procent říká, kolik setin celku máme: $45\,\% = \frac{45}{100} = 0{,}45$.</li>
+    <li>Procent může být i víc než 100. Pak je část větší než celek: $200\,\% = \frac{200}{100} = 2$, tedy dvojnásobek.</li>
+  </ul>
+</div>
+
+Vyzkoušej si to v modelu. Čtverec má 100 stejných políček, a tak je každé políčko přesně 1 %. Posuvníkem měň, kolik je vybarveno, a sleduj, jak se vybarvená část zapíše procenty, zlomkem a desetinným číslem.
+
+<ModelProcenta client:visible />
+
+Některá procenta potkáš tak často, že se vyplatí znát je nazpaměť:
+
+<div class="box box-tip">
+  <div class="box-title">Procenta, která stojí za to znát</div>
+  <ul>
+    <li>$50\,\% = \frac{1}{2} = 0{,}5$: polovina</li>
+    <li>$25\,\% = \frac{1}{4} = 0{,}25$: čtvrtina, $75\,\% = \frac{3}{4} = 0{,}75$: tři čtvrtiny</li>
+    <li>$20\,\% = \frac{1}{5} = 0{,}2$: pětina</li>
+    <li>$10\,\% = \frac{1}{10} = 0{,}1$: desetina</li>
+    <li>$1\,\% = \frac{1}{100} = 0{,}01$: setina</li>
+  </ul>
+</div>
+
+### Převody mezi procenty, zlomky a desetinnými čísly
+
+Procenta převedeš na zlomek tak, že je napíšeš jako setiny a zlomek zkrátíš. Desetinné číslo dostaneš dělením stem: desetinnou čárku posuneš o dvě místa doleva.
+
+<ResenyPriklad procenta={{ typ: 'prevod', x: '35 %' }} />
+
+Obráceně: desetinné číslo převedeš na procenta násobením stem. Zlomek nejdřív rozšíříš na setiny, nebo vydělíš čitatele jmenovatelem:
+
+<ResenyPriklad procenta={{ typ: 'prevod', x: '3/8' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Jak se procenta píšou</div>
+  <p>Mezi číslem a znakem % se píše mezera: „sleva 20 %“ (čteš „dvacet procent“). Bez mezery se píše jen přídavné jméno: „20% sleva“ (čteš „dvacetiprocentní sleva“).</p>
+</div>
+
+## Základ, procentová část, počet procent
+
+Provaz měří 70 cm a ty z něj ustřihneš 20 % jeho délky. V každé takové úloze vystupují tři veličiny:
+
+<div class="box box-postup">
+  <div class="box-title">Tři veličiny v každé úloze s procenty</div>
+  <ul>
+    <li><strong>Základ</strong> ($z$) je celek, ze kterého se procenta počítají. Je to vždycky 100 %. U provazu je to 70 cm.</li>
+    <li><strong>Počet procent</strong> ($p$) říká, kolik setin základu bereš. U provazu je to 20 %.</li>
+    <li><strong>Procentová část</strong> ($č$) je ta část základu, ve stejných jednotkách jako základ. U provazu jsou to 14 cm.</li>
+  </ul>
+  <p>Dvě veličiny znáš a třetí počítáš. Proto jsou úlohy na procenta tří základních druhů.</p>
+</div>
+
+V modelu přepni na **Pruh**. Celý pruh je základ, 100 %. Vybarvená část je procentová část. Zkus nejdřív odhadnout, jak velká část vyjde, a teprve pak se podívej na výpočet.
+
+<ModelProcenta client:visible vychozi="pruh" />
+
+### Procentová část
+
+Kolik je 20 % ze 70 cm? Nejjistější postup vede **přes 1 %**: jedno procento je setina základu, tedy základ vydělený stem. Pak ho vynásobíš počtem procent. Stejně dobře můžeš procenta zapsat desetinným číslem ($20\,\% = 0{,}2$) a základ jím vynásobit. U známých procent stačí zlomek: 20 % je pětina.
+
+<ResenyPriklad procenta={{ typ: 'cast', z: '70 cm', p: '20' }} />
+
+### Základ
+
+Házenkář dal v zápase 9 gólů a měl šedesátiprocentní úspěšnost střelby. Kolikrát vystřelil na bránu? Tentokrát znáš část (9 gólů) a počet procent (60 %). Hledáš celek, tedy 100 %. Zase pomůže 1 %: vyděl část počtem procent a vynásob stem.
+
+<ResenyPriklad procenta={{ typ: 'zaklad', c: '9 střel', p: '60' }} />
+
+### Počet procent
+
+Alena získala v testu 34 bodů ze 40 možných. Kolik procent bodů získala? Znáš základ (40 bodů) i část (34 bodů). Spočítej, kolik je 1 % základu, a zjisti, kolikrát se vejde do části. Nebo vyděl část základem a převeď výsledek na setiny: $\frac{34}{40} = 0{,}85 = 85\,\%$.
+
+<ResenyPriklad procenta={{ typ: 'pocet', c: '34 bodů', z: '40 bodů' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Vzorce, když už postupu rozumíš</div>
+  <ul>
+    <li>procentová část: $č = \frac{z \cdot p}{100}$</li>
+    <li>základ: $z = \frac{č \cdot 100}{p}$</li>
+    <li>počet procent: $p = \frac{č \cdot 100}{z}$</li>
+  </ul>
+  <p>Všechny tři vzorce vycházejí z jedné úvahy: kolikrát víc procent, tolikrát větší procentová část. Procentová část je přímo úměrná počtu procent, a tak každou úlohu vyřešíš i trojčlenkou (téma 2.46). Šipky míří vždy stejným směrem.</p>
+</div>
+
+### Víc než 100 %
+
+Když je procent víc než sto, je procentová část větší než základ. Průměrný výsledek v soutěži byl 200 bodů. Kdo získal 125 % průměru, má víc než průměr: $125\,\% \text{ z } 200 = 1{,}25 \cdot 200 = 250$ bodů.
+
+<ResenyPriklad procenta={{ typ: 'cast', z: '200', p: '125' }} pruh={false} />
+
+## Zvýšení a snížení o procenta
+
+Žehlička stála 1 250 Kč a obchod ji zlevnil o 12 %. Kolik stojí teď? Procenta změny se počítají z **původní** ceny. Ta je základ, 100 %. Po slevě 12 % zbývá $100\,\% - 12\,\% = 88\,\%$ původní ceny. Můžeš spočítat rovnou 88 %, nebo nejdřív slevu (12 %) a pak ji odečíst.
+
+<ResenyPriklad procenta={{ typ: 'zmena', z: '1 250 Kč', p: '12', smer: 'sniz' }} />
+
+Zdražení funguje stejně, jen se procenta přičítají. Po zdražení o 15 % stojí zboží $100\,\% + 15\,\% = 115\,\%$ původní ceny, tedy 1,15krát víc: ze 100 Kč je $100 \cdot 1{,}15 = 115$ Kč.
+
+### Původní hodnota
+
+Počet výrobků se zvýšil o 25 % a teď jich je 100. Kolik jich bylo původně? Nejčastější chyba je odečíst 25 % ze 100. Jenže 25 % se počítalo z **původního** počtu, ne ze 100. Nový počet je $100\,\% + 25\,\% = 125\,\%$ původního:
+
+<ResenyPriklad procenta={{ typ: 'puvodni', nova: '100', p: '25', smer: 'zvys' }} />
+
+### O kolik procent se hodnota změnila
+
+Halenka stála 650 Kč, po zlevnění stojí 455 Kč. O kolik procent ji zlevnili? Nejdřív zjisti rozdíl a pak, kolik procent je to z **původní** ceny.
+
+<ResenyPriklad procenta={{ typ: 'oKolik', z: '650 Kč', nova: '455 Kč' }} />
+
+### Dvě změny po sobě
+
+Rádio za 4 400 Kč nejdřív zdražili o 20 % a později zlevnili o 20 % z nové ceny. Stojí zase 4 400 Kč? Ne. Druhá změna se počítá z jiného, vyššího základu, a tak sleva ubere víc, než zdražení přidalo.
+
+<ResenyPriklad procenta={{ typ: 'postupna', z: '4 400 Kč', zmeny: ['+20', '-20'] }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Procenta a procentní body</div>
+  <p>Když se úrok zvýší z 20 % na 22 %, vzrostl o $22 - 20 = 2$ <strong>procentní body</strong>. V procentech je to ale zvýšení o $\frac{2}{20} = 0{,}1 = 10\,\%$, protože základem je původních 20 %. V novinách se to často plete, a tak se vyplatí číst pozorně.</p>
+</div>
+
+## Promile
+
+Pro velmi malé části se místo procent používá **promile**. Je to tisícina celku, latinsky *pro mille*, „z tisíce“. Značka ‰ má o jednu nulu víc než %.
+
+<div class="box box-postup">
+  <div class="box-title">Promile</div>
+  <ul>
+    <li><strong>Jedno promile je tisícina celku:</strong> $1\,\text{‰} = \frac{1}{1\,000} = 0{,}001$.</li>
+    <li>Celek je 1 000 ‰. Jedno procento je deset promile: $1\,\% = 10\,\text{‰}$, a tak $3\,\text{‰} = 0{,}3\,\%$.</li>
+    <li>Počítá se úplně stejně jako s procenty, jen místo stem dělíš tisícem.</li>
+  </ul>
+</div>
+
+Promile potkáš třeba u železnic. Trať, která stoupá o 20 ‰, vystoupá na každých 1 000 m délky o 20 m. O kolik vystoupá na úseku dlouhém 1 500 m?
+
+<ResenyPriklad procenta={{ typ: 'cast', z: '1 500 m', p: '20', promile: true }} />
+
+V promile se udává i počet narozených dětí. Ve městě s 24 000 obyvateli se za rok narodilo 216 dětí:
+
+<ResenyPriklad procenta={{ typ: 'pocet', c: '216', z: '24 000', promile: true }} pruh={false} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Procenta krok za krokem</div>
+  <ol>
+    <li><strong>Najdi základ:</strong> z čeho se procenta počítají? To je 100 %. U slevy a zdražení je to vždycky <strong>původní</strong> hodnota.</li>
+    <li><strong>Urči, co znáš a co hledáš:</strong> procentovou část, základ, nebo počet procent?</li>
+    <li><strong>Spočítej 1 %:</strong> ze základu (základ : 100), nebo z části (část : počet procent). Pak násob podle potřeby.</li>
+    <li><strong>Nebo desetinným číslem:</strong> $p\,\%$ je $p : 100$, třeba $12\,\% = 0{,}12$. Procentová část je základ krát toto číslo.</li>
+    <li><strong>Změna o procenta:</strong> nová hodnota je $(100 + p)\,\%$, nebo $(100 - p)\,\%$ původní. Více změn po sobě se násobí, nesčítá.</li>
+    <li><strong>Kontrola:</strong> pod 100 % musí část vyjít menší než základ, nad 100 % větší. Zkouškou ověř, že $p\,\%$ ze základu dá znovu část.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Jablka se slevou"
+  uloha="Kilogram jablek stojí 12 Kč. Kdo koupí víc než 50 kg, dostane slevu 5 % z ceny. Pan Dvořák koupil 67 kg jablek. Kolik korun zaplatí?"
+  uvaha="Pan Dvořák koupil víc než 50 kg, a tak dostane slevu. Cena bez slevy je $67 \cdot 12 = 804$ Kč, to je základ."
+  procenta={{ typ: 'zmena', z: '804 Kč', p: '5', smer: 'sniz' }}
+  pruh={false}
+  odpoved="Pan Dvořák zaplatí 763,80 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Rozinky"
+  uloha="Čerstvé hrozny se usušily na rozinky a ztratily přitom 75 % své hmotnosti. Rozinky váží 250 g. Kolik vážily čerstvé hrozny?"
+  uvaha="Hrozny ztratily 75 %, a tak rozinky jsou zbylých $100\,\% - 75\,\% = 25\,\%$ hmotnosti hroznů. Hledáš 100 %."
+  procenta={{ typ: 'puvodni', nova: '250 g', p: '75', smer: 'sniz' }}
+  odpoved="Čerstvé hrozny vážily 1 000 g, tedy 1 kg."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Soutěž"
+  uloha="V matematické soutěži získala Jana o 5 bodů víc než Honza. Měla tak 125 % Honzových bodů. Kolik bodů získali oba dohromady?"
+  uvaha="Honzovy body jsou základ, 100 %. Jana má o $125\,\% - 100\,\% = 25\,\%$ víc a těchto 25 % je právě 5 bodů. Nejdřív spočítáme Honzovy body, pak Janiny: $20 + 5 = 25$. Dohromady $20 + 25 = 45$ bodů."
+  procenta={{ typ: 'zaklad', c: '5 bodů', p: '25' }}
+  odpoved="Honza získal 20 bodů, Jana 25 bodů, dohromady 45 bodů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Kartičky s hokejisty"
+  uloha="27 % Tomových kartiček s hokejisty je o 12 méně než 33 % jeho kartiček. Kolik kartiček má Tom?"
+  uvaha="Obě procenta se počítají ze stejného základu. Rozdíl $33\,\% - 27\,\% = 6\,\%$ odpovídá 12 kartičkám."
+  procenta={{ typ: 'zaklad', c: '12 kartiček', p: '6' }}
+  pruh={false}
+  odpoved="Tom má 200 kartiček."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Dvě slevy"
+  uloha="Telefon stál 8 600 Kč. Nejdřív ho zlevnili o 20 % a po příchodu nového modelu ještě o 25 % z nové ceny. Kolik stojí teď? Je to totéž jako sleva 45 %?"
+  uvaha="Druhá sleva se počítá z ceny po první slevě. Sleva 45 % z původní ceny by dala $8\,600 \cdot 0{,}55 = 4\,730$ Kč."
+  procenta={{ typ: 'postupna', z: '8 600 Kč', zmeny: ['-20', '-25'], ptam: 'hodnota' }}
+  odpoved="Telefon stojí 5 160 Kč. Obě slevy dohromady jsou 40 %, ne 45 %, a tak to není totéž jako sleva 45 %."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Lízátko"
+  uloha="Lízátko stálo 12 Kč. Nová dodávka se prodává za 15 Kč. O kolik procent lízátko zdražilo?"
+  uvaha="Procenta změny se počítají z původní ceny 12 Kč."
+  procenta={{ typ: 'oKolik', z: '12 Kč', nova: '15 Kč' }}
+  odpoved="Lízátko zdražilo o 25 %."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Nejdřív odhad</div>
+  <p>Než začneš počítat, odhadni výsledek. Sleva 12 % z 1 250 Kč je o trochu víc než 10 %, tedy o trochu víc než 125 Kč. Žehlička tedy bude stát o něco méně než 1 125 Kč. Kdyby ti vyšla cena 150 Kč nebo 1 400 Kč, máš chybu: spočítal/a jsi jen slevu, nebo jsi ji přičetl/a.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Počet procent místo počtu kusů.** Ve třídě je 20 žáků a 75 % z nich chodí na hudební kroužek. Na kroužek nechodí 75 žáků, ve třídě jich ani tolik není. 75 % je jen údaj o části celku. Chodí jich $75\,\% \text{ z } 20 = 0{,}75 \cdot 20 = 15$ ✓
+
+**2. Procenta bez převodu na setiny.** Kdo počítá 20 % ze 70 cm jako $20 \cdot 70 = 1\,400$ cm, ustřihne kus delší než celý provaz. Procenta jsou setiny: $20\,\% \text{ z } 70 = 0{,}2 \cdot 70 = 14$ cm ✓
+
+**3. Původní hodnota odečtením procent.** Počet se zvýšil o 25 % na 100. Kdo odečte 25 ze 100, dostane 75. Zkouška to prozradí: $125\,\% \text{ z } 75 = 93{,}75$, ne 100.<br />
+Původní počet je 100 %, nový 125 %: $100 : 1{,}25 = 80$ ✓
+
+**4. Změny po sobě se sečtou nebo odečtou.** Rádio za 4 400 Kč zdraží o 20 % a pak zlevní o 20 %. Kdo si myslí, že stojí zase stejně, počítá $4\,400 \cdot 1{,}2 \cdot 0{,}8 = 4\,400$ ✗<br />
+Druhá změna má jiný základ: $4\,400 \cdot 1{,}2 \cdot 0{,}8 = 4\,224$ Kč ✓
+
+**5. Dělení novou hodnotou.** Lízátko zdražilo z 12 Kč na 15 Kč, tedy o 3 Kč. Kdo dělí novou cenou, dostane $\frac{3}{15} = 0{,}2 = 20\,\%$, a to je špatně. Základ je původní cena: $\frac{3}{12} = 0{,}25 = 25\,\%$ ✓
+
+**6. Promile místo procent.** Promile je tisícina, ne setina: $3\,\text{‰} = 3\,\%$ ✗<br />
+Správně je $3\,\text{‰} = 0{,}3\,\%$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka spočítá procentovou část, základ i počet procent (v procentech i v promile), zdražení a slevu, původní cenu, změnu v procentech a několik změn po sobě. Umí i převody procent na zlomky a desetinná čísla. Ke každému výsledku ukáže postup.
+
+<KalkulackaProcenta client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Když je u políčka jednotka (%, Kč, g), stačí napsat číslo. Desetinnou čárku piš normálně (2,5), zlomek takto: 3/4.
+
+<Procvicovani client:visible sada="procenta" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od vybarvené části čtverce přes promile po původní cenu a změnu v procentech.
+
+<KontrolniTest client:visible sada="procenta" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/slovni-ulohy-se-zlomky/`}>Slovní úlohy se zlomky</a> (téma 2.09), protože procentová část je jen „zlomek z čísla“ se jmenovatelem 100, <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04) a <a href={`${base}temata/prima-a-neprima-umernost/`}>Přímá a nepřímá úměrnost, trojčlenka</a> (téma 2.46).
+- **Souvisí:** <a href={`${base}temata/pomer-a-meritko/`}>Poměr a měřítko</a> (téma 2.45): rozdělit 100 % v poměru je stejné jako rozdělit jakýkoli celek.
+- **Potom:** finanční matematika, úroky a inflace (téma 2.48), kruhový diagram, kde procenta určují velikost výsečí (téma 2.40), a slovní úlohy řešené rovnicí (téma 2.53), třeba úlohy o směsích.

@@ -21,6 +21,7 @@ import { generuj as genPythagoras } from './generator-pythagoras.ts';
 import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
+import { generuj as genProcenta } from './generator-procenta.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -457,6 +458,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. U výběru klikni na správnou možnost. Více čísel odděl středníkem (48; 84), desetinnou čárku piš normálně. Když je u políčka jednotka, stačí číslo.',
+  },
+  procenta: {
+    generuj: genProcenta,
+    popisUrovni: {
+      1: 'Část obrázku v procentech, převody procent na zlomek a desetinné číslo a zpět, jednoduché procentové části a počty procent.',
+      2: 'Procentová část, základ a počet procent ve slovních úlohách, promile a převody s desetinnými procenty.',
+      3: 'Zdražení a sleva, původní cena, o kolik procent, dvě změny po sobě a slovní úlohy o více krocích.',
+    },
+    klic: 'procvicovani-procenta',
+    dovednost: 'Procenta i promile ovládáš.',
+    test: [
+      { u: 1, typ: 'sit' },
+      { u: 1, typ: 'cast1' },
+      { u: 1, typ: 'pocet1' },
+      { u: 2, typ: 'zaklad' },
+      { u: 2, typ: 'promile' },
+      { u: 3, typ: 'zmena' },
+      { u: 3, typ: 'puvodni' },
+      { u: 3, typ: 'oKolik' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Když je u políčka jednotka (%, Kč, g), stačí napsat číslo. Desetinnou čárku piš normálně (2,5). Zlomek piš takto: 3/4.',
   },
 } satisfies Record<string, Sada>;
 

@@ -980,3 +980,25 @@ p {
   background: var(--accent);
   color: var(--accent-ink);
 }
+
+/* stovková síť a procentový pruh (SitProcent.tsx, ProcentovyPruh.tsx, téma 2.47) */
+.sit-proc {
+  margin: 12px auto;
+  max-width: 220px;
+}
+.sit-proc-maly {
+  max-width: 180px;
+}
+.pruh-proc {
+  margin: 12px auto;
+  max-width: 480px;
+}
+.sit-proc svg,
+.pruh-proc svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pruh-proc text {
+  font-family: var(--font);
+}

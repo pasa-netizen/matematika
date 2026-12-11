@@ -40,6 +40,8 @@ import Dilky from './Dilky';
 import { resPom, type DilkyZadani, type ZadaniPom } from '../lib/pomer';
 import GrafUmernosti from './GrafUmernosti';
 import { resUm, type GrafZadani, type ZadaniUm } from '../lib/umernost';
+import ProcentovyPruh from './ProcentovyPruh';
+import { resPr, type PruhZadani, type ZadaniPr } from '../lib/procenta';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -156,6 +158,10 @@ interface Props {
   pomer?: ZadaniPom;
   /** přímá a nepřímá úměrnost, trojčlenka (téma 2.46), např. {{ typ: 'trojclenka', druh: 'prima', a1: '5 praček', b1: '260 kg', a2: '7 praček' }} */
   umernost?: ZadaniUm;
+  /** procenta a promile (téma 2.47), např. {{ typ: 'cast', z: '350 Kč', p: '20' }} nebo {{ typ: 'zmena', z: '1 250 Kč', p: '12', smer: 'sniz' }} */
+  procenta?: ZadaniPr;
+  /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
+  pruh?: boolean;
   /** u rozdělení v poměru: obrázek s dílky (výchozí ano), nebo false */
   dilky?: boolean;
   nadpis?: string;
@@ -185,7 +191,13 @@ export default function ResenyPriklad(props: Props) {
   let obrazek: ObrazekP | undefined;
   let dilky: DilkyZadani | undefined;
   let graf: GrafZadani | undefined;
-  if (props.umernost) {
+  let pruh: PruhZadani | undefined;
+  if (props.procenta) {
+    const x = resPr(props.procenta);
+    r = x.r;
+    titulek = x.titulek;
+    pruh = props.pruh === false ? undefined : x.pruh;
+  } else if (props.umernost) {
     const x = resUm(props.umernost);
     r = x.r;
     titulek = x.titulek;
@@ -439,6 +451,7 @@ export default function ResenyPriklad(props: Props) {
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}
+      {pruh && <ProcentovyPruh p={pruh} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>

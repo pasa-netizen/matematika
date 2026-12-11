@@ -12,6 +12,7 @@ import type { ObrazekP } from './pythagoras.ts';
 import { textCas, zkontrolujCas, zkontrolujDobu, type JizdniRadZadani } from './cas.ts';
 import { zkontrolujCasti, zkontrolujPomer, type DilkyZadani } from './pomer.ts';
 import { zkontrolujHodnoty, type GrafZadani } from './umernost.ts';
+import type { PruhZadani, SitZadani } from './procenta.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -117,6 +118,10 @@ export interface Priklad {
   dilky?: DilkyZadani;
   /** graf úměrnosti u zadání (téma 2.46) */
   graf?: GrafZadani;
+  /** procentový pruh u zadání (téma 2.47) */
+  pruh?: PruhZadani;
+  /** čtvercová síť s vybarvenými políčky (téma 2.47) */
+  sit?: SitZadani;
   napoveda: string;
 }
 
@@ -385,7 +390,13 @@ function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string): H
   const j = prectiJednotku(jednotka);
   const nazev = j ? j.text : jednotka;
   const x = prectiCislo(vstup) ?? (vstup.endsWith(jednotka) ? prectiCislo(vstup.slice(0, -jednotka.length)) : null);
-  if (x) return rovnaR(x, h) ? SPRAVNE : { stav: 'spatne', zprava: SPATNE };
+  if (x) {
+    if (rovnaR(x, h)) return SPRAVNE;
+    // počet procent napsaný desetinným číslem (0,25 místo 25 %, téma 2.47)
+    const D = jednotka === '%' ? 100n : jednotka === '‰' ? 1000n : 0n;
+    if (D && rovnaR(r(x.c * D, x.j), h)) return { stav: 'zkratit', zprava: `Hodnota sedí, ale napiš ji v ${jednotka === '%' ? 'procentech: 0,25 = 25 %' : 'promile: 0,009 = 9 ‰'}.` };
+    return { stav: 'spatne', zprava: SPATNE };
+  }
   const u = prectiUdaj(vstup);
   if (!u) return { stav: 'neplatne', zprava: `Napiš číslo, třeba 3 500 nebo 0,25. Jednotku ${nazev} psát nemusíš.` };
   if (j && u.j.id === j.id) return rovnaR(u.x, h) ? SPRAVNE : { stav: 'spatne', zprava: SPATNE };
