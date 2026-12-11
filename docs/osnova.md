@@ -91,7 +91,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 
 | ID | Téma | Ročník | NPI | VEL | ORL | OVU | Nástroj |
 |---|---|---|---|---|---|---|---|
-| 2.45 | Poměr, rozdělení v poměru, měřítko plánu a mapy | **7.** | 7. | 7. | 7. | ZV9-016 | K, G |
+| 2.45 | Poměr, rozdělení v poměru, měřítko plánu a mapy | **7.** | 7. | 7. | 7. | ZV9-016 | K, G, I |
 | 2.46 | Přímá a nepřímá úměrnost, trojčlenka | **7.** | 7. | 7. | 7. | ZV9-016 | K, G |
 | 2.47 | Procenta: procentová část, základ, počet procent, promile | **7.** | 6. (pojem), 7. | 7. | 7. | ZV9-016, ZV9-003 | K, G |
 | 2.48 | ⊕ Finanční matematika: úrok, jednoduché úrokování, úvěr, inflace, převody měn | **7. / 9.** | – | 7. a 9. | 7. a 9. | rozšíření | K, G |

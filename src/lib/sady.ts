@@ -19,6 +19,7 @@ import { generuj as genPoradi } from './generator-poradi.ts';
 import { generuj as genJednotky } from './generator-jednotky.ts';
 import { generuj as genPythagoras } from './generator-pythagoras.ts';
 import { generuj as genCas } from './generator-cas.ts';
+import { generuj as genPomer } from './generator-pomer.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -411,6 +412,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (9,4). Zaokrouhluj až výsledek, ne mezivýsledky.',
+  },
+  pomer: {
+    generuj: genPomer,
+    popisUrovni: {
+      1: 'Poměr ze situace, základní tvar, doplnění chybějícího členu, rozdělení celku na dílky a míchání podle receptu.',
+      2: 'Základní tvar s desetinnými čísly, zlomky a jednotkami, zvětšení a zmenšení v poměru, rovnost poměrů, měřítko mapy, tři členy.',
+      3: 'Úměra s neznámým členem, určení měřítka, postupný poměr ze dvou poměrů, celek z části nebo rozdílu a slovní úlohy.',
+    },
+    klic: 'procvicovani-pomer',
+    dovednost: 'Poměr, rozdělení v poměru i měřítko ovládáš.',
+    test: [
+      { u: 1, typ: 'zapis' },
+      { u: 1, typ: 'dopln' },
+      { u: 1, typ: 'rozdel' },
+      { u: 2, typ: 'zakladni2' },
+      { u: 2, typ: 'zmena' },
+      { u: 2, typ: 'meritko' },
+      { u: 3, typ: 'umera' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Poměr piš s dvojtečkou v základním tvaru (3 : 4), měřítko s jedničkou (1 : 50 000). Více částí odděl středníkem (21; 35). Když je u políčka jednotka, stačí číslo.',
   },
 } satisfies Record<string, Sada>;
 

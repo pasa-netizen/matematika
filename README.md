@@ -26,6 +26,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.16 Převody jednotek délky, obsahu a objemu; čtení stupnic | hotovo |
 | 2.17 Čas: převody jednotek, jízdní řády, časová pásma | hotovo |
 | 2.24 Pythagorova věta | hotovo |
+| 2.45 Poměr, rozdělení v poměru, měřítko plánu a mapy | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

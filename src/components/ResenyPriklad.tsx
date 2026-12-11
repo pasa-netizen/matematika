@@ -36,6 +36,8 @@ import ObrazekPyth from './ObrazekPyth';
 import { resPy, type ObrazekP, type ZadaniPy } from '../lib/pythagoras';
 import { resC, type JizdniRadZadani, type ZadaniC } from '../lib/cas';
 import JizdniRad from './JizdniRad';
+import Dilky from './Dilky';
+import { resPom, type DilkyZadani, type ZadaniPom } from '../lib/pomer';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -148,6 +150,10 @@ interface Props {
   cas?: ZadaniC;
   /** jízdní řád u zadání (téma 2.17) */
   jizdniRad?: JizdniRadZadani;
+  /** poměr a měřítko (téma 2.45), např. {{ typ: 'rozdel', celek: '56', pomer: '3 : 5' }} nebo {{ typ: 'skutecnost', meritko: '1 : 50 000', mapa: '4 cm', na: 'km' }} */
+  pomer?: ZadaniPom;
+  /** u rozdělení v poměru: obrázek s dílky (výchozí ano), nebo false */
+  dilky?: boolean;
   nadpis?: string;
 }
 
@@ -173,7 +179,13 @@ export default function ResenyPriklad(props: Props) {
   let osaPosun: { od: number; o: number } | undefined;
   let stupnice: StupniceZadani | undefined;
   let obrazek: ObrazekP | undefined;
-  if (props.cas) {
+  let dilky: DilkyZadani | undefined;
+  if (props.pomer) {
+    const x = resPom(props.pomer);
+    r = x.r;
+    titulek = x.titulek;
+    dilky = props.dilky === false ? undefined : x.dilky;
+  } else if (props.cas) {
     const x = resC(props.cas);
     r = x.r;
     titulek = x.titulek;
@@ -415,6 +427,7 @@ export default function ResenyPriklad(props: Props) {
       {stupnice && <Stupnice s={stupnice} />}
       {obrazek && <ObrazekPyth o={obrazek} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
+      {dilky && <Dilky d={dilky} ukazDilek />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>

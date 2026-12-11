@@ -575,10 +575,14 @@ const meritko = (j: Rozmer, s: Soustava) => q(BigInt(s.L) ** BigInt(j.p) * BigIn
 
 /**
  * Strana s jednotkami jako výraz: 2 ⟦m⟧ 35 ⟦cm⟧ → (2 · (1) + 35 · (1/100)). Složený údaj je
- * v závorce, aby šel odečítat (9 h 80 min − 7 h 45 min).
+ * v závorce, aby šel odečítat (9 h 80 min − 7 h 45 min). Jednotka jinak patří k celému členu
+ * před ní, jak se píše ve škole (180 : 60 h = 3 h). Výjimkou je poměr dvou veličin, kde mají
+ * jednotku oba členy (2 m : 40 cm): ty se dají do závorek, aby se dělily celé veličiny.
  */
 function dosadJednotky(s: string, nalezene: Rozmer[], S: Soustava | null): string {
-  const slozene = s.replace(/(?:\d+(?:\.\d+)?\s*⟦\d+⟧\s*){2,}/g, (m) => ` (${m}) `);
+  const U = String.raw`\d+(?:\.\d+)?\s*⟦\d+⟧`;
+  const pomer = s.replace(new RegExp(String.raw`(?<![\^\d.])(${U})\s*:\s*(${U})(?!\s*\d)`, 'g'), ' ($1) : ($2) ');
+  const slozene = pomer.replace(/(?:\d+(?:\.\d+)?\s*⟦\d+⟧\s*){2,}/g, (m) => ` (${m}) `);
   return slozene.replace(/⟦(\d+)⟧(\s*(?=\d))?/g, (_m, i: string, dalsi?: string) => {
     // složený údaj (2 m 35 cm) bez jednotek nedává smysl
     if (S === null) return dalsi ? ' ⟦?⟧ ' : ' ';
@@ -586,6 +590,45 @@ function dosadJednotky(s: string, nalezene: Rozmer[], S: Soustava | null): strin
     const f = krat(j.f, meritko(j, S));
     return ` \\cdot (${f.c} / ${f.j})${dalsi ? ' + ' : ' '}`;
   });
+}
+
+// ---------------------------------------------------------------------------
+// Poměr (téma 2.45)
+//
+// Dvojčlenný poměr a : b se ověřuje jako podíl (rovnost poměrů je rovnost podílů). Postupný poměr
+// a : b : c ale podíl není: 6 : 3 : 1 = 12 : 6 : 2 platí, protože členy jedné strany jsou násobkem
+// členů druhé strany. Když mají obě strany aspoň tři členy (dvojtečky mimo závorky), porovnají se
+// členy po složkách: vᵢ · w₀ = v₀ · wᵢ pro všechna i, v každé soustavě jednotek.
+
+/** Členy poměru: rozdělí výraz podle dvojteček, které nejsou v závorkách. */
+function clenyPomeru(s: string): string[] {
+  const out: string[] = [];
+  let hloubka = 0;
+  let akt = '';
+  for (const ch of s) {
+    if ('({['.includes(ch)) hloubka++;
+    if (')}]'.includes(ch)) hloubka--;
+    if (ch === ':' && hloubka === 0) {
+      out.push(akt);
+      akt = '';
+    } else akt += ch;
+  }
+  out.push(akt);
+  return out;
+}
+
+/** Postupné poměry se stejným počtem členů: jsou si rovny? null, když to nejde vyhodnotit. */
+function rovnostPostupnych(a: string[], b: string[], nalezene: Rozmer[]): boolean | null {
+  for (const S of SOUSTAVY) {
+    const v = a.map((x) => vyhodnotHodnotu(dosadJednotky(x, nalezene, S)));
+    const w = b.map((x) => vyhodnotHodnotu(dosadJednotky(x, nalezene, S)));
+    if ([...v, ...w].some((x) => !x || !('q' in x))) return null;
+    const vq = v.map((x) => (x as { q: Q }).q);
+    const wq = w.map((x) => (x as { q: Q }).q);
+    if (vq[0].c === 0n || wq[0].c === 0n) return false;
+    if (!vq.every((x, i) => platiPresne(krat(x, wq[0]), '=', krat(vq[0], wq[i])))) return false;
+  }
+  return true;
 }
 
 /** Najde v LaTeXu všechny ověřitelné vztahy a vyhodnotí je. */
@@ -628,6 +671,27 @@ export function zkontrolujTex(latex: string): Kontrola[] {
     for (let k = 0; k < vztahy.length; k++) {
       const a = hodnoty[k];
       const b = hodnoty[k + 1];
+      // postupný poměr (aspoň tři členy na obou stranách)
+      const ca = clenyPomeru(strany[k]);
+      const cb = clenyPomeru(strany[k + 1]);
+      if ((ca.length >= 3 && cb.length >= 2) || (cb.length >= 3 && ca.length >= 2)) {
+        if (vztahy[k] !== '=' && vztahy[k] !== '!=') continue;
+        const ok = ca.length === cb.length ? rovnostPostupnych(ca, cb, nalezene) : false;
+        if (ok === null) continue;
+        vysledky.push({ vlevo: popis(strany[k]), vztah: vztahy[k], vpravo: popis(strany[k + 1]), plati: vztahy[k] === '=' ? ok : !ok });
+        continue;
+      }
+      // jednotky jen na jedné straně: podíl veličin (6 cm : 3 km = 1 : 50 000) je bezrozměrné číslo
+      if (sJednotkou[k] !== sJednotkou[k + 1] && vztahy[k] !== '≐') {
+        const i = sJednotkou[k] ? k : k + 1;
+        const v = SOUSTAVY.map((S) => sL(i, S));
+        const druha = hodnoty[i === k ? k + 1 : k];
+        if (druha && v.every((x) => x && 'q' in x) && v.every((x) => platiPresne((x as { q: Q }).q, '=', (v[0] as { q: Q }).q))) {
+          const [x, y] = i === k ? [v[0]!, druha] : [druha, v[0]!];
+          vysledky.push({ vlevo: popis(strany[k]), vztah: vztahy[k], vpravo: popis(strany[k + 1]), plati: plati(x, vztahy[k], y) });
+          continue;
+        }
+      }
       if (vztahy[k] === '≐') {
         const m = strany[k + 1].match(/^\s*([\d.\s]+?)\s*⟦(\d+)⟧\s*$/);
         if (sJednotkou[k] && m) {
