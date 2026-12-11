@@ -59,7 +59,7 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
     );
   } else if (hodnota.trim() && cteni === 'jednotky') {
     const t = nahledJ(jednotka && hodnota.trim().endsWith(jednotka) ? hodnota.trim().slice(0, -jednotka.length) : hodnota);
-    const jt = jednotka ? prectiJednotku(jednotka)?.tex ?? `\\text{${jednotka}}` : '';
+    const jt = jednotka === '%' ? '\\%' : jednotka ? prectiJednotku(jednotka)?.tex ?? `\\text{${jednotka}}` : '';
     nahled = t ? (
       <span>
         Čtu: <Tex t={/\\text/.test(t) || !jt ? t : `${t}\\ ${jt}`} />

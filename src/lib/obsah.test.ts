@@ -130,6 +130,19 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(plati('4\\ \\text{cm} \\cdot 50\\,000 = 200\\,000\\ \\text{cm} = 2\\ \\text{km}'), true);
   assert.equal(plati('48 : 4 : 2 = 6'), true);
   assert.equal(plati('2 \\cdot 3 = 6\\ \\text{cm}^2'), true);
+  // procenta a promile (téma 2.47): procento je setina, promile tisícina
+  assert.equal(plati('25\\,\\% = \\frac{25}{100} = \\frac{1}{4} = 0{,}25'), true);
+  assert.equal(plati('25\\,\\% = 25'), false);
+  assert.equal(plati('20\\,\\% \\text{ z } 350 = 70'), true);
+  assert.equal(plati('20\\,\\% \\text{ z } 350 = 7'), false);
+  assert.equal(plati('100\\,\\% - 12\\,\\% = 88\\,\\%'), true);
+  assert.equal(plati('\\frac{34}{40} = 0{,}85 = 85\\,\\%'), true);
+  assert.equal(plati('\\frac{34}{40} \\cdot 100 = 85\\,\\%'), false);
+  assert.equal(plati('1\\,\\% = 10\\,\\text{‰}'), true);
+  assert.equal(plati('3\\,\\text{‰} = 0{,}3\\,\\%'), true);
+  assert.equal(plati('3\\,‰ = 3\\,\\%'), false);
+  assert.equal(plati('20\\,\\% \\text{ z } 70\\ \\text{cm} = 14\\ \\text{cm}'), true);
+  assert.equal(plati('1{,}2 \\cdot 4\\,400 = 5\\,280'), true);
 });
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {

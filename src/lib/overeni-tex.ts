@@ -441,6 +441,9 @@ function normalizuj(s: string): string {
     // desetinná část po trojicích: 2.488 32, 0.000 06
     .replace(/\.(\d+)((?: \d{1,3})+)(?!\d)/g, (_m, a: string, b: string) => `.${a}${b.replace(/ /g, '')}`)
     .replace(/(\d+)\.(\d*)\\overline\{(\d+)\}/g, (_m, c: string, pred: string, per: string) => periodickeNaZlomek(c, pred, per))
+    // procento je setina, promile tisícina (téma 2.47): 25 % = 0,25, 3 ‰ = 0,003
+    .replace(/(\d+(?:\.\d+)?)\s*\\%/g, '($1 / 100)')
+    .replace(/(\d+(?:\.\d+)?)\s*(?:\\text\{\s*‰\s*\}|‰)/g, '($1 / 1000)')
     .replace(/−/g, '-');
 }
 

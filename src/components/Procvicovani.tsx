@@ -12,6 +12,8 @@ import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
 import VolbaMoznosti from './VolbaMoznosti';
 import GrafUmernosti from './GrafUmernosti';
+import SitProcent from './SitProcent';
+import ProcentovyPruh from './ProcentovyPruh';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
@@ -85,6 +87,10 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
         {p.dilky && <Dilky d={p.dilky} />}
         {p.graf && <GrafUmernosti g={p.graf} />}
+      {p.sit && <SitProcent s={p.sit} />}
+      {p.pruh && <ProcentovyPruh p={p.pruh} />}
+        {p.sit && <SitProcent s={p.sit} />}
+        {p.pruh && <ProcentovyPruh p={p.pruh} />}
       </>
     );
   }
@@ -97,6 +103,8 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
       {p.dilky && <Dilky d={p.dilky} />}
       {p.graf && <GrafUmernosti g={p.graf} />}
+      {p.sit && <SitProcent s={p.sit} />}
+      {p.pruh && <ProcentovyPruh p={p.pruh} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );

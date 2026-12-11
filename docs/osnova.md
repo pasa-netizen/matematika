@@ -93,7 +93,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 |---|---|---|---|---|---|---|---|
 | 2.45 | Poměr, rozdělení v poměru, měřítko plánu a mapy | **7.** | 7. | 7. | 7. | ZV9-016 | K, G, I |
 | 2.46 | Přímá a nepřímá úměrnost, trojčlenka | **7.** | 7. | 7. | 7. | ZV9-016 | K, G, I |
-| 2.47 | Procenta: procentová část, základ, počet procent, promile | **7.** | 6. (pojem), 7. | 7. | 7. | ZV9-016, ZV9-003 | K, G |
+| 2.47 | Procenta: procentová část, základ, počet procent, promile | **7.** | 6. (pojem), 7. | 7. | 7. | ZV9-016, ZV9-003 | K, G, I |
 | 2.48 | ⊕ Finanční matematika: úrok, jednoduché úrokování, úvěr, inflace, převody měn | **7. / 9.** | – | 7. a 9. | 7. a 9. | rozšíření | K, G |
 | 2.49 | Výrazy s proměnnou: hodnota výrazu, zápis situace výrazem | **8.** | 8. | 8. | 8. | ZV9-017 | G |
 | 2.50 | Mnohočleny: sčítání, odčítání, násobení, dělení jednočlenem; pravidla pro mocniny | **8.** | 8. | 8. | 8. | ZV9-017 | K, G, I |
