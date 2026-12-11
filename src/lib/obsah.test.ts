@@ -145,12 +145,15 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(plati('1{,}2 \\cdot 4\\,400 = 5\\,280'), true);
 });
 
+/** Témata, kde rovnost výrazů s proměnnými znamená úpravu (ověřuje se i ona), ne rovnici nebo vzorec. */
+const S_PROMENNYMI = new Set(['mnohocleny.mdx']);
+
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {
   test(`výklad ${soubor}: všechny výpočty platí`, () => {
     const mdx = readFileSync(join(ADRESAR, soubor), 'utf8');
     let overeno = 0;
     for (const m of najdiMatematiku(mdx)) {
-      const kontroly = zkontrolujTex(m.latex);
+      const kontroly = zkontrolujTex(m.latex, { promenne: S_PROMENNYMI.has(soubor) });
       const zaTim = mdx.slice(m.konec, m.konec + 40).replace(/&nbsp;|<[^>]+>|[\s„“”"]/g, '');
       const chyba = zaTim.startsWith('✗');
       if (chyba) {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import Tex from './Tex';
+import TextSMat from './TextSMat';
 import { PoleOdpovedi, ZadaniPrikladu, ZobrazReseni } from './Procvicovani';
 import { texSpravne, zkontrolujOdpoved, type Priklad } from '../lib/priklad';
 import { SADY, type NazevSady, type Sada } from '../lib/sady';
@@ -82,7 +83,7 @@ export default function KontrolniTest({ sada = 'scitani' }: { sada?: NazevSady }
                   ) : (
                     <>
                       <span class={`fb fb-${h.stav}`}>
-                        {h.stav === 'zkratit' ? '! ' + h.zprava : !odpovedi[i].trim() ? '✗ Bez odpovědi' : '✗ Špatně'}
+                        {h.stav === 'zkratit' ? <TextSMat text={'! ' + h.zprava} /> : !odpovedi[i].trim() ? '✗ Bez odpovědi' : '✗ Špatně'}
                       </span>
                       <span class="test-spravne">
                         Správně: <Tex t={texSpravne(p)} />

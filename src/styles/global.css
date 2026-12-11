@@ -34,6 +34,11 @@
   --frac-b-soft: #f9d9bb;
   --frac-c: #1f8a5b;
   --frac-c-soft: #c8ecd9;
+  /* algebraické dlaždice (téma 2.50): kladné zelené, záporné červené */
+  --dl-plus: #1f7a4d;
+  --dl-plus-soft: #bfe6cf;
+  --dl-minus: #b42318;
+  --dl-minus-soft: #f6cbc6;
 
   --radius: 12px;
   --radius-sm: 8px;
@@ -75,6 +80,10 @@
     --frac-b-soft: #5a3a1c;
     --frac-c: #5fd39a;
     --frac-c-soft: #1d4a33;
+    --dl-plus: #5fd39a;
+    --dl-plus-soft: #1d4a33;
+    --dl-minus: #ff8a80;
+    --dl-minus-soft: #4d201c;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
     color-scheme: dark;
   }
@@ -108,6 +117,10 @@
   --frac-b-soft: #5a3a1c;
   --frac-c: #5fd39a;
   --frac-c-soft: #1d4a33;
+  --dl-plus: #5fd39a;
+  --dl-plus-soft: #1d4a33;
+  --dl-minus: #ff8a80;
+  --dl-minus-soft: #4d201c;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
   color-scheme: dark;
 }
@@ -1035,4 +1048,59 @@ p {
   font-size: 0.85rem;
   color: var(--ink-2);
   margin-top: 4px;
+}
+
+/* Algebraické dlaždice (téma 2.50) */
+.dl-obr {
+  margin: 10px 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.dl-rada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+}
+.dl-skupina,
+.dl-obdelnik {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.dl-skupina svg,
+.dl-obdelnik svg {
+  max-width: 100%;
+  height: auto;
+}
+.dl-skupina figcaption,
+.dl-obdelnik figcaption {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+.dl-op {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.dl-legenda {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  text-align: center;
+  line-height: 1.8;
+}
+.dl-leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+.dl-leg-text {
+  display: inline-block;
 }
