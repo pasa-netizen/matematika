@@ -641,6 +641,9 @@ interface StupenInfo {
   retez: boolean;
   odmocnina: boolean;
   mocnina: boolean;
+  /** počet spočítaných opačných čísel −(−3) a ostatních operací (téma 2.49: dosazení do −x) */
+  opacne: number;
+  jine: number;
 }
 
 /** Provede všechny operace dané třídy, které už mají za operandy jen čísla (řetěz zleva doprava). */
@@ -651,6 +654,7 @@ function stupen(u: UzelP, tr: Trida, rez: Rezim, info: StupenInfo): UzelP {
       const r = retez(u, tr);
       if (r.cleny.every(jeC)) {
         const vals = r.cleny.map((c) => zkrat((c as { q: Q }).q.h));
+        info.jine++;
         if (tr === 'scitani') {
           const cl = vals.map((x, i) => (i > 0 && r.ops[i - 1] === '-' ? negZ(x) : x));
           info.det.push($(soucetDet(cl, texP(u), rez)));
@@ -673,6 +677,8 @@ function stupen(u: UzelP, tr: Trida, rez: Rezim, info: StupenInfo): UzelP {
       }
     } else if (pripraveny(u)) {
       const s = spocitej(u, rez);
+      if (u.t === 'neg') info.opacne++;
+      else info.jine++;
       if (u.t === 'sqrt') info.odmocnina = true;
       if (u.t === 'pow') info.mocnina = true;
       info.det.push($(s.det));
@@ -712,13 +718,15 @@ interface KrokInfo {
   retez: boolean;
   odmocnina: boolean;
   mocnina: boolean;
+  opacne: number;
+  jine: number;
 }
 
 /** Nejvyšší třída operací v části výrazu a jejich provedení. */
 function stupenNejvyssi(u: UzelP, rez: Rezim, k: KrokInfo): UzelP {
   const ts = tridy(u);
   const tr = PORADI.find((t) => ts.has(t))!;
-  const info: StupenInfo = { det: k.det, retez: false, odmocnina: false, mocnina: false };
+  const info: StupenInfo = { det: k.det, retez: false, odmocnina: false, mocnina: false, opacne: 0, jine: 0 };
   const u2 = stupen(u, tr, rez, info);
   k.tr = tr;
   k.trs.add(tr);
@@ -726,6 +734,8 @@ function stupenNejvyssi(u: UzelP, rez: Rezim, k: KrokInfo): UzelP {
   if (info.retez) k.retez = true;
   if (info.odmocnina) k.odmocnina = true;
   if (info.mocnina) k.mocnina = true;
+  k.opacne += info.opacne;
+  k.jine += info.jine;
   return u2;
 }
 
@@ -750,6 +760,8 @@ function popisKroku(k: KrokInfo, prvni: boolean): string {
   else if (k.tr === 'mocnina') {
     const nazev = k.odmocnina && k.mocnina ? 'umocni a odmocni' : k.odmocnina ? 'odmocni' : 'umocni';
     co = k.nizsi ? `mocniny a odmocniny mají přednost před ostatními operacemi, ${nazev}` : nazev;
+  } else if (k.tr === 'nasobeni' && k.opacne && !k.jine) {
+    co = 'opačné číslo k zápornému číslu je kladné';
   } else if (k.tr === 'nasobeni') {
     co = k.nizsi ? 'násobení a dělení má přednost před sčítáním a odčítáním' : 'vynásob a vyděl';
     if (k.retez) co += ', zleva doprava';
@@ -761,7 +773,7 @@ function popisKroku(k: KrokInfo, prvni: boolean): string {
 
 /** Jeden krok výpočtu: nejvnitřnější skupiny, jinak celý výraz; vždy jedna úroveň operací. */
 export function krokP(u: UzelP, rez: Rezim, prvni = true): { u: UzelP; popis: string } {
-  const k: KrokInfo = { det: [], vnorene: false, kde: [], tr: 'scitani', trs: new Set(), nizsi: false, retez: false, odmocnina: false, mocnina: false };
+  const k: KrokInfo = { det: [], vnorene: false, kde: [], tr: 'scitani', trs: new Set(), nizsi: false, retez: false, odmocnina: false, mocnina: false, opacne: 0, jine: 0 };
   const u2 = maSkupinu(u) ? zpracujSkupiny(u, rez, k) : stupenNejvyssi(u, rez, k);
   return { u: uklid(u2), popis: popisKroku(k, prvni) };
 }

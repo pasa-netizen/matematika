@@ -10,6 +10,7 @@ import { nahledJ, prectiJednotku } from '../lib/jednotky';
 import { nahledC } from '../lib/cas';
 import { nahledPom } from '../lib/pomer';
 import { prectiHodnoty, texHodnoty } from '../lib/umernost';
+import { nahledV } from '../lib/vyrazy';
 
 interface Props {
   hodnota: string;
@@ -21,7 +22,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -66,6 +67,15 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
       </span>
     ) : (
       <span>Zatím nerozumím zápisu… Napiš číslo, desetinnou čárku piš jako 2,5.</span>
+    );
+  } else if (hodnota.trim() && cteni === 'promenna') {
+    const t = nahledV(hodnota);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={t} />
+      </span>
+    ) : (
+      <span>Zatím nerozumím zápisu… Piš třeba 2x - 3, 3(a + 1), x^2 nebo (a + b)/2.</span>
     );
   } else if (hodnota.trim() && cteni === 'vyraz') {
     const t = nahledP(hodnota);

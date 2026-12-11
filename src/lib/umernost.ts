@@ -483,7 +483,7 @@ const SPATNE = 'To není správně. Zkus to znovu, nebo si nech poradit.';
 
 /** Hodnoty oddělené středníkem: „48; 84; 240“ (čárka je desetinná), i zlomky 3/4. */
 export function prectiHodnoty(vstup: string): R[] | null {
-  const s = vstup.trim();
+  const s = vstup.trim().replace(/[−–]/g, '-');
   if (!s) return null;
   let casti = s.split(';');
   if (casti.length === 1 && /\d,\s+\d/.test(s)) casti = s.split(/,\s+/);
@@ -497,15 +497,15 @@ export function prectiHodnoty(vstup: string): R[] | null {
 }
 
 /** Hodnoty doplněné do tabulky v daném pořadí. */
-export function zkontrolujHodnoty(hodnoty: string[], vstup: string): Hodnoceni {
+export function zkontrolujHodnoty(hodnoty: string[], vstup: string, obecne = false): Hodnoceni {
   const sp = hodnoty.map((h) => prectiCislo(h) ?? prectiUdajUm(h)!.x);
   const x = prectiHodnoty(vstup);
   if (!x) return { stav: 'neplatne', zprava: `Napiš ${sp.length === 1 ? 'chybějící hodnotu' : 'chybějící hodnoty oddělené středníkem, třeba 48; 84'}. Desetinnou čárku piš normálně: 1,5; 2,5.` };
   if (x.length !== sp.length) return { stav: 'spatne', zprava: `Chybějících hodnot je ${sp.length}, ty jsi napsal/a ${x.length}. Odděl je středníkem.` };
   if (x.every((c, i) => rovnaR(c, sp[i]))) return SPRAVNE;
   const serad = (a: R[]) => a.map(strR).sort().join('|');
-  if (serad(x) === serad(sp)) return { stav: 'spatne', zprava: 'Čísla jsou správná, ale v jiném pořadí. Piš je zleva doprava, nejdřív chybějící x, pak chybějící y.' };
+  if (serad(x) === serad(sp)) return { stav: 'spatne', zprava: obecne ? 'Čísla jsou správná, ale v jiném pořadí. Piš je zleva doprava.' : 'Čísla jsou správná, ale v jiném pořadí. Piš je zleva doprava, nejdřív chybějící x, pak chybějící y.' };
   const dobre = x.filter((c, i) => sp[i] && rovnaR(c, sp[i])).length;
-  if (dobre) return { stav: 'spatne', zprava: `${dobre === 1 ? 'Jedna hodnota je správně' : `${dobre} hodnoty jsou správně`}, ostatní ne. Spočítej znovu koeficient k a dosaď do rovnice.` };
+  if (dobre) return { stav: 'spatne', zprava: `${dobre === 1 ? 'Jedna hodnota je správně' : `${dobre} hodnoty jsou správně`}, ostatní ne. ${obecne ? 'Dosaď znovu, záporná čísla do závorky, a počítej podle pořadí operací.' : 'Spočítej znovu koeficient k a dosaď do rovnice.'}` };
   return { stav: 'spatne', zprava: SPATNE };
 }

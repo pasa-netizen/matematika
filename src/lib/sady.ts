@@ -22,6 +22,7 @@ import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
 import { generuj as genProcenta } from './generator-procenta.ts';
+import { generuj as genVyrazy } from './generator-vyrazy.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -480,6 +481,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Když je u políčka jednotka (%, Kč, g), stačí napsat číslo. Desetinnou čárku piš normálně (2,5). Zlomek piš takto: 3/4.',
+  },
+  vyrazy: {
+    generuj: genVyrazy,
+    popisUrovni: {
+      1: 'Hodnota jednoduchého výrazu, slovní spojení výrazem (o 5 větší, dvojnásobek, polovina), jednoduchá situace výrazem a dosazení do vzorce.',
+      2: 'Hodnota výrazu pro záporná čísla, zlomky a desetinná čísla, tabulka hodnot, složitější slovní spojení a situace o dvou krocích.',
+      3: 'Situace s více proměnnými, rostoucí vzory ze sirek a stolů, kdy výraz nemá smysl a náročnější dosazování.',
+    },
+    klic: 'procvicovani-vyrazy',
+    dovednost: 'Výrazy s proměnnou ovládáš: umíš je sestavit i spočítat jejich hodnotu.',
+    test: [
+      { u: 1, typ: 'hodnota1' },
+      { u: 1, typ: 'zapis1' },
+      { u: 1, typ: 'vzorec1' },
+      { u: 2, typ: 'hodnota2' },
+      { u: 2, typ: 'tabulka' },
+      { u: 2, typ: 'zapis2' },
+      { u: 3, typ: 'vzor' },
+      { u: 3, typ: 'vice' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výraz piš s proměnnou, třeba 2x - 3 nebo (a + b)/2; násobení můžeš vynechat (3x) nebo psát hvězdičkou. Více čísel odděl středníkem, zlomek piš 3/4.',
   },
 } satisfies Record<string, Sada>;
 

@@ -14,6 +14,7 @@ import VolbaMoznosti from './VolbaMoznosti';
 import GrafUmernosti from './GrafUmernosti';
 import SitProcent from './SitProcent';
 import ProcentovyPruh from './ProcentovyPruh';
+import VzorObrazek from './VzorObrazek';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
@@ -87,10 +88,9 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
         {p.dilky && <Dilky d={p.dilky} />}
         {p.graf && <GrafUmernosti g={p.graf} />}
-      {p.sit && <SitProcent s={p.sit} />}
-      {p.pruh && <ProcentovyPruh p={p.pruh} />}
         {p.sit && <SitProcent s={p.sit} />}
         {p.pruh && <ProcentovyPruh p={p.pruh} />}
+        {p.vzor && <VzorObrazek druh={p.vzor} />}
       </>
     );
   }
@@ -105,6 +105,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.graf && <GrafUmernosti g={p.graf} />}
       {p.sit && <SitProcent s={p.sit} />}
       {p.pruh && <ProcentovyPruh p={p.pruh} />}
+      {p.vzor && <VzorObrazek druh={p.vzor} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
@@ -144,6 +145,9 @@ export function PoleOdpovedi({
         placeholder={o.hodnoty.length === 1 ? 'např. 12 nebo 2,5' : o.hodnoty.length === 2 ? 'např. 48; 84' : 'např. 48; 84; 2,5'}
       />
     );
+  }
+  if (o.typ === 'vyraz') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="promenna" placeholder="např. 2x - 3" />;
   }
   if (o.typ === 'pomer' || o.typ === 'casti') {
     return (
