@@ -24,6 +24,7 @@ import { generuj as genUmernost } from './generator-umernost.ts';
 import { generuj as genProcenta } from './generator-procenta.ts';
 import { generuj as genVyrazy } from './generator-vyrazy.ts';
 import { generuj as genMnohocleny } from './generator-mnohocleny.ts';
+import { generuj as genRozklad } from './generator-rozklad.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -526,6 +527,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledek napiš upravený, bez závorek a se sečtenými podobnými členy. Mocninu piš se stříškou: 3x^2 - x + 2, a^5. Násobení můžeš vynechat (6ab).',
+  },
+  rozklad: {
+    generuj: genRozklad,
+    popisUrovni: {
+      1: 'Vytknutí čísla a proměnné, obdélník z dlaždic, doplnění závorky, vytýkání při počítání zpaměti a čtverec z dlaždic (x + b)².',
+      2: 'Vytknutí jednočlenu i se znaménkem minus, umocnění dvojčlenu a součin součtu a rozdílu podle vzorců, rozklad a² − b² a a² ± 2ab + b² a vzorce při počítání zpaměti.',
+      3: 'Vytknutí společné závorky, postupné vytýkání, vzorce s koeficienty, nejdřív vytknout a pak vzorec, poznat, kdy vzorec nejde, a slovní úlohy.',
+    },
+    klic: 'procvicovani-rozklad',
+    dovednost: 'Vytýkání a vzorce ovládáš: umíš rozložit mnohočlen na součin a umocnit dvojčlen.',
+    test: [
+      { u: 1, typ: 'cislo' },
+      { u: 1, typ: 'promenna' },
+      { u: 2, typ: 'jednoclen' },
+      { u: 2, typ: 'umocni' },
+      { u: 2, typ: 'rozdil' },
+      { u: 3, typ: 'zavorka' },
+      { u: 3, typ: 'vzorce' },
+      { u: 3, typ: 'kombinace' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Rozklad napiš jako součin a vytkni všechno, co jde, třeba 4x(3x - 2) nebo (x + 3)^2. Mocninu piš se stříškou, násobení můžeš vynechat.',
   },
 } satisfies Record<string, Sada>;
 

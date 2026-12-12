@@ -146,7 +146,7 @@ test('ověřovač: vyhodnocení výrazů', () => {
 });
 
 /** Témata, kde rovnost výrazů s proměnnými znamená úpravu (ověřuje se i ona), ne rovnici nebo vzorec. */
-const S_PROMENNYMI = new Set(['mnohocleny.mdx']);
+const S_PROMENNYMI = new Set(['mnohocleny.mdx', 'vytykani-a-vzorce.mdx']);
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {
   test(`výklad ${soubor}: všechny výpočty platí`, () => {

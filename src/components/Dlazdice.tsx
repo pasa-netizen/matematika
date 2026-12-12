@@ -109,7 +109,7 @@ export function SkupinaDlazdic({ t, popisek, nuly }: { t: Trojclen; popisek?: bo
 export const dilyStrany = (d: Dvojclen) => [...Array.from({ length: Math.abs(d.x) }, () => ({ l: X, zn: Math.sign(d.x), x: true })), ...Array.from({ length: Math.abs(d.c) }, () => ({ l: U, zn: Math.sign(d.c), x: false }))];
 
 /** Obdélník z dlaždic: svislá strana (radek) krát vodorovná strana (sloupec). */
-export function ObdelnikDlazdic({ radek, sloupec, skryj, popisky }: { radek: Dvojclen; sloupec: Dvojclen; skryj?: boolean; popisky?: boolean }) {
+export function ObdelnikDlazdic({ radek, sloupec, skryj, popisky }: { radek: Dvojclen; sloupec: Dvojclen; skryj?: boolean | 'obe'; popisky?: boolean }) {
   const R = dilyStrany(radek);
   const S = dilyStrany(sloupec);
   const G = 2;
@@ -125,7 +125,7 @@ export function ObdelnikDlazdic({ radek, sloupec, skryj, popisky }: { radek: Dvo
   });
   let y = okraj;
   R.forEach((d, i) => {
-    el.push(<Dlazdice1 key={`vs${i}`} x={0} y={y} w={U} h={d.l} zn={d.zn} k={`vs${i}`} />);
+    el.push(skryj === 'obe' ? <rect key={`vs${i}`} x={0.5} y={y + 0.5} width={U - 1} height={d.l - 1} rx={2} fill="none" stroke="var(--ink-3)" stroke-dasharray="3 3" /> : <Dlazdice1 key={`vs${i}`} x={0} y={y} w={U} h={d.l} zn={d.zn} k={`vs${i}`} />);
     y += d.l + G;
   });
   // vnitřek: každý díl svislé strany krát každý díl vodorovné
@@ -144,12 +144,12 @@ export function ObdelnikDlazdic({ radek, sloupec, skryj, popisky }: { radek: Dvo
   });
   const W = okraj + sirka;
   const H = okraj + vyska;
-  const popis = `Obdélník z dlaždic. Svislá strana ${dvojclenZapis(radek).replace(/\^\{2\}/g, '²')}, vodorovná strana ${skryj ? 'neznámá' : dvojclenZapis(sloupec).replace(/\^\{2\}/g, '²')}. Uvnitř je ${vyskyt.kladne} kladných a ${vyskyt.zaporne} záporných dlaždic.`;
+  const popis = `Obdélník z dlaždic. Svislá strana ${skryj === 'obe' ? 'neznámá' : dvojclenZapis(radek).replace(/\^\{2\}/g, '²')}, vodorovná strana ${skryj ? 'neznámá' : dvojclenZapis(sloupec).replace(/\^\{2\}/g, '²')}. Uvnitř je ${vyskyt.kladne} kladných a ${vyskyt.zaporne} záporných dlaždic.`;
   return (
     <figure class="dl-obdelnik">
       {popisky && (
         <figcaption>
-          svislá strana <Tex t={dvojclenZapis(radek)} />, vodorovná strana {skryj ? '?' : <Tex t={dvojclenZapis(sloupec)} />}
+          svislá strana {skryj === 'obe' ? '?' : <Tex t={dvojclenZapis(radek)} />}, vodorovná strana {skryj ? '?' : <Tex t={dvojclenZapis(sloupec)} />}
         </figcaption>
       )}
       <svg viewBox={`-2 -2 ${W + 4} ${H + 4}`} width={(W + 4) * SKALA} height={(H + 4) * SKALA} role="img" aria-label={popis}>

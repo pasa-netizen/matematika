@@ -156,6 +156,9 @@ export function PoleOdpovedi({
   if (o.typ === 'mnohoclen') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="mnohoclen" placeholder="např. 3x^2 - x + 2" />;
   }
+  if (o.typ === 'soucin') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="mnohoclen" placeholder="např. 4x(3x - 2)" />;
+  }
   if (o.typ === 'vyraz') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="promenna" placeholder="např. 2x - 3" />;
   }
