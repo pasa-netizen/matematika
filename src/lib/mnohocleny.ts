@@ -82,7 +82,7 @@ export interface Clen {
 /** Mnohočlen v základním tvaru: podobné členy sečtené, bez nulových členů, seřazený. */
 export type Mn = Clen[];
 
-const klic = (e: Exp) =>
+export const klic = (e: Exp) =>
   Object.keys(e)
     .sort()
     .map((v) => `${v}${e[v]}`)
@@ -113,7 +113,7 @@ export function normuj(cl: Clen[]): Mn {
   return [...m.values()].filter((c) => c.k.c !== 0).sort((a, b) => poradiClenu(a.e, b.e));
 }
 
-function krat1(a: Clen, b: Clen): Clen {
+export function krat1(a: Clen, b: Clen): Clen {
   const e = { ...a.e };
   for (const [v, n] of Object.entries(b.e)) e[v] = (e[v] ?? 0) + n;
   if (Object.values(e).some((n) => n > 60)) throw new ChybaM('Mocnitel vychází příliš velký.');
@@ -218,7 +218,7 @@ export function slozSoucet(casti: Cast[]): UzelV {
   return acc!;
 }
 
-const castClenu = (c: Clen): Cast => ({ zn: c.k.c < 0 ? -1 : 1, u: clenUzel({ k: zAbs(c.k), e: c.e }) });
+export const castClenu = (c: Clen): Cast => ({ zn: c.k.c < 0 ? -1 : 1, u: clenUzel({ k: zAbs(c.k), e: c.e }) });
 export const mnUzel = (m: Mn): UzelV => slozSoucet(m.map(castClenu));
 export const texMn = (m: Mn) => texV(mnUzel(m));
 export const texClen = (c: Clen) => texV(clenUzel(c));
@@ -235,7 +235,7 @@ export function rozloz(u: UzelV, zn: 1 | -1 = 1, out: Cast[] = []): Cast[] {
 }
 
 /** Obsahuje výraz někde součet nebo rozdíl (tedy závorku, kterou je třeba upravit)? */
-function obsahujeSoucet(u: UzelV): boolean {
+export function obsahujeSoucet(u: UzelV): boolean {
   switch (u.t) {
     case 'c':
     case 'p':
@@ -511,7 +511,7 @@ const plochaZavorka = (u: UzelV) => u.t === 'z' && rozloz(u.v).every((c) => jeHo
 /** Činitel, se kterým se dá násobit: jednočlen bez součtu, nebo závorka s upravenými členy. */
 const pripraveny = (u: UzelV) => !obsahujeSoucet(u) || plochaZavorka(u);
 
-function cinitele(u: UzelV, out: UzelV[] = []): UzelV[] {
+export function cinitele(u: UzelV, out: UzelV[] = []): UzelV[] {
   if (u.t === 'o' && u.op === '·') {
     cinitele(u.a, out);
     cinitele(u.b, out);
@@ -888,8 +888,8 @@ export interface Dvojclen {
 export type DlazdiceZadani =
   /** jeden nebo dva mnohočleny z dlaždic, mezi nimi + nebo − */
   | { typ: 'skupiny'; skupiny: Trojclen[]; op?: '+' | '-'; popisky?: boolean }
-  /** obdélník: strany jsou násobené mnohočleny, uvnitř součin; skryj: horní strana je neznámá (dělení) */
-  | { typ: 'obdelnik'; radek: Dvojclen; sloupec: Dvojclen; skryj?: boolean; popisky?: boolean };
+  /** obdélník: strany jsou násobené mnohočleny, uvnitř součin; skryj: horní strana je neznámá (dělení), 'obe': neznámé jsou obě strany (rozklad, téma 2.51) */
+  | { typ: 'obdelnik'; radek: Dvojclen; sloupec: Dvojclen; skryj?: boolean | 'obe'; popisky?: boolean };
 
 export const trojclenZapis = (t: Trojclen) => texMn(normuj([{ k: zl(t.a), e: { x: 2 } }, { k: zl(t.b), e: { x: 1 } }, { k: zl(t.c), e: {} }]));
 export const dvojclenZapis = (d: Dvojclen) => texMn(normuj([{ k: zl(d.x), e: { x: 1 } }, { k: zl(d.c), e: {} }]));

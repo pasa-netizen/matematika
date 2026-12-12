@@ -1,0 +1,346 @@
+---
+tema: "2.51"
+nazev: "Vytýkání; vzorce (a ± b)², a² − b² a rozklad pomocí nich"
+popis: Naučíš se rozložit mnohočlen na součin vytýkáním, umocnit dvojčlen a vynásobit součet a rozdíl podle vzorců a pomocí vzorců rozkládat. Na algebraických dlaždicích uvidíš, proč to funguje.
+---
+import ModelRozklad from '../../components/ModelRozklad';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaRozklad from '../../components/KalkulackaRozklad';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li><strong>vytknout</strong> před závorku číslo, proměnnou, jednočlen i celou závorku a rozložit tak mnohočlen na <strong>součin</strong>,</li>
+    <li>ukázat si vytýkání na <strong>algebraických dlaždicích</strong>: z dlaždic složíš obdélník a přečteš jeho strany,</li>
+    <li>umocnit dvojčlen podle vzorců $(a + b)^2$ a $(a - b)^2$ a vynásobit součet a rozdíl podle vzorce $(a + b)(a - b) = a^2 - b^2$,</li>
+    <li>rozložit mnohočlen <strong>podle vzorců</strong>, i když nejdřív musíš vytknout, a poznat, kdy to nejde,</li>
+    <li>počítat pomocí vytýkání a vzorců <strong>zpaměti</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>mnohočleny</strong> (téma 2.50), hlavně roznásobení závorky, a hledat <strong>největší společný dělitel</strong> (téma 2.02).</p>
+</div>
+
+## Vytýkání: roznásobení pozpátku
+
+Na výletě si koupíš 7 pohledů po 35 Kč a kamarád 3 stejné pohledy. Dohromady zaplatíte $35 \cdot 7 + 35 \cdot 3$ korun. Rychleji to spočítáš takhle: koupili jste 10 pohledů po 35 Kč, tedy $35 \cdot (7 + 3) = 35 \cdot 10 = 350$ korun. Číslo 35, které bylo v obou součinech, jsi **vytkl/a** před závorku.
+
+S písmeny je to stejné. Z tématu 2.50 umíš roznásobit závorku: $a(b + c) = ab + ac$. Vytýkání je opačná úprava: $ab + ac = a(b + c)$.
+
+<div class="box box-postup">
+  <div class="box-title">Rozklad na součin a vytýkání</div>
+  <ul>
+    <li><strong>Rozložit mnohočlen na součin</strong> znamená zapsat ho jako součin jednodušších výrazů, třeba $6x + 9 = 3(2x + 3)$.</li>
+    <li><strong>Vytýkání</strong> je hledání činitele, který je společný všem členům. Ten napíšeš před závorku. Do závorky napíšeš, čím se násobí v jednotlivých členech.</li>
+    <li>Vytýkání a roznásobení jsou opačné úpravy. Proto si každý rozklad ověříš <strong>zkouškou</strong>: roznásob závorku a musí vyjít zadání.</li>
+  </ul>
+</div>
+
+Vytýkání ti ušetří práci i při počítání s čísly:
+
+<ResenyPriklad vytykani={{ typ: 'zpameti', zapis: '35 * 101 - 35' }} />
+
+### Vytknutí čísla
+
+Mnohočlen $3x + 9$ si poskládej z dlaždic: 3 obdélníky $x$ a 9 malých čtverců. Dají se seřadit do obdélníku ve třech řadách. Svislá strana obdélníku je 3, vodorovná $x + 3$. Obsah obdélníku je součin stran, a tak $3x + 9 = 3(x + 3)$.
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '3x + 9', vytkni: true }} dlazdice={{ typ: 'obdelnik', radek: { x: 0, c: 3 }, sloupec: { x: 1, c: 3 }, popisky: true }} />
+
+Mnohočlen $4x + 2$ můžeš z dlaždic poskládat do jedné řady, to je jen $1 \cdot (4x + 2)$, nebo do dvou řad: $2(2x + 1)$. Obojí platí, ale **vytkni vždycky co nejvíc**. Jako činitel tedy hledáš největší společný dělitel koeficientů.
+
+### Vytknutí proměnné a jednočlenu
+
+Když je stejná proměnná ve všech členech, vytkneš i ji, a to s nejnižším mocnitelem, který se v členech vyskytuje. Z dlaždic $2x^2 + 6x$ poskládáš obdélník se svislou stranou $2x$:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '2x^2 + 6x', vytkni: true }} dlazdice={{ typ: 'obdelnik', radek: { x: 2, c: 0 }, sloupec: { x: 1, c: 3 }, popisky: true }} />
+
+V modelu vyber mnohočlen a zkoušej různé svislé strany. Obdélník vyjde jen tehdy, když jde dlaždicemi rozdělit do stejných řad. Která strana je největší možná?
+
+<ModelRozklad client:visible vychozi="vytykani" />
+
+U více proměnných postupuješ stejně. Pozor na člen, který vytkneš celý: v závorce po něm zůstane 1.
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'x^2y + xy - xy^2', vytkni: true }} />
+
+Když je první člen záporný, vytkni i minus. V závorce se pak změní znaménka:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '-6r^2s^2 - 15r^2s - 9rs^2 + 21rs', vytkni: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Vytýkání krok za krokem</div>
+  <ol>
+    <li>Najdi <strong>největší společný dělitel</strong> koeficientů.</li>
+    <li>Najdi proměnné, které jsou ve <strong>všech</strong> členech. Každou vezmi s nejnižším mocnitelem.</li>
+    <li>Jejich součin vytkni před závorku. Když je první člen záporný, vytkni i minus.</li>
+    <li>Každý člen vyděl vytknutým činitelem a podíly napiš do závorky, i se znaménky. Po celém vytknutém členu zůstane 1.</li>
+    <li>Zkouška: roznásob závorku, musí vyjít zadání.</li>
+  </ol>
+</div>
+
+Někdy je potřeba jen doplnit, co patří do závorky:
+
+<ResenyPriklad vytykani={{ typ: 'dopln', zapis: '4x - 8', cinitel: '4' }} />
+
+### Vytknutí závorky
+
+Společným činitelem může být i celá závorka. Vytkneš ji úplně stejně jako jednočlen:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'x(m + n) - y(m + n)', vytkni: true }} />
+
+Když je závorka jen tak, bez činitele, násobí se jedničkou: $a - y = 1 \cdot (a - y)$.
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'a - y + x(a - y)', vytkni: true }} />
+
+Závorky $(2y - 3)$ a $(3 - 2y)$ nejsou stejné, ale opačné: $3 - 2y = -(2y - 3)$. Minus z opačné závorky přesuneš před člen:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'b(2y - 3) - 5(3 - 2y)', vytkni: true }} />
+
+### Postupné vytýkání
+
+Mnohočlen $ax + ay + 3x + 3y$ nemá žádného činitele, který by byl ve všech čtyřech členech. První dva členy ale mají společné $a$ a druhé dva číslo 3. Po vytknutí z každé dvojice vznikne stejná závorka a tu vytkneš:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'ax + ay + 3x + 3y' }} />
+
+Někdy musíš z druhé dvojice vytknout záporné číslo, aby v obou závorkách zůstalo totéž:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'rs - 6r + 24 - 4s' }} />
+
+## Vzorce pro druhou mocninu dvojčlenu
+
+<div class="box box-pozor">
+  <div class="box-title">Rozšíření</div>
+  <p>Vzorce $(a \pm b)^2$ a $a^2 - b^2$ nový RVP výslovně nevyžaduje. Školy je ale běžně učí v 8. nebo 9. ročníku a chodí i v přijímacích zkouškách. Všechno, co vzorce dávají, umíš spočítat i bez nich, roznásobením každého členu s každým. Se vzorci je to jen rychlejší.</p>
+</div>
+
+Kolik je $12^2$? Někoho napadne rozdělit $12 = 10 + 2$ a počítat $10^2 + 2^2 = 104$. Jenže $12 \cdot 12 = 144$. Co se ztratilo? Nakresli si čtverec o straně $10 + 2$. Uvnitř je čtverec $10^2$, čtverec $2^2$, ale také **dva obdélníky** $10 \cdot 2$:
+
+<ResenyPriklad vytykani={{ typ: 'zpameti', zapis: '12^2' }} />
+
+S proměnnou to vidíš na dlaždicích. Čtverec se stranou $x + 2$ obsahuje velký čtverec $x^2$, dva pruhy po dvou obdélnících a 4 malé čtverce:
+
+<ResenyPriklad vytykani={{ typ: 'vzorec', zapis: '(x + 2)^2', zkouska: true }} dlazdice={{ typ: 'obdelnik', radek: { x: 1, c: 2 }, sloupec: { x: 1, c: 2 }, popisky: true }} />
+
+V modelu měň stranu čtverce, zkus i záporné číslo:
+
+<ModelRozklad client:visible vychozi="ctverec" />
+
+<div class="box box-postup">
+  <div class="box-title">Druhá mocnina dvojčlenu</div>
+  <ul>
+    <li>$(a + b)^2 = a^2 + 2ab + b^2$</li>
+    <li>$(a - b)^2 = a^2 - 2ab + b^2$</li>
+  </ul>
+  <p>Slovy: druhá mocnina prvního členu, plus nebo minus dvojnásobek součinu obou členů, plus druhá mocnina druhého členu. Prostřední člen $2ab$ se nesmí vynechat a člen $b^2$ je vždycky kladný.</p>
+</div>
+
+Za $a$ a $b$ dosazuješ celé členy, i s koeficientem. Umocni proto celý člen, třeba $(3x)^2 = 9x^2$:
+
+<ResenyPriklad vytykani={{ typ: 'vzorec', zapis: '(3x + 2)^2' }} />
+
+Když jsou v zadání samy proměnné $a$ nebo $b$, píšeme vzorec velkými písmeny $A$ a $B$, aby se to nepletlo:
+
+<ResenyPriklad vytykani={{ typ: 'vzorec', zapis: '(2a - 3b)^2' }} />
+
+## Součin součtu a rozdílu
+
+Obdélník z dlaždic se stranami $x + 2$ a $x - 2$ obsahuje velký čtverec $x^2$, dva kladné a dva záporné obdélníky a 4 záporné malé čtverce. Kladné a záporné obdélníky se vynulují. Zbude $x^2 - 4$:
+
+<ResenyPriklad vytykani={{ typ: 'vzorec', zapis: '(x + 2)(x - 2)', zkouska: true }} dlazdice={{ typ: 'obdelnik', radek: { x: 1, c: 2 }, sloupec: { x: 1, c: -2 }, popisky: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Součin součtu a rozdílu</div>
+  <p>$(a + b)(a - b) = a^2 - b^2$. Prostřední členy $-ab$ a $+ab$ se odečtou, zbude rozdíl druhých mocnin.</p>
+</div>
+
+V modelu si můžeš přesunout díl papíru a uvidíš, proč vzorec platí pro jakákoli čísla $a$ a $b$:
+
+<ModelRozklad client:visible vychozi="rozdil" />
+
+Na pořadí sčítanců v závorce nezáleží. Stačí je přeskupit:
+
+<ResenyPriklad vytykani={{ typ: 'vzorec', zapis: '(5 + z)(z - 5)' }} />
+
+Vzorec se hodí i k počítání zpaměti:
+
+<ResenyPriklad vytykani={{ typ: 'zpameti', zapis: '51 * 49' }} />
+
+## Rozklad podle vzorců
+
+Vzorce platí oběma směry. Zleva doprava jimi umocňuješ a násobíš, zprava doleva **rozkládáš na součin**.
+
+### Rozdíl druhých mocnin
+
+Dvojčlen, ve kterém se od druhé mocniny odečítá druhá mocnina, rozložíš podle vzorce $a^2 - b^2 = (a + b)(a - b)$. Nejdřív zjisti, čeho jsou členy druhými mocninami:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'x^2 - 25' }} />
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '9m^2 - 16n^2' }} />
+
+Pro **součet** druhých mocnin, třeba $25 + z^2$, žádný takový vzorec není a rozložit ho nejde.
+
+### Druhá mocnina dvojčlenu
+
+U trojčlenu hledej dva členy, které jsou druhými mocninami. Pak zkontroluj, jestli je třetí člen přesně dvojnásobek součinu:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'x^2 + 10x + 25' }} />
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '64 - 16y + y^2' }} />
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '25z^2 - 30yz + 9y^2' }} />
+
+Když prostřední člen nesedí, vzorec použít nejde:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '9x^2 + 6x + 4' }} />
+
+Rozdíl druhých mocnin se hodí i zpaměti:
+
+<ResenyPriklad vytykani={{ typ: 'zpameti', zapis: '47^2 - 43^2' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Pythagorova věta zpaměti</div>
+  <p>U pravoúhlého trojúhelníku s přeponou 13 a odvěsnou 12 je druhá odvěsna $\sqrt{13^2 - 12^2}$. Podle vzorce je $13^2 - 12^2 = (13 + 12)(13 - 12) = 25 \cdot 1 = 25$, a tak odvěsna je $\sqrt{25} = 5$.</p>
+</div>
+
+## Nejdřív vytknout, pak vzorec
+
+Mnohočlen $2x^2 - 18$ není rozdíl druhých mocnin, protože 2 ani 18 nejsou druhé mocniny. Po vytknutí čísla 2 ale v závorce rozdíl druhých mocnin je. Proto **vždycky začni vytýkáním**:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '2x^2 - 18', zkouska: true }} />
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '3x^2 + 12x + 12' }} />
+
+Když jsou druhé mocniny záporné, vytkni nejdřív minus:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: '-a^2 + 6a - 9' }} />
+
+Rozklad pokračuje, dokud jde některou závorku ještě rozložit:
+
+<ResenyPriklad vytykani={{ typ: 'rozloz', zapis: 'x^4 - y^4' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Rozklad na součin krok za krokem</div>
+  <ol>
+    <li><strong>Vytkni</strong>, co mají všechny členy společné: největší společný dělitel koeficientů a proměnné s nejnižším mocnitelem. Když je první člen záporný, vytkni i minus.</li>
+    <li><strong>Dvojčlen</strong> v závorce: je to rozdíl druhých mocnin? Pak $a^2 - b^2 = (a + b)(a - b)$. Součet druhých mocnin rozložit nejde.</li>
+    <li><strong>Trojčlen</strong>: jsou dva členy druhé mocniny a třetí člen je $\pm 2ab$? Pak $a^2 \pm 2ab + b^2 = (a \pm b)^2$.</li>
+    <li><strong>Čtyřčlen</strong>: zkus postupné vytýkání po dvojicích.</li>
+    <li>Každou závorku zkontroluj znovu, jestli nejde rozložit dál.</li>
+    <li><strong>Zkouška</strong>: roznásob součin, musí vyjít zadání.</li>
+  </ol>
+  <p>A obráceně: $(a \pm b)^2 = a^2 \pm 2ab + b^2$ a $(a + b)(a - b) = a^2 - b^2$. Za $a$ a $b$ dosaď celé členy i s koeficienty.</p>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Tři po sobě jdoucí čísla"
+  uloha="Tři po sobě jdoucí celá čísla jsou $n$, $n + 1$ a $n + 2$. Ukaž, že jejich součet je vždycky dělitelný třemi."
+  uvaha="Součet zapíšeme výrazem a upravíme ho na součin, ve kterém je činitel 3."
+  vytykani={{ typ: 'rozloz', zapis: 'n + (n + 1) + (n + 2)' }}
+  odpoved="Součet je $3(n + 1)$, tedy trojnásobek celého čísla. Proto je dělitelný třemi. Třeba $7 + 8 + 9 = 24 = 3 \cdot 8$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Větší zahrada"
+  uloha="Čtvercová zahrada má stranu $x$ metrů. Každou stranu prodloužíme o 3 m. O kolik čtverečních metrů se zvětší obsah? Výsledek zapiš jako součin."
+  uvaha="Nová zahrada má stranu $x + 3$ a obsah $(x + 3)^2$. Od něj odečteme původní obsah $x^2$."
+  vytykani={{ typ: 'rozloz', zapis: '(x + 3)^2 - x^2' }}
+  odpoved="Obsah se zvětší o $3(2x + 3)$ m². Pro zahradu se stranou 10 m je to $3 \cdot 23 = 69$ m²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Strany obdélníku"
+  uloha="Obdélník má obsah $(x^2 - 16)$ cm². Jeho strany jsou dvojčleny s proměnnou $x$. Jak dlouhé jsou?"
+  uvaha="Obsah je součin stran. Mnohočlen proto rozložíme na součin dvou dvojčlenů."
+  vytykani={{ typ: 'rozloz', zapis: 'x^2 - 16' }}
+  odpoved="Strany jsou $(x + 4)$ cm a $(x - 4)$ cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Čtvercový pozemek"
+  uloha="Čtvercový pozemek má obsah $(x^2 + 10x + 25)$ m². Jak dlouhá je jeho strana?"
+  uvaha="Obsah čtverce je druhá mocnina strany. Mnohočlen zapíšeme jako druhou mocninu dvojčlenu."
+  vytykani={{ typ: 'rozloz', zapis: 'x^2 + 10x + 25' }}
+  odpoved="Strana pozemku je $(x + 5)$ metrů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Rámeček z papíru"
+  uloha="Ze čtvercového papíru o straně 47 cm vystřihneš uprostřed čtverec o straně 43 cm. Kolik čtverečních centimetrů papíru zbude? Spočítej zpaměti."
+  uvaha="Zbude obsah velkého čtverce bez malého, tedy $47^2 - 43^2$. To je rozdíl druhých mocnin."
+  vytykani={{ typ: 'zpameti', zapis: '47^2 - 43^2' }}
+  odpoved="Zbude 360 cm² papíru."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Sousedé čísla"
+  uloha="Vezmi libovolné celé číslo $n$ a jeho sousedy $n - 1$ a $n + 1$. Vynásob sousedy. O kolik se výsledek liší od druhé mocniny čísla $n$?"
+  uvaha="Součin sousedů je $(n - 1)(n + 1)$, to je součin rozdílu a součtu."
+  vytykani={{ typ: 'vzorec', zapis: '(n - 1)(n + 1)' }}
+  odpoved="Součin sousedů je $n^2 - 1$, tedy vždycky o 1 menší než $n^2$. Třeba $9 \cdot 11 = 99$ a $10^2 = 100$."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Zapomenutá jednička.** &nbsp; $x^2y + xy - xy^2 = xy(x - y)$ &nbsp;✗<br />
+Když vytkneš celý člen, zůstane po něm v závorce 1: $x^2y + xy - xy^2 = xy(x + 1 - y)$ ✓. Zkouška roznásobením chybu hned odhalí.
+
+**2. Vydělený jen první člen.** &nbsp; $6x + 9 = 3(2x + 9)$ &nbsp;✗<br />
+Vytknutým činitelem vyděl každý člen: $6x + 9 = 3(2x + 3)$ ✓
+
+**3. Vytknuto málo.** &nbsp; Rovnost $12x^2 - 8x = 2x(6x - 4)$ platí, ale rozklad není hotový: ze závorky jde vytknout ještě 2. Správně $12x^2 - 8x = 4x(3x - 2)$ ✓. Vytkni vždycky všechno, co jde.
+
+**4. Záměna $x^2$ a $2x$.** &nbsp; $x^2 = 2x$ &nbsp;✗<br />
+$x^2$ je $x \cdot x$, ale $2x$ je $x + x$. Na dlaždicích je $x^2$ velký čtverec a $2x$ dva obdélníky. Proto $x^2 + x = x(x + 1)$ ✓.
+
+**5. Druhá mocnina součtu jako součet druhých mocnin.** &nbsp; $(4 + b)^2 = 4^2 + b^2$ &nbsp;✗ &nbsp; $12^2 = 10^2 + 2^2$ &nbsp;✗<br />
+Chybí prostřední člen $2ab$, ve čtverci jsou to dva obdélníky: $(4 + b)^2 = 16 + 8b + b^2$ ✓
+
+**6. Umocněná jen proměnná.** &nbsp; $(3x + 2)^2 = 3x^2 + 12x + 4$ &nbsp;✗<br />
+Umocni celý člen i s koeficientem: $(3x)^2 = 9x^2$, a tak $(3x + 2)^2 = 9x^2 + 12x + 4$ ✓
+
+**7. Záporné $b^2$.** &nbsp; $(x - 5)^2 = x^2 - 10x - 25$ &nbsp;✗<br />
+Minus je jen u prostředního členu: $(x - 5)^2 = x^2 - 10x + 25$ ✓, protože $(-5)^2 = 25$.
+
+**8. Rozdíl druhých mocnin jako druhá mocnina rozdílu.** &nbsp; $x^2 - 25 = (x - 5)^2$ &nbsp;✗<br />
+Správně $x^2 - 25 = (x + 5)(x - 5)$ ✓. Roznásobením $(x - 5)^2$ by vyšel i prostřední člen $-10x$.
+
+**9. Vzorec tam, kde nejde.** &nbsp; $9x^2 + 6x + 4 = (3x + 2)^2$ &nbsp;✗ &nbsp; $25 + z^2 = (5 + z)(5 - z)$ &nbsp;✗<br />
+U trojčlenu vždy zkontroluj prostřední člen: $2 \cdot 3x \cdot 2 = 12x$, ne $6x$. Součet druhých mocnin rozložit nejde.
+
+**10. Opačná závorka brána jako stejná.** &nbsp; $b(2y - 3) - 5(3 - 2y) = (2y - 3)(b - 5)$ &nbsp;✗<br />
+Závorky jsou opačné: $3 - 2y = -(2y - 3)$. Proto $b(2y - 3) - 5(3 - 2y) = (2y - 3)(b + 5)$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní výraz, třeba z domácího úkolu. V režimu *Rozložit* kalkulačka vytkne a zkusí vzorce, dokud jde něco rozložit, a na konci udělá zkoušku. V režimu *Vzorec* umocní dvojčlen nebo vynásobí součet a rozdíl. V režimu *Zpaměti* ukáže, jak si výpočet s čísly zjednodušit. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaRozklad client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (vytýkání čísla a proměnné, dlaždice), *Na cestě* (vytýkání jednočlenu a vzorce) a *Splněno* (vytýkání závorky, postupné vytýkání, rozklad podle vzorců). Rozklad piš jako součin, třeba `4x(3x - 2)` nebo `(x + 5)^2`. Mocninu piš se stříškou, násobení můžeš vynechat. Pole pod odpovědí ukáže, jak ji web čte.
+
+<Procvicovani client:visible sada="rozklad" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od vytýkání čísla přes vzorce po vytknutí závorky a kombinaci vytýkání se vzorcem.
+
+<KontrolniTest client:visible sada="rozklad" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/mnohocleny/`}>Mnohočleny</a> (téma 2.50), kde jsi závorky roznásoboval/a, a <a href={`${base}temata/nsn-a-nsd/`}>největší společný dělitel</a> (téma 2.02), který při vytýkání hledáš.
+- **Souvisí:** <a href={`${base}temata/mocniny-velka-a-mala-cisla/`}>Mocniny s přirozeným mocnitelem</a> (téma 2.14) a <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), kde se rozdíl druhých mocnin hodí k počítání zpaměti.
+- **Potom:** lineární rovnice (téma 2.52), kde se vytýkání a vzorce použijí při úpravách, a lomené výrazy (téma 2.56), kde se rozklad na součin používá ke krácení.
