@@ -15,6 +15,7 @@ import { zkontrolujHodnoty, type GrafZadani } from './umernost.ts';
 import { zkontrolujVyraz, type DruhVzoru } from './vyrazy.ts';
 import { zkontrolujMnohoclen, type ChybaOdpovedi, type DlazdiceZadani } from './mnohocleny.ts';
 import { zkontrolujSoucin } from './rozklad.ts';
+import { zkontrolujKoren, zkontrolujVzorec, type VahyZadani } from './rovnice.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
@@ -87,7 +88,11 @@ export type Odpoved =
   /** upravený mnohočlen, např. „3x^2 - x + 2“: musí se rovnat a být upravený (bez závorek a podobných členů); chyby jsou typické chybné výsledky s radou (téma 2.50) */
   | { typ: 'mnohoclen'; vyraz: string; tex: string; chyby?: ChybaOdpovedi[] }
   /** rozklad na součin, např. „4x(3x - 2)“: musí se rovnat a být součin, ze kterého už nejde nic vytknout; vzorce: závorky nesmějí jít rozložit ani podle vzorců (téma 2.51) */
-  | { typ: 'soucin'; vyraz: string; tex: string; vzorce?: boolean; chyby?: ChybaOdpovedi[] };
+  | { typ: 'soucin'; vyraz: string; tex: string; vzorce?: boolean; chyby?: ChybaOdpovedi[] }
+  /** kořen lineární rovnice, např. „3“ nebo „x = 3“; rovnice je zápis zadání (u špatné odpovědi ukáže zkoušku); tex je „x = 3“ (téma 2.52) */
+  | { typ: 'koren'; rovnice: string; hodnota: Zlomek; tex: string }
+  /** veličina vyjádřená ze vzorce, např. „s/t“ nebo „v = s/t“; musí se rovnat výrazu vyraz pro všechna čísla; tex je „v = \frac{s}{t}“ (téma 2.52) */
+  | { typ: 'vzorec'; nezname: string; vyraz: string; tex: string; chyby?: ChybaOdpovedi[] };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -129,6 +134,8 @@ export interface Priklad {
   graf?: GrafZadani;
   /** rostoucí vzor (sirky, stoly) u zadání: první tři obrázky (téma 2.49) */
   vzor?: DruhVzoru;
+  /** rovnoramenné váhy u zadání: neznámá závaží a závaží 1 kg na obou miskách (téma 2.52) */
+  vahy?: VahyZadani;
   /** algebraické dlaždice u zadání: mnohočleny nebo obdélník (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** procentový pruh u zadání (téma 2.47) */
@@ -167,6 +174,8 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'vyraz') return zkontrolujVyraz(o.vyraz, s);
   if (o.typ === 'mnohoclen') return zkontrolujMnohoclen(o.vyraz, s, o.chyby);
   if (o.typ === 'soucin') return zkontrolujSoucin(o.vyraz, s, { vzorce: o.vzorce, chyby: o.chyby });
+  if (o.typ === 'koren') return zkontrolujKoren(o.rovnice, o.hodnota, s);
+  if (o.typ === 'vzorec') return zkontrolujVzorec(o.nezname, o.vyraz, s, o.chyby);
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
@@ -440,7 +449,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'volba') return `\\text{${o.moznosti[o.spravne]}}`;
-  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin') return o.tex;
+  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec') return o.tex;
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
@@ -469,6 +478,7 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'anoNe') return !!r.zaverTex && r.zaverTex.startsWith(o.ano ? '\\text{Ano' : '\\text{Ne');
   if (o.typ === 'volba') return !!r.zaverTex && r.zaverTex.startsWith(`\\text{${o.moznosti[o.spravne]}`);
   if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
+  if (o.typ === 'koren' || o.typ === 'vzorec') return r.zaverTex === o.tex;
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);

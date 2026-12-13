@@ -88,7 +88,7 @@ function normalizuj(s: string): string {
     .trim();
 }
 
-function tokeny(vstup: string, maxMocnitel = 6): Tok[] {
+function tokeny(vstup: string, maxMocnitel = 6, velka = false): Tok[] {
   const s = normalizuj(vstup);
   const out: Tok[] = [];
   let i = 0;
@@ -127,7 +127,7 @@ function tokeny(vstup: string, maxMocnitel = 6): Tok[] {
       continue;
     }
     if (ch === '^') throw new ChybaV('Za znakem ^ napiš mocnitel, třeba x^2.');
-    if (/[a-z]/.test(ch)) {
+    if (/[a-z]/.test(ch) || (velka && /[A-Zα-ω]/.test(ch))) {
       out.push({ t: 'v', jmeno: ch });
       i++;
       continue;
@@ -153,10 +153,11 @@ const zacinaAtomem = (x: Tok | undefined) => !!x && (x.t === 'v' || x.t === 'otv
  */
 /**
  * volby.maxMocnitel: největší mocnitel (výchozí 6); volby.delitelJednoclen: „: 2x“ znamená dělení
- * celým jednočlenem 2x, jak se píše u mnohočlenů (téma 2.50), místo odmítnutí jako nejasného zápisu.
+ * celým jednočlenem 2x, jak se píše u mnohočlenů (téma 2.50), místo odmítnutí jako nejasného zápisu;
+ * volby.velka: proměnné smějí být i velká písmena a řecká písmena (π, ρ), jak se píšou ve vzorcích (S = a · b, o = 2πr, téma 2.52).
  */
-export function prectiVyraz(vstup: string, volby: { maxMocnitel?: number; delitelJednoclen?: boolean } = {}): UzelV {
-  const tok = tokeny(vstup, volby.maxMocnitel);
+export function prectiVyraz(vstup: string, volby: { maxMocnitel?: number; delitelJednoclen?: boolean; velka?: boolean } = {}): UzelV {
+  const tok = tokeny(vstup, volby.maxMocnitel, volby.velka);
   if (!tok.length) throw new ChybaV('Napiš výraz.');
   let i = 0;
   const peek = () => tok[i];
