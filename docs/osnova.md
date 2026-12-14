@@ -99,7 +99,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.50 | Mnohočleny: sčítání, odčítání, násobení, dělení jednočlenem; pravidla pro mocniny | **8.** | 8. | 8. | 8. | ZV9-017 | K, G, I |
 | 2.51 | Vytýkání; ⊕ vzorce (a ± b)², a² − b² a rozklad pomocí nich | **8.–9.** | 8. (vytýkání) | 8. | 8.–9. | ZV9-017 / ⊕ | K, G, I |
 | 2.52 | Lineární rovnice, zkouška, výpočet neznámé ze vzorce | **8.** | 8. | 8. | 8. | ZV9-018 | K, G, I |
-| 2.53 | Slovní úlohy řešené rovnicí (pohyb, společná práce, směsi) | **8.–9.** | 9. | 8.–9. | 9. | ZV9-018 | G |
+| 2.53 | Slovní úlohy řešené rovnicí (pohyb, společná práce, směsi) | **8.–9.** | 9. | 8.–9. | 9. | ZV9-018 | K, G, I |
 | 2.54 | Lineární nerovnice, řešení na číselné ose | **8.–9.** | 8.–9. | 8.–9. | – | ZV9-018 | K, I |
 | 2.55 | Soustavy dvou lineárních rovnic (dosazovací, sčítací, grafická metoda) | **9.** | 9. | 9. | 9. | ZV9-018 | K, G, I |
 | 2.56 | ⊕ Lomené výrazy a rovnice s neznámou ve jmenovateli | **9.** | – | 9. | – | rozšíření | K, G |

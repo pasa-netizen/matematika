@@ -49,6 +49,8 @@ import DlazdiceObrazek from './Dlazdice';
 import { resR, type ZadaniR } from '../lib/rozklad';
 import { resRov, type ZadaniRov } from '../lib/rovnice';
 import Vahy from './Vahy';
+import { resSl, type ReseniSl, type ZadaniSl } from '../lib/slovni-rovnice';
+import PohybObrazek from './PohybObrazek';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -177,6 +179,8 @@ interface Props {
   vytykani?: ZadaniR;
   /** lineární rovnice, zkouška a vzorce (téma 2.52), např. {{ typ: 'rovnice', zapis: '4(x + 1) = 3x + 7', zkouska: true }}; u typu 'vahy' se nakreslí i váhy */
   rovnice?: ZadaniRov;
+  /** slovní úloha řešená rovnicí (téma 2.53), např. {{ typ: 'protiSobe', s: 90, v: [70, 50] }}; zadání a odpověď se vezmou z knihovny, u pohybu se nakreslí trasa */
+  slovni?: ZadaniSl;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -211,7 +215,13 @@ export default function ResenyPriklad(props: Props) {
   let dilky: DilkyZadani | undefined;
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
-  if (props.rovnice) {
+  let sl: ReseniSl | undefined;
+  if (props.slovni) {
+    const x = resSl(props.slovni);
+    r = x.r;
+    sl = x.r;
+    titulek = x.titulek;
+  } else if (props.rovnice) {
     const x = resRov(props.rovnice);
     r = x.r;
     titulek = x.titulek;
@@ -440,11 +450,13 @@ export default function ResenyPriklad(props: Props) {
     r = resPostup(A, props.op as Operace, B);
     titulek = ['', r.zadaniTex];
   }
+  const uloha = props.uloha ?? sl?.uloha;
+  const odpoved = props.odpoved ?? sl?.odpoved;
   return (
     <div class="box box-postup reseny">
       <div class="box-title">
         <span>
-          {props.uloha ? (
+          {uloha ? (
             props.nadpis ?? 'Slovní úloha'
           ) : (
             <>
@@ -453,9 +465,9 @@ export default function ResenyPriklad(props: Props) {
           )}
         </span>
       </div>
-      {props.uloha && (
+      {uloha && (
         <p>
-          <TextSMat text={props.uloha} />
+          <TextSMat text={uloha} />
         </p>
       )}
       {osa && (
@@ -490,6 +502,7 @@ export default function ResenyPriklad(props: Props) {
       {props.vzor && <VzorObrazek druh={props.vzor} />}
       {props.dlazdice && <DlazdiceObrazek d={props.dlazdice} />}
       {props.rovnice?.typ === 'vahy' && <Vahy v={props.rovnice.v} />}
+      {sl?.obrazek && <PohybObrazek o={sl.obrazek} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>
@@ -497,10 +510,10 @@ export default function ResenyPriklad(props: Props) {
         </p>
       )}
       <Postup reseni={r} />
-      {props.odpoved && (
+      {odpoved && (
         <p class="reseny-odpoved">
           <strong>Odpověď: </strong>
-          <TextSMat text={props.odpoved} />
+          <TextSMat text={odpoved} />
         </p>
       )}
     </div>

@@ -33,6 +33,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.50 Mnohočleny: sčítání, odčítání, násobení, dělení jednočlenem; pravidla pro mocniny | hotovo |
 | 2.51 Vytýkání; vzorce (a ± b)², a² − b² a rozklad pomocí nich | hotovo |
 | 2.52 Lineární rovnice, zkouška, výpočet neznámé ze vzorce | hotovo |
+| 2.53 Slovní úlohy řešené rovnicí (pohyb, společná práce, směsi) | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura
