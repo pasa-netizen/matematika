@@ -1,0 +1,322 @@
+---
+tema: "2.52"
+nazev: "Lineární rovnice, zkouška, výpočet neznámé ze vzorce"
+popis: Naučíš se řešit lineární rovnice ekvivalentními úpravami, ověřit řešení zkouškou a vyjádřit neznámou veličinu ze vzorce. Na modelu vah uvidíš, proč úpravy fungují.
+---
+import ModelRovnice from '../../components/ModelRovnice';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaRovnice from '../../components/KalkulackaRovnice';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat, co je <strong>rovnice</strong> a co je její <strong>řešení (kořen)</strong>, a rozhodnout dosazením, jestli číslo rovnici řeší,</li>
+    <li>řešit rovnici na modelu <strong>vah</strong>, úvahou i pokusem,</li>
+    <li>řešit lineární rovnice <strong>ekvivalentními úpravami</strong>, i se závorkami, zlomky a desetinnými čísly,</li>
+    <li>ověřit řešení <strong>zkouškou</strong> a poznat rovnici, která nemá řešení, nebo kterou splní každé číslo,</li>
+    <li><strong>vyjádřit neznámou ze vzorce</strong> a vypočítat ji, třeba čas ze vzorce $s = vt$,</li>
+    <li>vyřešit rovnicí slovní úlohu ze života.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>výrazy s proměnnou</strong> (téma 2.49) a <strong>mnohočleny</strong> (téma 2.50), hlavně roznásobit závorku a sečíst podobné členy.</p>
+</div>
+
+## Co je rovnice
+
+Na levé misce vah jsou tři stejné krabičky a závaží 1 kg. Na pravé misce je jedna taková krabička a 7 závaží po 1 kg. Váhy jsou v rovnováze. Kolik váží jedna krabička?
+
+Hmotnost krabičky v kilogramech označ $x$. Na levé misce je $3x + 1$ kilogramů, na pravé $x + 7$ kilogramů. Obě misky váží stejně, a tak platí
+
+$$3x + 1 = x + 7.$$
+
+To je **rovnice**: dva výrazy spojené rovnítkem. Písmeno $x$ je **neznámá**. Výraz vlevo od rovnítka je **levá strana** (L), výraz vpravo je **pravá strana** (P).
+
+Zkus za $x$ dosadit třeba $3$. Levá strana je $3 \cdot 3 + 1 = 10$ a pravá $3 + 7 = 10$. Obě strany vyšly stejně, a tak krabička váží 3 kg. Číslo $3$ je **řešení** (také **kořen**) rovnice.
+
+<div class="box box-postup">
+  <div class="box-title">Rovnice a její řešení</div>
+  <ul>
+    <li><strong>Rovnice</strong> je zápis rovnosti dvou výrazů. V lineární rovnici s jednou neznámou je neznámá nejvýš v první mocnině, třeba $3x + 1 = x + 7$.</li>
+    <li><strong>Řešení (kořen)</strong> rovnice je číslo, po jehož dosazení za neznámou platí rovnost: levá strana se rovná pravé.</li>
+    <li><strong>Vyřešit rovnici</strong> znamená najít všechna její řešení.</li>
+  </ul>
+</div>
+
+Jestli je číslo řešením, poznáš dosazením. Dosazuješ zvlášť do levé a zvlášť do pravé strany:
+
+<ResenyPriklad rovnice={{ typ: 'jeKoren', zapis: '2x + 3 = 11', cislo: '4' }} />
+
+<ResenyPriklad rovnice={{ typ: 'jeKoren', zapis: '5x - 2 = 3x + 6', cislo: '3' }} />
+
+Takhle se dá řešení i hledat: zkoušíš čísla, dokud strany nevyjdou stejně. U jednoduchých rovnic to jde rychle, u složitějších je to zdlouhavé. Proto se naučíš rovnice upravovat.
+
+## Řešení na vahách
+
+Váhy zůstanou v rovnováze, když z obou misek odebereš totéž. Odeber z obou misek jednu krabičku: vlevo zbudou dvě krabičky a 1 kg, vpravo 7 kg. Pak odeber z obou misek 1 kg. Nakonec rozděl obsah obou misek na dva stejné díly.
+
+<ResenyPriklad rovnice={{ typ: 'vahy', v: { l: { x: 3, c: 1 }, p: { x: 1, c: 7 } }, zkouska: true }} />
+
+Vyzkoušej si to v modelu. V režimu *Úpravy* odebírej z obou misek stejná závaží a sleduj, jak se mění rovnice pod vahami. V režimu *Pokus* volíš hmotnost krabičky a váhy se nakloní, dokud netrefíš řešení.
+
+<ModelRovnice client:visible />
+
+<div class="box box-postup">
+  <div class="box-title">Ekvivalentní úpravy</div>
+  <p>Úpravy, po kterých má rovnice pořád stejná řešení, se jmenují <strong>ekvivalentní</strong>. Jako na vahách dělej vždycky totéž s oběma stranami:</p>
+  <ul>
+    <li>k oběma stranám <strong>přičti</strong> nebo od obou stran <strong>odečti</strong> stejné číslo nebo stejný výraz s neznámou,</li>
+    <li>obě strany <strong>vynásob</strong> nebo <strong>vyděl</strong> stejným číslem, které <strong>není nula</strong>,</li>
+    <li><strong>vyměň</strong> levou a pravou stranu,</li>
+    <li><strong>uprav</strong> jednu stranu: roznásob závorku nebo sečti podobné členy.</li>
+  </ul>
+  <p>Úpravu píšeš za svislou čáru vpravo od rovnice, třeba $\big|\; -5$ nebo $\big|\; :3$.</p>
+</div>
+
+## Řešení ekvivalentními úpravami
+
+### Rovnice na dvě úpravy
+
+Nejdřív se zbav čísla, které se k neznámé přičítá. Pak vyděl číslem, kterým se neznámá násobí:
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '3x + 4 = 19', zkouska: true }} />
+
+### Neznámá na obou stranách
+
+Členy s neznámou převeď na jednu stranu a čísla na druhou. Výhodné je převést neznámou na tu stranu, kde jí je víc: koeficient u ní pak zůstane kladný.
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '4x = x + 6 + 6', zkouska: true }} />
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '5x - x + 2 = 3x + 12', zkouska: true }} />
+
+### Závorky
+
+Nejdřív roznásob závorky a na každé straně sečti podobné členy. Pak pokračuj jako obvykle.
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '4(x + 1) = 3x + 7', zkouska: true }} />
+
+Když je před závorkou minus, odečítáš celou závorku. Změň proto znaménko u každého členu v závorce:
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '3 - (2x - 5) = x + 2', zkouska: true }} />
+
+### Zlomky a desetinná čísla
+
+Zlomků se zbavíš, když obě strany vynásobíš nejmenším společným násobkem jmenovatelů. Vynásob **každý** člen, i ten bez zlomku. Čitatel s více členy dej do závorky.
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '(x + 1)/3 - (x - 1)/2 = 1', zkouska: true }} />
+
+Desetinných čísel se zbavíš vynásobením číslem 10, 100 a podobně:
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '0,4x + 1,5 = 2,7', zkouska: true }} />
+
+Kořen nemusí být celé číslo. Pak ho napiš jako zlomek v základním tvaru:
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '3x + 1 = 3', zkouska: true }} />
+
+### Rovnice s druhými mocninami, které se odečtou
+
+V rovnici může být po roznásobení člen $x^2$ na obou stranách. Odečti ho a zbude lineární rovnice. Při roznásobení se ti hodí vzorce z tématu 2.51.
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '(x + 3)^2 = x^2 + 21', zkouska: true }} />
+
+## Kolik řešení má rovnice
+
+Většina lineárních rovnic má právě jedno řešení. Někdy ale neznámá při úpravách z rovnice zmizí:
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '2(x + 3) = 2x + 5' }} />
+
+<ResenyPriklad rovnice={{ typ: 'rovnice', zapis: '21 + 12x = 4(3x - 1) + 25', zkouska: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Tři možnosti</div>
+  <p>Rovnici uprav na tvar $ax = b$. Pak:</p>
+  <ul>
+    <li>když $a \neq 0$, má rovnice <strong>právě jedno řešení</strong> $x = \frac{b}{a}$; to může být i nula: z $3x = 0$ plyne $x = 0$,</li>
+    <li>když $a = 0$ a $b \neq 0$, rovnice <strong>nemá řešení</strong>: žádné číslo vynásobené nulou nedá $b$,</li>
+    <li>když $a = 0$ a $b = 0$, <strong>řešením je každé číslo</strong>: rovnice má nekonečně mnoho řešení.</li>
+  </ul>
+</div>
+
+<div class="box box-pozor">
+  <div class="box-title">Pozor na past</div>
+  <p>Rovnici $21 + 12x = 4(3x - 1) + 25$ splní třeba $x = -4$: levá strana je $21 + 12 \cdot (-4) = -27$ a pravá $4 \cdot (-13) + 25 = -27$. Kdo hledá řešení jen pokusem, skončí tady a myslí si, že je to jediné řešení. Že rovnici splní každé číslo, ukážou až úpravy.</p>
+</div>
+
+## Zkouška
+
+Zkouškou ověříš, že jsi při úpravách neudělal/a chybu. Nalezené číslo dosaď do **původní** rovnice, ne do upravené: chyba mohla vzniknout už v prvním kroku.
+
+<div class="box box-postup">
+  <div class="box-title">Zkouška krok za krokem</div>
+  <ol>
+    <li>Číslo dosaď zvlášť do levé strany původní rovnice a vypočítej ji: $L = \dots$</li>
+    <li>Číslo dosaď zvlášť do pravé strany a vypočítej ji: $P = \dots$</li>
+    <li>Porovnej: když $L = P$, číslo je řešením. Když se strany liší, někde je chyba. Projdi úpravy znovu.</li>
+  </ol>
+  <p>Záporné číslo dosazuj do závorky, třeba $3 \cdot (-2)$.</p>
+</div>
+
+U slovní úlohy dělej zkoušku v textu úlohy, ne jen v rovnici. Rovnici jsi totiž mohl/a sestavit špatně.
+
+## Výpočet neznámé ze vzorce
+
+Auto jede stálou rychlostí $v$ a za čas $t$ ujede dráhu $s = vt$. Jak dlouho mu potrvá ujet 120 km rychlostí 40 km/h? Vzorec je rovnice, ve které je víc písmen. Kterékoli písmeno z ní můžeš vyjádřit stejnými ekvivalentními úpravami jako neznámou v rovnici. Ostatní písmena ber, jako by to byla čísla.
+
+<ResenyPriklad rovnice={{ typ: 'vzorec', zapis: 's = vt', nezname: 't', hodnoty: { s: '120', v: '40' } }} />
+
+<div class="box box-postup">
+  <div class="box-title">Vyjádření veličiny ze vzorce</div>
+  <ol>
+    <li>Když je hledaná veličina na pravé straně, vyměň strany.</li>
+    <li>Obracej operace kolem hledané veličiny od té, která se dělá poslední: co se přičítá, odečti; co se odečítá, přičti; čím se násobí, tím vyděl; čím se dělí, tím vynásob.</li>
+    <li>Všechno dělej s <strong>oběma</strong> stranami. Dělit můžeš jen výrazem, který není nula.</li>
+    <li>Hotovo je, když je hledaná veličina sama na levé straně a na pravé straně není.</li>
+    <li>Zkouška: zvol čísla, vypočítej podle svého výsledku hledanou veličinu a dosaď všechno do původního vzorce.</li>
+  </ol>
+</div>
+
+V obvodu obdélníku $o = 2(a + b)$ se součet $a + b$ násobí dvěma. Nejdřív proto vyděl dvěma, pak odečti $a$:
+
+<ResenyPriklad rovnice={{ typ: 'vzorec', zapis: 'o = 2(a + b)', nezname: 'b' }} />
+
+U obsahu trojúhelníku se součin $a \cdot v$ dělí dvěma. Nejdřív proto násob dvěma:
+
+<ResenyPriklad rovnice={{ typ: 'vzorec', zapis: 'S = (a*v)/2', nezname: 'v' }} />
+
+Délka kružnice je $o = 2\pi r$. Poloměr dostaneš, když vydělíš celým součinem $2\pi$:
+
+<ResenyPriklad rovnice={{ typ: 'vzorec', zapis: 'o = 2πr', nezname: 'r' }} />
+
+Někdy je snazší dosadit čísla hned a řešit obyčejnou rovnici. Výsledek vyjde stejně. Když ale počítáš totéž pro víc zadání, vyplatí se veličinu nejdřív vyjádřit.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Řešení lineární rovnice krok za krokem</div>
+  <ol>
+    <li>Jsou v rovnici <strong>zlomky</strong> nebo desetinná čísla? Vynásob obě strany nejmenším společným násobkem jmenovatelů nebo číslem 10, 100… Vynásob každý člen.</li>
+    <li><strong>Roznásob závorky</strong>. Pozor na minus před závorkou.</li>
+    <li>Na každé straně zvlášť <strong>sečti podobné členy</strong>.</li>
+    <li>Členy s neznámou <strong>převeď na jednu stranu</strong>, čísla na druhou: k oběma stranám přičti nebo od nich odečti stejný člen.</li>
+    <li><strong>Vyděl</strong> obě strany číslem u neznámé.</li>
+    <li>Když neznámá zmizí, zbyde rovnost čísel. Pravdivá (třeba $5 = 5$) znamená, že řešením je každé číslo. Nepravdivá znamená, že rovnice řešení nemá.</li>
+    <li><strong>Zkouška</strong>: dosaď kořen zvlášť do levé a pravé strany původní rovnice.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Slovní úlohu vyřešíš rovnicí takhle: neznámou označ to, co nevíš. Ostatní údaje vyjádři pomocí ní. Sestav rovnici podle toho, co se v úloze rovná. Vyřeš ji a odpověz na otázku. Nakonec výsledek ověř v textu úlohy.
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Myslím si číslo"
+  uloha="Myslím si číslo. Přičtu k němu 9, součet vynásobím třemi a od výsledku odečtu 61. Dostanu číslo, které jsem si myslel/a. Jaké to je?"
+  uvaha="Myšlené číslo označíme $x$. Po přičtení 9 máme $x + 9$, po vynásobení $3(x + 9)$, po odečtení $3(x + 9) - 61$. To se rovná myšlenému číslu."
+  rovnice={{ typ: 'rovnice', zapis: '3(x + 9) - 61 = x' }}
+  odpoved="Myslím si číslo 17. Zkouška v textu: $17 + 9 = 26$, $26 \cdot 3 = 78$, $78 - 61 = 17$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Góly na tréninku"
+  uloha="Jarda dal na tréninku o 18 gólů víc než David. Dohromady dali 86 gólů. Kolik gólů dal každý z nich?"
+  uvaha="Počet Davidových gólů označíme $x$. Jarda dal $x + 18$ gólů. Dohromady $x + (x + 18)$, a to je 86."
+  rovnice={{ typ: 'rovnice', zapis: 'x + (x + 18) = 86' }}
+  odpoved="David dal 34 gólů a Jarda $34 + 18 = 52$ gólů. Zkouška: $34 + 52 = 86$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Obdélník"
+  uloha="Délka obdélníku je o 4 cm větší než dvojnásobek jeho šířky. Obvod obdélníku je 212 cm. Jaké jsou rozměry obdélníku?"
+  uvaha="Šířku označíme $x$. Délka je $2x + 4$. Obvod je dvojnásobek součtu délky a šířky: $2(x + 2x + 4)$."
+  rovnice={{ typ: 'rovnice', zapis: '2(x + 2x + 4) = 212' }}
+  odpoved="Šířka je 34 cm a délka $2 \cdot 34 + 4 = 72$ cm. Zkouška: $2 \cdot (72 + 34) = 212$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Maminka a syn"
+  uloha="Mamince je 48 let a synovi 18. Za kolik let bude maminka dvakrát starší než syn?"
+  uvaha="Počet let označíme $x$. Za $x$ let bude mamince $48 + x$ a synovi $18 + x$ let. Maminka má být dvakrát starší: $48 + x = 2(18 + x)$."
+  rovnice={{ typ: 'rovnice', zapis: '48 + x = 2(18 + x)' }}
+  odpoved="Za 12 let. Mamince bude 60 let a synovi 30, a opravdu $60 = 2 \cdot 30$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Cena zásilky"
+  uloha="Přepravní firma účtuje za zásilku cenu podle vzorce $c = 4h + 20$, kde $h$ je hmotnost v gramech a $c$ cena v korunách. Za zásilku zaplatíš 140 Kč. Kolik vážila?"
+  uvaha="Ze vzorce vyjádříme $h$ a dosadíme $c = 140$."
+  rovnice={{ typ: 'vzorec', zapis: 'c = 4h + 20', nezname: 'h', hodnoty: { c: '140' } }}
+  odpoved="Zásilka vážila 30 g. Zkouška: $4 \cdot 30 + 20 = 140$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Tři po sobě jdoucí čísla"
+  uloha="Součet tří po sobě jdoucích přirozených čísel je 96. Která jsou to čísla?"
+  uvaha="Nejmenší číslo označíme $x$. Další dvě jsou $x + 1$ a $x + 2$."
+  rovnice={{ typ: 'rovnice', zapis: 'x + (x + 1) + (x + 2) = 96' }}
+  odpoved="Čísla jsou 31, 32 a 33. Zkouška: $31 + 32 + 33 = 96$."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+Většinu chyb prozradí zkouška. Proto je u každé chyby i zkouška, která nevyjde.
+
+**1. Převod na druhou stranu bez změny znaménka.** &nbsp; Z rovnice $5x - x + 2 = 3x + 12$ vznikne $4x + 3x = 12 + 2$, a tak $x = 2$. Zkouška: $5 \cdot 2 - 2 + 2 = 3 \cdot 2 + 12$ &nbsp;✗<br />
+Člen nepřeskakuje rovnítko. Od obou stran odečítáš $3x$ a $2$: $4x - 3x = 12 - 2$, tedy $x = 10$ ✓
+
+**2. Upravená jen část rovnice.** &nbsp; Rovnice $5 + \frac{x}{2} = 2$ vynásobená dvěma jako $5 + x = 4$, a tak $x = -1$. Zkouška: $5 + \frac{-1}{2} = 2$ &nbsp;✗<br />
+Vynásob každý člen na obou stranách: $10 + x = 4$, a tak $x = -6$ ✓. Zkouška: $5 + \frac{-6}{2} = 2$.
+
+**3. Místo dělení odčítání.** &nbsp; Z $4x = 12$ odečtením čtyřky $x = 8$. Zkouška: $4 \cdot 8 = 12$ &nbsp;✗<br />
+$4x$ znamená $4 \cdot x$. Obě strany vyděl čtyřmi: $x = 3$ ✓
+
+**4. Zaokrouhlený kořen.** &nbsp; Z $3x = 10$ zaokrouhleně $x = 3{,}3$. Zkouška: $3 \cdot 3{,}3 = 10$ &nbsp;✗<br />
+Dělení nevyjde beze zbytku, a tak napiš kořen jako zlomek: $x = \frac{10}{3}$ ✓
+
+**5. Nula místo řešení.** &nbsp; Z rovnice $4x + 1 = x + 1$ vyjde $3x = 0$, a tak „rovnice nemá řešení“ &nbsp;✗<br />
+Nula je číslo jako každé jiné: $x = 0$ ✓. Zkouška: $L = 4 \cdot 0 + 1 = 1$ a $P = 0 + 1 = 1$.
+
+**6. Minus před závorkou.** &nbsp; Úprava $3 - (2x - 5)$ na $3 - 2x - 5$. Dosaď třeba $x = 1$: $3 - (2 \cdot 1 - 5) = 3 - 2 \cdot 1 - 5$ &nbsp;✗<br />
+Odečítáš celou závorku, a tak se změní znaménko u každého členu: $3 - (2x - 5) = 3 - 2x + 5$ ✓
+
+**7. Čitatel bez závorky.** &nbsp; Rovnice $\frac{x + 1}{3} - \frac{x - 1}{2} = 1$ vynásobená šesti jako $2x + 2 - 3x - 3 = 6$, a tak $x = -7$. Zkouška: $\frac{-7 + 1}{3} - \frac{-7 - 1}{2} = 1$ &nbsp;✗<br />
+Čitatel drží pohromadě zlomková čára, po vynásobení ho dej do závorky: $2(x + 1) - 3(x - 1) = 6$, tedy $2x + 2 - 3x + 3 = 6$ a $x = -1$ ✓
+
+**8. Zkouška do upravené rovnice.** &nbsp; Když dosadíš jen do poslední rovnice, chybu z dřívějšího kroku neodhalíš. Dosazuj do **původní** rovnice, zvlášť do levé a zvlášť do pravé strany.
+
+**9. Obrácený vzorec.** &nbsp; Ze vzorce $s = vt$ vyjádřeno $t = \frac{v}{s}$. Ověř to čísly: auto ujede 120 km rychlostí 40 km/h, a tak by mělo platit $\frac{40}{120} = 3$ &nbsp;✗<br />
+Čas se násobí rychlostí, a tak dělíš rychlostí: $t = \frac{s}{v}$ ✓. Opravdu $\frac{120}{40} = 3$ hodiny.
+
+**10. Odečtené místo vydělené.** &nbsp; Ze vzorce $o = 2(a + b)$ vyjádřeno $b = o - 2 - a$. Ověř to čísly: obdélník se stranami 3 a 5 má obvod $2 \cdot (3 + 5) = 16$, a tak by mělo platit $16 - 2 - 3 = 5$ &nbsp;✗<br />
+Součet $a + b$ se násobí dvěma, a tak obě strany dvěma vyděl: $b = \frac{o}{2} - a$ ✓. Opravdu $\frac{16}{2} - 3 = 5$.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní rovnici, třeba z domácího úkolu. V režimu *Rovnice* ji kalkulačka vyřeší ekvivalentními úpravami a udělá zkoušku. V režimu *Zkouška* dosadí číslo, které ti vyšlo. V režimu *Ze vzorce* vyjádří veličinu ze vzorce, a když zadáš hodnoty, i ji vypočítá. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaRovnice client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (váhy, jednoduché rovnice, zkouška), *Na cestě* (ekvivalentní úpravy, závorky, jednoduché vzorce) a *Splněno* (zlomky, kolik řešení, složitější vzorce, slovní úlohy). Kořen piš třeba `x = 3` nebo `x = -2/3`, vyjádřenou veličinu třeba `s/v` nebo `(o - 2b)/2`. Pole pod odpovědí ukáže, jak ji web čte.
+
+<Procvicovani client:visible sada="rovnice" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od rovnice z vah přes závorky a vzorce po zlomky a slovní úlohu.
+
+<KontrolniTest client:visible sada="rovnice" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/vyrazy-s-promennou/`}>Výrazy s proměnnou</a> (téma 2.49), kde jsi dosazoval/a do výrazů, <a href={`${base}temata/mnohocleny/`}>Mnohočleny</a> (téma 2.50), kde jsi roznásoboval/a závorky, a <a href={`${base}temata/vytykani-a-vzorce/`}>Vytýkání a vzorce</a> (téma 2.51).
+- **Souvisí:** <a href={`${base}temata/prima-a-neprima-umernost/`}>Přímá a nepřímá úměrnost</a> (téma 2.46) a <a href={`${base}temata/procenta/`}>Procenta</a> (téma 2.47): i trojčlenku a výpočet základu můžeš zapsat rovnicí.
+- **Potom:** slovní úlohy řešené rovnicí (téma 2.53: pohyb, společná práce, směsi), lineární nerovnice (téma 2.54), soustavy dvou lineárních rovnic (téma 2.55) a rovnice s neznámou ve jmenovateli (téma 2.56).

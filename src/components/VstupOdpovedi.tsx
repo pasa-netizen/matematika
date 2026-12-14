@@ -12,6 +12,7 @@ import { nahledPom } from '../lib/pomer';
 import { prectiHodnoty, texHodnoty } from '../lib/umernost';
 import { nahledV } from '../lib/vyrazy';
 import { nahledMn } from '../lib/mnohocleny';
+import { nahledKoren, nahledVzorec } from '../lib/rovnice';
 
 interface Props {
   hodnota: string;
@@ -23,7 +24,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'koren' | 'vzorec';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -77,6 +78,15 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
       </span>
     ) : (
       <span>Zatím nerozumím zápisu… Piš třeba 3x^2 - x + 2, mocninu se stříškou: a^5.</span>
+    );
+  } else if (hodnota.trim() && (cteni === 'koren' || cteni === 'vzorec')) {
+    const t = cteni === 'koren' ? nahledKoren(hodnota) : nahledVzorec(hodnota);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={t} />
+      </span>
+    ) : (
+      <span>{cteni === 'koren' ? 'Zatím nerozumím zápisu… Piš třeba x = 3, x = -2/3 nebo x = 1,5.' : 'Zatím nerozumím zápisu… Piš třeba s/v, (o - 2b)/2 nebo 2S/(a + c).'}</span>
     );
   } else if (hodnota.trim() && cteni === 'promenna') {
     const t = nahledV(hodnota);

@@ -16,6 +16,7 @@ import SitProcent from './SitProcent';
 import ProcentovyPruh from './ProcentovyPruh';
 import VzorObrazek from './VzorObrazek';
 import DlazdiceObrazek from './Dlazdice';
+import Vahy from './Vahy';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
@@ -93,6 +94,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.pruh && <ProcentovyPruh p={p.pruh} />}
         {p.vzor && <VzorObrazek druh={p.vzor} />}
         {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
+        {p.vahy && <Vahy v={p.vahy} />}
       </>
     );
   }
@@ -112,7 +114,8 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.sit && <SitProcent s={p.sit} />}
       {p.pruh && <ProcentovyPruh p={p.pruh} />}
       {p.vzor && <VzorObrazek druh={p.vzor} />}
-        {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
+      {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
+      {p.vahy && <Vahy v={p.vahy} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
@@ -158,6 +161,12 @@ export function PoleOdpovedi({
   }
   if (o.typ === 'soucin') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="mnohoclen" placeholder="např. 4x(3x - 2)" />;
+  }
+  if (o.typ === 'koren') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="koren" placeholder={`např. ${o.tex.split(' = ')[0]} = 3`} />;
+  }
+  if (o.typ === 'vzorec') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="vzorec" placeholder={`${o.nezname} = …`} />;
   }
   if (o.typ === 'vyraz') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="promenna" placeholder="např. 2x - 3" />;

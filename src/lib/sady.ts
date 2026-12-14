@@ -25,6 +25,7 @@ import { generuj as genProcenta } from './generator-procenta.ts';
 import { generuj as genVyrazy } from './generator-vyrazy.ts';
 import { generuj as genMnohocleny } from './generator-mnohocleny.ts';
 import { generuj as genRozklad } from './generator-rozklad.ts';
+import { generuj as genRovnice } from './generator-rovnice.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -549,6 +550,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Rozklad napiš jako součin a vytkni všechno, co jde, třeba 4x(3x - 2) nebo (x + 3)^2. Mocninu piš se stříškou, násobení můžeš vynechat.',
+  },
+  rovnice: {
+    generuj: genRovnice,
+    popisUrovni: {
+      1: 'Rovnice z vah, rovnice na jednu a dvě úpravy, zkouška dosazením (je číslo řešením?) a myslím si číslo.',
+      2: 'Neznámá na obou stranách, závorky a minus před závorkou, kořen zlomkem, vyjádření neznámé z jednoduchého vzorce a výpočet neznámé ze vzorce.',
+      3: 'Rovnice se zlomky a desetinnými čísly, kolik má rovnice řešení, rovnice s druhými mocninami, které se odečtou, vzorce s více operacemi a slovní úlohy.',
+    },
+    klic: 'procvicovani-rovnice',
+    dovednost: 'Lineární rovnice ovládáš: umíš je vyřešit ekvivalentními úpravami, ověřit zkouškou a vyjádřit neznámou ze vzorce.',
+    test: [
+      { u: 1, typ: 'vahy' },
+      { u: 1, typ: 'dveUpravy' },
+      { u: 2, typ: 'obeStrany' },
+      { u: 2, typ: 'zavorky' },
+      { u: 2, typ: 'vzorec1' },
+      { u: 3, typ: 'zlomky' },
+      { u: 3, typ: 'kolik' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Kořen rovnice napiš třeba jako x = 3 nebo x = -2/3. Ze vzorce napiš jen pravou stranu, třeba s/t nebo (o - 2b)/2. Výsledek si ověř zkouškou.',
   },
 } satisfies Record<string, Sada>;
 

@@ -47,6 +47,8 @@ import VzorObrazek from './VzorObrazek';
 import { resMn, type DlazdiceZadani, type ZadaniMn } from '../lib/mnohocleny';
 import DlazdiceObrazek from './Dlazdice';
 import { resR, type ZadaniR } from '../lib/rozklad';
+import { resRov, type ZadaniRov } from '../lib/rovnice';
+import Vahy from './Vahy';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -173,6 +175,8 @@ interface Props {
   mnohocleny?: ZadaniMn;
   /** vytýkání a vzorce (téma 2.51), např. {{ typ: 'rozloz', zapis: '12x^2 - 8x', vytkni: true }} nebo {{ typ: 'vzorec', zapis: '(3x + 2)^2' }} */
   vytykani?: ZadaniR;
+  /** lineární rovnice, zkouška a vzorce (téma 2.52), např. {{ typ: 'rovnice', zapis: '4(x + 1) = 3x + 7', zkouska: true }}; u typu 'vahy' se nakreslí i váhy */
+  rovnice?: ZadaniRov;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -207,7 +211,11 @@ export default function ResenyPriklad(props: Props) {
   let dilky: DilkyZadani | undefined;
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
-  if (props.vytykani) {
+  if (props.rovnice) {
+    const x = resRov(props.rovnice);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.vytykani) {
     const x = resR(props.vytykani);
     r = x.r;
     titulek = x.titulek;
@@ -481,6 +489,7 @@ export default function ResenyPriklad(props: Props) {
       {pruh && <ProcentovyPruh p={pruh} />}
       {props.vzor && <VzorObrazek druh={props.vzor} />}
       {props.dlazdice && <DlazdiceObrazek d={props.dlazdice} />}
+      {props.rovnice?.typ === 'vahy' && <Vahy v={props.rovnice.v} />}
       {props.uvaha && (
         <p>
           <strong>Úvaha: </strong>
