@@ -16,6 +16,7 @@ import { zkontrolujVyraz, type DruhVzoru } from './vyrazy.ts';
 import { zkontrolujMnohoclen, type ChybaOdpovedi, type DlazdiceZadani } from './mnohocleny.ts';
 import { zkontrolujSoucin } from './rozklad.ts';
 import { zkontrolujKoren, zkontrolujVzorec, type VahyZadani } from './rovnice.ts';
+import type { PohybObrazek } from './slovni-rovnice.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
@@ -138,6 +139,8 @@ export interface Priklad {
   vahy?: VahyZadani;
   /** algebraické dlaždice u zadání: mnohočleny nebo obdélník (téma 2.50) */
   dlazdice?: DlazdiceZadani;
+  /** obrázek k úloze o pohybu: trasa, místa, kdo jede kam (téma 2.53) */
+  pohyb?: PohybObrazek;
   /** procentový pruh u zadání (téma 2.47) */
   pruh?: PruhZadani;
   /** čtvercová síť s vybarvenými políčky (téma 2.47) */

@@ -26,6 +26,7 @@ import { generuj as genVyrazy } from './generator-vyrazy.ts';
 import { generuj as genMnohocleny } from './generator-mnohocleny.ts';
 import { generuj as genRozklad } from './generator-rozklad.ts';
 import { generuj as genRovnice } from './generator-rovnice.ts';
+import { generuj as genSlovniRovnice } from './generator-slovni-rovnice.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -572,6 +573,29 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Kořen rovnice napiš třeba jako x = 3 nebo x = -2/3. Ze vzorce napiš jen pravou stranu, třeba s/t nebo (o - 2b)/2. Výsledek si ověř zkouškou.',
+  },
+  slovniRovnice: {
+    generuj: genSlovniRovnice,
+    popisUrovni: {
+      1: 'Dráha za dobu v minutách, doba z rovnice, část práce za několik hodin, která rovnice odpovídá úloze a jednoduchý pohyb proti sobě.',
+      2: 'Pohyb proti sobě, dohánění se zpožděním a s náskokem, společná práce dvou, směs dvou druhů zboží, kusy za dvě ceny a smíchání roztoků.',
+      3: 'Pohyb se zpožděním a denní dobou, dohoní ho před cílem?, cesta tam a zpět, práce s předstihem a tři přítoky, přítok a odtok, doba jednoho z dvojice, ředění a míchání vody o různé teplotě.',
+    },
+    klic: 'procvicovani-slovni-rovnice',
+    dovednost: 'Slovní úlohy o pohybu, společné práci a směsích umíš převést na rovnici, vyřešit ji a ověřit, že výsledek v úloze dává smysl.',
+    test: [
+      { u: 1, typ: 'draha' },
+      { u: 1, typ: 'ktera' },
+      { u: 2, typ: 'proti' },
+      { u: 2, typ: 'dohanen' },
+      { u: 2, typ: 'prace' },
+      { u: 2, typ: 'smes' },
+      { u: 3, typ: 'protiCas' },
+      { u: 3, typ: 'pracePredem' },
+      { u: 3, typ: 'redeni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo v jednotce, která je u políčka (desetinné číslo s čárkou, část práce jako zlomek, třeba 2/5), denní dobu jako 10.45. Výsledek si ověř v textu úlohy.',
   },
 } satisfies Record<string, Sada>;
 

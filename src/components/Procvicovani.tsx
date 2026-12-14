@@ -17,6 +17,7 @@ import ProcentovyPruh from './ProcentovyPruh';
 import VzorObrazek from './VzorObrazek';
 import DlazdiceObrazek from './Dlazdice';
 import Vahy from './Vahy';
+import PohybObrazek from './PohybObrazek';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
 import { SADY, type NazevSady } from '../lib/sady';
@@ -95,6 +96,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.vzor && <VzorObrazek druh={p.vzor} />}
         {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
         {p.vahy && <Vahy v={p.vahy} />}
+        {p.pohyb && <PohybObrazek o={p.pohyb} />}
       </>
     );
   }

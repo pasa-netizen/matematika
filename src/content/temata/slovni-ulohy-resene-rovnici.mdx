@@ -1,0 +1,191 @@
+---
+tema: "2.53"
+nazev: "Slovní úlohy řešené rovnicí (pohyb, společná práce, směsi)"
+popis: Naučíš se převést úlohu o pohybu, společné práci nebo směsi na rovnici, vyřešit ji a ověřit, že výsledek v úloze dává smysl. Na modelu uvidíš, kdy se dráhy, části práce nebo množství látky rovnají.
+---
+import ModelSlovni from '../../components/ModelSlovni';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaSlovni from '../../components/KalkulackaSlovni';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vyřešit rovnicí úlohu o <strong>pohybu</strong>: kdy a kde se dva potkají, kdy jeden dohoní druhého,</li>
+    <li>vyřešit úlohu o <strong>společné práci</strong>: za jak dlouho něco udělají dva nebo tři spolu, jak dlouho se plní bazén,</li>
+    <li>vyřešit úlohu o <strong>směsích</strong>: míchání zboží za různé ceny, roztoků různé koncentrace a vody o různé teplotě,</li>
+    <li>zapsat údaje do <strong>tabulky</strong> a podle ní sestavit rovnici,</li>
+    <li>ověřit výsledek <strong>v textu úlohy</strong> a rozhodnout, jestli dává smysl.</li>
+  </ul>
+  <p>Měl/a bys umět řešit <strong>lineární rovnice</strong> (téma 2.52), počítat se <strong>zlomky</strong> a <strong>procenty</strong> (téma 2.47) a převádět <strong>čas</strong> (téma 2.17), hlavně minuty na hodiny.</p>
+</div>
+
+## Jak na slovní úlohu
+
+Úlohy o pohybu, práci a směsích vypadají každá jinak, ale řešíš je pořád stejně. Přečti si úlohu a nakresli si obrázek. Pak zvol, co označíš $x$: obvykle to, na co se úloha ptá, nebo dobu. Ostatní údaje zapiš do **tabulky** a vyjádři je pomocí $x$. Najdi, co se v úloze rovná, a zapiš to jako rovnici.
+
+V každém druhu úloh je jedna rovnost, ze které rovnice vzniká:
+
+- **pohyb proti sobě:** dráhy obou dají dohromady celou vzdálenost, $s_1 + s_2 = s$,
+- **dohánění:** ten, kdo dohání, a ten, kdo ujíždí, ujedou stejnou dráhu, $s_1 = s_2$,
+- **společná práce:** části práce, které udělají všichni, dají dohromady celou práci, tedy $1$,
+- **směsi:** cena (čistá látka, teplo) obou složek dohromady se rovná ceně (čisté látce, teplu) ve směsi.
+
+## Pohyb proti sobě
+
+Dvě města jsou od sebe 90 km. Z jednoho vyjede osobní auto rychlostí 70 km/h a ve stejnou chvíli z druhého proti němu autobus rychlostí 50 km/h. Za hodinu ujede auto 70 km a autobus 50 km, dohromady $70 + 50 = 120$ km. To je víc než 90 km, a tak se potkají dřív než za hodinu.
+
+Dráhu spočítáš jako rychlost krát doba: $s = v \cdot t$. Když pojedou $x$ hodin, ujede auto $70x$ kilometrů a autobus $50x$ kilometrů. Až se potkají, ujeli dohromady celých 90 km. Rychlosti jsou v km/h, a tak počítej dobu v hodinách:
+
+<ResenyPriklad nadpis="Příklad 1: Auto a autobus (Kuneš 2024)" slovni={{ typ: 'protiSobe', s: 90, v: [70, 50], kdo: ['auto', 'autobus'] }} />
+
+Když jeden vyjede později, jede o tu dobu kratší čas. Zpoždění převeď z minut na hodiny: $12\ \text{min} = \frac{12}{60}\ \text{h} = 0{,}2\ \text{h}$.
+
+<ResenyPriklad nadpis="Příklad 2: Petr a Ondra (Kuneš 2024)" slovni={{ typ: 'protiSobe', s: 5, v: [3, 5], zpozdeni: 12, start: 600, kdo: ['petr', 'ondra'], mista: ['lhota', 'ujezd'] }} />
+
+## Dohánění
+
+Když jeden dohání druhého, jedou stejným směrem. Ten, kdo vyjel dřív, jede déle. V okamžiku, kdy ho druhý dohoní, jsou na stejném místě: od startu ujeli **stejnou dráhu**.
+
+<ResenyPriklad nadpis="Příklad 3: Nákladní a osobní auto (Hejdrychová 2018)" slovni={{ typ: 'zaSebou', v: [20, 60], zpozdeni: 30, start: 510, kdo: ['nakladak', 'auto'], misto: 'tovarna' }} />
+
+Podobné je dohánění s náskokem. Oba vyrazí ve stejnou chvíli, ale první je o kus vpředu. Ten, kdo dohání, musí ujet o náskok víc: $s_2 = s_1 + \text{náskok}$.
+
+<ResenyPriklad nadpis="Příklad 4: Chodec a cyklista" slovni={{ typ: 'naskok', v: [5, 20], naskok: 6 }} />
+
+V modelu posouvej čas a sleduj, kdy platí rovnost, ze které rovnice vznikla. U pohybu proti sobě se součet drah rovná 90 km, u dohánění jsou obě dráhy stejné. Pak přepni na práci a směs.
+
+<ModelSlovni client:visible />
+
+## Společná práce
+
+Táta by sám vymaloval pokoj za 4 hodiny, syn za 6 hodin. Za hodinu udělá táta čtvrtinu pokoje, $\frac{1}{4}$, a syn šestinu, $\frac{1}{6}$. Spolu udělají za hodinu $\frac{1}{4} + \frac{1}{6} = \frac{5}{12}$ pokoje. Za 2 hodiny by to bylo $2 \cdot \frac{5}{12} = \frac{5}{6}$ pokoje, a tak budou hotovi o něco později než za 2 hodiny.
+
+Celou práci ber jako $1$. Kdo by práci sám udělal za $a$ hodin, udělá za $x$ hodin $\frac{x}{a}$ práce. Části práce všech dají dohromady celou práci:
+
+<ResenyPriklad nadpis="Příklad 5: Táta a syn malují (Kuneš 2024)" slovni={{ typ: 'prace', doby: [4, 6], lide: ['tata', 'syn'], cinnost: 'malovani' }} />
+
+Stejně se počítá bazén, který se plní několika přítoky. Odtok ale bazén vypouští, a tak jeho část **odečteš**:
+
+<ResenyPriklad nadpis="Příklad 6: Přítok a odtok" slovni={{ typ: 'pritokOdtok', pritok: 3, odtok: 5 }} />
+
+## Směsi
+
+Obchod míchá dva druhy jablek: dražší za 21 Kč za kilogram a levnější za 13 Kč za kilogram. Směs má stát 17,80 Kč za kilogram. Kdyby obou druhů bylo stejně, stála by směs $\frac{21 + 13}{2} = 17$ Kč za kilogram. Směs má být dražší, a tak v ní musí být víc dražších jablek.
+
+Cena se při míchání neztratí: dražší jablka plus levnější jablka stojí dohromady tolik jako celá směs. Množství kilogramů krát cena za kilogram je cena celé složky.
+
+<ResenyPriklad nadpis="Příklad 7: Směs jablek (Kuneš 2024)" slovni={{ typ: 'smesCena', ceny: [21, 13], cena: 17.8, celkem: 50, zbozi: 'jablka' }} />
+
+U roztoků se stejně počítá **čistá látka**. 68% roztok obsahuje v každém litru 0,68 litru čisté látky, a tak v $x$ litrech je $0{,}68x$ litru čisté látky:
+
+<ResenyPriklad nadpis="Příklad 8: Dva roztoky (Kuneš 2024)" slovni={{ typ: 'roztok', procenta: [68, 20], procento: 50, celkem: 4 }} />
+
+Když smícháš teplou a studenou vodu, teplá se ochladí a studená ohřeje. Teplo, které teplá voda odevzdá, studená přijme (kalorimetrická rovnice). Předané teplo je úměrné množství vody a změně její teploty:
+
+<ResenyPriklad nadpis="Příklad 9: Teplá a studená voda" slovni={{ typ: 'teplota', m: [8, 28], t: [100, 10] }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Slovní úloha řešená rovnicí krok za krokem</div>
+  <ol>
+    <li><strong>Přečti</strong> úlohu a <strong>nakresli</strong> si ji: trasu s místy a šipkami, bazén, nádoby.</li>
+    <li>Zvol <strong>neznámou</strong> $x$ a napiš, co znamená a v jakých jednotkách (třeba „doba jízdy auta v hodinách“).</li>
+    <li>Údaje zapiš do <strong>tabulky</strong>: u pohybu rychlost, doba a dráha ($s = v \cdot t$), u práce část za hodinu, doba a udělaná část, u směsi množství, cena nebo procento a jejich součin.</li>
+    <li>Převeď <strong>jednotky</strong>: minuty na hodiny, procenta na desetinná čísla.</li>
+    <li>Najdi, <strong>co se rovná</strong>, a zapiš rovnici: $s_1 + s_2 = s$, $s_1 = s_2$, součet částí práce $= 1$, složky dohromady $=$ směs.</li>
+    <li><strong>Vyřeš</strong> rovnici a dopočítej, na co se úloha ptá (čas na hodinách, místo setkání, druhou složku).</li>
+    <li>Ověř výsledek <strong>v textu úlohy</strong> a rozhodni, jestli dává <strong>smysl</strong>: setkání před cílem, kladné množství, teplota mezi teplotami obou vod.</li>
+    <li>Napiš <strong>odpověď</strong> celou větou.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad nadpis="Úloha 1: Dohoní ho před cílem? (Lisý 2024)" slovni={{ typ: 'zaSebou', v: [80, 130], zpozdeni: 30, kdo: ['autobus', 'auto'], misto: 'plzen', cil: 160 }} />
+
+<ResenyPriklad nadpis="Úloha 2: Odpoledne z Prahy (Lisý 2024)" slovni={{ typ: 'zaSebou', v: [80, 130], zpozdeni: 60, start: 720, kdo: ['autobus', 'auto'], misto: 'praha' }} />
+
+<ResenyPriklad nadpis="Úloha 3: Tam a zpátky" slovni={{ typ: 'tamZpet', v: [20, 15], celkem: 140, kdo: 'cyklista', mista: ['hradek', 'zalesi'] }} />
+
+<ResenyPriklad nadpis="Úloha 4: Dva zedníci (Kuneš 2024)" slovni={{ typ: 'prace', doby: [45, 67.5], kontext: 'zednici', jednotka: 'dny' }} />
+
+<ResenyPriklad nadpis="Úloha 5: Tři přítoky" slovni={{ typ: 'prace', doby: [12, 15, 20], kontext: 'bazen' }} />
+
+<ResenyPriklad nadpis="Úloha 6: Máma začne dřív" slovni={{ typ: 'prace', doby: [4, 6], predem: 1, lide: ['mama', 'dcera'] }} />
+
+<ResenyPriklad nadpis="Úloha 7: Za jak dlouho by to zvládl druhý?" slovni={{ typ: 'dobaJednoho', spolu: 6, prvni: 18, kontext: 'bazen' }} />
+
+<ResenyPriklad nadpis="Úloha 8: Zmrzlina (Kuneš 2024)" slovni={{ typ: 'smesKusy', ceny: [30, 40], kusu: 141, trzba: 4840 }} />
+
+<ResenyPriklad nadpis="Úloha 9: Ředění vodou" slovni={{ typ: 'redeni', mnozstvi: 6, procento: 20, cil: 15 }} />
+
+<ResenyPriklad nadpis="Úloha 10: Voda do vany" slovni={{ typ: 'teplotaMnozstvi', m: 24, t: [80, 10], cil: 40 }} />
+
+## Typické chyby
+
+<div class="chyby">
+
+Většinu chyb odhalí zkouška v textu úlohy. Proto je u každé chyby výpočet, který nevyjde.
+
+**1. Zpoždění na špatné straně.** &nbsp; Nákladní auto (20 km/h) vyjelo o 30 min dřív než osobní (60 km/h). Rovnice $20x = 60(x + 0{,}5)$ by znamenala, že déle jede osobní auto. Ze správného výsledku $x = 0{,}25$ h je vidět, že nesedí: $20 \cdot 0{,}25 = 60 \cdot (0{,}25 + 0{,}5)$ &nbsp;✗<br />
+Déle jede ten, kdo vyjel dřív: $20(x + 0{,}5) = 60x$ ✓. Opravdu $20 \cdot 0{,}75 = 60 \cdot 0{,}25$.
+
+**2. Nepřevedené minuty.** &nbsp; Rychlosti jsou v km/h, ale zpoždění je zapsané v minutách: $20(x + 30) = 60x$. Dosaď správný čas: $20 \cdot (0{,}25 + 30) = 60 \cdot 0{,}25$ &nbsp;✗<br />
+Než sestavíš rovnici, převeď minuty na hodiny: $30\ \text{min} = 0{,}5\ \text{h}$ ✓
+
+**3. Proti sobě jako dohánění.** &nbsp; Auto (70 km/h) a autobus (50 km/h) jedou proti sobě z míst vzdálených 90 km. Rovnice $70x = 50x$ říká, že ujeli stejně: $70 \cdot 0{,}75 = 50 \cdot 0{,}75$ &nbsp;✗<br />
+Proti sobě dají dráhy dohromady celou vzdálenost: $70 \cdot 0{,}75 + 50 \cdot 0{,}75 = 90$ ✓
+
+**4. Dráha jako rychlost lomeno časem.** &nbsp; Za 45 min jede auto rychlostí 70 km/h a dráhu počítáš $70 : 0{,}75 = 52{,}5$ &nbsp;✗<br />
+Dráha je rychlost **krát** doba: $70 \cdot 0{,}75 = 52{,}5$ km ✓
+
+**5. Sečtené doby.** &nbsp; Táta by pokoj vymaloval za 4 h, syn za 6 h, a tak „spolu za 10 h“. Za 10 h by ale každý z nich sám stihl víc než celý pokoj: $\frac{10}{4} + \frac{10}{6} = 1$ &nbsp;✗<br />
+Spolu jsou rychlejší než každý sám. Sčítáš části práce: $\frac{x}{4} + \frac{x}{6} = 1$, tedy $x = 2{,}4$ h ✓
+
+**6. Průměr dob.** &nbsp; „Spolu za průměr, $\frac{4 + 6}{2} = 5$ h.“ Zkouška: $\frac{5}{4} + \frac{5}{6} = 1$ &nbsp;✗<br />
+Ani průměr nefunguje: spolu musí být hotovi dřív, než by to zvládl ten rychlejší sám (4 h) ✓
+
+**7. Průměr cen bez ohledu na množství.** &nbsp; Ve 50 kg směsi je 30 kg jablek po 21 Kč a 20 kg po 13 Kč a cenu směsi počítáš jako $\frac{21 + 13}{2} = 17{,}8$ &nbsp;✗<br />
+Každou cenu vynásob jejím množstvím: $(21 \cdot 30 + 13 \cdot 20) : 50 = 17{,}8$ Kč za kilogram ✓
+
+**8. Sečtená procenta.** &nbsp; Smícháš 1 l 68% a 1 l 20% roztoku a myslíš si, že vznikne 88% roztok. Čisté látky je $0{,}68 + 0{,}2 = 0{,}88$ l ve 2 l roztoku, a tak by muselo platit $0{,}88 : 2 = 0{,}88$ &nbsp;✗<br />
+Procenta se nesčítají. Počítej čistou látku: $0{,}88 : 2 = 0{,}44$, roztok je 44% ✓
+
+**9. Teplota jako obyčejný průměr.** &nbsp; Smícháš 8 l vody o teplotě 100 °C a 28 l o teplotě 10 °C a počítáš $\frac{100 + 10}{2} = 30$ &nbsp;✗<br />
+Studené vody je víc, a tak výsledná teplota bude blíž 10 °C. Teplo odevzdané se rovná přijatému: $8 \cdot (100 - 30) = 28 \cdot (30 - 10)$ ✓
+
+**10. Výsledek bez kontroly smyslu.** &nbsp; Autobus jede z Plzně 80 km/h, osobní auto o 30 min později 130 km/h a cíl je 100 km od Plzně. Rovnice dá setkání 104 km od Plzně a odpověď „dohoní ho“. Jenže $104 < 100$ &nbsp;✗<br />
+Setkání by bylo až za cílem: před cílem ho osobní auto nedohoní ✓. Vždycky porovnej výsledek se zadáním.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej čísla z vlastní úlohy, třeba z domácího úkolu. Kalkulačka z nich sestaví text úlohy, tabulku a rovnici, vyřeší ji, udělá zkoušku v textu a zkontroluje, jestli výsledek dává smysl. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaSlovni client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (dráha a doba, část práce, která rovnice odpovídá úloze), *Na cestě* (pohyb proti sobě a dohánění, práce dvou, směsi a roztoky) a *Splněno* (zpoždění a čas na hodinách, dohoní ho před cílem?, přítok a odtok, ředění, teplota). Piš jen číslo v jednotce, která je u políčka, desetinné číslo s čárkou. Část práce napiš jako zlomek, třeba `2/5`, denní dobu jako `10.45`.
+
+<Procvicovani client:visible sada="slovniRovnice" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 9 úloh od dráhy a výběru rovnice přes pohyb, práci a směsi po úlohy se zpožděním a ředěním.
+
+<KontrolniTest client:visible sada="slovniRovnice" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/linearni-rovnice/`}>Lineární rovnice</a> (téma 2.52), kde ses naučil/a rovnice řešit, <a href={`${base}temata/cas/`}>Čas</a> (téma 2.17), kde jsi převáděl/a minuty na hodiny, a <a href={`${base}temata/procenta/`}>Procenta</a> (téma 2.47).
+- **Souvisí:** <a href={`${base}temata/prima-a-neprima-umernost/`}>Přímá a nepřímá úměrnost</a> (téma 2.46): dráha je při stálé rychlosti přímo úměrná času a doba práce nepřímo úměrná počtu stejně rychlých pracovníků.
+- **Potom:** lineární nerovnice (téma 2.54), soustavy dvou lineárních rovnic (téma 2.55), kterými se úlohy o směsích dají řešit se dvěma neznámými, a rovnice s neznámou ve jmenovateli (téma 2.56), kde budeš umět označit $x$ i dobu, za kterou by práci udělal jeden sám.
