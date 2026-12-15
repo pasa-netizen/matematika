@@ -1004,6 +1004,45 @@ p {
 .graf-um text {
   font-family: var(--font);
 }
+/* graf soustavy dvou lineárních rovnic (GrafSoustavy.tsx, téma 2.55) */
+.graf-soustavy {
+  margin: 12px auto;
+  max-width: 380px;
+}
+.graf-soustavy svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.graf-soustavy text {
+  font-family: var(--font);
+}
+.gs-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: center;
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+.gs-polozka {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gs-vzorek {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+.gs-bod {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+}
 /* výběr jedné z možností (VolbaMoznosti.tsx, téma 2.46) */
 .volba-moznosti button {
   font-size: 0.95rem;

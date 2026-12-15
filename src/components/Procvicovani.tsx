@@ -20,6 +20,7 @@ import Vahy from './Vahy';
 import PohybObrazek from './PohybObrazek';
 import OsaNerovnice from './OsaNerovnice';
 import VolbaOsy from './VolbaOsy';
+import GrafSoustavy from './GrafSoustavy';
 import { popisOsy } from '../lib/nerovnice';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
@@ -101,6 +102,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.vahy && <Vahy v={p.vahy} />}
         {p.pohyb && <PohybObrazek o={p.pohyb} />}
         {p.osaNer && <OsaNerovnice od={p.osaNer.od} do={p.osaNer.do} m={p.osaNer.m} obor={p.osaNer.obor} popis={popisOsy(p.osaNer)} />}
+        {p.grafSoustavy && <GrafSoustavy g={p.grafSoustavy} />}
       </>
     );
   }
@@ -123,6 +125,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
       {p.vahy && <Vahy v={p.vahy} />}
       {p.osaNer && <OsaNerovnice od={p.osaNer.od} do={p.osaNer.do} m={p.osaNer.m} obor={p.osaNer.obor} popis={popisOsy(p.osaNer)} />}
+      {p.grafSoustavy && <GrafSoustavy g={p.grafSoustavy} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
@@ -183,6 +186,19 @@ export function PoleOdpovedi({
         stitek={stitek}
         cteni="nerovnice"
         placeholder={o.forma === 'interval' ? 'např. (-inf; 3) nebo <2; inf)' : o.forma === 'nerovnost' ? `např. ${o.x} <= 5` : `např. ${o.x} < 3 nebo (-inf; 3)`}
+      />
+    );
+  }
+  if (o.typ === 'dvojice') {
+    return (
+      <VstupOdpovedi
+        hodnota={hodnota}
+        onZmena={onZmena}
+        onOdeslat={onOdeslat}
+        zakazano={zakazano}
+        stitek={stitek}
+        cteni={o.popisky ? 'dvojiceS' : 'dvojice'}
+        placeholder={o.popisky ? 'např. 12; 30' : `např. [2; -3] nebo ${o.nez[0]} = 2, ${o.nez[1]} = -3`}
       />
     );
   }

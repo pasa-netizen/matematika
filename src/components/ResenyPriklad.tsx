@@ -52,6 +52,7 @@ import Vahy from './Vahy';
 import { resSl, type ReseniSl, type ZadaniSl } from '../lib/slovni-rovnice';
 import PohybObrazek from './PohybObrazek';
 import { resNer, type ZadaniNer } from '../lib/nerovnice';
+import { resSou, type ZadaniSou } from '../lib/soustavy';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -184,6 +185,8 @@ interface Props {
   slovni?: ZadaniSl;
   /** lineární nerovnice (téma 2.54), např. {{ typ: 'nerovnice', zapis: '3x - 2 < x + 4', obor: 'N', zkouska: true }}; řešení se nakreslí na číselné ose v postupu */
   nerovnice?: ZadaniNer;
+  /** soustava dvou lineárních rovnic (téma 2.55), např. {{ typ: 'soustava', rovnice: ['2x + y = 1', 'x - 2y = 8'], metoda: 'dosazovaci' }}; u grafické metody se graf nakreslí v postupu */
+  soustavy?: ZadaniSou;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -219,7 +222,11 @@ export default function ResenyPriklad(props: Props) {
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
   let sl: ReseniSl | undefined;
-  if (props.nerovnice) {
+  if (props.soustavy) {
+    const x = resSou(props.soustavy);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.nerovnice) {
     const x = resNer(props.nerovnice);
     r = x.r;
     titulek = x.titulek;

@@ -1,0 +1,281 @@
+---
+tema: "2.55"
+nazev: "Soustavy dvou lineárních rovnic (dosazovací, sčítací, grafická metoda)"
+popis: Naučíš se, co je soustava dvou rovnic se dvěma neznámými a její řešení, a vyřešíš ji dosazovací, sčítací i grafickou metodou. Poznáš soustavu, která nemá řešení nebo jich má nekonečně mnoho, a soustavou vyřešíš slovní úlohy.
+---
+import ModelSoustavy from '../../components/ModelSoustavy';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaSoustavy from '../../components/KalkulackaSoustavy';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat, co je <strong>soustava dvou rovnic se dvěma neznámými</strong> a její <strong>řešení</strong>, a zapsat ho jako <strong>uspořádanou dvojici</strong> $[x;\ y]$,</li>
+    <li>rozhodnout <strong>dosazením</strong>, jestli je dvojice čísel řešením soustavy, a udělat <strong>zkoušku</strong>,</li>
+    <li>vyřešit soustavu <strong>dosazovací</strong> a <strong>sčítací metodou</strong> a znát i metodu srovnávací,</li>
+    <li>vyřešit soustavu <strong>graficky</strong>: řešení je průsečík dvou přímek,</li>
+    <li>poznat soustavu, která <strong>nemá řešení</strong>, nebo jich má <strong>nekonečně mnoho</strong>,</li>
+    <li>převést <strong>slovní úlohu</strong> na soustavu rovnic a výsledek ověřit v textu.</li>
+  </ul>
+  <p>Měl/a bys umět řešit <strong>lineární rovnice</strong> a vyjádřit neznámou ze vzorce (téma 2.52). U grafické metody se ti hodí kreslit body do <strong>soustavy souřadnic</strong> (téma 2.37).</p>
+</div>
+
+## Co je soustava rovnic
+
+Za 2 jablka a 1 hrušku zaplatíš 26 Kč. Za 1 jablko a 1 hrušku 17 Kč. Kolik stojí jedno jablko a kolik jedna hruška?
+
+Cenu jablka v korunách označ $x$ a cenu hrušky $y$. Každý nákup dá jednu rovnici:
+
+$$2x + y = 26, \qquad x + y = 17.$$
+
+Druhá rovnice sama o sobě nestačí. Splní ji spousta dvojic čísel, třeba $x = 9$ a $y = 8$, ale také $x = 10$ a $y = 7$ nebo $x = 2$ a $y = 15$. Hledáš ale ceny, které platí pro oba nákupy zároveň. Dosaď je do první rovnice:
+
+- $x = 9$, $y = 8$: $2 \cdot 9 + 8 = 26$. Platí.
+- $x = 10$, $y = 7$: $2 \cdot 10 + 7 = 27$. Neplatí, nákup by stál 27 Kč.
+
+Jablko tedy stojí 9 Kč a hruška 8 Kč. Šlo by to i úvahou: první nákup má o jedno jablko víc a stojí o $26 - 17 = 9$ Kč víc. Jedno jablko proto stojí 9 Kč.
+
+<div class="box box-postup">
+  <div class="box-title">Soustava a její řešení</div>
+  <ul>
+    <li><strong>Soustava dvou lineárních rovnic se dvěma neznámými</strong> jsou dvě rovnice, třeba $2x + y = 26$ a $x + y = 17$, které musí platit <strong>zároveň</strong>. Rovnice píšeme pod sebe.</li>
+    <li>Jedna rovnice se dvěma neznámými má nekonečně mnoho řešení. Soustavu ale splní jen dvojice, která vyhovuje <strong>oběma</strong> rovnicím.</li>
+    <li><strong>Řešení</strong> soustavy je <strong>uspořádaná dvojice</strong> čísel $[x;\ y]$, která po dosazení splní obě rovnice. Záleží na pořadí: první je $x$, druhé $y$. Řešení soustavy o nákupu je $[9;\ 8]$.</li>
+    <li>Stejné písmeno znamená v obou rovnicích stejné číslo.</li>
+  </ul>
+</div>
+
+Jestli je dvojice řešením, poznáš dosazením do obou rovnic. Dosazuješ zvlášť do levé (L) a zvlášť do pravé strany (P):
+
+<ResenyPriklad soustavy={{ typ: 'jeReseni', rovnice: ['x + y = 5', 'x - y = 1'], x: '3', y: '2' }} />
+
+<ResenyPriklad soustavy={{ typ: 'jeReseni', rovnice: ['x + y = 5', 'x - y = 1'], x: '4', y: '1' }} />
+
+Dvojice $[4;\ 1]$ splní jen první rovnici. To nestačí: řešením soustavy není.
+
+## Dosazovací metoda
+
+Soustavu vyřešíš tak, že z ní uděláš jednu rovnici s jednou neznámou. Tu už řešit umíš. V dosazovací metodě z jedné rovnice vyjádříš jednu neznámou a výraz dosadíš do druhé rovnice:
+
+<ResenyPriklad soustavy={{ typ: 'soustava', rovnice: ['2x + y = 1', 'x - 2y = 8'], metoda: 'dosazovaci' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Dosazovací metoda</div>
+  <ol>
+    <li>Z jedné rovnice <strong>vyjádři jednu neznámou</strong>. Nejsnáz to jde u neznámé, u které je číslo $1$ nebo $-1$.</li>
+    <li>Výraz <strong>dosaď do druhé rovnice</strong> za tuto neznámou. Je-li to součet, dej ho do závorky.</li>
+    <li>Vyřeš vzniklou rovnici s jednou neznámou.</li>
+    <li>Číslo dosaď do vyjádření z bodu 1 a <strong>dopočítej druhou neznámou</strong>.</li>
+    <li>Udělej <strong>zkoušku</strong> do obou původních rovnic.</li>
+  </ol>
+</div>
+
+## Sčítací metoda
+
+Sčítací metoda je založená na tom, že sečíst můžeš i celé rovnice: levou stranu s levou a pravou s pravou. Když jsou u jedné neznámé **opačná čísla**, třeba $2y$ a $-2y$, po sečtení se odečtou:
+
+<ResenyPriklad soustavy={{ typ: 'soustava', rovnice: ['4x + 2y = 10', '3x - 2y = 4'], metoda: 'scitaci' }} />
+
+Většinou opačná čísla v rovnicích nejsou. Pak rovnice nejdřív vynásobíš vhodnými čísly. Násobíš vždy **celou rovnici**, každý člen na obou stranách:
+
+<ResenyPriklad soustavy={{ typ: 'soustava', rovnice: ['4x + 3y = -1', '5x + 2y = 4'], metoda: 'scitaci' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Sčítací metoda</div>
+  <ol>
+    <li>Vyber neznámou, která se má odečíst. Rovnice <strong>vynásob</strong> takovými čísly, aby u ní byla <strong>opačná čísla</strong>, třeba $6y$ a $-6y$. Násob všechny členy, i pravou stranu.</li>
+    <li><strong>Sečti rovnice</strong>: levé strany a pravé strany. Jedna neznámá se odečte.</li>
+    <li>Vyřeš rovnici s jednou neznámou.</li>
+    <li>Číslo dosaď do jedné z rovnic a <strong>dopočítej druhou neznámou</strong>.</li>
+    <li>Udělej <strong>zkoušku</strong> do obou původních rovnic.</li>
+  </ol>
+</div>
+
+<div class="box box-tip">
+  <div class="box-title">Srovnávací metoda</div>
+  <p>Z obou rovnic vyjádříš <strong>stejnou neznámou</strong>. Obě pravé strany se rovnají stejnému číslu, a tak se rovnají i sobě. Je to vlastně dosazovací metoda, jen dosazuješ výraz za výraz. Některé školy ji učí, jiné ne.</p>
+</div>
+
+<ResenyPriklad soustavy={{ typ: 'soustava', rovnice: ['3x - 2y = 2', '7x + 3y = 43'], metoda: 'srovnavaci' }} />
+
+Všechny metody vedou ke stejnému výsledku. Vyber tu, se kterou bude nejméně počítání:
+
+- je-li u některé neznámé $1$ nebo $-1$, hodí se **dosazovací** metoda,
+- jsou-li u neznámé opačná čísla, nebo stačí vynásobit jednu rovnici, hodí se **sčítací** metoda,
+- jinak bývá rychlejší sčítací metoda.
+
+## Grafická metoda
+
+Každou rovnici se dvěma neznámými můžeš nakreslit. Když z rovnice vyjádříš $y$, dostaneš předpis lineární funkce, třeba $y = -2x + 1$. Jejím grafem je **přímka**: body přímky jsou právě ty dvojice, které rovnici splní. Řešení soustavy splní obě rovnice, a tak leží na obou přímkách. Je to jejich **průsečík**.
+
+Vyzkoušej si to v modelu. Posouvej bod po mřížce a sleduj, kterou rovnici jeho souřadnice splní. Najdi bod, který leží na obou přímkách. Podívej se i na poslední dvě soustavy.
+
+<ModelSoustavy client:visible />
+
+<ResenyPriklad soustavy={{ typ: 'soustava', rovnice: ['2x + y = 1', 'x - y = 2'], metoda: 'graficka' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Grafická metoda</div>
+  <ol>
+    <li>Z obou rovnic <strong>vyjádři $y$</strong>.</li>
+    <li>Pro každou přímku spočítej <strong>dva body</strong> a zapiš je do tabulky.</li>
+    <li>Obě přímky nakresli do <strong>jedné soustavy souřadnic</strong>.</li>
+    <li>Najdi <strong>průsečík</strong>. Jeho souřadnice jsou řešením soustavy.</li>
+    <li>Z grafu se dá snadno přečíst špatně. Výsledek proto ověř <strong>zkouškou</strong>. Když průsečík neleží v mřížovém bodě, odečteš ho jen přibližně a přesně ho dopočítáš jinou metodou.</li>
+  </ol>
+</div>
+
+## Kolik řešení má soustava
+
+Dvě přímky se protnou v jednom bodě, nebo jsou rovnoběžné, nebo splývají. Proto má soustava jedno řešení, žádné, nebo nekonečně mnoho. Při počítání to poznáš tak, že se odečtou **obě** neznámé:
+
+<ResenyPriklad soustavy={{ typ: 'soustava', rovnice: ['2x + 3y = 4', '4x + 6y = 9'], metoda: 'scitaci' }} />
+
+<ResenyPriklad soustavy={{ typ: 'soustava', rovnice: ['y = 2x - 1', '4x - 2y = 2'], metoda: 'dosazovaci' }} />
+
+<div class="tabulka-obal">
+<table>
+<thead><tr><th>Při výpočtu</th><th>Přímky</th><th>Řešení soustavy</th></tr></thead>
+<tbody>
+<tr><td>vyjde jedno číslo pro $x$ i pro $y$</td><td>různoběžky, protnou se v jednom bodě</td><td>právě jedno: $[x;\ y]$</td></tr>
+<tr><td>neznámé se odečtou a zbude nepravdivá rovnost, třeba $0 \neq -1$</td><td>rovnoběžky, které se neprotnou</td><td>žádné</td></tr>
+<tr><td>neznámé se odečtou a zbude pravdivá rovnost, třeba $0 = 0$</td><td>splývají, jsou to tytéž přímky</td><td>nekonečně mnoho: všechny body přímky</td></tr>
+</tbody>
+</table>
+</div>
+
+Rovnoběžky poznáš i bez počítání: po vyjádření $y$ mají u $x$ stejné číslo, ale různé číslo bez $x$. Rovnice $y = -\frac{2}{3}x + \frac{4}{3}$ a $y = -\frac{2}{3}x + \frac{3}{2}$ z první soustavy jsou rovnoběžky.
+
+## Soustava, kterou je potřeba nejdřív upravit
+
+Rovnice nemusí být v **základním tvaru**, kdy jsou neznámé vlevo a čísla vpravo. Pak nejdřív každou rovnici zvlášť uprav stejně jako u rovnic s jednou neznámou: zbav se zlomků, roznásob závorky, převeď neznámé doleva a čísla doprava. Teprve pak vyber metodu:
+
+<ResenyPriklad soustavy={{ typ: 'soustava', rovnice: ['3(x + 1) - y = 2y', 'x/2 + y/3 = 2'], metoda: 'dosazovaci' }} />
+
+Zkoušku dělej vždycky do **původních** rovnic ze zadání. Kdyby ses spletl/a při úpravě, upravené rovnice by chybu neprozradily.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Řešení soustavy dvou lineárních rovnic krok za krokem</div>
+  <ol>
+    <li>Jsou-li v rovnicích zlomky, závorky nebo neznámé na obou stranách, uprav každou rovnici na <strong>základní tvar</strong> $ax + by = c$.</li>
+    <li>Vyber metodu. <strong>Dosazovací</strong>: z jedné rovnice vyjádři neznámou a dosaď ji do druhé. <strong>Sčítací</strong>: rovnice vynásob tak, aby u jedné neznámé byla opačná čísla, a sečti je. <strong>Grafická</strong>: nakresli obě přímky a najdi průsečík.</li>
+    <li>Vyřeš rovnici s jednou neznámou a <strong>dopočítej druhou neznámou</strong> dosazením.</li>
+    <li>Zapiš řešení jako uspořádanou dvojici $[x;\ y]$: nejdřív $x$, pak $y$.</li>
+    <li>Odečetly se obě neznámé? Pravdivá rovnost znamená <strong>nekonečně mnoho řešení</strong>, nepravdivá <strong>žádné řešení</strong>.</li>
+    <li>Udělej <strong>zkoušku</strong>: dosaď obě čísla do obou původních rovnic. V každé musí vyjít L = P.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Hledáš-li v úloze dvě neznámá čísla, označ je $x$ a $y$. Každá informace z textu pak dá jednu rovnici. Soustavu vyřeš a výsledek ověř v textu úlohy: počet kusů musí být přirozené číslo, délka kladná.
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Slepice a králíci"
+  uloha="Na dvoře jsou slepice a králíci. Dohromady mají 35 hlav a 94 nohou. Kolik je slepic a kolik králíků?"
+  uvaha="Počet slepic označíme $x$, počet králíků $y$. Každé zvíře má jednu hlavu: $x + y = 35$. Slepice má dvě nohy a králík čtyři: $2x + 4y = 94$."
+  soustavy={{ typ: 'soustava', rovnice: ['x + y = 35', '2x + 4y = 94'], metoda: 'dosazovaci' }}
+  odpoved="Na dvoře je 23 slepic a 12 králíků. Ověření v textu: $23 + 12 = 35$ hlav a $2 \cdot 23 + 4 \cdot 12 = 94$ nohou."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Vstupné"
+  uloha="Na školní představení se prodalo 120 vstupenek, pro dospělé po 150 Kč a pro děti po 90 Kč. Vybralo se 13 800 Kč. Kolik se prodalo vstupenek pro dospělé a kolik pro děti?"
+  uvaha="Počet vstupenek pro dospělé označíme $x$, pro děti $y$. Vstupenek je dohromady 120: $x + y = 120$. Za dospělé se vybralo $150x$ Kč, za děti $90y$ Kč, dohromady 13 800 Kč."
+  soustavy={{ typ: 'soustava', rovnice: ['x + y = 120', '150x + 90y = 13800'], metoda: 'dosazovaci' }}
+  odpoved="Prodalo se 50 vstupenek pro dospělé a 70 pro děti. Ověření: $50 + 70 = 120$ vstupenek a $150 \cdot 50 + 90 \cdot 70 = 13\,800$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Obdélník"
+  uloha="Obdélník má obvod 46 cm. Jedna jeho strana je o 5 cm delší než druhá. Jak dlouhé jsou strany?"
+  uvaha="Delší stranu označíme $x$, kratší $y$ (v cm). Obvod je součet všech čtyř stran: $2x + 2y = 46$. Rozdíl stran je 5 cm: $x - y = 5$."
+  soustavy={{ typ: 'soustava', rovnice: ['2x + 2y = 46', 'x - y = 5'], metoda: 'scitaci' }}
+  odpoved="Strany obdélníku jsou 14 cm a 9 cm. Ověření: $2 \cdot 14 + 2 \cdot 9 = 46$ cm a $14 - 9 = 5$ cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Rohlíky a housky"
+  uloha="3 rohlíky a 2 housky stojí 41 Kč. 1 rohlík a 4 housky stojí 47 Kč. Kolik stojí jeden rohlík a kolik jedna houska?"
+  uvaha="Cenu rohlíku v Kč označíme $x$, cenu housky $y$. Každý nákup dá jednu rovnici: $3x + 2y = 41$ a $x + 4y = 47$."
+  soustavy={{ typ: 'soustava', rovnice: ['3x + 2y = 41', 'x + 4y = 47'], metoda: 'scitaci' }}
+  odpoved="Rohlík stojí 7 Kč a houska 10 Kč. Ověření: $3 \cdot 7 + 2 \cdot 10 = 41$ Kč a $7 + 4 \cdot 10 = 47$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Beran (Čína, asi 2000 let stará)"
+  uloha="Několik lidí společně kupuje berana. Když každý přispěje pěti penězi, bude do ceny berana chybět 45 penízů. Když každý přispěje sedmi penězi, budou chybět tři peníze. Kolik je lidí a jakou cenu má beran?"
+  uvaha="Úloha je ze starověkého čínského spisu Matematika v devíti knihách. Počet lidí označíme $x$, cenu berana $y$. Vybrané peníze a to, co chybí, dají dohromady cenu berana: $5x + 45 = y$ a $7x + 3 = y$."
+  soustavy={{ typ: 'soustava', rovnice: ['5x + 45 = y', '7x + 3 = y'], metoda: 'srovnavaci' }}
+  odpoved="Lidí je 21 a beran stojí 150 penízů. Ověření: $5 \cdot 21 + 45 = 150$ a $7 \cdot 21 + 3 = 150$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Majetek dvou přátel (Indie, 12. století)"
+  uloha="Kdyby první dostal od druhého 100 mincí, měl by dvakrát víc než druhý. Kdyby druhý dostal od prvního 10 mincí, měl by šestkrát víc než první. Kolik mincí má každý z nich?"
+  uvaha="Úlohu zapsal indický matematik Bháskara II. Majetek prvního označíme $x$, druhého $y$. Když první dostane 100 mincí, má $x + 100$ a druhému zbude $y - 100$: $x + 100 = 2(y - 100)$. Podobně $y + 10 = 6(x - 10)$."
+  soustavy={{ typ: 'soustava', rovnice: ['x + 100 = 2(y - 100)', 'y + 10 = 6(x - 10)'], metoda: 'dosazovaci' }}
+  odpoved="První má 40 mincí a druhý 170. Ověření: $40 + 100 = 2 \cdot (170 - 100)$ a $170 + 10 = 6 \cdot (40 - 10)$."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+Chyby jsou podle výzkumu se žáky 9. ročníku. U každé je dosazení správného řešení, které ji prozradí.
+
+**1. Vynásobená jen levá strana.** &nbsp; Rovnice $4x + 3y = -1$ vynásobená dvěma jako „$8x + 6y = -1$“. Řešení soustavy je $[2;\ -3]$, a do takové rovnice nesedí: $8 \cdot 2 + 6 \cdot (-3) = -1$ &nbsp;✗<br />
+Násob všechny členy rovnice, i pravou stranu: $8x + 6y = -2$ ✓. Opravdu $8 \cdot 2 + 6 \cdot (-3) = -2$.
+
+**2. Nezměněné znaménko při převodu.** &nbsp; Z rovnice $2x + y = 1$ vyjde „$y = 1 + 2x$“. Pro $x = 2$ by bylo $y = 5$, ale $2 \cdot 2 + 5 = 1$ &nbsp;✗<br />
+Člen $2x$ od obou stran odečti: $y = 1 - 2x$ ✓
+
+**3. Minus před závorkou.** &nbsp; Po dosazení $y = 1 - 2x$ do rovnice $x - 2y = 8$ vznikne $x - 2(1 - 2x) = 8$ a z toho „$x - 2 - 4x = 8$“. Minus násob s každým členem v závorce: $-2 \cdot (-2x) = 4x$, a tak $x - 2 + 4x = 8$ ✓
+
+**4. Sčítání rovnic, kdy se nic neodečte.** &nbsp; Sečtením rovnic $4x + 3y = -1$ a $5x + 2y = 4$ vznikne $9x + 5y = 3$. Rovnice platí, ale pořád má dvě neznámé a nepomůže. Nejdřív rovnice vynásob tak, aby u jedné neznámé byla opačná čísla.
+
+**5. Prohozená čísla v dvojici.** &nbsp; Řešení soustavy $2x + y = 1$, $x - 2y = 8$ zapsané jako $[-3;\ 2]$. Dosaď: $2 \cdot (-3) + 2 = 1$ &nbsp;✗<br />
+V uspořádané dvojici je první $x$ a druhé $y$: $[2;\ -3]$ ✓
+
+**6. Dvojice, která splní jen jednu rovnici.** &nbsp; Dvojice $[4;\ 1]$ splní rovnici $x + y = 5$, ale ne $x - y = 1$: $4 - 1 = 1$ &nbsp;✗<br />
+Řešení soustavy musí splnit obě rovnice zároveň.
+
+**7. Zkouška do upravené rovnice.** &nbsp; Když se spleteš už při úpravě rovnice, zkouška do upravené rovnice chybu neodhalí. Dosazuj vždycky do původních rovnic ze zadání.
+
+**8. Řešení přečtené jen z grafu.** &nbsp; Průsečík se dá z obrázku snadno přečíst o kousek vedle, nebo neleží v mřížovém bodě. Grafické řešení proto vždycky ověř zkouškou.
+
+**9. Hned po vyřešení první neznámé konec.** &nbsp; Výsledkem soustavy jsou dvě čísla. Když vyjde $x = 2$, dopočítej ještě $y$.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní soustavu, třeba z domácího úkolu, a vyber metodu. Kalkulačka rovnice upraví na základní tvar, soustavu vyřeší krok za krokem a udělá zkoušku. U grafické metody nakreslí obě přímky. V režimu *Dosadit dvojici* zjistíš, jestli je dvojice čísel řešením. Nejvíc se naučíš, když soustavu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ. Zkus tutéž soustavu vyřešit všemi metodami: výsledek musí vyjít stejně.
+
+<KalkulackaSoustavy client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (je dvojice řešením?, řešení z grafu, vyjádření neznámé, jednoduché soustavy), *Na cestě* (dosazovací, sčítací a grafická metoda, úprava na základní tvar) a *Splněno* (zlomky, kolik má soustava řešení, slovní úlohy). Řešení piš jako `[2; -3]` nebo `x = 2, y = -3`. U slovní úlohy napiš dvě čísla oddělená středníkem v pořadí ze zadání. Pole pod odpovědí ukáže, jak web zápis čte.
+
+<Procvicovani client:visible sada="soustavy" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od dosazení dvojice a čtení z grafu přes dosazovací a sčítací metodu po zlomky, počet řešení a slovní úlohu.
+
+<KontrolniTest client:visible sada="soustavy" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/linearni-rovnice/`}>Lineární rovnice</a> (téma 2.52), kde ses naučil/a ekvivalentní úpravy a vyjádření neznámé ze vzorce, a <a href={`${base}temata/slovni-ulohy-resene-rovnici/`}>Slovní úlohy řešené rovnicí</a> (téma 2.53).
+- **Souvisí:** <a href={`${base}temata/linearni-nerovnice/`}>Lineární nerovnice</a> (téma 2.54). Úlohy o směsích a nákupech z tématu 2.53 můžeš teď řešit i se dvěma neznámými.
+- **Potom:** rovnice s neznámou ve jmenovateli (téma 2.56) a lineární funkce (téma 2.58). Tam uvidíš, proč je grafem rovnice $y = -2x + 1$ přímka a co znamenají čísla $-2$ a $1$.

@@ -28,6 +28,7 @@ import { generuj as genRozklad } from './generator-rozklad.ts';
 import { generuj as genRovnice } from './generator-rovnice.ts';
 import { generuj as genSlovniRovnice } from './generator-slovni-rovnice.ts';
 import { generuj as genNerovnice } from './generator-nerovnice.ts';
+import { generuj as genSoustavy } from './generator-soustavy.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -619,6 +620,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Řešení napiš nerovností, třeba x < 3 nebo x >= -2 (≥ piš jako >=), nebo intervalem, třeba (-inf; 3) nebo <2; inf). Na ose klikni na hraniční číslo a vyber kolečko a směr.',
+  },
+  soustavy: {
+    generuj: genSoustavy,
+    popisUrovni: {
+      1: 'Je dvojice řešením?, řešení přečtené z grafu, vyjádření neznámé z rovnice, soustava s jednou neznámou už vyjádřenou a součet a rozdíl dvou čísel.',
+      2: 'Dosazovací metoda, sčítací metoda (s jedním i dvěma násobeními), soustava, kterou je potřeba nejdřív upravit na základní tvar, a grafické řešení.',
+      3: 'Soustavy se zlomky a desetinnými čísly, kolik má soustava řešení, slovní úlohy a která soustava popisuje úlohu.',
+    },
+    klic: 'procvicovani-soustavy',
+    dovednost: 'Soustavy dvou lineárních rovnic ovládáš: umíš je vyřešit dosazovací, sčítací i grafickou metodou, poznat, kolik mají řešení, a vyřešit jimi slovní úlohu.',
+    test: [
+      { u: 1, typ: 'jeReseni' },
+      { u: 1, typ: 'zGrafu' },
+      { u: 2, typ: 'dosazovaci' },
+      { u: 2, typ: 'scitaci2' },
+      { u: 2, typ: 'zakladni' },
+      { u: 3, typ: 'zlomky' },
+      { u: 3, typ: 'kolik' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Řešení soustavy napiš jako uspořádanou dvojici, třeba [2; -3], nebo jako x = 2, y = -3. U slovní úlohy napiš dvě čísla oddělená středníkem v pořadí, které je v zadání. Výsledek si ověř zkouškou.',
   },
 } satisfies Record<string, Sada>;
 
