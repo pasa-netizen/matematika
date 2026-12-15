@@ -27,6 +27,7 @@ import { generuj as genMnohocleny } from './generator-mnohocleny.ts';
 import { generuj as genRozklad } from './generator-rozklad.ts';
 import { generuj as genRovnice } from './generator-rovnice.ts';
 import { generuj as genSlovniRovnice } from './generator-slovni-rovnice.ts';
+import { generuj as genNerovnice } from './generator-nerovnice.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -596,6 +597,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo v jednotce, která je u políčka (desetinné číslo s čárkou, část práce jako zlomek, třeba 2/5), denní dobu jako 10.45. Výsledek si ověř v textu úlohy.',
+  },
+  nerovnice: {
+    generuj: genNerovnice,
+    popisUrovni: {
+      1: 'Zápis podmínky nerovností (nejvýše, alespoň), nerovnost jako interval, čtení a kreslení řešení na číselné ose, je číslo řešením? a nerovnice na jednu úpravu.',
+      2: 'Nerovnice na dvě úpravy, záporné číslo u neznámé (obrácení znaku), neznámá na obou stranách, závorky, řešení v oboru přirozených čísel a řešení vyznačené na ose.',
+      3: 'Nerovnice se zlomky a desetinnými čísly, kolik má nerovnice řešení, druhé mocniny, které se odečtou, která přirozená čísla jsou řešením a slovní úlohy.',
+    },
+    klic: 'procvicovani-nerovnice',
+    dovednost: 'Lineární nerovnice ovládáš: umíš je vyřešit, obrátit znak při násobení záporným číslem a zapsat řešení nerovností, intervalem i na číselné ose.',
+    test: [
+      { u: 1, typ: 'slovy' },
+      { u: 1, typ: 'naInterval' },
+      { u: 2, typ: 'zaporny' },
+      { u: 2, typ: 'obeStrany' },
+      { u: 2, typ: 'osaReseni' },
+      { u: 3, typ: 'zlomky' },
+      { u: 3, typ: 'kolik' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Řešení napiš nerovností, třeba x < 3 nebo x >= -2 (≥ piš jako >=), nebo intervalem, třeba (-inf; 3) nebo <2; inf). Na ose klikni na hraniční číslo a vyber kolečko a směr.',
   },
 } satisfies Record<string, Sada>;
 
