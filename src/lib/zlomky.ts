@@ -3,6 +3,7 @@
 
 import type { Mrizka } from './mrizka.ts';
 import type { OsaNer } from './nerovnice.ts';
+import type { GrafSoustavyZadani } from './soustavy.ts';
 
 export interface Zlomek {
   /** čitatel (může být záporný) */
@@ -22,6 +23,8 @@ export interface Krok {
   mrizka?: Mrizka;
   /** číselná osa s vyznačeným řešením nerovnice (téma 2.54) */
   osaNer?: OsaNer;
+  /** graf soustavy dvou lineárních rovnic: dvě přímky a průsečík (téma 2.55) */
+  grafSoustavy?: GrafSoustavyZadani;
 }
 
 // ---------------------------------------------------------------------------

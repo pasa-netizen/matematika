@@ -18,6 +18,7 @@ import { zkontrolujSoucin } from './rozklad.ts';
 import { zkontrolujKoren, zkontrolujVzorec, type VahyZadani } from './rovnice.ts';
 import type { PohybObrazek } from './slovni-rovnice.ts';
 import { zkontrolujNer, type FormaNer, type Mnozina, type OsaNer } from './nerovnice.ts';
+import { zkontrolujDvojici, type GrafSoustavyZadani } from './soustavy.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
@@ -96,7 +97,9 @@ export type Odpoved =
   /** veličina vyjádřená ze vzorce, např. „s/t“ nebo „v = s/t“; musí se rovnat výrazu vyraz pro všechna čísla; tex je „v = \frac{s}{t}“ (téma 2.52) */
   | { typ: 'vzorec'; nezname: string; vyraz: string; tex: string; chyby?: ChybaOdpovedi[] }
   /** řešení nerovnice: nerovnost „x < 3“, interval „(-∞; 3)“, ℝ nebo ∅; forma říká, v jakém tvaru má být; u formy osa žák vyznačí řešení na ose v rozsahu osa; nerovnice je zadání (u špatné odpovědi ukáže dosazení); tex je správný zápis (téma 2.54) */
-  | { typ: 'nerovnice'; mnozina: Mnozina; x: string; forma: FormaNer; nerovnice?: string; tex: string; osa?: { od: number; do: number } };
+  | { typ: 'nerovnice'; mnozina: Mnozina; x: string; forma: FormaNer; nerovnice?: string; tex: string; osa?: { od: number; do: number } }
+  /** řešení soustavy dvou rovnic jako uspořádaná dvojice [x; y], např. „[2; -3]“ nebo „x = 2, y = -3“; soustava je zadání (u špatné odpovědi ukáže, kterou rovnici dvojice nesplní); u slovní úlohy popisky říkají, co je první a co druhé číslo; tex je správný zápis (téma 2.55) */
+  | { typ: 'dvojice'; x: Zlomek; y: Zlomek; nez: [string, string]; soustava?: [string, string]; popisky?: [string, string]; tex: string };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -146,6 +149,8 @@ export interface Priklad {
   pohyb?: PohybObrazek;
   /** číselná osa s vyznačenou množinou u zadání (téma 2.54) */
   osaNer?: OsaNer;
+  /** graf soustavy dvou lineárních rovnic u zadání: dvě přímky (téma 2.55) */
+  grafSoustavy?: GrafSoustavyZadani;
   /** procentový pruh u zadání (téma 2.47) */
   pruh?: PruhZadani;
   /** čtvercová síť s vybarvenými políčky (téma 2.47) */
@@ -185,6 +190,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'koren') return zkontrolujKoren(o.rovnice, o.hodnota, s);
   if (o.typ === 'vzorec') return zkontrolujVzorec(o.nezname, o.vyraz, s, o.chyby);
   if (o.typ === 'nerovnice') return zkontrolujNer(o, s);
+  if (o.typ === 'dvojice') return zkontrolujDvojici(o, s);
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
@@ -458,7 +464,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'volba') return `\\text{${o.moznosti[o.spravne]}}`;
-  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice') return o.tex;
+  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice') return o.tex;
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
@@ -487,7 +493,7 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'anoNe') return !!r.zaverTex && r.zaverTex.startsWith(o.ano ? '\\text{Ano' : '\\text{Ne');
   if (o.typ === 'volba') return !!r.zaverTex && r.zaverTex.startsWith(`\\text{${o.moznosti[o.spravne]}`);
   if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
-  if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice') return r.zaverTex === o.tex;
+  if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice') return r.zaverTex === o.tex;
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);
