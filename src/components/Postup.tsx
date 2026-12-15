@@ -1,6 +1,8 @@
 import Tex from './Tex';
 import TextSMat from './TextSMat';
 import PisemnyVypocet from './PisemnyVypocet';
+import OsaNerovnice from './OsaNerovnice';
+import { popisOsy } from '../lib/nerovnice';
 import { tex } from '../lib/zlomky';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
@@ -30,6 +32,7 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
             </div>
             {k.mrizka && <PisemnyVypocet m={k.mrizka} />}
             {k.latex && <Tex class="krok-latex" t={k.latex} blok />}
+            {k.osaNer && <OsaNerovnice od={k.osaNer.od} do={k.osaNer.do} m={k.osaNer.m} obor={k.osaNer.obor} popis={popisOsy(k.osaNer)} />}
           </li>
         ))}
       </ol>

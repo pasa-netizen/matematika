@@ -2,6 +2,7 @@
 // Všechny výpočty jsou přesné (celá čísla), žádná desetinná čísla.
 
 import type { Mrizka } from './mrizka.ts';
+import type { OsaNer } from './nerovnice.ts';
 
 export interface Zlomek {
   /** čitatel (může být záporný) */
@@ -19,6 +20,8 @@ export interface Krok {
   latex?: string;
   /** písemný výpočet ve čtverečcích jako v sešitě (násobení a dělení pod sebou) */
   mrizka?: Mrizka;
+  /** číselná osa s vyznačeným řešením nerovnice (téma 2.54) */
+  osaNer?: OsaNer;
 }
 
 // ---------------------------------------------------------------------------

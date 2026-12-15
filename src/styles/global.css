@@ -832,6 +832,25 @@ p {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* číselná osa s řešením nerovnice (OsaNerovnice.tsx, téma 2.54) */
+.osa-nerovnice {
+  width: 100%;
+  max-width: 520px;
+  display: block;
+  margin: 8px auto;
+  overflow: visible;
+}
+.volba-osy .seg {
+  justify-content: center;
+}
+.volba-osy-radek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
 /* obrázky k Pythagorově větě (ObrazekPyth.tsx, téma 2.24) */
 .obrazek-pyth {
   margin: 8px auto 12px;

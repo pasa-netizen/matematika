@@ -1,0 +1,308 @@
+---
+tema: "2.54"
+nazev: "Lineární nerovnice, řešení na číselné ose"
+popis: Naučíš se řešit lineární nerovnice ekvivalentními úpravami, poznat, kdy se obrací znak nerovnosti, a zapsat řešení nerovností, intervalem i na číselné ose. Nerovnicí vyřešíš i slovní úlohy typu „nejvýše“ a „alespoň“.
+---
+import ModelNerovnice from '../../components/ModelNerovnice';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaNerovnice from '../../components/KalkulackaNerovnice';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat, co je <strong>nerovnice</strong> a její <strong>řešení</strong>, a rozhodnout dosazením, jestli číslo nerovnici splní,</li>
+    <li>zapsat podmínku jako „nejvýše 8“ nebo „alespoň 12“ <strong>nerovností</strong>,</li>
+    <li>znázornit řešení na <strong>číselné ose</strong> (plné a prázdné kolečko) a zapsat ho <strong>intervalem</strong>,</li>
+    <li>řešit lineární nerovnice <strong>ekvivalentními úpravami</strong> a vědět, kdy se <strong>obrací znak nerovnosti</strong>,</li>
+    <li>řešit nerovnici v oboru <strong>přirozených a celých čísel</strong> a poznat nerovnici, která nemá řešení, nebo kterou splní každé číslo,</li>
+    <li>vyřešit nerovnicí slovní úlohu ze života.</li>
+  </ul>
+  <p>Měl/a bys umět řešit <strong>lineární rovnice</strong> (téma 2.52) a znát <strong>číselnou osu</strong> se zápornými čísly (téma 2.10).</p>
+</div>
+
+## Co je nerovnice
+
+Taxi účtuje nástupní sazbu 50 Kč a 25 Kč za každý ujetý kilometr. Máš 300 Kč. Kolik kilometrů můžeš ujet?
+
+Počet kilometrů označ $x$. Jízda stojí $25x + 50$ korun a to nesmí být víc než 300 Kč. Zapíšeš to takhle:
+
+$$25x + 50 \leq 300.$$
+
+Znak $\leq$ čteš „je menší nebo rovno“. Zápis se znakem nerovnosti místo rovnítka je **nerovnice**. Zkus dosadit několik čísel:
+
+- $x = 8$: jízda stojí $25 \cdot 8 + 50 = 250$ Kč a $250 \leq 300$. Na 8 km peníze stačí.
+- $x = 10$: jízda stojí $25 \cdot 10 + 50 = 300$ Kč a $300 \leq 300$. Na 10 km peníze stačí přesně.
+- $x = 11$: jízda stojí $25 \cdot 11 + 50 = 325$ Kč, ale $325 > 300$. Na 11 km peníze nestačí.
+
+Rovnice má obvykle jedno řešení. Nerovnici ale splní spousta čísel: tady všechna čísla, která jsou menší nebo rovna 10. Řešení je $x \leq 10$.
+
+<div class="box box-postup">
+  <div class="box-title">Nerovnice a její řešení</div>
+  <ul>
+    <li><strong>Nerovnice</strong> jsou dva výrazy spojené znakem nerovnosti. V lineární nerovnici je neznámá nejvýš v první mocnině, třeba $3x - 2 < x + 4$.</li>
+    <li>Znaky: $<$ je <strong>menší než</strong>, $>$ je <strong>větší než</strong>, $\leq$ je <strong>menší nebo rovno</strong>, $\geq$ je <strong>větší nebo rovno</strong>. Znaky $<$ a $>$ jsou <strong>ostré</strong>, znaky $\leq$ a $\geq$ <strong>neostré</strong>: připouštějí i rovnost.</li>
+    <li><strong>Řešení</strong> nerovnice jsou všechna čísla, po jejichž dosazení nerovnost platí. Obvykle je jich nekonečně mnoho.</li>
+    <li>Když není řečeno jinak, řešíme nerovnici ve všech (reálných) číslech.</li>
+  </ul>
+</div>
+
+Ve slovních úlohách se nerovnost skrývá ve slovech. **Nejvýše**, **nanejvýš** a **maximálně** znamenají $\leq$. **Alespoň**, **nejméně** a **minimálně** znamenají $\geq$. **Víc než** je $>$ a **méně než** je $<$.
+
+Jestli je číslo řešením, poznáš dosazením. Dosazuješ zvlášť do levé a zvlášť do pravé strany a výsledky porovnáš:
+
+<ResenyPriklad nerovnice={{ typ: 'jeReseni', zapis: '2x - 1 < 5', cislo: '2' }} />
+
+<ResenyPriklad nerovnice={{ typ: 'jeReseni', zapis: '2x - 1 < 5', cislo: '3' }} />
+
+U ostré nerovnosti číslo 3 řešením není: strany se rovnají, a to nestačí. U nerovnice $2x - 1 \leq 5$ by řešením bylo.
+
+## Řešení na číselné ose a intervalem
+
+Řešení nerovnice znázorníš na číselné ose. U hraničního čísla nakreslíš kolečko a vyznačíš všechna čísla na jednu stranu od něj:
+
+- **plné kolečko**: hraniční číslo do řešení patří (znaky $\leq$ a $\geq$),
+- **prázdné kolečko**: hraniční číslo do řešení nepatří (znaky $<$ a $>$),
+- **šipka**: řešení pokračuje dál, až do nekonečna.
+
+Stejnou věc zapíšeš **intervalem**. Do závorky napíšeš krajní čísla oddělená středníkem, menší vlevo. U čísla, které do řešení patří, je **lomená závorka** $\langle\ \rangle$. U čísla, které nepatří, je **kulatá závorka** $(\ )$. Nekonečno píšeš $\infty$ a mínus nekonečno $-\infty$. Nekonečno není číslo, a tak u něj je vždycky kulatá závorka.
+
+<ResenyPriklad nerovnice={{ typ: 'zapis', nerovnost: 'x >= -2' }} />
+
+<ResenyPriklad nerovnice={{ typ: 'zapis', nerovnost: 'x < 3' }} />
+
+Řešení může mít i dvě hranice. Třeba čísla větší než $-1$ a zároveň menší nebo rovna 4 zapíšeš dvojitou nerovností:
+
+<ResenyPriklad nerovnice={{ typ: 'zapis', nerovnost: '-1 < x <= 4' }} />
+
+<div class="tabulka-obal">
+<table>
+<thead><tr><th>Nerovnost</th><th>Interval</th><th>Na číselné ose</th></tr></thead>
+<tbody>
+<tr><td>$x > a$</td><td>$(a;\ \infty)$</td><td>prázdné kolečko u $a$, šipka doprava</td></tr>
+<tr><td>$x \geq a$</td><td>$\langle a;\ \infty)$</td><td>plné kolečko u $a$, šipka doprava</td></tr>
+<tr><td>$x < a$</td><td>$(-\infty;\ a)$</td><td>prázdné kolečko u $a$, šipka doleva</td></tr>
+<tr><td>$x \leq a$</td><td>$(-\infty;\ a\rangle$</td><td>plné kolečko u $a$, šipka doleva</td></tr>
+<tr><td>$a < x \leq b$</td><td>$(a;\ b\rangle$</td><td>prázdné kolečko u $a$, plné u $b$, čára mezi nimi</td></tr>
+</tbody>
+</table>
+</div>
+
+Na klávesnici lomené závorky nenajdeš. V procvičování je proto piš jako `<` a `>`, třeba `<2; inf)`. Nekonečno můžeš psát `inf`.
+
+## Ekvivalentní úpravy nerovnice
+
+Nerovnici řešíš skoro stejně jako rovnici: s oběma stranami děláš totéž. Jen u násobení a dělení musíš dát pozor na znaménko čísla.
+
+Vezmi pravdivou nerovnost $2 < 5$. Když k oběma stranám přičteš 3, zůstane pravdivá: $5 < 8$. Když obě strany vynásobíš kladným číslem 3, také: $6 < 15$. Ale po vynásobení záporným číslem $-1$ vyjde $-2$ a $-5$. Na číselné ose je teď $-2$ vpravo od $-5$, a tak $-2 > -5$. Znak se musel obrátit.
+
+Vyzkoušej si to v modelu. V režimu *Násobení* násobíš dvě čísla stejným číslem a sleduješ, jak se mění jejich pořadí na ose. V režimu *Pokus* posouváš číslo $x$ a hledáš, kde nerovnice platí.
+
+<ModelNerovnice client:visible vychozi="nasobeni" />
+
+<div class="box box-postup">
+  <div class="box-title">Ekvivalentní úpravy nerovnice</div>
+  <ul>
+    <li>K oběma stranám <strong>přičti</strong> nebo od obou stran <strong>odečti</strong> stejné číslo nebo stejný výraz. Znak nerovnosti zůstane.</li>
+    <li>Obě strany <strong>vynásob</strong> nebo <strong>vyděl</strong> stejným <strong>kladným</strong> číslem. Znak nerovnosti zůstane.</li>
+    <li>Obě strany <strong>vynásob</strong> nebo <strong>vyděl</strong> stejným <strong>záporným</strong> číslem a <strong>obrať znak nerovnosti</strong>: $<$ na $>$, $\leq$ na $\geq$ a naopak.</li>
+    <li><strong>Vyměníš-li strany</strong>, otoč i znak: $5 < 2x$ je totéž co $2x > 5$. Ostrý konec znaku pořád míří k menší straně.</li>
+    <li>Nulou nerovnici nenásob: z pravdivé nerovnosti $2 < 5$ by vzniklo „nula je menší než nula“, a to neplatí.</li>
+  </ul>
+</div>
+
+## Řešení nerovnice krok za krokem
+
+### Neznámá na obou stranách
+
+Členy s neznámou převeď na levou stranu, čísla na pravou. Nakonec vyděl číslem u neznámé. Řešení ověř: hraniční číslo musí dát stejnou levou i pravou stranu a číslo z řešení musí nerovnici splnit.
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '3x - 2 < x + 4', zkouska: true }} />
+
+### Záporné číslo u neznámé
+
+Když zbude u neznámé záporné číslo, dělíš záporným číslem. Znak se obrátí:
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '5 - 3x >= 11', zkouska: true }} />
+
+<div class="box box-tip">
+  <div class="box-title">Jde to i bez obracení znaku</div>
+  <p>Neznámou můžeš převést na tu stranu, kde je u ní větší číslo. Koeficient pak zůstane kladný. V nerovnici $5 - 3x \geq 11$ přičti $3x$ k oběma stranám a odečti 11: vyjde $-6 \geq 3x$. Po vydělení třemi $-2 \geq x$, a to je totéž co $x \leq -2$. Výsledek je stejný, jen ho na konci přečti správně.</p>
+</div>
+
+Neznámá může být jen na pravé straně. Pak vyměň strany a otoč znak:
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '9 > 2x + 3', zkouska: true }} />
+
+### Závorky, zlomky a desetinná čísla
+
+Závorky roznásob jako u rovnic. Pozor na minus před závorkou:
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '6 - 2(x - 1) > 4', zkouska: true }} />
+
+Zlomků se zbavíš, když obě strany vynásobíš nejmenším společným násobkem jmenovatelů. Je to kladné číslo, a tak znak zůstane. Vynásob každý člen a čitatel s více členy dej do závorky:
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '(x - 3)/2 - (x + 1)/4 > 1', zkouska: true }} />
+
+Hranice nemusí být celé číslo:
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '1,5x + 1 <= x/3', zkouska: true }} />
+
+### Druhé mocniny, které se odečtou
+
+Po umocnění závorky podle vzorce z tématu 2.51 je člen $x^2$ na obou stranách. Odečti ho a zbude lineární nerovnice:
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '(x + 2)^2 > x^2 + 8', zkouska: true }} />
+
+## Řešení v přirozených a celých číslech
+
+Někdy hledáš jen **přirozená čísla** (1, 2, 3, …), třeba počet kusů. Nebo jen **celá čísla**. Nerovnici vyřešíš jako obvykle a pak z řešení vybereš jen čísla z daného oboru. Na číselné ose to nejsou čáry, ale jednotlivé body.
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '3x - 2 < x + 4', obor: 'N' }} />
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '3x - 2 <= x + 4', obor: 'Z' }} />
+
+## Kolik řešení má nerovnice
+
+Většina lineárních nerovnic má řešení „od hranice na jednu stranu“. Někdy ale neznámá při úpravách zmizí a zbude nerovnost dvou čísel:
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '3(2x - 8) >= 2(3x - 7)' }} />
+
+<ResenyPriklad nerovnice={{ typ: 'nerovnice', zapis: '3(2x + 8) >= 2(3x - 7)', zkouska: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Tři možnosti</div>
+  <p>Nerovnici uprav tak, aby neznámá byla jen vlevo. Pak:</p>
+  <ul>
+    <li>když u neznámé zbude číslo různé od nuly, vyděl ho. Řešení má jednu <strong>hranici</strong>, třeba $x < 3$, intervalem $(-\infty;\ 3)$,</li>
+    <li>když neznámá zmizí a zbude <strong>pravdivá</strong> nerovnost čísel, třeba $24 \geq -14$, řešením je <strong>každé číslo</strong>: $x \in \mathbb{R}$,</li>
+    <li>když neznámá zmizí a zbude <strong>nepravdivá</strong> nerovnost, nerovnice <strong>nemá řešení</strong>. Množina řešení je prázdná: $\emptyset$.</li>
+  </ul>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Řešení lineární nerovnice krok za krokem</div>
+  <ol>
+    <li>Jsou v nerovnici <strong>zlomky</strong> nebo desetinná čísla? Vynásob obě strany kladným číslem, nejmenším společným násobkem jmenovatelů nebo číslem 10, 100… Znak zůstane.</li>
+    <li><strong>Roznásob závorky</strong> a na každé straně <strong>sečti podobné členy</strong>.</li>
+    <li>Členy s neznámou <strong>převeď na levou stranu</strong>, čísla na pravou. Přičítání a odčítání znak nemění.</li>
+    <li><strong>Vyděl</strong> obě strany číslem u neznámé. Je-li to <strong>záporné číslo, obrať znak</strong> nerovnosti.</li>
+    <li>Řešení <strong>nakresli na číselné ose</strong> (plné kolečko u $\leq$ a $\geq$, prázdné u $<$ a $>$) a <strong>zapiš intervalem</strong>.</li>
+    <li>Hledáš jen přirozená nebo celá čísla? Vyber je z řešení.</li>
+    <li><strong>Ověř</strong> výsledek: hraniční číslo dá stejnou levou i pravou stranu, číslo z řešení nerovnici splní.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Neznámou označ to, na co se úloha ptá. Podle slov „nejvýše“, „alespoň“, „víc než“ sestav nerovnici a vyřeš ji. Pak se zamysli, co řešení znamená: počet kusů nebo kilometrů bývá celé číslo. Nakonec výsledek ověř v textu úlohy.
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Taxi"
+  uloha="Taxi účtuje nástupní sazbu 50 Kč a 25 Kč za každý ujetý kilometr. Máš 300 Kč. Kolik kilometrů nejvýše můžeš ujet?"
+  uvaha="Počet kilometrů označíme $x$. Jízda stojí $25x + 50$ korun a to nesmí být víc než 300 Kč."
+  nerovnice={{ typ: 'nerovnice', zapis: '25x + 50 <= 300' }}
+  odpoved="Nejvýše 10 km. Za 10 km zaplatíš $25 \cdot 10 + 50 = 300$ Kč, za 11 km by to bylo $25 \cdot 11 + 50 = 325$ Kč, a to je víc."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Průměr z testů"
+  uloha="Eva chce mít ze tří testů průměr alespoň 80 bodů. V prvních dvou získala 75 a 85 bodů. Kolik bodů nejméně musí získat ve třetím testu?"
+  uvaha="Body ve třetím testu označíme $x$. Průměr je součet bodů vydělený třemi: $\frac{75 + 85 + x}{3}$. Ten má být alespoň 80."
+  nerovnice={{ typ: 'nerovnice', zapis: '(75 + 85 + x)/3 >= 80' }}
+  odpoved="Alespoň 80 bodů. S 80 body je průměr $\frac{75 + 85 + 80}{3} = 80$, to přesně stačí."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Výtah"
+  uloha="Výtah uveze nejvýše 630 kg. Stěhovák váží 80 kg a veze krabice po 25 kg. Kolik krabic nejvýše může naložit, když jede výtahem s nimi?"
+  uvaha="Počet krabic označíme $x$. Krabice váží $25x$ kg a stěhovák 80 kg. Dohromady to nesmí být víc než 630 kg."
+  nerovnice={{ typ: 'nerovnice', zapis: '25x + 80 <= 630' }}
+  odpoved="Nejvýše 22 krabic. S 22 krabicemi je náklad $25 \cdot 22 + 80 = 630$ kg, to výtah ještě uveze. S 23 krabicemi by to bylo $25 \cdot 23 + 80 = 655$ kg."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Který tarif je levnější"
+  uloha="Tarif A stojí 150 Kč měsíčně a 2 Kč za každou minutu hovoru. Tarif B nemá měsíční poplatek a stojí 5 Kč za minutu. Od kolika minut za měsíc je tarif A levnější?"
+  uvaha="Počet minut označíme $x$. Tarif A stojí $2x + 150$ Kč, tarif B $5x$ Kč. A má být levnější, tedy menší."
+  nerovnice={{ typ: 'nerovnice', zapis: '2x + 150 < 5x' }}
+  odpoved="Od 51 minut. Při 51 minutách stojí A $2 \cdot 51 + 150 = 252$ Kč a B $5 \cdot 51 = 255$ Kč. Při 50 minutách stojí oba tarify stejně: $2 \cdot 50 + 150 = 250 = 5 \cdot 50$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Obvod obdélníku"
+  uloha="Obdélník má jednu stranu 5 cm. Jaká musí být druhá strana, aby byl obvod obdélníku větší než 30 cm?"
+  uvaha="Druhou stranu označíme $x$ (v cm). Obvod je $2(x + 5)$ a má být větší než 30."
+  nerovnice={{ typ: 'nerovnice', zapis: '2(x + 5) > 30' }}
+  odpoved="Druhá strana musí být delší než 10 cm. Třeba pro 11 cm je obvod $2 \cdot (11 + 5) = 32$ cm, a $32 > 30$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Úspory na kolo"
+  uloha="Petr má našetřeno 400 Kč a každý týden ušetří 150 Kč. Kolo stojí 2 000 Kč. Kolik celých týdnů nejméně musí ještě šetřit?"
+  uvaha="Počet týdnů označíme $x$. Za $x$ týdnů ušetří $150x$ Kč a k tomu má 400 Kč. Celkem to má být alespoň 2 000 Kč."
+  nerovnice={{ typ: 'nerovnice', zapis: '150x + 400 >= 2000' }}
+  odpoved="Hranice $\frac{32}{3} \doteq 10{,}67$ není celé číslo. Nejmenší celý počet týdnů je 11. Po 11 týdnech má $400 + 150 \cdot 11 = 2\,050$ Kč, po 10 týdnech by měl jen $400 + 150 \cdot 10 = 1\,900$ Kč."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+U každé chyby je dosazení čísla, které ji prozradí.
+
+**1. Neobrácený znak.** &nbsp; Z nerovnice $-2x < 8$ vydělením číslem $-2$ vznikne „$x < -4$“. Dosaď třeba $-5$: $-2 \cdot (-5) < 8$ &nbsp;✗<br />
+Dělíš záporným číslem, a tak znak obrať: $x > -4$ ✓. Opravdu třeba $-2 \cdot 0 < 8$.
+
+**2. Obrácený znak, i když se dělí kladným číslem.** &nbsp; Z $3x < -6$ vznikne „$x > -2$“, protože vpravo je záporné číslo. Dosaď $0$: $3 \cdot 0 < -6$ &nbsp;✗<br />
+Na znaménku čísla vpravo nezáleží. Dělíš kladným číslem 3, a tak znak zůstane: $x < -2$ ✓
+
+**3. Vyměněné strany bez otočení znaku.** &nbsp; Z $5 < 2x + 1$ vznikne „$2x + 1 < 5$“ a „$x < 2$“. Dosaď $0$: $5 < 2 \cdot 0 + 1$ &nbsp;✗<br />
+Když vyměníš strany, otoč i znak: $2x + 1 > 5$, tedy $x > 2$ ✓
+
+**4. Vynásobená jen část nerovnice.** &nbsp; Nerovnice $\frac{x - 3}{2} - \frac{x + 1}{4} > 1$ vynásobená čtyřmi jako $2(x - 3) - x + 1 > 4$, a tak „$x > 9$“. Dosaď $10$: $\frac{10 - 3}{2} - \frac{10 + 1}{4} > 1$ &nbsp;✗<br />
+Čitatel $x + 1$ drží pohromadě zlomková čára: $2(x - 3) - (x + 1) > 4$, tedy $x > 11$ ✓
+
+**5. Špatné kolečko nebo závorka.** &nbsp; Řešení $x \leq 3$ nakreslené s prázdným kolečkem, nebo zapsané jako $(-\infty;\ 3)$. Číslo 3 ale řešením je: u znaků $\leq$ a $\geq$ patří hranice do řešení. Kolečko je plné a závorka lomená: $(-\infty;\ 3\rangle$ ✓
+
+**6. Lomená závorka u nekonečna.** &nbsp; Zápis $\langle 2;\ \infty\rangle$ je špatně. Nekonečno není číslo a do řešení nepatří, a tak u něj je vždycky kulatá závorka: $\langle 2;\ \infty)$ ✓
+
+**7. Nula mezi přirozenými čísly.** &nbsp; Řešení nerovnice $x < 3$ v oboru přirozených čísel zapsané jako $\{0;\ 1;\ 2\}$. Přirozená čísla jsou 1, 2, 3, …, a tak správně $\{1;\ 2\}$ ✓
+
+**8. Hranice ve slovní úloze.** &nbsp; U tarifů z úlohy 4 vyšlo $x > 50$ a odpověď zní „od 50 minut“. Dosaď $50$: $2 \cdot 50 + 150 < 5 \cdot 50$ &nbsp;✗<br />
+Nerovnost je ostrá, hranice 50 do řešení nepatří. Tarif A je levnější až od 51 minut ✓
+
+**9. Zkouška jen hraničního čísla.** &nbsp; Když dosadíš jen hranici, ověříš, že je správně číslo. Nepoznáš ale, jestli řešení míří na správnou stranu. Dosaď proto i jedno číslo z řešení, nejlépe nulu, pokud do řešení patří.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní nerovnici, třeba z domácího úkolu. V režimu *Vyřešit* ji kalkulačka vyřeší ekvivalentními úpravami, nakreslí řešení na číselné ose, zapíše ho intervalem a ověří dosazením. Můžeš zvolit i obor přirozených nebo celých čísel. V režimu *Dosadit číslo* zjistíš, jestli číslo nerovnici splní. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaNerovnice client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (zápis nerovností, číselná osa, dosazení, jedna úprava), *Na cestě* (ekvivalentní úpravy, obrácení znaku, závorky, přirozená čísla, řešení na ose) a *Splněno* (zlomky, kolik řešení, slovní úlohy). Řešení piš nerovností, třeba `x < 3` nebo `x >= -2`, nebo intervalem, třeba `(-inf; 3)` nebo `<2; inf)`. Pole pod odpovědí ukáže, jak web zápis čte. Na ose klikni na hraniční číslo a vyber kolečko a směr.
+
+<Procvicovani client:visible sada="nerovnice" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od zápisu podmínky přes obrácení znaku a řešení na ose po zlomky a slovní úlohu.
+
+<KontrolniTest client:visible sada="nerovnice" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/linearni-rovnice/`}>Lineární rovnice</a> (téma 2.52), kde ses naučil/a ekvivalentní úpravy, a <a href={`${base}temata/cela-cisla/`}>Celá čísla</a> (téma 2.10), kde jsi porovnával/a čísla na číselné ose.
+- **Souvisí:** <a href={`${base}temata/slovni-ulohy-resene-rovnici/`}>Slovní úlohy řešené rovnicí</a> (téma 2.53): stejně jako tam sestavíš zápis z textu, jen místo „rovná se“ hledáš „nejvýše“ nebo „alespoň“.
+- **Potom:** soustavy dvou lineárních rovnic (téma 2.55) a lineární funkce (téma 2.58), kde uvidíš, že řešení nerovnice $2x - 1 < 5$ jsou ta $x$, pro která leží graf funkce $y = 2x - 1$ pod přímkou $y = 5$.

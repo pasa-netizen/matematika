@@ -55,25 +55,28 @@ const SPATNE = 'To není správně. Zkus to znovu, nebo si nech poradit.';
 // ---------------------------------------------------------------------------
 // Pomocné funkce
 
-const qZ = (z: Zlomek, des = false): Q => (des ? qZHodnoty(z, 'des') : { h: zkrat(z), zapis: z.j === 1 ? 'cele' : 'zlomek' });
+export const qZ = (z: Zlomek, des = false): Q => (des ? qZHodnoty(z, 'des') : { h: zkrat(z), zapis: z.j === 1 ? 'cele' : 'zlomek' });
 const cisloU = (z: Zlomek, des = false): UzelV => ({ t: 'c', q: qZ(z, des) });
 /** Číslo v LaTeXu: −3, \frac{2}{3}, −\frac{1}{2}, 2{,}5. */
 export const texCislo = (z: Zlomek, des = false) => texV(cisloU(z, des));
-const tM = (m: Mn) => (m.length ? texMn(m) : '0');
-const koef = (m: Mn, st: number, x: string): Zlomek => m.find((c) => (c.e[x] ?? 0) === st && Object.keys(c.e).length === (st ? 1 : 0))?.k ?? zl(0);
+export const tM = (m: Mn) => (m.length ? texMn(m) : '0');
+export const koef = (m: Mn, st: number, x: string): Zlomek => m.find((c) => (c.e[x] ?? 0) === st && Object.keys(c.e).length === (st ? 1 : 0))?.k ?? zl(0);
 const zMinus = (a: Zlomek, b: Zlomek) => zkrat(zl(a.c * b.j - b.c * a.j, a.j * b.j));
-const zDel = (a: Zlomek, b: Zlomek) => zkrat(zl(a.c * b.j * Math.sign(b.c), a.j * Math.abs(b.c)));
+export const zDel = (a: Zlomek, b: Zlomek) => zkrat(zl(a.c * b.j * Math.sign(b.c), a.j * Math.abs(b.c)));
 const nula = (z: Zlomek) => z.c === 0;
-const clen = (k: Zlomek, x: string, st: 0 | 1 | 2): Clen => ({ k, e: st ? { [x]: st } : {} });
-const texClen = (k: Zlomek, x: string, st: 0 | 1 | 2) => tM(normuj([clen(k, x, st)]));
+export const clen = (k: Zlomek, x: string, st: 0 | 1 | 2): Clen => ({ k, e: st ? { [x]: st } : {} });
+export const texClen = (k: Zlomek, x: string, st: 0 | 1 | 2) => tM(normuj([clen(k, x, st)]));
 
 /** Úprava zapsaná za svislou čarou: | −3x, | : 2, | · 6. */
-function znacka(t: string): string {
+export function znacka(t: string): string {
   return `\\quad \\big|\\; ${t}`;
 }
-/** Dva řádky pod sebou: rovnice s úpravou a rovnice po ní (zarovnané podle rovnítka). */
-function dvaRadky(a: [string, string], b: [string, string], uprava = '', neplati = false): string {
-  return `\\begin{aligned} ${a[0]} &= ${a[1]}${uprava ? ` ${znacka(uprava)}` : ''} \\\\ ${b[0]} &${neplati ? '\\neq' : '='} ${b[1]} \\end{aligned}`;
+/**
+ * Dva řádky pod sebou: rovnice s úpravou a rovnice po ní (zarovnané podle rovnítka). U nerovnice
+ * (téma 2.54) je vztah v obou řádcích dán zvlášť: rel = [vztah nahoře, vztah dole].
+ */
+export function dvaRadky(a: [string, string], b: [string, string], uprava = '', neplati = false, rel: [string, string] = ['=', '=']): string {
+  return `\\begin{aligned} ${a[0]} &${rel[0]} ${a[1]}${uprava ? ` ${znacka(uprava)}` : ''} \\\\ ${b[0]} &${neplati ? '\\neq' : rel[1]} ${b[1]} \\end{aligned}`;
 }
 /** Zbyla nepravdivá rovnost čísel (neznámá se odečetla): píše se ≠. */
 const neplatiMn = (L: Mn, P: Mn) => L.every((c) => !Object.keys(c.e).length) && P.every((c) => !Object.keys(c.e).length) && tM(L) !== tM(P);
@@ -97,7 +100,7 @@ const pocetVyskytu = (u: UzelV, n: string): number => {
   }
 };
 
-function maUzel(u: UzelV, test: (x: UzelV) => boolean): boolean {
+export function maUzel(u: UzelV, test: (x: UzelV) => boolean): boolean {
   if (test(u)) return true;
   switch (u.t) {
     case 'z':
@@ -196,33 +199,44 @@ export function prectiRovnici(s: string): Rovnice {
   const casti = s.replace(/[−–]/g, '-').split('=');
   if (casti.length < 2) throw new ChybaV('Rovnice musí mít rovnítko: levá strana = pravá strana, třeba 2x + 3 = 11.');
   if (casti.length > 2) throw new ChybaV('Rovnice má mít jen jedno rovnítko.');
-  if (!casti[0].trim() || !casti[1].trim()) throw new ChybaV('Na obou stranách rovnítka musí něco být, třeba 2x + 3 = 11.');
+  return prectiStrany(casti[0], casti[1], 'rovnice');
+}
+
+/**
+ * Přečte levou a pravou stranu rovnice nebo nerovnice (téma 2.54). Neznámá je jedno malé písmeno;
+ * po převedení všeho na jednu stranu musí zůstat nejvýš první mocnina neznámé.
+ */
+export function prectiStrany(lText: string, pText: string, co: 'rovnice' | 'nerovnice'): Rovnice {
+  const Co = co === 'rovnice' ? 'Rovnice' : 'Nerovnice';
+  const znak = co === 'rovnice' ? 'rovnítka' : 'znaku nerovnosti';
+  const priklad = co === 'rovnice' ? '2x + 3 = 11' : '2x + 3 < 11';
+  if (!lText.trim() || !pText.trim()) throw new ChybaV(`Na obou stranách ${znak} musí něco být, třeba ${priklad}.`);
   let l: UzelV;
   let p: UzelV;
   try {
-    l = prectiStranu(casti[0]);
+    l = prectiStranu(lText);
   } catch (e) {
     if (e instanceof ChybaV) throw new ChybaV(`Levá strana: ${e.message}`);
     throw e;
   }
   try {
-    p = prectiStranu(casti[1]);
+    p = prectiStranu(pText);
   } catch (e) {
     if (e instanceof ChybaV) throw new ChybaV(`Pravá strana: ${e.message}`);
     throw e;
   }
   const pr = [...new Set([...promenne(l), ...promenne(p)])].sort();
-  if (!pr.length) throw new ChybaV('V rovnici chybí neznámá. Napiš ji písmenem, třeba 2x + 3 = 11.');
-  if (pr.length > 1) throw new ChybaV(`Rovnice má mít jednu neznámou, tady jsou ${pr.join(', ')}. Vzorec s více písmeny uprav v režimu Ze vzorce.`);
+  if (!pr.length) throw new ChybaV(`V ${co === 'rovnice' ? 'rovnici' : 'nerovnici'} chybí neznámá. Napiš ji písmenem, třeba ${priklad}.`);
+  if (pr.length > 1) throw new ChybaV(`${Co} má mít jednu neznámou, tady jsou ${pr.join(', ')}.${co === 'rovnice' ? ' Vzorec s více písmeny uprav v režimu Ze vzorce.' : ''}`);
   const x = pr[0];
   let d: Mn;
   try {
     d = soucetMn(mnZUzlu(l), opacnyMn(mnZUzlu(p)));
   } catch (e) {
-    if (e instanceof ChybaM) throw new ChybaV(`Neznámou se tu dělí. Rovnice s neznámou ve jmenovateli jsou v tématu 2.56.`);
+    if (e instanceof ChybaM) throw new ChybaV(co === 'rovnice' ? `Neznámou se tu dělí. Rovnice s neznámou ve jmenovateli jsou v tématu 2.56.` : 'Neznámou se tu dělí. Takové nerovnice tady neřešíme: neznámá smí být jen v čitateli.');
     throw e;
   }
-  if (d.some((c) => (c.e[x] ?? 0) > 1)) throw new ChybaV(`To není lineární rovnice: po úpravě v ní zůstane ${x}^2 nebo vyšší mocnina. Tady řešíme jen rovnice, kde je neznámá nejvýš v první mocnině.`);
+  if (d.some((c) => (c.e[x] ?? 0) > 1)) throw new ChybaV(`To není lineární ${co}: po úpravě v ní zůstane ${x}^2 nebo vyšší mocnina. Tady řešíme jen ${co === 'rovnice' ? 'rovnice' : 'nerovnice'}, kde je neznámá nejvýš v první mocnině.`);
   return { l, p, x };
 }
 
@@ -245,15 +259,15 @@ export interface ReseniRov extends ReseniZobrazeni {
 }
 
 /** Koeficienty a jmenovatelé všech členů strany. */
-function jmenovatele(u: UzelV): number[] {
+export function jmenovatele(u: UzelV): number[] {
   return rozloz(u).flatMap((c) => mnZUzlu(c.u).map((k) => k.k.j));
 }
-const maDesetinna = (u: UzelV) => maUzel(u, (x) => x.t === 'c' && x.q.zapis === 'desetinne');
-const maZlomky = (u: UzelV) => maUzel(u, (x) => x.t === 'frac' || (x.t === 'c' && x.q.zapis === 'zlomek'));
-const maDeleni = (u: UzelV) => maUzel(u, (x) => x.t === 'o' && x.op === ':');
+export const maDesetinna = (u: UzelV) => maUzel(u, (x) => x.t === 'c' && x.q.zapis === 'desetinne');
+export const maZlomky = (u: UzelV) => maUzel(u, (x) => x.t === 'frac' || (x.t === 'c' && x.q.zapis === 'zlomek'));
+export const maDeleni = (u: UzelV) => maUzel(u, (x) => x.t === 'o' && x.op === ':');
 
 /** Strana rovnice vynásobená číslem N: každý člen zvlášť, zlomek s dvojčlenem v čitateli jako závorka. */
-function nasobStranu(u: UzelV, N: number): UzelV {
+export function nasobStranu(u: UzelV, N: number): UzelV {
   const nove: Cast[] = [];
   for (const c of rozloz(u)) {
     const v = c.u;
@@ -277,7 +291,7 @@ function nasobStranu(u: UzelV, N: number): UzelV {
 }
 
 /** Strana s roznásobenými závorkami: členy se ještě nesčítají. */
-function roznasobStranu(u: UzelV): UzelV {
+export function roznasobStranu(u: UzelV): UzelV {
   const nove: Cast[] = [];
   for (const c of rozloz(u)) {
     if (jeHotovyClen(c.u)) {
@@ -292,7 +306,7 @@ function roznasobStranu(u: UzelV): UzelV {
 const mnStrany = (u: UzelV) => mnZUzlu(u);
 
 /** Čísla pro zkoušku dosazením: zápis strany se dosazeným číslem a výsledkem. */
-function stranaPoDosazeni(u: UzelV, h: Hodnoty): { tex: string; hodnota: Zlomek } {
+export function stranaPoDosazeni(u: UzelV, h: Hodnoty): { tex: string; hodnota: Zlomek } {
   const r = retezV(u, h);
   const zac = `${texV(u)} = `;
   const tex = r.tex.startsWith(zac) ? r.tex.slice(zac.length) : r.tex;
@@ -313,19 +327,18 @@ export function zkouskaKrok(r: Rovnice, cislo: Zlomek, des = false, popis?: stri
 }
 
 /**
- * Řešení lineární rovnice ekvivalentními úpravami. Postup: odstraň zlomky (desetinná čísla), roznásob
- * závorky, sečti podobné členy na každé straně, převeď neznámé na stranu, kde jich je víc, a čísla na
- * druhou stranu, vyděl koeficientem. Každá úprava je jeden krok: rovnice s úpravou za svislou čarou
- * a pod ní rovnice po úpravě.
+ * Společné první kroky rovnice i nerovnice (téma 2.54): odstranění zlomků a desetinných čísel (násobí
+ * se kladným číslem), roznásobení závorek a sečtení podobných členů na každé straně zvlášť.
+ * vz.rel je vztah v LaTeXu (u rovnice =), vz.rel2 vztah po sečtení, když zbudou jen čísla.
  */
-export function resRovnici(zapis: string | Rovnice, volby: { zkouska?: boolean } = {}): ReseniRov {
-  const R = typeof zapis === 'string' ? prectiRovnici(zapis) : zapis;
-  const x = R.x;
+export function upravStrany(R: Rovnice, vz: { slovo: 'rovnice' | 'nerovnice'; rel?: string; rel2?: (L: Mn, P: Mn) => string }) {
+  const rel = vz.rel ?? '=';
+  const vRov = vz.slovo === 'rovnice' ? 'rovnici' : 'nerovnici';
+  const kladne = vz.slovo === 'nerovnice' ? ' Násobíš kladným číslem, a tak znak nerovnosti zůstane stejný.' : '';
   const kroky: Krok[] = [];
   const retez: [Mn, Mn][] = [];
   let l = R.l;
   let p = R.p;
-  const zadaniTex = texRovnice(R);
   retez.push([mnStrany(l), mnStrany(p)]);
   const des = (maDesetinna(l) || maDesetinna(p)) && !maZlomky(l) && !maZlomky(p);
 
@@ -338,17 +351,17 @@ export function resRovnici(zapis: string | Rovnice, volby: { zkouska?: boolean }
       let d = 1;
       while (d % N) d *= 10;
       N = d;
-      popis = `V rovnici jsou desetinná čísla. Vynásob obě strany číslem ${N}, pak budou všechna čísla celá. Násob každý člen na obou stranách.`;
+      popis = `V ${vRov} jsou desetinná čísla. Vynásob obě strany číslem ${N}, pak budou všechna čísla celá. Násob každý člen na obou stranách.${kladne}`;
     } else if (!maZlomky(l) && !maZlomky(p) && (maDeleni(l) || maDeleni(p))) {
-      popis = `V rovnici se dělí. Vynásob obě strany číslem ${N}, dělení se tím zruší. Násob každý člen na obou stranách.`;
+      popis = `V ${vRov} se dělí. Vynásob obě strany číslem ${N}, dělení se tím zruší. Násob každý člen na obou stranách.${kladne}`;
     } else {
-      popis = `V rovnici jsou zlomky. Vynásob obě strany číslem ${N}${jm.length > 1 ? `, nejmenším společným násobkem jmenovatelů ${jm.join(', ')}` : ', jmenovatelem'}. Násob každý člen na obou stranách, i ten bez zlomku.`;
+      popis = `V ${vRov} jsou zlomky. Vynásob obě strany číslem ${N}${jm.length > 1 ? `, nejmenším společným násobkem jmenovatelů ${jm.join(', ')}` : ', jmenovatelem'}. Násob každý člen na obou stranách, i ten bez zlomku.${kladne}`;
       const sDvojclenem = [...rozloz(l), ...rozloz(p)].some((c) => c.u.t === 'frac' && obsahujeSoucet(c.u.c));
       if (sDvojclenem) popis += ' Čitatel, ve kterém je víc členů, dej do závorky: zlomková čára ho drží pohromadě.';
     }
     const l2 = nasobStranu(l, N);
     const p2 = nasobStranu(p, N);
-    kroky.push({ popis, latex: dvaRadky([texV(l), texV(p)], [texV(l2), texV(p2)], `\\cdot ${N}`) });
+    kroky.push({ popis, latex: dvaRadky([texV(l), texV(p)], [texV(l2), texV(p2)], `\\cdot ${N}`, false, [rel, rel]) });
     l = l2;
     p = p2;
     retez.push([mnStrany(l), mnStrany(p)]);
@@ -370,19 +383,40 @@ export function resRovnici(zapis: string | Rovnice, volby: { zkouska?: boolean }
     if (sZavorkou.some((c) => c.zn < 0)) vety.push(holaZ.some((c) => c.zn < 0) && !soucin.length ? 'Před závorkou je minus: odečítáš celou závorku, a tak změň znaménko u každého členu v závorce.' : 'Před závorkou je minus: změň znaménko u každého členu v závorce.');
     if (sZavorkou.some(mocnina)) vety.push('Druhou mocninu dvojčlenu umocni podle vzorce, nebo ji roznásob jako součin dvou závorek.');
     if (!sZavorkou.length) vety.push('Vynásob čísla v členech.');
-    kroky.push({ popis: vety.join(' '), latex: dvaRadky([texV(l), texV(p)], [texV(l2), texV(p2)]) });
+    kroky.push({ popis: vety.join(' '), latex: dvaRadky([texV(l), texV(p)], [texV(l2), texV(p2)], '', false, [rel, rel]) });
     l = l2;
     p = p2;
     retez.push([mnStrany(l), mnStrany(p)]);
   }
 
   // 3. podobné členy na každé straně
-  let L = mnStrany(l);
-  let P = mnStrany(p);
+  const L = mnStrany(l);
+  const P = mnStrany(p);
   if (tM(L) !== texV(l) || tM(P) !== texV(p)) {
-    kroky.push({ popis: 'Na každé straně zvlášť sečti podobné členy: členy s neznámou dohromady a čísla dohromady. Strany zatím nemíchej.', latex: dvaRadky([texV(l), texV(p)], [tM(L), tM(P)], '', neplatiMn(L, P)) });
+    kroky.push({ popis: 'Na každé straně zvlášť sečti podobné členy: členy s neznámou dohromady a čísla dohromady. Strany zatím nemíchej.', latex: dvaRadky([texV(l), texV(p)], [tM(L), tM(P)], '', false, [rel, vz.rel2 ? vz.rel2(L, P) : neplatiMn(L, P) ? '\\neq' : '=']) });
   }
   retez.push([L, P]);
+
+  return { kroky, retez, L, P, des };
+}
+
+/**
+ * Řešení lineární rovnice ekvivalentními úpravami. Postup: odstraň zlomky (desetinná čísla), roznásob
+ * závorky, sečti podobné členy na každé straně, převeď neznámé na stranu, kde jich je víc, a čísla na
+ * druhou stranu, vyděl koeficientem. Každá úprava je jeden krok: rovnice s úpravou za svislou čarou
+ * a pod ní rovnice po úpravě.
+ */
+export function resRovnici(zapis: string | Rovnice, volby: { zkouska?: boolean } = {}): ReseniRov {
+  const R = typeof zapis === 'string' ? prectiRovnici(zapis) : zapis;
+  const x = R.x;
+  const kroky: Krok[] = [];
+  const zadaniTex = texRovnice(R);
+  const u = upravStrany(R, { slovo: 'rovnice' });
+  kroky.push(...u.kroky);
+  const retez: [Mn, Mn][] = u.retez;
+  const des = u.des;
+  let L = u.L;
+  let P = u.P;
 
   // 4. druhé mocniny, které se odečtou
   const a2 = koef(L, 2, x);
