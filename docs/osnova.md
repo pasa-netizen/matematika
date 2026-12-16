@@ -46,8 +46,8 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.16 | Převody jednotek délky, obsahu a objemu; čtení stupnic | **6.–7.** | 6.–7. | 6.–7. | 6. | ZV9-004 | K, G, I |
 | 2.17 | ★ Čas: převody jednotek, jízdní řády, časová pásma | **6.–7.** | 6.–7. | – | – | ZV9-006 | K, G, I |
 | 2.18 | Obvod a obsah čtverce, obdélníku, mnohoúhelníku; útvary ve čtvercové síti | **6.** | 6. | 6. | 6. | ZV9-005 | K, G, I |
-| 2.19 | Obsah trojúhelníku, složené útvary | **7.** | 6.–7. | 7. | 7. | ZV9-005 | K, G |
-| 2.20 | Obsah rovnoběžníku a lichoběžníku | **7.** | (složené útvary) | 7. | 7. | ZV9-005 | K, G |
+| 2.19 | Obsah trojúhelníku, složené útvary | **7.** | 6.–7. | 7. | 7. | ZV9-005 | K, G, I |
+| 2.20 | Obsah rovnoběžníku a lichoběžníku | **7.** | (složené útvary) | 7. | 7. | ZV9-005 | K, G, I |
 | 2.21 | Povrch a objem krychle a kvádru | **6.** | 7. | 6. | 6. | ZV9-005 | K, G, I |
 | 2.22 | Povrch a objem hranolů | **7.** | 7. a 9. | 7. | 7. | ZV9-005 | K, G |
 | 2.23 | Kruh a kružnice: délka kružnice, obsah kruhu | **8.** | 8. | 8. | 8. | ZV9-005 | K, G |

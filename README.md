@@ -25,6 +25,9 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.15 Pořadí operací s různými typy čísel | hotovo |
 | 2.16 Převody jednotek délky, obsahu a objemu; čtení stupnic | hotovo |
 | 2.17 Čas: převody jednotek, jízdní řády, časová pásma | hotovo |
+| 2.18 Obvod a obsah čtverce, obdélníku, mnohoúhelníku; útvary ve čtvercové síti | hotovo |
+| 2.19 Obsah trojúhelníku, složené útvary | hotovo |
+| 2.20 Obsah rovnoběžníku a lichoběžníku | hotovo |
 | 2.24 Pythagorova věta | hotovo |
 | 2.45 Poměr, rozdělení v poměru, měřítko plánu a mapy | hotovo |
 | 2.46 Přímá a nepřímá úměrnost, trojčlenka | hotovo |

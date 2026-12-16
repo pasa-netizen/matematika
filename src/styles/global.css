@@ -893,6 +893,64 @@ p {
   stroke-dasharray: 5 4;
 }
 
+/* obrázky k obvodům a obsahům (ObrazekObsah.tsx, témata 2.18–2.20) */
+.oo-sit line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.oo-doplneni {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.oo-odecist {
+  fill: var(--bad-soft);
+  stroke: var(--bad);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.oo-otvor {
+  fill: var(--bg-elev);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.oo-deleni {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.oo-prodlouzeni {
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+.obrazek-obsah text {
+  paint-order: stroke;
+  stroke: var(--bg-elev);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.obrazek-obsah .oo-vrchol {
+  fill: var(--ink-3);
+  font-size: 13px;
+}
+.obrazek-obsah .oo-cislo {
+  fill: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.obrazek-obsah .oo-pulka {
+  fill: var(--frac-b);
+  font-size: 13px;
+  font-weight: 700;
+}
+.obrazek-obsah .oo-jmeno {
+  fill: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
 /* jízdní řád (JizdniRad.tsx, téma 2.17) */
 .jizdni-rad {
   margin: 12px 0;

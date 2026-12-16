@@ -9,6 +9,7 @@ import { prectiSeznamQ } from './racionalni.ts';
 import { zkontrolujZavorky } from './poradi.ts';
 import { prectiJednotku, prectiUdaj, type StupniceZadani } from './jednotky.ts';
 import type { ObrazekP } from './pythagoras.ts';
+import type { ObrazekO } from './obsahy.ts';
 import { textCas, zkontrolujCas, zkontrolujDobu, type JizdniRadZadani } from './cas.ts';
 import { zkontrolujCasti, zkontrolujPomer, type DilkyZadani } from './pomer.ts';
 import { zkontrolujHodnoty, type GrafZadani } from './umernost.ts';
@@ -141,6 +142,8 @@ export interface Priklad {
   stupnice?: StupniceZadani;
   /** obrázek k Pythagorově větě: trojúhelník, obdélník, čtvercová síť (téma 2.24) */
   obrazek?: ObrazekP;
+  /** obrázek útvaru k obvodům a obsahům: obdélník, trojúhelník, lichoběžník, útvar ve čtvercové síti (témata 2.18–2.20) */
+  obrazekObsah?: ObrazekO;
   /** jízdní řád u zadání (téma 2.17) */
   jizdniRad?: JizdniRadZadani;
   /** celek rozdělený na dílky podle poměru (téma 2.45) */

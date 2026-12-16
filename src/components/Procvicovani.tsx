@@ -8,6 +8,7 @@ import VolbaAnoNe from './VolbaAnoNe';
 import OsaCelych from './OsaCelych';
 import Stupnice from './Stupnice';
 import ObrazekPyth from './ObrazekPyth';
+import ObrazekObsah from './ObrazekObsah';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
 import VolbaMoznosti from './VolbaMoznosti';
@@ -93,6 +94,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         <OsaZadani p={p} />
         {p.stupnice && <Stupnice s={p.stupnice} />}
         {p.obrazek && <ObrazekPyth o={p.obrazek} />}
+        {p.obrazekObsah && <ObrazekObsah o={p.obrazekObsah} />}
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
         {p.dilky && <Dilky d={p.dilky} />}
         {p.graf && <GrafUmernosti g={p.graf} />}
@@ -118,6 +120,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       <OsaZadani p={p} />
       {p.stupnice && <Stupnice s={p.stupnice} />}
       {p.obrazek && <ObrazekPyth o={p.obrazek} />}
+      {p.obrazekObsah && <ObrazekObsah o={p.obrazekObsah} />}
       {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
       {p.dilky && <Dilky d={p.dilky} />}
       {p.graf && <GrafUmernosti g={p.graf} />}

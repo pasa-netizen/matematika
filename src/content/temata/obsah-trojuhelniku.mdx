@@ -1,0 +1,205 @@
+---
+tema: "2.19"
+nazev: Obsah trojúhelníku a složené útvary
+popis: Odvodíš obsah trojúhelníku jako polovinu obdélníku a rovnoběžníku, najdeš správnou výšku i u tupoúhlého trojúhelníku, spočítáš trojúhelník ve čtvercové síti a obsah složeného útvaru rozkladem i doplněním. Nakonec natřeš štít chaty.
+---
+import ModelObsahy from '../../components/ModelObsahy';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaObsahy from '../../components/KalkulackaObsahy';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vysvětlit, proč je obsah trojúhelníku <strong>polovina součinu strany a výšky</strong>,</li>
+    <li>najít <strong>výšku</strong>, která patří k dané straně, i u tupoúhlého trojúhelníku,</li>
+    <li>spočítat obsah trojúhelníku ve <strong>čtvercové síti</strong>,</li>
+    <li>dopočítat <strong>výšku nebo stranu</strong>, když znáš obsah,</li>
+    <li>spočítat obsah <strong>složeného útvaru</strong> rozkladem i doplněním a vyřešit <strong>úlohy z praxe</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>obsah obdélníku a čtverce</strong> (téma 2.18). Hodí se vědět, co je <strong>výška trojúhelníku</strong> (téma 2.28).</p>
+</div>
+
+## Pravoúhlý trojúhelník je polovina obdélníku
+
+Vezmi obdélníkový ubrousek 5 cm × 4 cm a rozstřihni ho podél úhlopříčky. Vzniknou dva stejné pravoúhlé trojúhelníky. Každý z nich má proto poloviční obsah než ubrousek: $5 \cdot 4 : 2 = 10$, tedy 10 cm².
+
+Strany obdélníku jsou odvěsny trojúhelníku, strany, které svírají pravý úhel. Výška k jedné odvěsně je přímo druhá odvěsna.
+
+<ResenyPriklad obsahy={{ typ: 'pravouhly', a: '5', b: '4', jednotka: 'cm' }} />
+
+## Obsah libovolného trojúhelníku
+
+Jak je to s trojúhelníkem, který pravý úhel nemá? Jsou dvě cesty a obě vedou ke stejnému vzorci.
+
+**Výška ho rozdělí.** Výška $v_c$ na stranu $c$ rozdělí ostroúhlý trojúhelník na dva pravoúhlé trojúhelníky. Každý z nich je polovina obdélníku. Oba obdélníky dohromady tvoří obdélník se stranami $c$ a $v_c$. Trojúhelník je jeho polovina.
+
+**Dva stejné trojúhelníky.** Vezmi dva shodné trojúhelníky. Druhý otoč o $180^\circ$ a přilož ke straně $BC$. Vznikne rovnoběžník se stranou $c$ a výškou $v_c$. Ten přestřihneš podél výšky a přesuneš na obdélník se stejným obsahem $c \cdot v_c$ (více v tématu 2.20). Trojúhelník je přesně polovina. Tahle cesta funguje pro každý trojúhelník, i pro tupoúhlý.
+
+<div class="box box-postup">
+  <div class="box-title">Obsah trojúhelníku</div>
+  <p>Obsah trojúhelníku je polovina součinu strany a výšky, která k této straně patří:</p>
+  <p>$$S = \frac{c \cdot v_c}{2} = \frac{a \cdot v_a}{2} = \frac{b \cdot v_b}{2}$$</p>
+  <p>Výška $v_c$ je kolmá vzdálenost vrcholu $C$ od přímky, na které leží strana $c$. Proč dělíme dvěma? Protože trojúhelník je polovina obdélníku (rovnoběžníku) se stejnou stranou a výškou.</p>
+</div>
+
+<ResenyPriklad obsahy={{ typ: 'trojuhelnik', strana: '6', vyska: '4', jednotka: 'cm' }} />
+
+V modelu zaškrtni **přiložit kopii**: uvidíš, jak dva trojúhelníky složí rovnoběžník. Pak posouvej vrchol $C$ po zelené přímce rovnoběžné se stranou $AB$. Trojúhelník mění tvar, ale strana i výška zůstávají, a proto se obsah nemění.
+
+<ModelObsahy client:visible tema="2.19" />
+
+### Výška u tupoúhlého trojúhelníku
+
+Každý trojúhelník má tři výšky, ke každé straně jednu. U tupoúhlého trojúhelníku leží pata výšky ke kratší straně **mimo trojúhelník**. Stranu prodloužíš a výšku vedeš kolmo k prodloužení. Vzorec platí dál:
+
+<ResenyPriklad obsahy={{ typ: 'trojuhelnik', strana: '6', vyska: '4', jednotka: 'cm', posun: 8 }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Výška není šikmá strana</div>
+  <p>Výška je vždy <strong>kolmá</strong> ke straně, ke které patří. Šikmá strana trojúhelníku je delší než výška. Kdybys ji násobil/a místo výšky, vyšel by obsah větší, než ve skutečnosti je.</p>
+</div>
+
+## Trojúhelník ve čtvercové síti
+
+Když jedna strana trojúhelníku vede po čáře sítě, její délku i výšku k ní spočítáš po čtverečcích:
+
+<ResenyPriklad obsahy={{ typ: 'sit', body: [[0, 0], [6, 0], [8, 3]], co: 'vzorec', utvar: 'trojuhelnik' }} />
+
+Když žádná strana po čáře sítě nevede, **doplň trojúhelník na obdélník**. Od obsahu obdélníku odečti pravoúhlé trojúhelníky v rozích, které k útvaru nepatří. Jejich odvěsny vedou po čarách sítě:
+
+<ResenyPriklad obsahy={{ typ: 'sit', body: [[0, 0], [6, 2], [2, 4]], co: 'doplneni' }} />
+
+## Výška nebo strana z obsahu
+
+Ze vzorce $S = \frac{c \cdot v_c}{2}$ plyne, že součin strany a výšky je dvojnásobek obsahu: $c \cdot v_c = 2 \cdot S$. Výšku proto dostaneš, když dvojnásobek obsahu vydělíš stranou. Stranu, když ho vydělíš výškou.
+
+<ResenyPriklad obsahy={{ typ: 'hledej', hledam: 'vyskaTrojuhelniku', S: '20', a: '8', jednotka: 'cm' }} />
+
+## Složené útvary
+
+Útvar složený z obdélníků a trojúhelníků nemá vlastní vzorec. Obsah zjistíš dvěma způsoby:
+
+<div class="box box-postup">
+  <div class="box-title">Obsah složeného útvaru</div>
+  <ul>
+    <li><strong>Rozklad:</strong> rozděl útvar na obdélníky a trojúhelníky, jejichž obsah umíš, a obsahy sečti.</li>
+    <li><strong>Doplnění:</strong> doplň útvar na větší obdélník a přebývající části odečti.</li>
+  </ul>
+  <p>Oběma způsoby musí vyjít stejně. To je dobrá kontrola.</p>
+</div>
+
+Přepni model na **Složený útvar** a porovnej oba způsoby. Pětiúhelník vznikl z obdélníku 7 cm × 5 cm, kterému chybí pravoúhlý trojúhelník 3 cm × 2 cm v rohu:
+
+<ResenyPriklad obsahy={{ typ: 'slozeny', druh: 'seriznuty', a: '7', b: '5', c: '3', d: '2', jednotka: 'cm', metoda: 'rozklad' }} />
+
+<ResenyPriklad obsahy={{ typ: 'slozeny', druh: 'seriznuty', a: '7', b: '5', c: '3', d: '2', jednotka: 'cm', metoda: 'doplneni' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Pravidelný šestiúhelník</div>
+  <p>Pravidelný šestiúhelník se stranou 3 cm se skládá ze šesti shodných rovnostranných trojúhelníků se společným vrcholem uprostřed. Výška každého z nich je asi 2,6 cm. Obsah šestiúhelníku je proto $6 \cdot \frac{3 \cdot 2{,}6}{2} = 6 \cdot 3{,}9 = 23{,}4$, tedy asi 23,4 cm². Tvar šestiúhelníku mají třeba buňky včelí plástve nebo dlaždice.</p>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Obsah trojúhelníku a složeného útvaru</div>
+  <ol>
+    <li><strong>Vyber stranu a najdi výšku, která k ní patří.</strong> Výška je kolmá ke straně a vede z protějšího vrcholu. U tupoúhlého trojúhelníku může ležet mimo něj.</li>
+    <li><strong>Převeď stranu i výšku na stejnou jednotku.</strong></li>
+    <li><strong>Vynásob a vyděl dvěma:</strong> $S = \frac{c \cdot v_c}{2}$. U pravoúhlého trojúhelníku násob odvěsny.</li>
+    <li><strong>Výška z obsahu:</strong> $v_c = \frac{2 \cdot S}{c}$.</li>
+    <li><strong>Složený útvar</strong> rozlož na obdélníky a trojúhelníky, nebo ho doplň na obdélník a přebytek odečti. Kontroluj oběma způsoby.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si obrázek a rozlož útvar na části, které umíš.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Natíráme štít chaty"
+  uloha="Štít chaty tvoří obdélník 8 m × 3 m a nad ním trojúhelník se základnou 8 m a výškou 2,5 m. Ve štítu jsou dvě okna 1,2 m × 1 m. Štít natřeme dvakrát. Jeden litr barvy vystačí na 8 m², barva se prodává v plechovkách po 2,5 l. Kolik plechovek koupíme?"
+  uvaha="Štít rozložíme na obdélník a trojúhelník. Okna natírat nebudeme, ta pak odečteme."
+  obsahy={{ typ: 'slozeny', druh: 'domek', a: '8', b: '3', v: '2,5', jednotka: 'm' }}
+  odpoved="Okna mají $2 \cdot 1{,}2 \cdot 1 = 2{,}4\ \text{m}^2$, natíraná plocha je $34 - 2{,}4 = 31{,}6\ \text{m}^2$. Dva nátěry: $2 \cdot 31{,}6 = 63{,}2\ \text{m}^2$, barvy $63{,}2 : 8 = 7{,}9$ l. Plechovek je $7{,}9 : 2{,}5 = 3{,}16$, koupíme tedy 4 plechovky."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Stínicí plachta"
+  uloha="Stínicí plachta má tvar trojúhelníku. Jedna její strana měří 4,2 m a výška k této straně je 3 m. Kolik m² látky plachta má?"
+  uvaha="Plachta je trojúhelník, známe stranu a výšku k ní."
+  obsahy={{ typ: 'trojuhelnik', strana: '4,2', vyska: '3', jednotka: 'm' }}
+  odpoved="Plachta má 6,3 m² látky."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Trojúhelníkový pozemek"
+  uloha="Pozemek má tvar pravoúhlého trojúhelníku. Strany u pravého úhlu měří 60 m a 40 m. Jakou výměru má pozemek v arech?"
+  uvaha="Strany u pravého úhlu jsou odvěsny. Pravoúhlý trojúhelník je polovina obdélníku 60 m × 40 m. Výsledek převedeme na ary: 1 a = 100 m²."
+  obsahy={{ typ: 'pravouhly', a: '60', b: '40', jednotka: 'm', na: 'a' }}
+  odpoved="Pozemek má výměru 12 arů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Okno v podkroví"
+  uloha="Trojúhelníkové okno v podkroví má plochu 0,6 m². Jeho spodní strana měří 1,5 m. Jak vysoké je okno (jak dlouhá je výška ke spodní straně)?"
+  uvaha="Známe obsah a stranu, hledáme výšku. Dvojnásobek obsahu vydělíme stranou."
+  obsahy={{ typ: 'hledej', hledam: 'vyskaTrojuhelniku', S: '0,6', a: '1,5', jednotka: 'm' }}
+  odpoved="Okno je vysoké 0,8 m."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>U štítu chaty vyšlo 3,16 plechovky. Plechovky se nedají koupit po částech, proto zaokrouhlujeme <strong>nahoru</strong>: se 3 plechovkami by barva nestačila. Nezapomeň ani na druhý nátěr. Pozemek 60 m × 40 m by měl 24 arů. Trojúhelník je polovina, tedy 12 arů. Sedí.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Zapomenuté dělení dvěma.** &nbsp; $\frac{8 \cdot 5}{2} = 40$ &nbsp;✗<br />
+Číslo 40 je obsah celého obdélníku (rovnoběžníku). Trojúhelník je jeho polovina: $\frac{8 \cdot 5}{2} = \frac{40}{2} = 20$ ✓
+
+**2. Šikmá strana místo výšky.** &nbsp; Trojúhelník se stranou 6 cm, šikmou stranou 5 cm a výškou 4 cm nemá obsah 15 cm² ✗<br />
+Výška je kolmá ke straně. Šikmá strana do vzorce nepatří: $\frac{6 \cdot 4}{2} = 12$ ✓
+
+**3. Výška k jiné straně.** &nbsp; Strana $a$ a výška $v_b$ k sobě nepatří ✗<br />
+Násob vždy stranu a výšku, která je na tuto stranu kolmá: $a$ s $v_a$, $b$ s $v_b$, $c$ s $v_c$ ✓
+
+**4. Různé jednotky.** &nbsp; $\frac{3\ \text{dm} \cdot 25\ \text{cm}}{2} = 37{,}5\ \text{cm}^2$ &nbsp;✗<br />
+Nejdřív převeď: $3\ \text{dm} = 30\ \text{cm}$, pak $\frac{30 \cdot 25}{2} = 375$, tedy $375\ \text{cm}^2$ ✓
+
+**5. Výška z obsahu bez dvojnásobku.** &nbsp; Trojúhelník s obsahem 20 cm² a stranou 8 cm nemá výšku $20 : 8 = 2{,}5$ cm ✗<br />
+Součin strany a výšky je dvojnásobek obsahu: $v = \frac{2 \cdot 20}{8} = 5$, tedy 5 cm ✓
+
+**6. Složený útvar: díl započítaný dvakrát.** &nbsp; Při rozkladu se části nesmějí překrývat ani chybět ✗<br />
+Části musí útvar pokrýt přesně. Kontrola: rozklad i doplnění musí dát stejný výsledek ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Kalkulačka spočítá obsah trojúhelníku ze strany a výšky, pravoúhlého trojúhelníku z odvěsen, výšku nebo stranu z obsahu a obsah složeného útvaru rozkladem i doplněním. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaObsahy client:visible tema="2.19" />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`7,5`).
+
+<Procvicovani client:visible sada="trojuhelniky" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od trojúhelníku ve čtvercové síti po složený útvar a slovní úlohu.
+
+<KontrolniTest client:visible sada="trojuhelniky" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/obvod-a-obsah-mnohouhelniku/`}>Obvod a obsah čtverce, obdélníku a mnohoúhelníku</a> (téma 2.18) a trojúhelník a jeho výšky (téma 2.28)
+- **Potom:** <a href={`${base}temata/obsah-rovnobezniku-a-lichobezniku/`}>Obsah rovnoběžníku a lichoběžníku</a> (téma 2.20), povrch a objem hranolů (téma 2.22), kde podstavou bývá trojúhelník, a <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), kterou spočítáš výšku rovnoramenného trojúhelníku, když ji neznáš.
