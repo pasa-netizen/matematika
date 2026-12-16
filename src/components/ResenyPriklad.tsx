@@ -55,6 +55,7 @@ import { resNer, type ZadaniNer } from '../lib/nerovnice';
 import { resSou, type ZadaniSou } from '../lib/soustavy';
 import { resLF, type GrafFunkceZadani, type ZadaniLF } from '../lib/linearni-funkce';
 import { resF, type ZadaniF } from '../lib/funkce';
+import { resNK, type ZadaniNK } from '../lib/neprima-kvadraticka';
 import GrafFunkce from './GrafFunkce';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
@@ -194,6 +195,8 @@ interface Props {
   linFunkce?: ZadaniLF;
   /** funkce, tabulka a graf, čtení z grafu (téma 2.57), např. {{ typ: 'hodnota', graf: 'teplota', x: 10 }}; u slovní úlohy se graf ukáže pod zadáním */
   funkce?: ZadaniF;
+  /** nepřímá úměrnost a kvadratická funkce (téma 2.59), např. {{ typ: 'tabulka', predpis: 'y = 12/x', xs: [-4, -2, 2, 4], graf: true }}; graf se nakreslí v postupu */
+  nelin?: ZadaniNK;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -230,7 +233,11 @@ export default function ResenyPriklad(props: Props) {
   let pruh: PruhZadani | undefined;
   let sl: ReseniSl | undefined;
   let grafF: GrafFunkceZadani | undefined;
-  if (props.funkce) {
+  if (props.nelin) {
+    const x = resNK(props.nelin);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.funkce) {
     const x = resF(props.funkce);
     r = x.r;
     titulek = x.titulek;

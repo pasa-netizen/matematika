@@ -31,6 +31,7 @@ import { generuj as genNerovnice } from './generator-nerovnice.ts';
 import { generuj as genSoustavy } from './generator-soustavy.ts';
 import { generuj as genLinFunkce } from './generator-linearni-funkce.ts';
 import { generuj as genFunkce } from './generator-funkce.ts';
+import { generuj as genNeprimaKvadraticka } from './generator-neprima-kvadraticka.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -688,6 +689,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Čísla z grafu čti v jednotkách, které jsou u políčka. Víc čísel odděl středníkem (tabulka) nebo čárkou (všechna x). Desetinné číslo piš s čárkou, třeba 2,5.',
+  },
+  neprimaKvadraticka: {
+    generuj: genNeprimaKvadraticka,
+    popisUrovni: {
+      1: 'Hodnota funkce y = k/x a y = ax² dosazením, hodnota a x přečtené z grafu hyperboly a paraboly, druh funkce podle předpisu a druh závislosti ze situace.',
+      2: 'Tabulka podle předpisu, který graf patří k tabulce, leží bod na grafu?, kvadranty hyperboly, vrchol paraboly, kde funkce roste a kde klesá.',
+      3: 'Předpis z bodu a z grafu, který předpis patří ke grafu a který graf k předpisu, druh funkce z tabulky, pro která x má funkce danou hodnotu, slovní úlohy.',
+    },
+    klic: 'procvicovani-neprima-kvadraticka',
+    dovednost: 'Nepřímou úměrnost a kvadratickou funkci ovládáš: sestavíš tabulku, poznáš hyperbolu a parabolu, najdeš předpis z bodu, přiřadíš předpis ke grafu a tabulce a vyřešíš slovní úlohy.',
+    test: [
+      { u: 1, typ: 'hodnota' },
+      { u: 1, typ: 'druhPredpisu' },
+      { u: 2, typ: 'tabulka' },
+      { u: 2, typ: 'priradTabulku' },
+      { u: 3, typ: 'predpisZBodu' },
+      { u: 3, typ: 'predpisKGrafu' },
+      { u: 3, typ: 'druhTabulky' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Předpis piš jako y = 12/x nebo y = 2x^2 - 3 (druhou mocninu stříškou: x^2, zlomek lomítkem: y = x^2/2, desetinné číslo čárkou: y = 0,5x^2).',
   },
 } satisfies Record<string, Sada>;
 

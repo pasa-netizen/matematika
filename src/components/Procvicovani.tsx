@@ -208,6 +208,9 @@ export function PoleOdpovedi({
   if (o.typ === 'predpis') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="predpis" placeholder={`např. ${o.y} = 2${o.x} - 3`} />;
   }
+  if (o.typ === 'predpisNK') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="predpisNK" placeholder={o.druh === 'neprima' ? `např. ${o.y} = 12/${o.x}` : `např. ${o.y} = 2${o.x}^2`} />;
+  }
   if (o.typ === 'bod') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="bod" placeholder="např. [2; 0]" />;
   }

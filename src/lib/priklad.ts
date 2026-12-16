@@ -20,6 +20,7 @@ import type { PohybObrazek } from './slovni-rovnice.ts';
 import { zkontrolujNer, type FormaNer, type Mnozina, type OsaNer } from './nerovnice.ts';
 import { zkontrolujDvojici, type GrafSoustavyZadani } from './soustavy.ts';
 import { zkontrolujBod, zkontrolujPredpis, type GrafFunkceZadani } from './linearni-funkce.ts';
+import { zkontrolujPredpisNK } from './neprima-kvadraticka.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
@@ -104,7 +105,9 @@ export type Odpoved =
   /** předpis lineární funkce, např. „y = -x + 5“ nebo jen „5 - x“; správně je každý zápis se stejnými k a q; body jsou body grafu (rada u špatné odpovědi); tex je „y = -x + 5“ (téma 2.58) */
   | { typ: 'predpis'; k: Zlomek; q: Zlomek; x: string; y: string; body?: [[Zlomek, Zlomek], [Zlomek, Zlomek]]; tex: string }
   /** bod [x; y], např. průsečík s osou; osa radí u prohozených souřadnic; tex je „[5;\\ 0]“ (téma 2.58) */
-  | { typ: 'bod'; x: Zlomek; y: Zlomek; osa?: 'x' | 'y'; tex: string };
+  | { typ: 'bod'; x: Zlomek; y: Zlomek; osa?: 'x' | 'y'; tex: string }
+  /** předpis nepřímé úměrnosti y = k/x (a = k), nebo kvadratické funkce y = ax² + c, např. „y = 12/x“, „2x^2 - 3“; správně je každý zápis stejné funkce; text je správná odpověď tak, jak ji žák napíše; tex je „y = \frac{12}{x}“ (téma 2.59) */
+  | { typ: 'predpisNK'; druh: 'neprima' | 'kvadraticka'; a: Zlomek; c: Zlomek; x: string; y: string; text: string; tex: string };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -200,6 +203,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'dvojice') return zkontrolujDvojici(o, s);
   if (o.typ === 'predpis') return zkontrolujPredpis(o, s);
   if (o.typ === 'bod') return zkontrolujBod(o, s);
+  if (o.typ === 'predpisNK') return zkontrolujPredpisNK(o, s);
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
@@ -473,7 +477,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'volba') return `\\text{${o.moznosti[o.spravne]}}`;
-  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod') return o.tex;
+  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod' || o.typ === 'predpisNK') return o.tex;
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
@@ -502,7 +506,7 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'anoNe') return !!r.zaverTex && r.zaverTex.startsWith(o.ano ? '\\text{Ano' : '\\text{Ne');
   if (o.typ === 'volba') return !!r.zaverTex && r.zaverTex.startsWith(`\\text{${o.moznosti[o.spravne]}`);
   if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
-  if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis') return r.zaverTex === o.tex;
+  if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'predpisNK') return r.zaverTex === o.tex;
   if (o.typ === 'bod') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);

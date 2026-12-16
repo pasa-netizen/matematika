@@ -92,6 +92,8 @@ export default function GrafFunkce({ g, popis }: { g: GrafFunkceZadani; popis?: 
   const zacatekNazvuX = sx(x1) + 10 - (g.popisX ?? 'x').length * 7;
   const osaX = y0 <= 0 && y1 >= 0 ? 0 : y0;
   const osaY = x0 <= 0 && x1 >= 0 ? 0 : x0;
+  // popisek 0 u počátku: popisky hned vedle něj (při husté mřížce) se vynechají, aby se nesrazily („−10“)
+  const nulaVPocatku = osaX === 0 && osaY === 0;
   const krivky: KrivkaG[] = g.krivky ?? [];
   const barvaK = (k: KrivkaG, i: number) => BARVY[(k.barva ?? g.cary.length + i) % BARVY.length];
   const legenda = (g.legenda ?? true) && (g.cary.some((c) => c.tex) || krivky.some((k) => k.tex));
@@ -121,14 +123,14 @@ export default function GrafFunkce({ g, popis }: { g: GrafFunkceZadani; popis?: 
           {g.popisY ?? 'y'}
         </text>
         {xs.map((x, i) =>
-          !(x === 0 && osaY === 0 && osaX === 0) && i % krokPopisuX === 0 && i !== nx && sx(x) + sirkaPopisu(x) / 2 < zacatekNazvuX - 3 ? (
+          !(x === 0 && osaY === 0 && osaX === 0) && i % krokPopisuX === 0 && i !== nx && sx(x) + sirkaPopisu(x) / 2 < zacatekNazvuX - 3 && !(nulaVPocatku && x < 0 && sx(x) + sirkaPopisu(x) / 2 > sx(0) - 12) ? (
             <text key={`tx${x}`} x={sx(x)} y={sy(osaX) + 13} text-anchor="middle" font-size="10" fill="var(--ink-2)">
               {cislo(x)}
             </text>
           ) : null,
         )}
         {ys.map((y, i) =>
-          !(y === 0 && osaY === 0 && osaX === 0) && i % krokPopisuY === 0 && i !== ny ? (
+          !(y === 0 && osaY === 0 && osaX === 0) && i % krokPopisuY === 0 && i !== ny && !(nulaVPocatku && y < 0 && sy(y) - sy(0) < 16) ? (
             <text key={`ty${y}`} x={sx(osaY) - 4} y={sy(y) + 3.5} text-anchor="end" font-size="10" fill="var(--ink-2)">
               {cislo(y)}
             </text>

@@ -1067,6 +1067,13 @@ p {
 .volba-moznosti button {
   font-size: 0.95rem;
 }
+/* čtyři a více možností (téma 2.59): na telefonu ve dvou sloupcích, aby se vešly */
+@media (max-width: 640px) {
+  .seg.volba-ctyri {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 .volba-moznosti button[aria-pressed='true'] {
   background: var(--accent);
   color: var(--accent-ink);
