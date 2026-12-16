@@ -261,6 +261,8 @@ export interface BodG {
   barva?: number;
   /** jen kolečko bez výplně (zkoušený bod) */
   duty?: boolean;
+  /** prázdný kroužek v barvě čáry: krajní bod, který ke grafu nepatří (schodovitá funkce, téma 2.57) */
+  prazdny?: boolean;
   /** kde má být jméno bodu (výchozí vpravo nahoře, u pravého okraje vlevo) */
   popisek?: 'vlevo' | 'vpravo' | 'vlevoDole' | 'vpravoDole';
 }
@@ -280,6 +282,23 @@ export interface GrafFunkceZadani {
   schod?: { x: number; y: number; dx: number; dy: number };
   /** legenda s předpisy (výchozí ano, když mají čáry tex) */
   legenda?: boolean;
+  /** lomené čáry a křivky zadané body (téma 2.57: graf závislosti, nelineární funkce, útvar, který není grafem funkce) */
+  krivky?: KrivkaG[];
+  /** čárkované pomocné úsečky [x1, y1, x2, y2]: cesta od osy ke grafu a zpět při čtení z grafu, svislá přímka */
+  pomocne?: [number, number, number, number][];
+}
+
+/** Lomená čára nebo křivka (hustě zvolené body) v grafu. */
+export interface KrivkaG {
+  body: [number, number][];
+  barva?: number;
+  /** jméno u čáry (a, b, c) */
+  jmeno?: string;
+  /** popis v legendě (LaTeX) */
+  tex?: string;
+  carkovana?: boolean;
+  /** popis pro čtečku obrazovky, např. „kružnice se středem [0; 0] a poloměrem 3“ */
+  popis?: string;
 }
 
 /** Pěkný krok mřížky: 1, 2, 5, 10, 20, 50 … aspoň x. */

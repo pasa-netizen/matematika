@@ -53,7 +53,9 @@ import { resSl, type ReseniSl, type ZadaniSl } from '../lib/slovni-rovnice';
 import PohybObrazek from './PohybObrazek';
 import { resNer, type ZadaniNer } from '../lib/nerovnice';
 import { resSou, type ZadaniSou } from '../lib/soustavy';
-import { resLF, type ZadaniLF } from '../lib/linearni-funkce';
+import { resLF, type GrafFunkceZadani, type ZadaniLF } from '../lib/linearni-funkce';
+import { resF, type ZadaniF } from '../lib/funkce';
+import GrafFunkce from './GrafFunkce';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -190,6 +192,8 @@ interface Props {
   soustavy?: ZadaniSou;
   /** lineární funkce (téma 2.58), např. {{ typ: 'pruseciky', predpis: 'y = 3x - 6' }} nebo {{ typ: 'dvaBody', body: [[2, 3], [-1, 6]] }}; graf se nakreslí v postupu */
   linFunkce?: ZadaniLF;
+  /** funkce, tabulka a graf, čtení z grafu (téma 2.57), např. {{ typ: 'hodnota', graf: 'teplota', x: 10 }}; u slovní úlohy se graf ukáže pod zadáním */
+  funkce?: ZadaniF;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -225,7 +229,13 @@ export default function ResenyPriklad(props: Props) {
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
   let sl: ReseniSl | undefined;
-  if (props.linFunkce) {
+  let grafF: GrafFunkceZadani | undefined;
+  if (props.funkce) {
+    const x = resF(props.funkce);
+    r = x.r;
+    titulek = x.titulek;
+    grafF = x.graf;
+  } else if (props.linFunkce) {
     const x = resLF(props.linFunkce);
     r = x.r;
     titulek = x.titulek;
@@ -491,6 +501,7 @@ export default function ResenyPriklad(props: Props) {
           <TextSMat text={uloha} />
         </p>
       )}
+      {uloha && grafF && <GrafFunkce g={grafF} />}
       {osa && (
         <OsaCelych
           od={osa.od}

@@ -30,6 +30,7 @@ import { generuj as genSlovniRovnice } from './generator-slovni-rovnice.ts';
 import { generuj as genNerovnice } from './generator-nerovnice.ts';
 import { generuj as genSoustavy } from './generator-soustavy.ts';
 import { generuj as genLinFunkce } from './generator-linearni-funkce.ts';
+import { generuj as genFunkce } from './generator-funkce.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -665,6 +666,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Předpis piš jako y = 2x - 3 (zlomek lomítkem: y = x/2 + 1, desetinné číslo čárkou: y = 0,5x). Bod piš jako [2; 0]: nejdřív x, pak y.',
+  },
+  funkce: {
+    generuj: genFunkce,
+    popisUrovni: {
+      1: 'Která veličina je nezávisle proměnná, čtení z tabulky, hodnota přečtená z grafu, pro které x má funkce danou hodnotu, největší a nejmenší hodnota a graf cesty (jak daleko byl, kdy se vrátil).',
+      2: 'Tabulka podle předpisu (i y = x² − 3 nebo y = 12/x), který graf patří k tabulce, který předpis patří ke grafu, kdy funkce roste a kdy klesá, jak dlouho stál a rychlost z grafu.',
+      3: 'Je tabulka funkcí? Je čára grafem funkce? Definiční obor a obor hodnot, schodovitá funkce (parkovné), zastávky a nejrychlejší úsek cesty a kdy se dva potkají.',
+    },
+    klic: 'procvicovani-funkce',
+    dovednost: 'Funkce ovládáš: poznáš závislost dvou veličin, sestavíš tabulku podle předpisu, vyčteš z grafu hodnoty, největší a nejmenší hodnotu i to, kde funkce roste a klesá, a poznáš, co je a co není funkce.',
+    test: [
+      { u: 1, typ: 'zavislost' },
+      { u: 1, typ: 'hodnotaZGrafu' },
+      { u: 1, typ: 'xZGrafu' },
+      { u: 2, typ: 'tabulkaPredpis' },
+      { u: 2, typ: 'priradTabulku' },
+      { u: 2, typ: 'rychlost' },
+      { u: 3, typ: 'jeFunkceGraf' },
+      { u: 3, typ: 'schody' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Čísla z grafu čti v jednotkách, které jsou u políčka. Víc čísel odděl středníkem (tabulka) nebo čárkou (všechna x). Desetinné číslo piš s čárkou, třeba 2,5.',
   },
 } satisfies Record<string, Sada>;
 
