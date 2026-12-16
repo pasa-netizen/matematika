@@ -103,7 +103,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.54 | Lineární nerovnice, řešení na číselné ose | **8.–9.** | 8.–9. | 8.–9. | – | ZV9-018 | K, G, I |
 | 2.55 | Soustavy dvou lineárních rovnic (dosazovací, sčítací, grafická metoda) | **9.** | 9. | 9. | 9. | ZV9-018 | K, G, I |
 | 2.56 | ⊕ Lomené výrazy a rovnice s neznámou ve jmenovateli | **9.** | – | 9. | – | rozšíření | K, G |
-| 2.57 | Funkce: závislost dvou veličin, tabulka, graf, čtení z grafu | **7. / 9.** | 7. (závislost), 9. | 7. (graf úměrnosti), 9. | 7., 9. | ZV9-019 | I |
+| 2.57 | Funkce: závislost dvou veličin, tabulka, graf, čtení z grafu | **7. / 9.** | 7. (závislost), 9. | 7. (graf úměrnosti), 9. | 7., 9. | ZV9-019 | K, G, I |
 | 2.58 | Lineární funkce, přímá úměrnost jako lineární funkce | **9.** | 9. | 9. | 9. | ZV9-019 | K, G, I |
 | 2.59 | Nepřímá úměrnost a kvadratická funkce y = ax² jako funkce | **9.** | 9. | 9. | – | ZV9-019 | I, G |
 | 2.60 | ★ Číselné řady a pravidelnosti (i nelineární, s druhými mocninami) | **9.** | 9. | – | – | ZV9-015 | G |

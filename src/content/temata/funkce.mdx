@@ -1,0 +1,290 @@
+---
+tema: "2.57"
+nazev: "Funkce: závislost dvou veličin, tabulka, graf, čtení z grafu"
+popis: Poznáš, kdy jedna veličina závisí na druhé a co je funkce. Sestavíš tabulku podle předpisu, nakreslíš graf a vyčteš z grafu hodnoty, největší a nejmenší hodnotu i to, kdy funkce roste a kdy klesá. Přečteš graf cesty a schodovitý graf parkovného a poznáš, kdy čára grafem funkce není.
+---
+import ModelFunkce from '../../components/ModelFunkce';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaFunkce from '../../components/KalkulackaFunkce';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>závislost dvou veličin</strong> a rozlišit <strong>nezávisle</strong> a <strong>závisle proměnnou</strong>,</li>
+    <li>vysvětlit, co je <strong>funkce</strong>, a určit její <strong>definiční obor</strong> a <strong>obor hodnot</strong>,</li>
+    <li>sestavit <strong>tabulku</strong> podle předpisu, i když graf není přímka (třeba $y = x^2 - 3$ nebo $y = \frac{12}{x}$),</li>
+    <li><strong>číst z grafu</strong>: hodnotu pro dané $x$, všechna $x$ s danou hodnotou, největší a nejmenší hodnotu, kde funkce roste a kde klesá,</li>
+    <li>přečíst <strong>graf cesty</strong> (kdy stál, kdy se vracel, jak rychle jel) a <strong>schodovitý graf</strong> parkovného,</li>
+    <li>poznat, kdy čára <strong>není grafem funkce</strong>, a přiřadit tabulku a předpis ke grafu.</li>
+  </ul>
+  <p>Měl/a bys umět kreslit a číst body v soustavě souřadnic (téma 2.37) a dosazovat čísla do <a href={`${base}temata/vyrazy-s-promennou/`}>výrazů s proměnnou</a> (téma 2.49). Hodí se znát <a href={`${base}temata/prima-a-neprima-umernost/`}>přímou a nepřímou úměrnost</a> (téma 2.46), první závislosti, které se ve škole učí.</p>
+</div>
+
+## Dvě veličiny, které na sobě závisejí
+
+Nabíjíš mobil. Čím déle je v nabíječce, tím víc je baterie nabitá. Stav baterie **závisí** na době nabíjení: když se změní doba, změní se i stav baterie. Takových dvojic je kolem tebe spousta: cena nákupu závisí na počtu kusů, ujetá vzdálenost na době jízdy, teplota vzduchu na denní době.
+
+Ne každá dvojice veličin na sobě závisí. Při pokusu s kyvadlem (úloha z mezinárodního šetření PISA) žáci zjistili, že doba kmitu kyvadla **nezávisí** na jeho hmotnosti: těžké i lehké kyvadlo kmitá stejně rychle. Na délce závěsu ale závisí: delší kyvadlo kmitá pomaleji.
+
+<div class="box box-postup">
+  <div class="box-title">Závislost dvou veličin</div>
+  <ul>
+    <li><strong>Nezávisle proměnná</strong> je veličina, kterou volíš nebo která plyne sama (čas, počet kusů, doba parkování). Značí se obvykle $x$.</li>
+    <li><strong>Závisle proměnná</strong> je veličina, která se podle ní mění (cena, vzdálenost, teplota). Značí se obvykle $y$.</li>
+    <li>Ptej se: <strong>co určuje co?</strong> Cena nákupu závisí na počtu rohlíků, ne naopak.</li>
+    <li>V grafu patří nezávisle proměnná na <strong>vodorovnou osu</strong> $x$, závisle proměnná na <strong>svislou osu</strong> $y$.</li>
+  </ul>
+</div>
+
+## Co je funkce
+
+Mobil nabíjený 20 minut má v každém okamžiku jen jeden stav baterie. Nemůže být zároveň na 50 % a na 60 %. Tahle vlastnost dělá ze závislosti **funkci**.
+
+<div class="box box-postup">
+  <div class="box-title">Funkce</div>
+  <ul>
+    <li><strong>Funkce</strong> je pravidlo, které <strong>každému</strong> číslu $x$ z nějaké množiny přiřadí <strong>právě jedno</strong> číslo $y$. Číslu $y$ se říká <strong>hodnota funkce</strong> pro $x$, někdy se píše $f(x)$.</li>
+    <li>Funkci můžeš zadat slovy, <strong>tabulkou</strong>, <strong>grafem</strong>, nebo <strong>předpisem</strong> (třeba $y = 2x + 1$).</li>
+    <li><strong>Definiční obor</strong> $D$ jsou všechna $x$, pro která funkce hodnotu má.</li>
+    <li><strong>Obor hodnot</strong> $H$ jsou všechna $y$, kterých funkce nabývá.</li>
+    <li>Různá $x$ <strong>smějí</strong> mít stejné $y$. Jedno $x$ ale <strong>nesmí</strong> mít dvě různá $y$.</li>
+  </ul>
+</div>
+
+Pomůže přirovnání: každý žák má jedno datum narození, a tak „žák → datum narození“ je funkce. Stejné datum může mít víc žáků, to nevadí. Opačně by to nešlo: k jednomu datu patří někdy víc žáků.
+
+U tabulky hledej, jestli se v prvním řádku neopakuje nějaké $x$ s jiným $y$. Tahle tabulka je z Wikipedie:
+
+<ResenyPriklad funkce={{ typ: 'jeFunkce', xs: [1, 2, 5, 7, 9], ys: [2, 4, 5, 3, 3] }} />
+
+<ResenyPriklad funkce={{ typ: 'jeFunkce', xs: [1, 2, 2, 3], ys: [5, 6, 7, 8] }} />
+
+## Tabulka podle předpisu
+
+Když je funkce zadaná předpisem, hodnoty spočítáš dosazením. Záporné číslo dej do závorky: $(-2)^2 = 4$. Graf funkce nemusí být přímka:
+
+<ResenyPriklad funkce={{ typ: 'tabulka', predpis: 'y = x^2 - 3', xs: [-2, -1, 0, 1, 2], graf: 'cara' }} />
+
+U některých předpisů nejde dosadit každé číslo. Nulou dělit nelze, a tak funkce $y = \frac{12}{x}$ pro $x = 0$ hodnotu nemá. Nula do jejího definičního oboru nepatří:
+
+<ResenyPriklad funkce={{ typ: 'tabulka', predpis: 'y = 12/x', xs: [-3, 0, 2, 3] }} />
+
+<div class="box box-postup">
+  <div class="box-title">Tabulka a graf podle předpisu</div>
+  <ol>
+    <li>Do prvního řádku tabulky napiš zvolená $x$. Vezmi i záporná čísla a nulu.</li>
+    <li>Každé $x$ dosaď do předpisu a spočítej $y$. Záporné číslo dej do závorky, dodrž pořadí operací.</li>
+    <li>Když vyjde dělení nulou, pro toto $x$ funkce hodnotu nemá.</li>
+    <li>Body $[x;\ y]$ vyznač v soustavě souřadnic. Když smí být $x$ i mezi čísly z tabulky, spoj body <strong>plynulou čarou</strong>. Graf, který není přímka, nespojuj úsečkami, ale spočítej víc bodů.</li>
+  </ol>
+</div>
+
+## Body, nebo čára?
+
+Jogurt stojí 8 Kč. Kupovat se dají jen celé jogurty, a tak má smysl jen $x = 1, 2, 3 \ldots$ Grafem jsou **jednotlivé body**, které se nespojují: dva a půl jogurtu nekoupíš. Definiční obor a obor hodnot jsou výčty čísel:
+
+<ResenyPriklad funkce={{ typ: 'obory', graf: 'jogurty' }} />
+
+Čas ale plyne plynule. Teplota má hodnotu v každém okamžiku, i ve 13.20. Graf teploty proto tvoří **souvislá čára**.
+
+## Čtení z grafu
+
+Graf ukazuje, jak se během jednoho dne měnila teplota vzduchu. Na vodorovné ose je čas $t$ v hodinách, na svislé teplota $T$ ve °C. Pozor na měřítko: jeden dílek na svislé ose jsou 2 °C.
+
+<ResenyPriklad funkce={{ typ: 'hodnota', graf: 'teplota', x: 10 }} />
+
+Otázka „kdy“ jde obráceně: od svislé osy ke grafu a pak na vodorovnou osu. Graf může danou hodnotu mít **víckrát**, a tak veď vodorovnou čáru přes celý graf:
+
+<ResenyPriklad funkce={{ typ: 'xProHodnotu', graf: 'teplota', y: 5 }} />
+
+<ResenyPriklad funkce={{ typ: 'extrem', graf: 'teplota', co: 'max' }} />
+
+Kde graf zleva doprava stoupá, funkce **roste**. Kde klesá, funkce **klesá**. Vodorovný úsek znamená, že se hodnota nemění: funkce je tam **konstantní**.
+
+<ResenyPriklad funkce={{ typ: 'monotonie', graf: 'teplota' }} />
+
+Z grafu přečteš i definiční obor (od nejlevějšího bodu po nejpravější) a obor hodnot (od nejnižšího bodu po nejvyšší). Intervaly se píšou se špičatými závorkami: $\langle 0;\ 24 \rangle$ jsou všechna čísla od 0 do 24 včetně.
+
+<ResenyPriklad funkce={{ typ: 'obory', graf: 'teplota' }} />
+
+Vyzkoušej si čtení z grafu v modelu. Posouvej čas tlačítky − a + a sleduj bod na grafu, cestu od osy ke grafu a co se právě děje. Pak splň úkoly pod grafem. Na poslední záložce zkoumáš, které čáry jsou grafem funkce.
+
+<ModelFunkce client:visible />
+
+<div class="box box-postup">
+  <div class="box-title">Čtení z grafu</div>
+  <ol>
+    <li>Přečti, co je na osách a v jakých jednotkách. Zjisti, <strong>kolik je jeden dílek</strong>.</li>
+    <li><strong>Hodnota pro dané $x$:</strong> od čísla na vodorovné ose svisle ke grafu, pak vodorovně na svislou osu.</li>
+    <li><strong>Kdy má funkce danou hodnotu:</strong> od čísla na svislé ose vodorovnou čarou přes <strong>celý</strong> graf, z každého průsečíku svisle na vodorovnou osu.</li>
+    <li><strong>Největší a nejmenší hodnota:</strong> nejvyšší a nejnižší bod grafu.</li>
+    <li><strong>Roste, klesá:</strong> projdi graf zleva doprava. Nahoru roste, dolů klesá, vodorovně konstantní.</li>
+  </ol>
+</div>
+
+## Graf cesty
+
+Petr jel na výlet na kole. Graf ukazuje, jak daleko od domova byl v každém okamžiku. Graf **není obrázek cesty** (cesta mohla vést kolem rybníka i do kopce). Je to záznam vzdálenosti od domova v čase:
+
+<ResenyPriklad funkce={{ typ: 'pribeh', graf: 'vylet' }} />
+
+<ResenyPriklad funkce={{ typ: 'stani', graf: 'vylet' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Graf vzdálenosti v čase</div>
+  <ul>
+    <li><strong>Stoupá:</strong> vzdálenost roste, vzdaluje se.</li>
+    <li><strong>Vodorovný úsek:</strong> čas běží, vzdálenost se nemění, stojí.</li>
+    <li><strong>Klesá:</strong> vrací se. Na ose času (vzdálenost 0) je zase doma.</li>
+    <li><strong>Čím strmější úsek, tím rychlejší pohyb.</strong> Rychlost spočítáš jako dráhu dělenou časem. U minut a kilometrů ji vynásob 60, abys dostal/a km/h.</li>
+  </ul>
+</div>
+
+## Schodovitý graf
+
+Na parkovišti se platí 20 Kč za první hodinu a 30 Kč za každou další **započatou** hodinu. Za 1 hodinu a 1 minutu se tedy platí už dvě hodiny: $20 + 30 = 50$ Kč. Graf tvoří vodorovné úsečky, schody. **Plný kroužek** na kraji schodu znamená, že bod ke grafu patří, **prázdný kroužek**, že nepatří:
+
+<ResenyPriklad funkce={{ typ: 'hodnota', graf: 'parkovne', x: 2 }} />
+
+<ResenyPriklad funkce={{ typ: 'hodnota', graf: 'parkovne', x: 2.25 }} />
+
+## Je to graf funkce?
+
+Funkce přiřazuje každému $x$ jen jedno $y$. V grafu to znamená, že nad každým číslem na ose $x$ je nejvýš jeden bod grafu. Ověříš to **svislou přímkou**:
+
+<ResenyPriklad funkce={{ typ: 'utvar', utvar: 'kruznice' }} />
+
+<ResenyPriklad funkce={{ typ: 'utvar', utvar: 'vlnka' }} />
+
+<ResenyPriklad funkce={{ typ: 'utvar', utvar: 'esko' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Test svislou přímkou</div>
+  <ul>
+    <li>Každá svislá přímka (rovnoběžka s osou $y$) protne graf funkce <strong>nejvýš v jednom bodě</strong>.</li>
+    <li>Když najdeš svislou přímku, která čáru protne <strong>dvakrát nebo víckrát</strong>, čára grafem funkce není. Třeba kružnice.</li>
+    <li>Vodorovná přímka smí protnout graf funkce víckrát: různá $x$ mohou mít stejnou hodnotu.</li>
+  </ul>
+</div>
+
+## Tabulka, předpis a graf k sobě
+
+K tabulce najdeš graf tak, že body z tabulky vyznačíš do obrázku. Správný graf musí projít **všemi** body:
+
+<ResenyPriklad funkce={{ typ: 'priradTabulku', xs: [-2, 0, 2], ys: [4, 0, 4], predpisy: ['y = 2x', 'y = x^2', 'y = x + 2'] }} />
+
+K grafu najdeš předpis obráceně: přečti z grafu body, které leží přesně v mřížce, a dosaď je do předpisů:
+
+<ResenyPriklad funkce={{ typ: 'priradPredpis', predpisy: ['y = 2x - 1', 'y = x^2 - 1', 'y = x^2 + 1'], spravny: 1, bodyX: [-1, 0, 2] }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Funkce krok za krokem</div>
+  <ol>
+    <li><strong>Závislost:</strong> co určuje co? Nezávisle proměnná $x$ (vodorovná osa), závisle proměnná $y$ (svislá osa).</li>
+    <li><strong>Funkce</strong> přiřazuje každému $x$ právě jedno $y$. V tabulce se nesmí opakovat $x$ s jiným $y$, graf protne každá svislá přímka nejvýš jednou.</li>
+    <li><strong>Tabulka z předpisu:</strong> dosaď každé $x$, záporná čísla do závorky. Pro dělení nulou hodnota není.</li>
+    <li><strong>Graf:</strong> body z tabulky. Jen celá čísla (kusy) → jednotlivé body. Plynulá veličina (čas, délka) → souvislá čára.</li>
+    <li><strong>Čtení z grafu:</strong> nejdřív osy a dílek. Hodnota: z osy $x$ ke grafu a na osu $y$. Kdy: z osy $y$ přes celý graf. Největší a nejmenší hodnota: nejvyšší a nejnižší bod.</li>
+    <li><strong>Definiční obor</strong> $D$: všechna $x$, kde graf je. <strong>Obor hodnot</strong> $H$: všechna $y$, kterých funkce nabývá.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si projdi postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Nabíjení mobilu"
+  uloha="Graf ukazuje, jak se nabíjel mobil. Za kolik minut byl nabitý na 80 %? Nabíjí se pořád stejně rychle?"
+  uvaha="Na vodorovné ose je čas $t$ v minutách, na svislé stav baterie $b$ v procentech. Hledáš $x$ pro danou hodnotu: od 80 % na svislé ose vodorovně ke grafu."
+  funkce={{ typ: 'xProHodnotu', graf: 'nabijeni', y: 80 }}
+  odpoved="Na 80 % byl mobil nabitý za 40 minut. Stejně rychle se nenabíjí: za prvních 20 minut přibylo $50 - 20 = 30$ procentních bodů, mezi 60. a 80. minutou jen $100 - 95 = 5$. Graf je proto nahoře méně strmý a od 80. minuty vodorovný: baterie je plná."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Cesta domů"
+  uloha="Petr jel na výlet na kole (graf vzdálenosti od domova je výš ve výkladu). Jakou rychlostí jel zpátky domů? Byla to jeho nejrychlejší část cesty?"
+  uvaha="Cesta domů je poslední, klesající úsek grafu: od 90. do 135. minuty. Za tu dobu se vzdálenost zmenšila z 15 km na 0 km."
+  funkce={{ typ: 'rychlost', graf: 'vylet', usek: 4 }}
+  odpoved="Domů jel rychlostí 20 km/h. Ano, byla to nejrychlejší část cesty: na začátku jel $9 : 30 \cdot 60 = 18$ km/h a po první zastávce $6 : 30 \cdot 60 = 12$ km/h. Poslední úsek je proto v grafu nejstrmější."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Parkování"
+  uloha="Paní Nováková zaparkovala na parkovišti z výkladu (20 Kč za první hodinu, 30 Kč za každou další započatou) v 9.40 a odjela v 11.55. Kolik zaplatila?"
+  uvaha="Doba parkování: $\text{11.55} - \text{9.40} = 2\ \text{h}\ 15\ \text{min}$, a to je $2\ \text{h}\ 15\ \text{min} = 2{,}25\ \text{h}$. Na vodorovné ose leží mezi 2 a 3, na třetím schodu."
+  funkce={{ typ: 'hodnota', graf: 'parkovne', x: 2.25 }}
+  odpoved="Zaplatila 80 Kč: $20 + 2 \cdot 30 = 80$. Kdyby odjela v 11.40, parkovala by přesně 2 hodiny a zaplatila jen $20 + 30 = 50$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Obsah čtverce"
+  uloha="Obsah čtverce závisí na délce jeho strany: $S = a^2$. Sestav tabulku pro strany 1 až 5 cm. Je to přímá úměrnost?"
+  uvaha="Nezávisle proměnná je strana $a$ (v cm), závisle proměnná obsah $S$ (v cm²). Strana může být jen kladná."
+  funkce={{ typ: 'tabulka', predpis: 'S = a^2', xs: [1, 2, 3, 4, 5] }}
+  odpoved="Přímá úměrnost to není. Dvakrát delší strana dá čtyřikrát větší obsah: $2^2 = 4 = 4 \cdot 1^2$ a $4^2 = 16 = 4 \cdot 2^2$. U přímé úměrnosti by dvakrát větší $a$ dalo jen dvakrát větší $S$. Graf proto není přímka."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Rozdíl teplot"
+  uloha="Podívej se znovu na graf teploty z výkladu. O kolik stupňů byl nejteplejší okamžik dne teplejší než nejchladnější?"
+  uvaha="Potřebuješ největší a nejmenší hodnotu funkce: nejvyšší a nejnižší bod grafu. Nejnižší teplota je 2 °C (od 4 do 6 h)."
+  funkce={{ typ: 'extrem', graf: 'teplota', co: 'max' }}
+  odpoved="Nejteplejší okamžik byl o $14 - 2 = 12$ °C teplejší než nejchladnější. Meteorologové tomu říkají denní amplituda teploty."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+Výzkumy ukazují, že žáci často čtou graf jako obrázek situace. U každé chyby je, jak ji poznáš.
+
+**1. Jen první průsečík.** &nbsp; Na otázku „kdy bylo 5 °C?“ odpoví jen 8 h. Vodorovná čára protne graf teploty dvakrát, správně je 8 h **a** 22 h ✓.
+
+**2. Špatně přečtený dílek.** &nbsp; Bod leží 4 dílky nad osou a na svislé ose je dílek 2 °C. Teplota není 4 °C, ale $4 \cdot 2 = 8$ °C ✓. Vždy si nejdřív přečti čísla na osách.
+
+**3. Graf cesty jako obrázek cesty.** &nbsp; Klesající úsek grafu vzdálenosti od domova neznamená jízdu z kopce, ale návrat k domovu. Vodorovný úsek neznamená rovnou silnici, ale stání.
+
+**4. Záporné číslo bez závorky.** &nbsp; Pro $x = -2$ v předpisu $y = x^2 - 3$ chybně $-2^2 - 3 = -7$, protože se umocní jen dvojka. Správně je $(-2)^2 - 3 = 4 - 3 = 1$ ✓.
+
+**5. Body spojené úsečkami.** &nbsp; Graf $y = x^2 - 3$ prochází body $[0;\ -3]$ a $[1;\ -2]$. Úsečka mezi nimi by pro $x = 0{,}5$ dala $\frac{-3 + (-2)}{2} = -2{,}5$, ale funkce má hodnotu $0{,}5^2 - 3 = -2{,}75$ ✓. Graf, který není přímka, kresli plynulou křivkou.
+
+**6. Spojené body tam, kde to nedává smysl.** &nbsp; U ceny jogurtů nemá smysl čára mezi body: dva a půl jogurtu nekoupíš. Graf tvoří jen body pro $1, 2, 3 \ldots$ jogurtů.
+
+**7. Stejná hodnota = není funkce.** &nbsp; Tabulka s $y = 3$ pro $x = 7$ i $x = 9$ funkci popisuje. Vadí jen jedno $x$ se dvěma různými $y$.
+
+**8. Kroužky u schodů.** &nbsp; Za přesně 2 hodiny parkování se neplatí 80 Kč. Na konci druhého schodu je plný kroužek: platí se $20 + 30 = 50$ Kč ✓.
+
+**9. Prohozený definiční obor a obor hodnot.** &nbsp; U grafu teploty je definiční obor $\langle 0;\ 24 \rangle$ (čas na vodorovné ose) a obor hodnot $\langle 2;\ 14 \rangle$ (teplota na svislé ose), ne naopak.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní funkci nebo tabulku, třeba z domácího úkolu. Kalkulačka sestaví tabulku podle předpisu a nakreslí graf, zjistí, jestli tabulka popisuje funkci, a přečte z grafu zadaného body hodnotu, všechna $x$ s danou hodnotou, největší a nejmenší hodnotu, kde funkce roste a klesá a definiční obor a obor hodnot. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaFunkce client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (rozpoznat závislost, vyčíst z tabulky nebo grafu), *Na cestě* (tabulka podle předpisu, přiřadit tabulku a předpis ke grafu, roste a klesá, graf cesty) a *Splněno* (je to funkce?, definiční obor a obor hodnot, schodovitý graf, úlohy z reálného života). Víc čísel v tabulce odděl středníkem (`1; -2; 3`), víc časů čárkou (`8, 22`), desetinné číslo piš s čárkou (`2,5`).
+
+<Procvicovani client:visible sada="funkce" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od rozpoznání závislosti a čtení z grafu přes tabulku podle předpisu a přiřazení grafu po rychlost z grafu cesty, test svislou přímkou a parkovné.
+
+<KontrolniTest client:visible sada="funkce" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/prima-a-neprima-umernost/`}>Přímá a nepřímá úměrnost</a> (téma 2.46), první dvě závislosti, které mají vlastní jméno, a <a href={`${base}temata/vyrazy-s-promennou/`}>výrazy s proměnnou</a> (téma 2.49), kde se dosazuje do předpisu.
+- **Souvisí:** grafy a diagramy (téma 2.40), kde se čtou data ze sloupcových a spojnicových grafů.
+- **Potom:** <a href={`${base}temata/linearni-funkce/`}>Lineární funkce</a> (téma 2.58), funkce, jejíž graf je přímka, a nepřímá úměrnost a kvadratická funkce $y = ax^2$ (téma 2.59), jejichž grafy jsi tu potkal/a jako $y = \frac{12}{x}$ a $y = x^2$.
