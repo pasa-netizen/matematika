@@ -15,6 +15,7 @@ import { nahledMn } from '../lib/mnohocleny';
 import { nahledKoren, nahledVzorec } from '../lib/rovnice';
 import { nahledNer } from '../lib/nerovnice';
 import { nahledDvojice } from '../lib/soustavy';
+import { nahledBod, nahledPredpis } from '../lib/linearni-funkce';
 
 interface Props {
   hodnota: string;
@@ -26,7 +27,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'koren' | 'vzorec' | 'nerovnice' | 'dvojice' | 'dvojiceS';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'koren' | 'vzorec' | 'nerovnice' | 'dvojice' | 'dvojiceS' | 'predpis' | 'bod';
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
@@ -107,6 +108,15 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
       </span>
     ) : (
       <span>{cteni === 'dvojice' ? 'Zatím nerozumím zápisu… Piš třeba [2; -3] nebo x = 2, y = -3. Čísla odděl středníkem.' : 'Zatím nerozumím zápisu… Napiš dvě čísla oddělená středníkem, třeba 12; 30.'}</span>
+    );
+  } else if (hodnota.trim() && (cteni === 'predpis' || cteni === 'bod')) {
+    const t = cteni === 'predpis' ? nahledPredpis(hodnota) : nahledBod(hodnota);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={t} />
+      </span>
+    ) : (
+      <span>{cteni === 'predpis' ? 'Zatím nerozumím zápisu… Piš třeba y = 2x - 3, y = -x/2 + 1 nebo y = 0,5x.' : 'Zatím nerozumím zápisu… Piš třeba [2; 0]: nejdřív x, pak y, oddělené středníkem.'}</span>
     );
   } else if (hodnota.trim() && cteni === 'promenna') {
     const t = nahledV(hodnota);

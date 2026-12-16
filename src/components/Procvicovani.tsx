@@ -21,6 +21,7 @@ import PohybObrazek from './PohybObrazek';
 import OsaNerovnice from './OsaNerovnice';
 import VolbaOsy from './VolbaOsy';
 import GrafSoustavy from './GrafSoustavy';
+import GrafFunkce from './GrafFunkce';
 import { popisOsy } from '../lib/nerovnice';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
@@ -103,6 +104,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.pohyb && <PohybObrazek o={p.pohyb} />}
         {p.osaNer && <OsaNerovnice od={p.osaNer.od} do={p.osaNer.do} m={p.osaNer.m} obor={p.osaNer.obor} popis={popisOsy(p.osaNer)} />}
         {p.grafSoustavy && <GrafSoustavy g={p.grafSoustavy} />}
+        {p.grafFunkce && <GrafFunkce g={p.grafFunkce} />}
       </>
     );
   }
@@ -126,6 +128,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.vahy && <Vahy v={p.vahy} />}
       {p.osaNer && <OsaNerovnice od={p.osaNer.od} do={p.osaNer.do} m={p.osaNer.m} obor={p.osaNer.obor} popis={popisOsy(p.osaNer)} />}
       {p.grafSoustavy && <GrafSoustavy g={p.grafSoustavy} />}
+      {p.grafFunkce && <GrafFunkce g={p.grafFunkce} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );
@@ -201,6 +204,12 @@ export function PoleOdpovedi({
         placeholder={o.popisky ? 'např. 12; 30' : `např. [2; -3] nebo ${o.nez[0]} = 2, ${o.nez[1]} = -3`}
       />
     );
+  }
+  if (o.typ === 'predpis') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="predpis" placeholder={`např. ${o.y} = 2${o.x} - 3`} />;
+  }
+  if (o.typ === 'bod') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="bod" placeholder="např. [2; 0]" />;
   }
   if (o.typ === 'vzorec') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="vzorec" placeholder={`${o.nezname} = …`} />;

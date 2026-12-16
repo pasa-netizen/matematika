@@ -36,6 +36,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.53 Slovní úlohy řešené rovnicí (pohyb, společná práce, směsi) | hotovo |
 | 2.54 Lineární nerovnice, řešení na číselné ose | hotovo |
 | 2.55 Soustavy dvou lineárních rovnic (dosazovací, sčítací, grafická metoda) | hotovo |
+| 2.58 Lineární funkce, přímá úměrnost jako lineární funkce | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

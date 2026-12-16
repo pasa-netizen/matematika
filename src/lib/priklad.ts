@@ -19,6 +19,7 @@ import { zkontrolujKoren, zkontrolujVzorec, type VahyZadani } from './rovnice.ts
 import type { PohybObrazek } from './slovni-rovnice.ts';
 import { zkontrolujNer, type FormaNer, type Mnozina, type OsaNer } from './nerovnice.ts';
 import { zkontrolujDvojici, type GrafSoustavyZadani } from './soustavy.ts';
+import { zkontrolujBod, zkontrolujPredpis, type GrafFunkceZadani } from './linearni-funkce.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
 
@@ -99,7 +100,11 @@ export type Odpoved =
   /** řešení nerovnice: nerovnost „x < 3“, interval „(-∞; 3)“, ℝ nebo ∅; forma říká, v jakém tvaru má být; u formy osa žák vyznačí řešení na ose v rozsahu osa; nerovnice je zadání (u špatné odpovědi ukáže dosazení); tex je správný zápis (téma 2.54) */
   | { typ: 'nerovnice'; mnozina: Mnozina; x: string; forma: FormaNer; nerovnice?: string; tex: string; osa?: { od: number; do: number } }
   /** řešení soustavy dvou rovnic jako uspořádaná dvojice [x; y], např. „[2; -3]“ nebo „x = 2, y = -3“; soustava je zadání (u špatné odpovědi ukáže, kterou rovnici dvojice nesplní); u slovní úlohy popisky říkají, co je první a co druhé číslo; tex je správný zápis (téma 2.55) */
-  | { typ: 'dvojice'; x: Zlomek; y: Zlomek; nez: [string, string]; soustava?: [string, string]; popisky?: [string, string]; tex: string };
+  | { typ: 'dvojice'; x: Zlomek; y: Zlomek; nez: [string, string]; soustava?: [string, string]; popisky?: [string, string]; tex: string }
+  /** předpis lineární funkce, např. „y = -x + 5“ nebo jen „5 - x“; správně je každý zápis se stejnými k a q; body jsou body grafu (rada u špatné odpovědi); tex je „y = -x + 5“ (téma 2.58) */
+  | { typ: 'predpis'; k: Zlomek; q: Zlomek; x: string; y: string; body?: [[Zlomek, Zlomek], [Zlomek, Zlomek]]; tex: string }
+  /** bod [x; y], např. průsečík s osou; osa radí u prohozených souřadnic; tex je „[5;\\ 0]“ (téma 2.58) */
+  | { typ: 'bod'; x: Zlomek; y: Zlomek; osa?: 'x' | 'y'; tex: string };
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -151,6 +156,8 @@ export interface Priklad {
   osaNer?: OsaNer;
   /** graf soustavy dvou lineárních rovnic u zadání: dvě přímky (téma 2.55) */
   grafSoustavy?: GrafSoustavyZadani;
+  /** graf lineární funkce u zadání: přímky, úsečky, body (téma 2.58) */
+  grafFunkce?: GrafFunkceZadani;
   /** procentový pruh u zadání (téma 2.47) */
   pruh?: PruhZadani;
   /** čtvercová síť s vybarvenými políčky (téma 2.47) */
@@ -191,6 +198,8 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'vzorec') return zkontrolujVzorec(o.nezname, o.vyraz, s, o.chyby);
   if (o.typ === 'nerovnice') return zkontrolujNer(o, s);
   if (o.typ === 'dvojice') return zkontrolujDvojici(o, s);
+  if (o.typ === 'predpis') return zkontrolujPredpis(o, s);
+  if (o.typ === 'bod') return zkontrolujBod(o, s);
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
@@ -464,7 +473,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'volba') return `\\text{${o.moznosti[o.spravne]}}`;
-  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice') return o.tex;
+  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod') return o.tex;
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
@@ -493,7 +502,8 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'anoNe') return !!r.zaverTex && r.zaverTex.startsWith(o.ano ? '\\text{Ano' : '\\text{Ne');
   if (o.typ === 'volba') return !!r.zaverTex && r.zaverTex.startsWith(`\\text{${o.moznosti[o.spravne]}`);
   if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
-  if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice') return r.zaverTex === o.tex;
+  if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis') return r.zaverTex === o.tex;
+  if (o.typ === 'bod') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);
