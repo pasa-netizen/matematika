@@ -29,6 +29,7 @@ import { generuj as genRovnice } from './generator-rovnice.ts';
 import { generuj as genSlovniRovnice } from './generator-slovni-rovnice.ts';
 import { generuj as genNerovnice } from './generator-nerovnice.ts';
 import { generuj as genSoustavy } from './generator-soustavy.ts';
+import { generuj as genLinFunkce } from './generator-linearni-funkce.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -642,6 +643,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Řešení soustavy napiš jako uspořádanou dvojici, třeba [2; -3], nebo jako x = 2, y = -3. U slovní úlohy napiš dvě čísla oddělená středníkem v pořadí, které je v zadání. Výsledek si ověř zkouškou.',
+  },
+  linearniFunkce: {
+    generuj: genLinFunkce,
+    popisUrovni: {
+      1: 'Hodnota funkce pro dané x, tabulka hodnot podle předpisu, hodnota přečtená z grafu, rostoucí, klesající, nebo konstantní funkce a rozpoznání přímé úměrnosti a lineární funkce z předpisu.',
+      2: 'Průsečíky grafu s osami, leží bod na grafu?, přiřazení grafu k předpisu, tabulky k předpisu a předpisu ke grafu, pro které x má funkce danou hodnotu.',
+      3: 'Předpis ze dvou bodů a z grafu, předpis po částech lineární funkce, slovní úlohy a rozpoznání přímé úměrnosti z textu.',
+    },
+    klic: 'procvicovani-linearni-funkce',
+    dovednost: 'Lineární funkci ovládáš: sestavíš tabulku a graf, určíš průsečíky s osami, najdeš předpis ze dvou bodů i z grafu, poznáš přímou úměrnost a vyřešíš slovní úlohy.',
+    test: [
+      { u: 1, typ: 'hodnota' },
+      { u: 1, typ: 'druh' },
+      { u: 2, typ: 'pruseciky' },
+      { u: 2, typ: 'priradTabulku' },
+      { u: 3, typ: 'dvaBody' },
+      { u: 3, typ: 'zGrafuPredpis' },
+      { u: 3, typ: 'poCastech' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Předpis piš jako y = 2x - 3 (zlomek lomítkem: y = x/2 + 1, desetinné číslo čárkou: y = 0,5x). Bod piš jako [2; 0]: nejdřív x, pak y.',
   },
 } satisfies Record<string, Sada>;
 

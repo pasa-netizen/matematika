@@ -1043,6 +1043,26 @@ p {
   border-radius: 50%;
   background: var(--ink);
 }
+/* graf lineární funkce (GrafFunkce.tsx, téma 2.58); legenda sdílí třídy gs-* s grafem soustavy */
+.graf-funkce {
+  margin: 12px auto;
+  max-width: 380px;
+}
+.graf-funkce svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.graf-funkce text {
+  font-family: var(--font);
+}
+/* na úzkém displeji graf v postupu využije i odsazení kroku */
+@media (max-width: 480px) {
+  .postup li .graf-funkce {
+    margin-left: -34px;
+  }
+}
 /* výběr jedné z možností (VolbaMoznosti.tsx, téma 2.46) */
 .volba-moznosti button {
   font-size: 0.95rem;

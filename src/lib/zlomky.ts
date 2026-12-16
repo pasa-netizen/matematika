@@ -4,6 +4,7 @@
 import type { Mrizka } from './mrizka.ts';
 import type { OsaNer } from './nerovnice.ts';
 import type { GrafSoustavyZadani } from './soustavy.ts';
+import type { GrafFunkceZadani } from './linearni-funkce.ts';
 
 export interface Zlomek {
   /** čitatel (může být záporný) */
@@ -25,6 +26,8 @@ export interface Krok {
   osaNer?: OsaNer;
   /** graf soustavy dvou lineárních rovnic: dvě přímky a průsečík (téma 2.55) */
   grafSoustavy?: GrafSoustavyZadani;
+  /** graf lineární funkce: přímky nebo úsečky, body, schod se směrnicí (téma 2.58) */
+  grafFunkce?: GrafFunkceZadani;
 }
 
 // ---------------------------------------------------------------------------

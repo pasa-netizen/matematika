@@ -1,0 +1,303 @@
+---
+tema: "2.58"
+nazev: "Lineární funkce, přímá úměrnost jako lineární funkce"
+popis: Naučíš se, co je lineární funkce y = kx + q a co v ní znamenají čísla k a q. Sestavíš tabulku a graf, určíš průsečíky grafu s osami, najdeš předpis ze dvou bodů, z grafu i z textu a poznáš, kdy je lineární funkce přímou úměrností.
+---
+import ModelLinearniFunkce from '../../components/ModelLinearniFunkce';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaLinearniFunkce from '../../components/KalkulackaLinearniFunkce';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>lineární funkci</strong> $y = kx + q$ z předpisu, z tabulky, z grafu i z textu,</li>
+    <li>spočítat <strong>hodnotu funkce</strong>, sestavit <strong>tabulku</strong> a nakreslit <strong>graf</strong>, který je přímkou,</li>
+    <li>vysvětlit, co znamená <strong>směrnice</strong> $k$ (rostoucí, klesající, konstantní funkce) a <strong>absolutní člen</strong> $q$,</li>
+    <li>určit <strong>průsečíky grafu s osami</strong> $x$ a $y$,</li>
+    <li>najít <strong>předpis</strong> funkce ze dvou bodů, z grafu a <strong>po částech</strong> z grafu složeného z úseček,</li>
+    <li>poznat, že <strong>přímá úměrnost</strong> je lineární funkce s $q = 0$, a řešit funkcí <strong>slovní úlohy</strong>.</li>
+  </ul>
+  <p>Měl/a bys znát <a href={`${base}temata/prima-a-neprima-umernost/`}>přímou úměrnost</a> (téma 2.46), umět kreslit body do soustavy souřadnic (téma 2.37) a řešit <a href={`${base}temata/linearni-rovnice/`}>lineární rovnice</a> (téma 2.52). U předpisu ze dvou bodů se hodí i <a href={`${base}temata/soustavy-linearnich-rovnic/`}>soustavy rovnic</a> (téma 2.55).</p>
+</div>
+
+## Od přímé úměrnosti k lineární funkci
+
+Na trhu stojí kilogram jablek 30 Kč. Za $x$ kilogramů zaplatíš $y = 30x$ korun. To je **přímá úměrnost** z tématu 2.46: za dvakrát víc jablek zaplatíš dvakrát víc.
+
+V e-shopu stojí kilogram jablek také 30 Kč, jen se k objednávce připočítá 60 Kč za dopravu. Za $x$ kilogramů zaplatíš $y = 30x + 60$ korun:
+
+<ResenyPriklad linFunkce={{ typ: 'tabulka', predpis: 'y = 30x + 60', xs: [0, 1, 2, 3, 4], graf: true }} />
+
+Tohle už přímá úměrnost není. Za 1 kg zaplatíš $30 + 60 = 90$ Kč, ale za 2 kg ne dvakrát tolik: $30 \cdot 2 + 60 = 120$ Kč. Přesto má závislost něco pravidelného: **každý kilogram navíc přidá stejných 30 Kč**. Body grafu proto leží na přímce, jen ta neprochází počátkem, ale začíná u 60 Kč. Takové funkci se říká lineární.
+
+<div class="box box-postup">
+  <div class="box-title">Lineární funkce</div>
+  <ul>
+    <li><strong>Lineární funkce</strong> je funkce s předpisem $y = kx + q$, kde $k$ a $q$ jsou čísla. Za $x$ můžeš dosadit jakékoli číslo. Ve slovní úloze jen taková, která dávají smysl (třeba kilogramy nemohou být záporné).</li>
+    <li>Číslu $k$ (u $x$) se říká <strong>směrnice</strong>, číslu $q$ (bez $x$) <strong>absolutní člen</strong>. V e-shopu je $k = 30$ a $q = 60$. Některé učebnice píšou $y = ax + b$. Je to totéž, jen jinými písmeny.</li>
+    <li><strong>Grafem</strong> lineární funkce je <strong>přímka</strong>.</li>
+    <li>Je-li $q = 0$, je to <strong>přímá úměrnost</strong> $y = kx$. Její graf prochází počátkem $[0;\ 0]$.</li>
+    <li>Je-li $k = 0$, je to <strong>konstantní funkce</strong> $y = q$: hodnota se nemění a graf je rovnoběžný s osou $x$. Některé učebnice ji počítají zvlášť, jiné jako zvláštní případ lineární funkce.</li>
+  </ul>
+</div>
+
+Předpis nemusí být zapsaný v tvaru $y = kx + q$. Uprav ho a pak rozhodni. V první funkci se po úpravě absolutní člen odečte, v druhé je $x$ ve jmenovateli:
+
+<ResenyPriklad linFunkce={{ typ: 'rozpoznej', predpis: 'y = 2(x + 3) - 6' }} />
+
+<ResenyPriklad linFunkce={{ typ: 'rozpoznej', predpis: 'y = 12/x' }} />
+
+## Tabulka a graf
+
+Hodnotu funkce spočítáš dosazením: číslo dosadíš za $x$ a spočítáš $y$. Záporné číslo dej do závorky:
+
+<ResenyPriklad linFunkce={{ typ: 'hodnota', predpis: 'y = 2x - 3', x: -2 }} />
+
+Grafem je přímka, a tak na jeho nakreslení stačí **dva body**. Třetí bod se hodí jako kontrola: když na přímce neleží, někde je chyba.
+
+<ResenyPriklad linFunkce={{ typ: 'graf', predpis: 'y = -x/2 + 3' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Graf lineární funkce</div>
+  <ol>
+    <li>Zvol dvě čísla $x$, aby se dobře počítalo a body nebyly moc blízko sebe. Nejsnazší je $x = 0$.</li>
+    <li>Dosazením spočítej $y$ a body zapiš do <strong>tabulky</strong>.</li>
+    <li>Body nakresli do soustavy souřadnic a spoj je <strong>přímkou</strong>. Přímku protáhni za oba body.</li>
+    <li>Pro kontrolu spočítej třetí bod. Musí ležet na přímce.</li>
+  </ol>
+</div>
+
+## Co znamenají čísla k a q
+
+Vyzkoušej si to v modelu. Měň směrnici $k$ a absolutní člen $q$ a sleduj, co dělá graf. Čárkovaně je vidět přímá úměrnost se stejnou směrnicí. Pak zkus splnit úkoly pod grafem.
+
+<ModelLinearniFunkce client:visible />
+
+<div class="box box-postup">
+  <div class="box-title">Směrnice a absolutní člen</div>
+  <ul>
+    <li><strong>Absolutní člen $q$</strong> říká, kde graf protíná osu $y$: v bodě $[0;\ q]$. Pro $x = 0$ je totiž $y = k \cdot 0 + q = q$.</li>
+    <li><strong>Směrnice $k$</strong> říká, o kolik se změní $y$, když $x$ vzroste o 1. V grafu je to schod: o 1 doprava a o $k$ nahoru (pro záporné $k$ dolů).</li>
+    <li>$k > 0$: funkce je <strong>rostoucí</strong>, graf zleva doprava stoupá. $k < 0$: funkce je <strong>klesající</strong>, graf klesá. $k = 0$: funkce je <strong>konstantní</strong>.</li>
+    <li>Čím větší je číslo $k$ bez znaménka, tím je přímka strmější. Graf $y = -3x$ je strmější než graf $y = 2x$, i když $-3 < 2$.</li>
+    <li>Funkce se stejnou směrnicí mají <strong>rovnoběžné</strong> grafy. Graf $y = kx + q$ je graf přímé úměrnosti $y = kx$ posunutý o $q$ nahoru (pro záporné $q$ dolů).</li>
+  </ul>
+</div>
+
+Směrnice je číslo **u $x$**, ne první číslo v předpisu. Celý rozbor jedné funkce:
+
+<ResenyPriklad linFunkce={{ typ: 'rozbor', predpis: 'y = 4 - 2x' }} />
+
+## Průsečíky grafu s osami
+
+Každý bod na ose $y$ má první souřadnici $x = 0$. Každý bod na ose $x$ má druhou souřadnici $y = 0$. Průsečíky proto najdeš dosazením nuly:
+
+<ResenyPriklad linFunkce={{ typ: 'pruseciky', predpis: 'y = 3x - 6' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Průsečíky s osami</div>
+  <ol>
+    <li><strong>S osou $y$:</strong> dosaď $x = 0$. Vyjde $y = q$ a průsečík je $P_y[0;\ q]$.</li>
+    <li><strong>S osou $x$:</strong> dosaď $y = 0$ a vyřeš rovnici $0 = kx + q$. Průsečík je $P_x[x;\ 0]$.</li>
+    <li>Pozor na pořadí souřadnic: nejdřív $x$, pak $y$.</li>
+    <li>Graf konstantní funkce $y = q$ (pro $q \neq 0$) osu $x$ neprotne.</li>
+  </ol>
+</div>
+
+## Leží bod na grafu?
+
+Bod leží na grafu, když jeho souřadnice splní předpis. Dosaď první souřadnici a porovnej výsledek s druhou:
+
+<ResenyPriklad linFunkce={{ typ: 'naGrafu', predpis: 'y = -5x + 4', bod: [-2, -14] }} />
+
+Opačně se ptá úloha, pro které $x$ má funkce danou hodnotu. Tu dosadíš za $y$ a vyřešíš rovnici:
+
+<ResenyPriklad linFunkce={{ typ: 'hodnotaX', predpis: 'f(x) = -4x + 3', y: -9 }} />
+
+## Předpis ze dvou bodů a z grafu
+
+Dvěma body prochází právě jedna přímka, a tak dva body určují lineární funkci. Směrnici spočítáš jako podíl změny $y$ a změny $x$. Absolutní člen pak dopočítáš dosazením jednoho bodu:
+
+<ResenyPriklad linFunkce={{ typ: 'dvaBody', body: [[2, 3], [-1, 6]] }} />
+
+Stejný předpis najdeš i soustavou rovnic: dosadíš oba body do $y = kx + q$ a vyřešíš soustavu s neznámými $k$ a $q$ (téma 2.55).
+
+<ResenyPriklad linFunkce={{ typ: 'dvaBody', body: [[2, 3], [-1, 6]], metoda: 'soustava' }} />
+
+Z grafu přečti dva body, které leží přesně v mřížce. Nejvýhodnější je průsečík s osou $y$, protože z něj rovnou vidíš $q$:
+
+<ResenyPriklad linFunkce={{ typ: 'dvaBody', body: [[0, -1], [3, 1]], jmena: ['P_y', 'B'], zGrafu: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Předpis ze dvou bodů</div>
+  <ol>
+    <li>Spočítej <strong>směrnici</strong>: $k = \frac{y_B - y_A}{x_B - x_A}$. Nahoře i dole odečítej ve stejném pořadí, od bodu $B$ bod $A$.</li>
+    <li>Dosaď $k$ a souřadnice jednoho bodu do $y = kx + q$ a dopočítej <strong>absolutní člen</strong> $q$. Leží-li jeden bod na ose $y$, je $q$ jeho druhá souřadnice.</li>
+    <li>Napiš předpis $y = kx + q$.</li>
+    <li><strong>Zkouška:</strong> dosaď do předpisu druhý bod. Musí vyjít jeho $y$.</li>
+  </ol>
+</div>
+
+## Přímá úměrnost jako lineární funkce
+
+Přímá úměrnost $y = kx$ je lineární funkce s absolutním členem $q = 0$. Platí pro ni všechno, co pro lineární funkci, a navíc:
+
+<div class="tabulka-obal">
+<table>
+<thead><tr><th></th><th>Přímá úměrnost</th><th>Lineární funkce s $q \neq 0$</th></tr></thead>
+<tbody>
+<tr><td>předpis</td><td>$y = kx$, třeba $y = 30x$</td><td>$y = kx + q$, třeba $y = 30x + 60$</td></tr>
+<tr><td>graf</td><td>přímka procházející počátkem $[0;\ 0]$</td><td>přímka, která protíná osu $y$ v bodě $[0;\ q]$</td></tr>
+<tr><td>dvakrát větší $x$</td><td>dvakrát větší $y$: $30 \cdot 2 = 2 \cdot 30$</td><td>$y$ se nezvětší dvakrát: $30 \cdot 2 + 60 = 120$, ale $2 \cdot 90 = 180$</td></tr>
+<tr><td>tabulka</td><td>podíl $y : x$ je pořád stejný</td><td>stejné změny $x$ dávají stejné změny $y$, ale podíl $y : x$ se mění</td></tr>
+</tbody>
+</table>
+</div>
+
+Z tabulky poznáš lineární funkci tak, že spočítáš podíl změny $y$ a změny $x$ mezi sousedními sloupci. U lineární funkce vyjde pořád stejně:
+
+<ResenyPriklad linFunkce={{ typ: 'tabulkaRozpoznej', xs: [0, 1, 2, 3], ys: [5, 8, 11, 14] }} />
+
+<ResenyPriklad linFunkce={{ typ: 'tabulkaRozpoznej', xs: [1, 2, 4, 5], ys: [3, 6, 12, 15] }} />
+
+## Průsečík grafů dvou funkcí
+
+V průsečíku grafů mají obě funkce stejnou hodnotu. Najdeš ho tak, že pravé strany předpisů položíš sobě rovny a vyřešíš rovnici. Tak se dají porovnávat třeba dva tarify:
+
+<ResenyPriklad linFunkce={{ typ: 'prusecik', predpisy: ['y = 2x + 1', 'y = x + 5'] }} />
+
+## Předpis po částech
+
+Graf se někdy skládá z několika úseček, třeba když se nádrž nejdřív napouští, pak chvíli stojí a pak se vypouští. Na každé úsečce je funkce lineární. Pro každou úsečku najdeš předpis ze dvou krajních bodů a napíšeš, pro která $x$ platí. Na obrázku je objem vody $V$ v nádrži (v m³) v čase $t$ (v hodinách):
+
+<ResenyPriklad linFunkce={{ typ: 'poCastech', body: [[0, 0], [4, 12], [6, 12], [9, 0]], x: 't', y: 'V', popisX: 't (h)', popisY: 'V (m³)' }} />
+
+Z předpisů se dá vyčíst i příběh. Při napouštění přitekly 3 m³ za hodinu ($k = 3$), pak se 2 hodiny nic nedělo ($k = 0$) a při vypouštění ubývaly 4 m³ za hodinu ($k = -4$).
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Lineární funkce krok za krokem</div>
+  <ol>
+    <li>Uprav předpis na tvar $y = kx + q$. Směrnice $k$ je číslo u $x$, absolutní člen $q$ je číslo bez $x$.</li>
+    <li><strong>Rostoucí</strong> pro $k > 0$, <strong>klesající</strong> pro $k < 0$, <strong>konstantní</strong> pro $k = 0$. <strong>Přímá úměrnost</strong> pro $q = 0$.</li>
+    <li><strong>Hodnota:</strong> dosaď $x$ a spočítej $y$. <strong>Graf:</strong> dva body z tabulky spoj přímkou.</li>
+    <li><strong>Průsečíky:</strong> s osou $y$ dosaď $x = 0$, s osou $x$ dosaď $y = 0$ a vyřeš rovnici.</li>
+    <li><strong>Předpis ze dvou bodů:</strong> $k = \frac{\text{změna } y}{\text{změna } x}$, pak dosaď jeden bod a dopočítej $q$. Zkouška druhým bodem.</li>
+    <li><strong>Ve slovní úloze</strong> je $q$ hodnota na začátku (pro $x = 0$) a $k$ změna na jednotku $x$ (při ubývání záporná).</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Ve slovní úloze nejdřív urči, co je $x$ a co $y$. Hodnota pro $x = 0$ (pevný poplatek, počáteční výška, počáteční objem) je absolutní člen $q$. Změna za jednotku $x$ (cena za kilometr, úbytek za hodinu) je směrnice $k$. Výsledek vždy ověř dosazením.
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Taxi"
+  uloha="Taxi si účtuje 40 Kč za nástup a 28 Kč za každý ujetý kilometr. Napiš předpis ceny jízdy. Kolik kilometrů ujel zákazník, který zaplatil 600 Kč?"
+  uvaha="Počet kilometrů označíme $x$, cenu v Kč $y$. Za $x = 0$ km se platí jen nástup, a tak $q = 40$. Každý kilometr přidá 28 Kč, a tak $k = 28$. Předpis je $y = 28x + 40$. Přímá úměrnost to není: za 1 km se zaplatí $28 + 40 = 68$ Kč, za 2 km $28 \cdot 2 + 40 = 96$ Kč, ne dvakrát víc."
+  linFunkce={{ typ: 'hodnotaX', predpis: 'y = 28x + 40', y: 600 }}
+  odpoved="Zákazník ujel 20 km. Ověření: $28 \cdot 20 + 40 = 600$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Tankování"
+  uloha="V nádrži auta o objemu 40 litrů zůstalo 6 litrů benzínu. Při tankování přiteče 1 litr benzínu každé 3 sekundy. Napiš, jak závisí objem benzínu V v nádrži (v litrech) na době tankování t (v sekundách). Za jak dlouho bude nádrž plná?"
+  uvaha="Úloha je z testu VŠB-TU Ostrava. Za 1 sekundu přiteče třetina litru, a tak je směrnice $k = \frac{1}{3}$. Na začátku je v nádrži 6 litrů: $q = 6$. Předpis je $V = \frac{t}{3} + 6$. Plná nádrž znamená $V = 40$."
+  linFunkce={{ typ: 'hodnotaX', predpis: 'V = 6 + t/3', y: 40 }}
+  odpoved="Nádrž bude plná za 102 s, tedy za 1 min 42 s. Ověření: $6 + 102 : 3 = 40$ litrů. Předpis má smysl jen pro $t$ od 0 do 102 s, pak už benzín nepřitéká."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Svíčka"
+  uloha="Nová svíčka je vysoká 24 cm. Hoří rovnoměrně a každou hodinu se zkrátí o 1,5 cm. Za jak dlouho dohoří?"
+  uvaha="Dobu hoření v hodinách označíme $x$, výšku svíčky v cm $y$. Na začátku je $q = 24$. Výška ubývá, a tak je směrnice záporná: $k = -1{,}5$. Předpis je $y = 24 - 1{,}5x$, funkce je klesající. Svíčka dohoří, když $y = 0$: to je průsečík grafu s osou $x$."
+  linFunkce={{ typ: 'hodnotaX', predpis: 'y = 24 - 1,5x', y: 0 }}
+  odpoved="Svíčka dohoří za 16 hodin. Ověření: $24 - 1{,}5 \cdot 16 = 0$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Stupně Celsia a Fahrenheita"
+  uloha="Voda za normálního tlaku mrzne při 0 °C, to je 32 °F, a vře při 100 °C, to je 212 °F. Teplota ve °F závisí na teplotě ve °C lineárně. Najdi předpis a spočítej, kolik °F je 37 °C. Je to přímá úměrnost?"
+  uvaha="Teplotu ve °C označíme $x$, ve °F $y$. Graf prochází body $A[0;\ 32]$ a $B[100;\ 212]$."
+  linFunkce={{ typ: 'dvaBody', body: [[0, 32], [100, 212]], des: true }}
+  odpoved="Předpis je $y = 1{,}8x + 32$. Teplota 37 °C je $1{,}8 \cdot 37 + 32 = 98{,}6$ °F. Přímá úměrnost to není: $q = 32$, a tak 0 °C není 0 °F."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Obchod, nebo internet?"
+  uloha="Zboží stojí v obchodě 15 Kč za kus. Na internetu je o 2 Kč za kus levnější, ale k objednávce se platí poštovné a balné 125 Kč. Od kolika kusů je nákup na internetu výhodnější?"
+  uvaha="Úloha je z testu VŠB-TU Ostrava. Počet kusů označíme $x$, cenu v Kč $y$. V obchodě je to přímá úměrnost $y = 15x$, na internetu lineární funkce $y = 13x + 125$. Ceny jsou stejné v průsečíku grafů."
+  linFunkce={{ typ: 'prusecik', predpisy: ['y = 15x', 'y = 13x + 125'] }}
+  odpoved="Při 62,5 kusu by byly ceny stejné. Pro víc kusů je levnější internet, protože jeho graf roste pomaleji (menší směrnice). Kusy jsou celé, a tak se internet vyplatí od 63 kusů: v obchodě $15 \cdot 63 = 945$ Kč, na internetu $13 \cdot 63 + 125 = 944$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Sloupec misek"
+  uloha="Jedna miska je vysoká 7 cm. Když na ni postavíš další 4 stejné misky, bude sloupec pěti misek vysoký 9 cm. Jak závisí výška sloupce v na počtu misek n? Jak vysoký bude sloupec 20 misek?"
+  uvaha="Úloha je ze sbírky ČŠI pro rozvoj matematické gramotnosti. Každá další miska přidá stejný kousek, a tak je závislost lineární. Graf prochází body $A[1;\ 7]$ a $B[5;\ 9]$."
+  linFunkce={{ typ: 'dvaBody', body: [[1, 7], [5, 9]], x: 'n', y: 'v', des: true }}
+  odpoved="Výška sloupce je $v = 0{,}5n + 6{,}5$ (v cm): každá miska přidá 0,5 cm. Sloupec 20 misek bude vysoký $0{,}5 \cdot 20 + 6{,}5 = 16{,}5$ cm. Počet misek je přirozené číslo, a tak graf tvoří jen jednotlivé body na přímce."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+Výzkumy u žáků 8. a 9. ročníku ukazují, že nejvíc potíží dělá propojit předpis s grafem: co v grafu znamená směrnice a co absolutní člen. U každé chyby je dosazení, které ji prozradí.
+
+**1. Záměna $k$ a $q$.** &nbsp; Graf funkce $y = 2x + 3$ nakreslený přes bod $[0;\ 2]$. Dosaď $x = 0$: $2 \cdot 0 + 3 = 2$ &nbsp;✗<br />
+Osu $y$ protíná graf v $q$, tedy v bodě $[0;\ 3]$ ✓. Číslo $k = 2$ říká, o kolik graf stoupne na jeden dílek doprava.
+
+**2. Směrnice je první číslo.** &nbsp; U funkce $y = 3 - 2x$ je směrnice číslo u $x$, tedy $k = -2$, ne $3$. Funkce je klesající: pro $x = 0$ je $y = 3$, pro $x = 1$ je $y = 3 - 2 \cdot 1 = 1$ ✓.
+
+**3. Průsečík s osou $x$ dosazením $x = 0$.** &nbsp; U funkce $y = 3x - 6$ vyjde dosazením $x = 0$ bod $[0;\ -6]$. To je ale průsečík s osou $y$. Na ose $x$ je $y = 0$: z rovnice $0 = 3x - 6$ vyjde $x = 2$ a průsečík $[2;\ 0]$ ✓. Opravdu $3 \cdot 2 - 6 = 0$.
+
+**4. Prohozené souřadnice.** &nbsp; Průsečík s osou $x$ zapsaný jako $[0;\ 2]$. Takový bod leží na ose $y$, a na grafu $y = 3x - 6$ není: $3 \cdot 0 - 6 = 2$ &nbsp;✗<br />
+Nejdřív $x$, pak $y$: $[2;\ 0]$ ✓.
+
+**5. Směrnice ze dvou bodů v různém pořadí.** &nbsp; Pro body $A[2;\ 3]$ a $B[-1;\ 6]$ odečteš nahoře $6 - 3$ (bod $B$ minus $A$), ale dole $2 - (-1)$ (bod $A$ minus $B$). Vyjde $k = 1$ a předpis $y = x + 1$, kterým bod $B$ neprochází: $-1 + 1 = 6$ &nbsp;✗<br />
+Odečítej nahoře i dole ve stejném pořadí: $k = \frac{6 - 3}{-1 - 2} = -1$ a $y = -x + 5$ ✓.
+
+**6. Převrácená směrnice.** &nbsp; Z bodu $[0;\ 1]$ do bodu $[1;\ 3]$ stoupne graf o 2 na jeden dílek, a tak $k = 2$. Chybou je podíl změny $x$ a změny $y$: $\frac{1}{2}$. Pak předpis $y = \frac{1}{2}x + 1$ dá pro $x = 1$ hodnotu $\frac{1}{2} + 1 = 3$ &nbsp;✗
+
+**7. Každá přímka je přímá úměrnost.** &nbsp; U taxíku za 40 Kč nástup a 28 Kč za kilometr se za 2 km nezaplatí dvakrát tolik co za 1 km: $28 \cdot 2 + 40 = 2 \cdot 68$ &nbsp;✗<br />
+Přímá úměrnost je jen funkce s $q = 0$. Její graf prochází počátkem.
+
+**8. Konstantní funkce jako svislá přímka.** &nbsp; Graf funkce $y = 3$ je přímka rovnoběžná s osou $x$: všechny body mají $y = 3$. Svislá přímka $x = 3$ grafem funkce není, protože k jednomu $x$ by patřilo nekonečně mnoho $y$.
+
+**9. Strmost podle čísla se znaménkem.** &nbsp; Graf $y = -3x$ je strmější než graf $y = 2x$, i když $-3 < 2$. O strmosti rozhoduje číslo $k$ bez znaménka, o tom, jestli graf stoupá, nebo klesá, jeho znaménko.
+
+**10. Čtení z grafu s jiným měřítkem.** &nbsp; Když je na ose $y$ dílek 50 Kč, neodpovídá jeden čtvereček jedné koruně. Směrnici počítej z popsaných čísel na osách, ne z počtu čtverečků.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní funkci, třeba z domácího úkolu. Kalkulačka ji rozebere (směrnice, absolutní člen, rostoucí nebo klesající, přímá úměrnost, průsečíky s osami a graf), sestaví tabulku, najde předpis ze dvou bodů, spočítá hodnotu, zjistí, jestli bod leží na grafu, a najde průsečík dvou grafů. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaLinearniFunkce client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (hodnota funkce, tabulka, čtení z grafu, rostoucí a klesající funkce, přímá úměrnost), *Na cestě* (průsečíky s osami, bod na grafu, přiřazení grafu, tabulky a předpisu) a *Splněno* (předpis ze dvou bodů, z grafu a po částech, slovní úlohy). Předpis piš jako `y = 2x - 3` (zlomek `y = x/2 + 1`, desetinné číslo `y = 0,5x`), bod jako `[2; 0]`. Pole pod odpovědí ukáže, jak web zápis čte.
+
+<Procvicovani client:visible sada="linearniFunkce" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od hodnoty funkce a rozpoznání přímé úměrnosti přes průsečíky s osami a tabulku po předpis ze dvou bodů, z grafu, po částech a slovní úlohu.
+
+<KontrolniTest client:visible sada="linearniFunkce" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/prima-a-neprima-umernost/`}>Přímá a nepřímá úměrnost</a> (téma 2.46), kde je přímá úměrnost poprvé, <a href={`${base}temata/linearni-rovnice/`}>Lineární rovnice</a> (téma 2.52) a funkce a graf závislosti (téma 2.57).
+- **Souvisí:** <a href={`${base}temata/soustavy-linearnich-rovnic/`}>Soustavy dvou lineárních rovnic</a> (téma 2.55): grafická metoda hledá průsečík dvou přímek, tedy grafů dvou lineárních funkcí. <a href={`${base}temata/linearni-nerovnice/`}>Lineární nerovnice</a> (téma 2.54): řešení nerovnice $2x - 1 > 0$ jsou ta $x$, pro která leží graf $y = 2x - 1$ nad osou $x$.
+- **Potom:** nepřímá úměrnost a kvadratická funkce $y = ax^2$ jako funkce (téma 2.59). Jejich grafy přímky nejsou.

@@ -53,6 +53,7 @@ import { resSl, type ReseniSl, type ZadaniSl } from '../lib/slovni-rovnice';
 import PohybObrazek from './PohybObrazek';
 import { resNer, type ZadaniNer } from '../lib/nerovnice';
 import { resSou, type ZadaniSou } from '../lib/soustavy';
+import { resLF, type ZadaniLF } from '../lib/linearni-funkce';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -187,6 +188,8 @@ interface Props {
   nerovnice?: ZadaniNer;
   /** soustava dvou lineárních rovnic (téma 2.55), např. {{ typ: 'soustava', rovnice: ['2x + y = 1', 'x - 2y = 8'], metoda: 'dosazovaci' }}; u grafické metody se graf nakreslí v postupu */
   soustavy?: ZadaniSou;
+  /** lineární funkce (téma 2.58), např. {{ typ: 'pruseciky', predpis: 'y = 3x - 6' }} nebo {{ typ: 'dvaBody', body: [[2, 3], [-1, 6]] }}; graf se nakreslí v postupu */
+  linFunkce?: ZadaniLF;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -222,7 +225,11 @@ export default function ResenyPriklad(props: Props) {
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
   let sl: ReseniSl | undefined;
-  if (props.soustavy) {
+  if (props.linFunkce) {
+    const x = resLF(props.linFunkce);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.soustavy) {
     const x = resSou(props.soustavy);
     r = x.r;
     titulek = x.titulek;
