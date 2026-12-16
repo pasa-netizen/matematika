@@ -1,0 +1,278 @@
+---
+tema: "2.18"
+nazev: Obvod a obsah čtverce, obdélníku a mnohoúhelníku
+popis: Poznáš rozdíl mezi obvodem a obsahem, určíš obsah i obvod útvaru ve čtvercové síti, odvodíš vzorce pro obdélník a čtverec, spočítáš obvod mnohoúhelníku a vyřešíš úlohy o plotu, dlažbě, koberci a pozemku v arech a hektarech.
+---
+import ModelObsahy from '../../components/ModelObsahy';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaObsahy from '../../components/KalkulackaObsahy';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>rozlišit <strong>obvod</strong> (délka hranice) a <strong>obsah</strong> (velikost plochy uvnitř),</li>
+    <li>určit obsah a obvod útvaru ve <strong>čtvercové síti</strong> počítáním čtverečků a půlek,</li>
+    <li>odvodit a použít vzorce pro <strong>obsah a obvod obdélníku a čtverce</strong>,</li>
+    <li>spočítat <strong>obvod mnohoúhelníku</strong> a dopočítat <strong>neznámou stranu</strong> z obsahu nebo obvodu,</li>
+    <li>počítat se správnými <strong>jednotkami</strong> (cm², m², ar, hektar) a řešit <strong>slovní úlohy</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>násobit desetinná čísla</strong> (téma 2.04) a <strong>převádět jednotky</strong> délky a obsahu (téma 2.16).</p>
+</div>
+
+## Obvod, nebo obsah?
+
+Kolem zahrady chceš postavit plot. Kolik metrů pletiva koupíš? To je **obvod** zahrady: délka její hranice. Uvnitř plotu chceš zasít trávník. Kolik semene potřebuješ? To záleží na **obsahu**: na tom, jak velká je plocha uvnitř.
+
+Podívej se na dva pozemky ve čtvercové síti, jeden čtvereček má stranu 1 cm. Obdélník má strany 6 cm a 2 cm, čtverec 4 cm a 4 cm. Kolem obou vede plot stejně dlouhý: $2 \cdot (6 + 2) = 16$ a $4 \cdot 4 = 16$. Uvnitř obdélníku je ale jen $6 \cdot 2 = 12$ čtverečků, uvnitř čtverce $4 \cdot 4 = 16$ čtverečků. **Stejný obvod ještě neznamená stejný obsah.**
+
+<div class="box box-postup">
+  <div class="box-title">Obvod a obsah</div>
+  <ul>
+    <li><strong>Obvod</strong> $o$ je délka hranice útvaru, tedy součet délek všech jeho stran. Měříme ho v jednotkách délky: mm, cm, m, km.</li>
+    <li><strong>Obsah</strong> $S$ je velikost plochy uvnitř útvaru. Udává, kolika čtverečky o straně 1 jednotka útvar pokryjeme. Měříme ho v jednotkách obsahu: mm², cm², m², km².</li>
+  </ul>
+  <p>Hovorově se obsahu říká také <em>plocha</em> nebo <em>výměra</em> (bytu, pozemku, pole).</p>
+</div>
+
+V modelu měň strany obdélníku a přepínej mezi obsahem a obvodem. Najdeš obdélník s obvodem 16 cm a co největším obsahem?
+
+<ModelObsahy client:visible tema="2.18" />
+
+## Jednotky obsahu
+
+Jednotkou obsahu je vždy **čtverec**, jehož strana měří 1 jednotku délky. Proto píšeme k jednotce dvojku nahoru: cm² čteme „centimetr čtvereční“.
+
+<div class="tabulka-obal">
+
+| Jednotka | Čtverec o straně | Představa |
+|---|---|---|
+| 1 mm² | 1 mm | hlavička špendlíku |
+| 1 cm² | 1 cm | nehet na malíčku |
+| 1 dm² | 10 cm | obkládačka 10 × 10 cm |
+| 1 m² | 1 m | podlahy, stěny, byty |
+| 1 a (ar) | 10 m, tedy 100 m² | zahrady, pozemky |
+| 1 ha (hektar) | 100 m, tedy 10 000 m² | pole, lesy |
+| 1 km² | 1 km | rozlohy obcí a států |
+
+</div>
+
+Proč je $1\ \text{dm}^2 = 100\ \text{cm}^2$, a ne 10? Čtverec o straně 1 dm má stranu 10 cm. Do jedné řady se vejde 10 čtverečků po 1 cm² a řad je 10. Celkem $10 \cdot 10 = 100$ čtverečků. Mezi sousedními jednotkami obsahu je proto převod **100**, ne 10: $1\ \text{m}^2 = 100\ \text{dm}^2 = 10\,000\ \text{cm}^2$ a $1\ \text{ha} = 100\ \text{a} = 10\,000\ \text{m}^2$. Převody podrobně procvičíš v tématu 2.16.
+
+<div class="box box-tip">
+  <div class="box-title">💡 Jak velký je hektar?</div>
+  <p>Fotbalové hřiště 105 m × 68 m má $105 \cdot 68 = 7\,140\ \text{m}^2 \doteq 0{,}7\ \text{ha}$. Hektar je tedy zhruba jeden a půl hřiště.</p>
+</div>
+
+## Obsah ve čtvercové síti
+
+Jeden čtvereček sítě má obsah 1 cm². Obsah útvaru zjistíš tak, že spočítáš, kolik čtverečků zakrývá.
+
+<div class="box box-postup">
+  <div class="box-title">Obsah útvaru ve čtvercové síti</div>
+  <ol>
+    <li>Spočítej <strong>celé čtverečky</strong> uvnitř útvaru.</li>
+    <li>Šikmá strana přes úhlopříčku čtverečku ho rozdělí na dvě <strong>půlky</strong>. Půlky spoj po dvou: dvě půlky dají jeden celý čtvereček.</li>
+    <li>Někdy je rychlejší útvar <strong>doplnit na obdélník</strong> a to, co přebývá, odečíst.</li>
+  </ol>
+</div>
+
+Přepni model na **Síť** a urči obsahy útvarů A až E. Nejdřív počítej sám/sama, pak si řešení ukaž kliknutím na písmeno.
+
+<ResenyPriklad obsahy={{ typ: 'sit', body: [[0, 0], [8, 0], [8, 2], [7, 1], [6, 2], [5, 1], [4, 2], [3, 1], [2, 2], [1, 1], [0, 2]] }} />
+
+Tentýž útvar můžeš doplnit na obdélník $8 \cdot 2 = 16$ a odečíst čtyři vykousnuté trojúhelníčky. Ty jsou z osmi půlek, tedy $8 : 2 = 4$ čtverečky: $16 - 4 = 12$. Vyšlo stejně.
+
+**Obvod** útvaru ve čtvercové síti spočítáš, když strany vedou po čarách sítě. Obejdi útvar po hranici a sečti délky stran. Pozor: nepočítej čtverečky podél hranice, ale strany čtverečků.
+
+<ResenyPriklad obsahy={{ typ: 'sit', body: [[0, 0], [4, 0], [4, 1], [3, 1], [3, 2], [2, 2], [2, 3], [1, 3], [1, 4], [0, 4]], co: 'obvod' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Zajímavost: Pickova věta</div>
+  <p>Když má mnohoúhelník všechny vrcholy v mřížových bodech (v průsečících čar sítě), jeho obsah spočítáš i bez čtverečků. Stačí spočítat mřížové body uvnitř útvaru ($V$) a na jeho hranici ($H$). Pak platí $S = V + \frac{H}{2} - 1$. Čtverec postavený na špičku s vrcholy o dva čtverečky od středu má 5 bodů uvnitř a 8 na hranici, a proto $S = 5 + \frac{8}{2} - 1 = 8$. Vzorec publikoval v roce 1899 rakouský matematik Georg Pick, profesor Německé univerzity v Praze.</p>
+</div>
+
+## Obsah obdélníku a čtverce
+
+Podlahu pokrýváš čtvercovými dlaždicemi 1 m × 1 m. Do jedné řady jich položíš 5 a řady jsou 3. Nemusíš počítat po jedné: řady krát dlaždice v řadě, $5 \cdot 3 = 15$. Podlaha má obsah 15 m².
+
+<div class="box box-postup">
+  <div class="box-title">Obsah obdélníku a čtverce</div>
+  <ul>
+    <li><strong>Obdélník</strong> se stranami $a$ a $b$: do jedné řady se vejde $a$ čtverečků, řad je $b$. Proto $S = a \cdot b$.</li>
+    <li><strong>Čtverec</strong> je obdélník, který má obě strany stejné: $S = a \cdot a = a^2$.</li>
+    <li>Obě strany musí být ve <strong>stejných jednotkách</strong>. Výsledek je v jednotkách čtverečních: cm · cm = cm².</li>
+  </ul>
+</div>
+
+Vzorec je jen zkrácený zápis počítání čtverečků. Když ho zapomeneš, vždy si ho takhle odvodíš. Platí i pro desetinná čísla: z kousků čtverečků se poskládají celé.
+
+<ResenyPriklad obsahy={{ typ: 'obdelnik', a: '8', b: '6', jednotka: 'cm' }} />
+
+<ResenyPriklad obsahy={{ typ: 'ctverec', a: '2,5', jednotka: 'm' }} />
+
+Když jsou strany v různých jednotkách, nejdřív je převeď. Stůl 3 dm × 25 cm nemá obsah 75, protože decimetry a centimetry spolu násobit nejde:
+
+<ResenyPriklad obsahy={{ typ: 'obdelnik', a: '3 dm', b: '25 cm', na: 'dm2' }} />
+
+Přepni model na **Čtverec** a zkus, co se stane s obsahem, když stranu čtverce zdvojnásobíš. Obsah se nezvětší dvakrát, ale čtyřikrát: $4^2 = 16 = 4 \cdot 2^2$. Do nového čtverce se vejdou 4 původní.
+
+## Obvod obdélníku, čtverce a mnohoúhelníku
+
+Obvod je součet délek všech stran. Obdélník má dvě strany délky $a$ a dvě délky $b$, čtverec čtyři stejné strany.
+
+<div class="box box-postup">
+  <div class="box-title">Obvod</div>
+  <ul>
+    <li><strong>Obdélník:</strong> $o = a + b + a + b = 2 \cdot (a + b)$</li>
+    <li><strong>Čtverec:</strong> $o = 4 \cdot a$</li>
+    <li><strong>Mnohoúhelník</strong> (trojúhelník, čtyřúhelník, pětiúhelník …): $o$ je součet délek všech jeho stran.</li>
+  </ul>
+</div>
+
+<ResenyPriklad obsahy={{ typ: 'obdelnik', a: '6', b: '2', co: 'obvod', jednotka: 'cm' }} />
+
+<ResenyPriklad obsahy={{ typ: 'mnohouhelnik', strany: ['1 m', '45 cm', '8 dm', '60 cm'] }} />
+
+## Neznámá strana
+
+Někdy znáš obsah nebo obvod a hledáš stranu. Postupuješ opačně: násobení nahradíš dělením.
+
+<ResenyPriklad obsahy={{ typ: 'hledej', hledam: 'stranaObdelniku', S: '24', a: '6', jednotka: 'cm' }} />
+
+<ResenyPriklad obsahy={{ typ: 'hledej', hledam: 'stranaObdelnikuObvod', o: '28', a: '8', jednotka: 'cm' }} />
+
+<ResenyPriklad obsahy={{ typ: 'hledej', hledam: 'stranaCtverce', S: '1 a' }} />
+
+## Útvary složené z obdélníků
+
+Útvar tvaru L nemá vlastní vzorec. Obsah zjistíš dvěma způsoby:
+
+- **Rozklad:** rozděl útvar na obdélníky, které umíš, a jejich obsahy sečti.
+- **Doplnění:** doplň útvar na velký obdélník a chybějící část odečti.
+
+Oběma způsoby musí vyjít stejně. To je dobrá kontrola.
+
+<ResenyPriklad obsahy={{ typ: 'slozeny', druh: 'L', a: '8', b: '6', c: '3', d: '2', jednotka: 'm', metoda: 'rozklad' }} />
+
+<ResenyPriklad obsahy={{ typ: 'slozeny', druh: 'L', a: '8', b: '6', c: '3', d: '2', jednotka: 'm', metoda: 'doplneni' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Obvod a obsah</div>
+  <ol>
+    <li><strong>Rozhodni, co hledáš.</strong> Délka hranice (plot, lišta, obruba) je obvod. Velikost plochy (dlažba, koberec, barva, výměra) je obsah.</li>
+    <li><strong>Převeď délky na stejnou jednotku.</strong></li>
+    <li><strong>Obdélník:</strong> $S = a \cdot b$, $o = 2 \cdot (a + b)$. <strong>Čtverec:</strong> $S = a \cdot a$, $o = 4 \cdot a$. <strong>Mnohoúhelník:</strong> obvod je součet stran.</li>
+    <li><strong>Ve čtvercové síti</strong> počítej celé čtverečky a půlky, nebo útvar doplň na obdélník.</li>
+    <li><strong>Složený útvar</strong> rozlož na obdélníky, nebo ho doplň a přebytek odečti.</li>
+    <li><strong>Jednotky:</strong> obvod v cm, m …, obsah v cm², m² … Mezi sousedními jednotkami obsahu je převod 100.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nejdřív rozhodni, jestli potřebuješ obvod, nebo obsah.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Dlažba v koupelně"
+  uloha="Pan Novák chce položit dlažbu v koupelně. Podlaha má tvar obdélníku 2,4 m × 1,8 m. Dlaždice jsou čtvercové se stranou 30 cm a prodávají se v balení po 10 kusech. Kolik balení musí koupit?"
+  uvaha="Potřebujeme obsah podlahy. Dlaždice má rozměry v centimetrech, proto obsah podlahy převedeme na cm²."
+  obsahy={{ typ: 'obdelnik', a: '2,4', b: '1,8', jednotka: 'm', na: 'cm2' }}
+  odpoved="Jedna dlaždice má $30 \cdot 30 = 900\ \text{cm}^2$. Dlaždic je $43\,200 : 900 = 48$. Kontrola jinak: do délky se vejde $240 : 30 = 8$ dlaždic, do šířky $180 : 30 = 6$, celkem $8 \cdot 6 = 48$. To je $48 : 10 = 4{,}8$ balení, koupí tedy 5 balení (2 dlaždice zbudou jako rezerva)."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Plot kolem zahrady"
+  uloha="Zahrada má tvar obdélníku 25 m × 9 m. Majitel ji chce oplotit pletivem, jen na místě branky široké 3 m pletivo nebude. Kolik metrů pletiva potřebuje?"
+  uvaha="Pletivo vede po hranici zahrady, potřebujeme tedy obvod. Pak odečteme branku."
+  obsahy={{ typ: 'obdelnik', a: '25', b: '9', co: 'obvod', jednotka: 'm' }}
+  odpoved="Potřebuje $68 - 3 = 65$ m pletiva."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Výměra pozemku"
+  uloha="Pozemek má tvar obdélníku 40 m × 35 m. Jakou má výměru v arech?"
+  uvaha="Výměra je obsah. Spočítáme ho v m² a převedeme: jeden ar je čtverec 10 m × 10 m, tedy 100 m²."
+  obsahy={{ typ: 'obdelnik', a: '40', b: '35', jednotka: 'm', na: 'a' }}
+  odpoved="Pozemek má výměru 14 arů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Koberec"
+  uloha="Pokoj má tvar obdélníku 4,1 m × 3,6 m. Koberec stojí 400 Kč za 1 m². Kolik zaplatíme za koberec na celou podlahu?"
+  uvaha="Koberec pokryje plochu podlahy, potřebujeme obsah. Pak ho vynásobíme cenou za 1 m²."
+  obsahy={{ typ: 'obdelnik', a: '4,1', b: '3,6', jednotka: 'm' }}
+  odpoved="Zaplatíme $14{,}76 \cdot 400 = 5\,904$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Malování stěny"
+  uloha="Stěna pokoje je 4,5 m široká a 2,6 m vysoká. Je v ní okno 1,5 m × 1,2 m. Kolik m² stěny budeme malovat?"
+  uvaha="Okno malovat nebudeme. Od obsahu celé stěny odečteme obsah okna (doplnění)."
+  obsahy={{ typ: 'slozeny', druh: 'otvor', a: '4,5', b: '2,6', c: '1,5', d: '1,2', jednotka: 'm' }}
+  odpoved="Budeme malovat 9,9 m² stěny."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>U dlažby jsme počet dlaždic spočítali dvakrát, přes obsah i přes řady dlaždic, a vyšlo stejně. Balení zaokrouhlujeme <strong>nahoru</strong>: se 4 baleními by 8 dlaždic chybělo. Pozemek 40 m × 35 m je o něco menší než čtverec 40 m × 40 m, ten má 16 arů. Výsledek 14 arů tedy sedí.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Obvod místo obsahu.** &nbsp; Obsah obdélníku 8 cm × 6 cm není 28 cm² ✗<br />
+Číslo 28 je obvod, součet stran. Obsah je počet čtverečků uvnitř: $8 \cdot 6 = 48\ \text{cm}^2$ ✓
+
+**2. Převod jednotek obsahu po deseti.** &nbsp; $1\ \text{dm}^2 = 10\ \text{cm}^2$ &nbsp;✗<br />
+Čtverec 1 dm × 1 dm je čtverec 10 cm × 10 cm: $1\ \text{dm}^2 = 10 \cdot 10\ \text{cm}^2 = 100\ \text{cm}^2$ ✓
+
+**3. Různé jednotky.** &nbsp; $S = 3\ \text{dm} \cdot 25\ \text{cm} = 75\ \text{cm}^2$ &nbsp;✗<br />
+Nejdřív převeď na stejnou jednotku: $3\ \text{dm} = 30\ \text{cm}$, $S = 30 \cdot 25 = 750\ \text{cm}^2$ ✓
+
+**4. Dvojnásobná strana, dvojnásobný obsah.** &nbsp; $4^2 = 2 \cdot 2^2$ &nbsp;✗<br />
+Když stranu čtverce zdvojnásobíš, obsah se zvětší čtyřikrát: $4^2 = 16 = 4 \cdot 2^2$ ✓
+
+**5. Půlka jako celý čtvereček.** &nbsp; Útvar s 8 celými čtverečky a 8 půlkami nemá obsah 16 cm² ✗<br />
+Dvě půlky dají jeden čtvereček: $8 + 8 : 2 = 12$, obsah je 12 cm² ✓
+
+**6. Obsah v jednotkách délky.** &nbsp; Obsah 48 cm ✗<br />
+Obsah je počet čtverečků, píše se v jednotkách čtverečních: 48 cm² ✓. Obvod naopak v cm, m.
+
+**7. Ar a hektar.** &nbsp; $1\ \text{ha} = 100\ \text{m}^2$ &nbsp;✗<br />
+Hektar je čtverec 100 m × 100 m: $1\ \text{ha} = 100 \cdot 100\ \text{m}^2 = 10\,000\ \text{m}^2$ ✓, ar je čtverec 10 m × 10 m: $1\ \text{a} = 100\ \text{m}^2$ ✓
+
+**8. Balení zaokrouhlené dolů.** &nbsp; Na 48 dlaždic po 10 kusech stačí 4 balení ✗<br />
+Ve 4 baleních je jen 40 dlaždic. Počet balení zaokrouhluj nahoru: 5 balení ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu. Kalkulačka spočítá obsah a obvod obdélníku a čtverce, obvod mnohoúhelníku nebo neznámou stranu. Strany můžeš zadat i v různých jednotkách. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaObsahy client:visible tema="2.18" />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`7,5`).
+
+<Procvicovani client:visible sada="mnohouhelniky" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od čtvercové sítě po slovní úlohu.
+
+<KontrolniTest client:visible sada="mnohouhelniky" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04) a <a href={`${base}temata/prevody-jednotek/`}>Převody jednotek délky, obsahu a objemu</a> (téma 2.16)
+- **Potom:** <a href={`${base}temata/obsah-trojuhelniku/`}>Obsah trojúhelníku a složené útvary</a> (téma 2.19), <a href={`${base}temata/obsah-rovnobezniku-a-lichobezniku/`}>Obsah rovnoběžníku a lichoběžníku</a> (téma 2.20) a povrch a objem krychle a kvádru (téma 2.21), kde z obsahů obdélníků poskládáš povrch.
+- **Souvisí:** <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá mocnina a odmocnina</a> (téma 2.13). Obsah čtverce je druhá mocnina strany, odtud název „na druhou“.

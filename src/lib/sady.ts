@@ -18,6 +18,7 @@ import { generuj as genMocninyDeseti } from './generator-mocniny-deseti.ts';
 import { generuj as genPoradi } from './generator-poradi.ts';
 import { generuj as genJednotky } from './generator-jednotky.ts';
 import { generuj as genPythagoras } from './generator-pythagoras.ts';
+import { generujMnohouhelniky, generujRovnobezniky, generujTrojuhelniky } from './generator-obsahy.ts';
 import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
@@ -424,6 +425,72 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (9,4). Zaokrouhluj až výsledek, ne mezivýsledky.',
+  },
+  mnohouhelniky: {
+    generuj: generujMnohouhelniky,
+    popisUrovni: {
+      1: 'Obsah útvaru ve čtvercové síti (celé čtverečky a půlky), obvod útvaru ve čtvercové síti, obvod a obsah obdélníku a čtverce.',
+      2: 'Desetinná čísla a strany v různých jednotkách, obvod mnohoúhelníku, neznámá strana z obsahu nebo obvodu, útvar tvaru L.',
+      3: 'Slovní úlohy: plot, dlažba, koberec, pozemek v arech a hektarech, malování stěny, stejný obvod a jiný obsah, zvětšený čtverec.',
+    },
+    klic: 'procvicovani-mnohouhelniky',
+    dovednost: 'Obvod a obsah čtverce, obdélníku a mnohoúhelníku ovládáš, i ve čtvercové síti.',
+    test: [
+      { u: 1, typ: 'sitObsah' },
+      { u: 1, typ: 'sitObvod' },
+      { u: 1, typ: 'obdelnik' },
+      { u: 2, typ: 'jednotky' },
+      { u: 2, typ: 'mnohouhelnik' },
+      { u: 2, typ: 'strana' },
+      { u: 2, typ: 'slozeny' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (7,5), velké číslo můžeš psát s mezerami (43 200).',
+  },
+  trojuhelniky: {
+    generuj: generujTrojuhelniky,
+    popisUrovni: {
+      1: 'Obsah trojúhelníku ze strany a výšky, pravoúhlý trojúhelník z odvěsen, trojúhelník ve čtvercové síti se stranou po čáře sítě.',
+      2: 'Desetinná čísla a různé jednotky, výška nebo strana z obsahu, trojúhelník ve čtvercové síti doplněním na obdélník.',
+      3: 'Složené útvary (rozklad a doplnění) a slovní úlohy: štít chaty, plachta, pozemek, šestiúhelník, praporek.',
+    },
+    klic: 'procvicovani-trojuhelniky',
+    dovednost: 'Obsah trojúhelníku i složených útvarů ovládáš.',
+    test: [
+      { u: 1, typ: 'trojuhelnik' },
+      { u: 1, typ: 'sit' },
+      { u: 2, typ: 'desetinne' },
+      { u: 2, typ: 'zpet' },
+      { u: 2, typ: 'doplneni' },
+      { u: 3, typ: 'slozeny' },
+      { u: 3, typ: 'slozeny' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (7,5). Nezapomeň dělit dvěma.',
+  },
+  rovnobezniky: {
+    generuj: generujRovnobezniky,
+    popisUrovni: {
+      1: 'Obsah rovnoběžníku a kosočtverce ze strany a výšky, obsah lichoběžníku, rovnoběžník a lichoběžník ve čtvercové síti.',
+      2: 'Desetinná čísla a různé jednotky, kosočtverec z úhlopříček, rovnoběžník se zbytečným údajem, výška z obsahu.',
+      3: 'Druhá základna lichoběžníku a slovní úlohy: střecha, zahrada, pole v hektarech, příkop, dlažba, stěna stodoly.',
+    },
+    klic: 'procvicovani-rovnobezniky',
+    dovednost: 'Obsah rovnoběžníku, kosočtverce i lichoběžníku ovládáš.',
+    test: [
+      { u: 1, typ: 'rovnobeznik' },
+      { u: 1, typ: 'lichobeznik' },
+      { u: 1, typ: 'sit' },
+      { u: 2, typ: 'desetinne' },
+      { u: 2, typ: 'kosoctverec' },
+      { u: 2, typ: 'past' },
+      { u: 2, typ: 'zpet' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (4,5). Násob stranu výškou, ne dvě strany.',
   },
   pomer: {
     generuj: genPomer,

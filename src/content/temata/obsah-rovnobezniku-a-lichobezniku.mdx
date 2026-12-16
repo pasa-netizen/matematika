@@ -1,0 +1,207 @@
+---
+tema: "2.20"
+nazev: Obsah rovnoběžníku a lichoběžníku
+popis: Rovnoběžník přestřihneš a přesuneš na obdélník, ze dvou lichoběžníků složíš rovnoběžník a odvodíš si oba vzorce. Spočítáš i kosočtverec z úhlopříček, výšku z obsahu a úlohy o střeše, zahradě a poli.
+---
+import ModelObsahy from '../../components/ModelObsahy';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaObsahy from '../../components/KalkulackaObsahy';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>odvodit obsah <strong>rovnoběžníku</strong> přestřižením na obdélník a používat ho se správnou <strong>výškou</strong>,</li>
+    <li>spočítat obsah <strong>kosočtverce</strong> ze strany a výšky i z <strong>úhlopříček</strong>,</li>
+    <li>odvodit a používat vzorec pro obsah <strong>lichoběžníku</strong>, poznat jeho <strong>střední příčku</strong>,</li>
+    <li>spočítat rovnoběžník a lichoběžník ve <strong>čtvercové síti</strong> a dopočítat <strong>výšku nebo základnu</strong> z obsahu,</li>
+    <li>vyřešit <strong>úlohy z praxe</strong>: střecha, zahrada, pole v hektarech.</li>
+  </ul>
+  <p>Měl/a bys umět <strong>obsah obdélníku</strong> (téma 2.18) a <strong>obsah trojúhelníku</strong> (téma 2.19). Hodí se znát druhy <strong>čtyřúhelníků</strong> (téma 2.31).</p>
+</div>
+
+## Obsah rovnoběžníku
+
+**Rovnoběžník** je čtyřúhelník, jehož protější strany jsou rovnoběžné. Když nemá pravé úhly, říká se mu také **kosodélník**. Jeho **výška** $v_a$ je vzdálenost dvou protějších stran $a$, měří se vždy kolmo ke straně $a$.
+
+Vystřihni rovnoběžník z papíru. Podél výšky z vrcholu $D$ odstřihni trojúhelník a přesuň ho na druhou stranu. Vznikne obdélník se stranami $a$ a $v_a$. Nic jsi nepřidal/a ani neubral/a, takže obsah se nezměnil.
+
+<div class="box box-postup">
+  <div class="box-title">Obsah rovnoběžníku</div>
+  <p>Obsah rovnoběžníku je součin strany a výšky, která k této straně patří:</p>
+  <p>$$S = a \cdot v_a = b \cdot v_b$$</p>
+  <p>Násobíš stranu a výšku k ní, <strong>ne dvě strany</strong>. Rovnoběžník má dvě výšky, ke každé dvojici protějších stran jednu.</p>
+</div>
+
+V modelu posuň jezdec **Přestřihni a přesuň** a sleduj, jak z rovnoběžníku vznikne obdélník. Pak měň sklon: rovnoběžník se naklání, ale strana i výška zůstávají stejné, a proto i obsah.
+
+<ModelObsahy client:visible tema="2.20" />
+
+<ResenyPriklad obsahy={{ typ: 'rovnobeznik', a: '7', v: '4', jednotka: 'cm' }} />
+
+Pozor na zadání, ve kterém je i druhá strana. Kosodélník se stranami 6 cm a 5 cm a výškou 4 cm ke straně 6 cm má obsah $6 \cdot 4 = 24$, tedy 24 cm². Strana 5 cm se nepotřebuje. Je šikmá a delší než výška, takže $6 \cdot 5 = 30$ by vyšlo víc, než rovnoběžník ve skutečnosti má.
+
+<ResenyPriklad obsahy={{ typ: 'rovnobeznik', a: '6', v: '4', b: '5', jednotka: 'cm' }} />
+
+## Obsah kosočtverce
+
+**Kosočtverec** je rovnoběžník, který má všechny strany stejně dlouhé. Platí pro něj proto stejný vzorec $S = a \cdot v_a$.
+
+Kosočtverec má navíc úhlopříčky, které jsou na sebe **kolmé** a navzájem se půlí. Když kosočtverec doplníš na obdélník se stranami $u_1$ a $u_2$, uvidíš čtyři trojúhelníky uvnitř a čtyři stejné venku. Kosočtverec je tedy polovina obdélníku:
+
+<div class="box box-postup">
+  <div class="box-title">Obsah kosočtverce</div>
+  <p>$$S = a \cdot v_a \qquad\text{nebo}\qquad S = \frac{u_1 \cdot u_2}{2}$$</p>
+</div>
+
+<ResenyPriklad obsahy={{ typ: 'kosoctverec', u1: '10', u2: '7', jednotka: 'cm' }} />
+
+Přepni model na **Kosočtverec** a zaškrtni **doplnit na obdélník**.
+
+## Obsah lichoběžníku
+
+**Lichoběžník** je čtyřúhelník, který má jen jednu dvojici rovnoběžných stran. Rovnoběžné strany $a$ a $c$ se jmenují **základny**, zbylé dvě strany **ramena**. **Výška** $v$ je vzdálenost základen.
+
+Vezmi dva stejné lichoběžníky. Druhý otoč o $180^\circ$ a přilož ho k prvnímu. Vznikne rovnoběžník se stranou $a + c$ a výškou $v$. Jeho obsah je $(a + c) \cdot v$ a lichoběžník je přesně polovina.
+
+<div class="box box-postup">
+  <div class="box-title">Obsah lichoběžníku</div>
+  <p>$$S = \frac{(a + c) \cdot v}{2}$$</p>
+  <p>Nejdřív sečti základny, pak násob výškou a nakonec vyděl dvěma. Závorku nevynechávej.</p>
+</div>
+
+Přepni model na **Lichoběžník**, přisuň kopii a přepínej druhy lichoběžníku: obecný, rovnoramenný i pravoúhlý. Postup funguje vždy.
+
+<ResenyPriklad obsahy={{ typ: 'lichobeznik', a: '10', c: '6', v: '5', jednotka: 'cm' }} />
+
+Ke stejnému vzorci dojdeš i jinak. Úhlopříčka rozdělí lichoběžník na dva trojúhelníky. Jeden má stranu $a$, druhý stranu $c$, a oba mají stejnou výšku $v$, protože základny jsou rovnoběžné. Pro lichoběžník se základnami 10 m a 4,8 m a výškou 4,5 m:
+
+$$S = \frac{10 \cdot 4{,}5}{2} + \frac{4{,}8 \cdot 4{,}5}{2} = 22{,}5 + 10{,}8 = 33{,}3$$
+
+To je stejné jako $\frac{(10 + 4{,}8) \cdot 4{,}5}{2} = \frac{14{,}8 \cdot 4{,}5}{2} = 33{,}3$.
+
+<div class="box box-tip">
+  <div class="box-title">💡 Střední příčka</div>
+  <p><strong>Střední příčka</strong> $s$ spojuje středy obou ramen. Je rovnoběžná se základnami a její délka je průměr základen: $s = \frac{a + c}{2}$. Obsah lichoběžníku je proto také $S = s \cdot v$: lichoběžník má stejný obsah jako obdélník se stranami $s$ a $v$. Pro základny 10 cm a 6 cm je $s = \frac{10 + 6}{2} = 8$ a při výšce 5 cm je obsah $8 \cdot 5 = 40$, tedy 40 cm².</p>
+</div>
+
+## Ve čtvercové síti
+
+Když základny vedou po čarách sítě, spočítáš jejich délky i výšku po čtverečcích a dosadíš do vzorce:
+
+<ResenyPriklad obsahy={{ typ: 'sit', body: [[0, 0], [6, 0], [5, 3], [1, 3]], co: 'vzorec', utvar: 'lichobeznik' }} />
+
+<ResenyPriklad obsahy={{ typ: 'sit', body: [[0, 0], [4, 0], [6, 3], [2, 3]], co: 'vzorec', utvar: 'rovnobeznik' }} />
+
+## Výška nebo základna z obsahu
+
+U rovnoběžníku dostaneš výšku dělením: $v_a = S : a$. U lichoběžníku je dvojnásobek obsahu součin součtu základen a výšky, $(a + c) \cdot v = 2 \cdot S$.
+
+<ResenyPriklad obsahy={{ typ: 'hledej', hledam: 'vyskaLichobezniku', S: '45', a: '12', c: '8', jednotka: 'cm' }} />
+
+<ResenyPriklad obsahy={{ typ: 'hledej', hledam: 'zakladnaLichobezniku', S: '40', a: '10', v: '5', jednotka: 'cm' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Obsah rovnoběžníku a lichoběžníku</div>
+  <ol>
+    <li><strong>Najdi výšku.</strong> U rovnoběžníku je to vzdálenost dvou protějších stran, u lichoběžníku vzdálenost základen. Výška je vždy kolmá, šikmá strana to není.</li>
+    <li><strong>Převeď všechny délky na stejnou jednotku.</strong></li>
+    <li><strong>Rovnoběžník:</strong> $S = a \cdot v_a$. <strong>Kosočtverec:</strong> $S = a \cdot v_a$, nebo $S = \frac{u_1 \cdot u_2}{2}$.</li>
+    <li><strong>Lichoběžník:</strong> $S = \frac{(a + c) \cdot v}{2}$. Nejdřív sečti základny, pak násob výškou, nakonec vyděl dvěma.</li>
+    <li><strong>Odkud vzorce jsou:</strong> rovnoběžník přestřihneš na obdélník. Dva lichoběžníky složí rovnoběžník.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nejdřív najdi základny a výšku.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Střecha porostlá mechem"
+  uloha="Část střechy rodinného domu porostlá mechem má tvar lichoběžníku. Jeho základny měří 10 m a 4,8 m, vzdálenost základen je 4,5 m. Na 1 m² je potřeba čtvrt litru roztoku proti mechu. Roztok se prodává v litrových baleních po 63 Kč. Kolik zaplatíme?"
+  uvaha="Nejdřív obsah střechy. Rovnoběžné strany jsou základny, jejich vzdálenost je výška."
+  obsahy={{ typ: 'lichobeznik', a: '10', c: '4,8', v: '4,5', jednotka: 'm' }}
+  odpoved="Roztoku je potřeba $33{,}3 : 4 = 8{,}325$ litru. Musíme koupit 9 litrových balení a zaplatíme $9 \cdot 63 = 567$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Trávník na zahradě"
+  uloha="Zahrada má tvar lichoběžníku se základnami 24 m a 16 m, vzdálenost základen je 15 m. Na 40 m² trávníku je potřeba 1 kg travního semene, semeno se prodává v balení po 2 kg. Jakou výměru má zahrada v arech a kolik balení semene je potřeba?"
+  uvaha="Výměra je obsah lichoběžníku. Převedeme ho na ary: 1 a = 100 m²."
+  obsahy={{ typ: 'lichobeznik', a: '24', c: '16', v: '15', jednotka: 'm', na: 'a' }}
+  odpoved="Zahrada má 3 ary, tedy $300\ \text{m}^2$. Semene je potřeba $300 : 40 = 7{,}5$ kg, to je $7{,}5 : 2 = 3{,}75$ balení. Koupíme 4 balení."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Pole tvaru rovnoběžníku"
+  uloha="Pole má tvar rovnoběžníku. Jedna jeho strana měří 350 m a vzdálenost této strany od protější strany je 240 m. Jakou výměru má pole v hektarech?"
+  uvaha="Vzdálenost protějších stran je výška rovnoběžníku k dané straně. Výsledek převedeme na hektary: 1 ha = 10 000 m²."
+  obsahy={{ typ: 'rovnobeznik', a: '350', v: '240', jednotka: 'm', na: 'ha' }}
+  odpoved="Pole má výměru 8,4 ha."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Průřez příkopu"
+  uloha="Příkop u silnice má v průřezu tvar lichoběžníku. Nahoře je široký 3 m, dole 1,7 m a je hluboký 1,4 m. Jaký obsah má průřez příkopu?"
+  uvaha="Šířka nahoře a dole jsou základny, hloubka je výška lichoběžníku."
+  obsahy={{ typ: 'lichobeznik', a: '3', c: '1,7', v: '1,4', jednotka: 'm' }}
+  odpoved="Průřez příkopu má obsah 3,29 m²."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Střecha je lichoběžník, který se vejde do obdélníku 10 m × 4,5 m s obsahem 45 m², a je větší než obdélník 4,8 m × 4,5 m s obsahem 21,6 m². Výsledek 33,3 m² leží mezi nimi, to sedí. Balení roztoku i semene zaokrouhlujeme <strong>nahoru</strong>, jinak by nestačilo.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Násobení dvou stran.** &nbsp; Kosodélník se stranami 6 cm a 5 cm nemá obsah 30 cm² ✗<br />
+Násob stranu a výšku k ní. Při výšce 4 cm ke straně 6 cm: $S = 6 \cdot 4 = 24$ ✓
+
+**2. Zapomenutá závorka.** &nbsp; $\frac{10 + 6 \cdot 5}{2} = 40$ &nbsp;✗<br />
+Bez závorky by se násobilo dřív než sčítalo. Nejdřív sečti základny: $\frac{(10 + 6) \cdot 5}{2} = \frac{16 \cdot 5}{2} = 40$ ✓
+
+**3. Zapomenuté dělení dvěma.** &nbsp; $\frac{(10 + 6) \cdot 5}{2} = 80$ &nbsp;✗<br />
+Číslo 80 je obsah celého rovnoběžníku ze dvou lichoběžníků. Lichoběžník je polovina: 40 ✓
+
+**4. Sečtení všech stran.** &nbsp; Součet stran lichoběžníku je jeho obvod, ne obsah ✗<br />
+Obsah potřebuje základny a výšku: $S = \frac{(a + c) \cdot v}{2}$ ✓
+
+**5. Rameno místo výšky.** &nbsp; Šikmé rameno lichoběžníku není jeho výška ✗<br />
+Výška je kolmá vzdálenost základen. Jen u pravoúhlého lichoběžníku je výškou jedno z ramen ✓
+
+**6. Úhlopříčky kosočtverce bez dělení.** &nbsp; $\frac{10 \cdot 7}{2} = 70$ &nbsp;✗<br />
+Obdélník z úhlopříček má obsah 70, kosočtverec je jeho polovina: $\frac{10 \cdot 7}{2} = 35$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Kalkulačka spočítá obsah rovnoběžníku, kosočtverce z úhlopříček a lichoběžníku, výšku rovnoběžníku nebo lichoběžníku a druhou základnu z obsahu. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaObsahy client:visible tema="2.20" />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`4,5`).
+
+<Procvicovani client:visible sada="rovnobezniky" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od rovnoběžníku po slovní úlohu.
+
+<KontrolniTest client:visible sada="rovnobezniky" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/obvod-a-obsah-mnohouhelniku/`}>Obvod a obsah čtverce, obdélníku a mnohoúhelníku</a> (téma 2.18) a <a href={`${base}temata/obsah-trojuhelniku/`}>Obsah trojúhelníku a složené útvary</a> (téma 2.19)
+- **Souvisí:** čtyřúhelníky, jejich vlastnosti a třídění (téma 2.31)
+- **Potom:** povrch a objem hranolů (téma 2.22), kde podstavou bývá i lichoběžník nebo rovnoběžník, kruh a jeho obsah (téma 2.23) a <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), kterou dopočítáš výšku lichoběžníku z ramene.
