@@ -38,6 +38,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.55 Soustavy dvou lineárních rovnic (dosazovací, sčítací, grafická metoda) | hotovo |
 | 2.57 Funkce: závislost dvou veličin, tabulka, graf, čtení z grafu | hotovo |
 | 2.58 Lineární funkce, přímá úměrnost jako lineární funkce | hotovo |
+| 2.59 Nepřímá úměrnost a kvadratická funkce y = ax² jako funkce | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

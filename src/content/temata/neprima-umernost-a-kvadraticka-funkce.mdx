@@ -1,0 +1,284 @@
+---
+tema: "2.59"
+nazev: "Nepřímá úměrnost a kvadratická funkce y = ax² jako funkce"
+popis: Poznáš nepřímou úměrnost y = k/x a kvadratickou funkci y = ax² jako funkce. Sestavíš tabulku, nakreslíš hyperbolu a parabolu, popíšeš jejich vlastnosti, najdeš předpis z jednoho bodu a přiřadíš k sobě předpis, tabulku a graf lineární funkce, nepřímé úměrnosti a kvadratické funkce.
+---
+import ModelNeprimaKvadraticka from '../../components/ModelNeprimaKvadraticka';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaNeprimaKvadraticka from '../../components/KalkulackaNeprimaKvadraticka';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>nepřímou úměrnost</strong> $y = \frac{k}{x}$ a <strong>kvadratickou funkci</strong> $y = ax^2$ (i $y = ax^2 + c$) z předpisu, z tabulky, z grafu i z textu,</li>
+    <li>sestavit <strong>tabulku</strong> a nakreslit <strong>graf</strong>: <strong>hyperbolu</strong> a <strong>parabolu</strong>, body spojit plynulou křivkou,</li>
+    <li>popsat <strong>vlastnosti</strong>: pro která čísla je funkce definovaná, ve kterých kvadrantech leží graf, kde je vrchol, kde funkce roste a kde klesá,</li>
+    <li>najít <strong>předpis z jednoho bodu</strong> grafu,</li>
+    <li><strong>přiřadit</strong> k sobě předpis, tabulku a graf lineární funkce, nepřímé úměrnosti a kvadratické funkce,</li>
+    <li>řešit funkcí <strong>slovní úlohy</strong>: doba jízdy, práce, obsah čtverce, volný pád.</li>
+  </ul>
+  <p>Měl/a bys znát <a href={`${base}temata/prima-a-neprima-umernost/`}>přímou a nepřímou úměrnost</a> (téma 2.46), co je <a href={`${base}temata/funkce/`}>funkce, tabulka a graf</a> (téma 2.57) a <a href={`${base}temata/linearni-funkce/`}>lineární funkci</a> (téma 2.58). Počítat budeš s <a href={`${base}temata/mocniny-a-odmocniny/`}>druhými mocninami a odmocninami</a> (téma 2.13).</p>
+</div>
+
+## Nepřímá úměrnost jako funkce
+
+Auto má ujet 150 km. Čím rychleji jede, tím kratší dobu jízda trvá. Při rychlosti 30 km/h pojede 5 hodin, při dvakrát větší rychlosti 60 km/h poloviční dobu, 2,5 hodiny. Součin rychlosti a doby je pořád stejný, je to délka cesty: $30 \cdot 5 = 60 \cdot 2{,}5 = 150$. Doba jízdy je proto $t = \frac{150}{v}$. Tuhle úlohu doporučuje Česká školní inspekce:
+
+<ResenyPriklad nelin={{ typ: 'tabulka', predpis: 't = 150/v', xs: [30, 40, 50, 60, 75], graf: true, des: true }} />
+
+To je **nepřímá úměrnost** z tématu 2.46. Teď se na ni podíváš jako na funkci: za $x$ můžeš dosadit jakékoli číslo kromě nuly, i záporné. Ve slovní úloze mají smysl jen kladná čísla, ale v matematice je graf celý.
+
+<ResenyPriklad nelin={{ typ: 'tabulka', predpis: 'y = 12/x', xs: [-6, -2, -1, 1, 2, 6], graf: true }} />
+
+Nula v tabulce chybí, a to schválně. Za $x$ ji dosadit nejde, protože nulou dělit nelze:
+
+<ResenyPriklad nelin={{ typ: 'hodnota', predpis: 'y = 12/x', x: 0 }} />
+
+<div class="box box-postup">
+  <div class="box-title">Nepřímá úměrnost jako funkce</div>
+  <ul>
+    <li><strong>Nepřímá úměrnost</strong> je funkce s předpisem $y = \frac{k}{x}$, kde $k$ je číslo různé od nuly. Číslu $k$ se říká <strong>koeficient nepřímé úměrnosti</strong>. Pro každý bod grafu je součin $x \cdot y = k$.</li>
+    <li>Za $x$ můžeš dosadit každé číslo <strong>kromě nuly</strong>. A protože zlomek s nenulovým čitatelem nulu nedá, ani $y$ nikdy není nula.</li>
+    <li><strong>Grafem</strong> je <strong>hyperbola</strong>. Má dvě oddělené části (větve), které se k osám blíží, ale <strong>nikdy je neprotnou</strong>. Graf neprochází počátkem.</li>
+    <li>Pro $k > 0$ leží větve v <strong>I. a III. kvadrantu</strong> a na každé větvi zvlášť je funkce <strong>klesající</strong>. Pro $k < 0$ leží ve <strong>II. a IV. kvadrantu</strong> a na každé větvi je <strong>rostoucí</strong>.</li>
+    <li>Hyperbola je <strong>souměrná podle počátku</strong>: s bodem $[2;\ 6]$ leží na grafu $y = \frac{12}{x}$ i bod $[-2;\ -6]$.</li>
+  </ul>
+</div>
+
+Se záporným $k$ se větve přesunou do druhého a čtvrtého kvadrantu. Celý rozbor jedné funkce:
+
+<ResenyPriklad nelin={{ typ: 'vlastnosti', predpis: 'y = -6/x' }} />
+
+## Kvadratická funkce y = ax²
+
+Čtverec se stranou 1 cm má obsah 1 cm², se stranou 2 cm obsah 4 cm², se stranou 3 cm obsah 9 cm². Obsah čtverce je $S = a^2$. Když stranu zvětšíš dvakrát, obsah se zvětší čtyřikrát: $4^2 = 16 = 4 \cdot 2^2$. Přímá úměrnost to tedy není. Obsah je ale přímo úměrný **druhé mocnině** strany.
+
+<ResenyPriklad nelin={{ typ: 'tabulka', predpis: 'S = a^2', xs: [0, 1, 2, 3, 4], graf: true }} />
+
+Strana čtverce záporná být nemůže, ale do předpisu $y = x^2$ můžeš dosadit i záporná čísla. Druhá mocnina záporného čísla je kladná: $(-3)^2 = 9$. Opačná čísla proto mají stejnou hodnotu a graf je souměrný podle osy $y$:
+
+<ResenyPriklad nelin={{ typ: 'tabulka', predpis: 'y = x^2', xs: [-3, -2, -1, 0, 1, 2, 3], graf: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Kvadratická funkce y = ax²</div>
+  <ul>
+    <li><strong>Kvadratická funkce</strong> $y = ax^2$ má číslo $a$ různé od nuly. Za $x$ můžeš dosadit každé číslo.</li>
+    <li><strong>Grafem</strong> je <strong>parabola</strong> s <strong>vrcholem</strong> v počátku $V[0;\ 0]$, <strong>souměrná podle osy $y$</strong>.</li>
+    <li>Pro $a > 0$ je parabola <strong>otevřená nahoru</strong>: vrchol je nejnižší bod a nejmenší hodnota funkce je $0$. Do vrcholu funkce klesá, od vrcholu roste. Pro $a < 0$ je <strong>otevřená dolů</strong>: do vrcholu roste, od vrcholu klesá.</li>
+    <li>Čím větší je číslo $a$ bez znaménka, tím je parabola <strong>užší</strong>. Pro $a$ mezi $-1$ a $1$ je širší než graf $y = x^2$.</li>
+    <li>Funkce $y = ax^2 + c$ nemá člen s první mocninou $x$ (říká se jí <strong>ryze kvadratická</strong>). Jejím grafem je parabola $y = ax^2$ posunutá o $c$ nahoru (pro záporné $c$ dolů), s vrcholem $V[0;\ c]$.</li>
+  </ul>
+</div>
+
+Graf kvadratické funkce nakreslíš z tabulky. Zvol $x$ kolem nuly, kladná i záporná, a body spoj plynulou křivkou:
+
+<ResenyPriklad nelin={{ typ: 'graf', predpis: 'y = -x^2/2' }} />
+
+## Co dělají čísla k, a a c
+
+Vyzkoušej si to v modelu. Přepni druh funkce, měň čísla a sleduj graf. Bodem $P$ můžeš posouvat po grafu: u hyperboly uvidíš, že součin $x \cdot y$ je pořád stejný, u paraboly, že opačná $x$ mají stejné $y$. Pak zkus splnit úkoly pod grafem.
+
+<ModelNeprimaKvadraticka client:visible />
+
+U posunuté paraboly určíš vrchol, nejmenší nebo největší hodnotu a průsečíky s osami:
+
+<ResenyPriklad nelin={{ typ: 'vlastnosti', predpis: 'y = x^2 - 4' }} />
+
+## Pro která x má funkce danou hodnotu
+
+U nepřímé úměrnosti dosadíš hodnotu za $y$ a vyřešíš rovnici. Úloha je z testu VŠB-TU Ostrava:
+
+<ResenyPriklad nelin={{ typ: 'hodnotaX', predpis: 'y = 6/x', y: 2 }} />
+
+U paraboly pozor: řešení bývají **dvě**, protože druhou mocninu $9$ má číslo $3$ i číslo $-3$. Vodorovná čára protne parabolu ve dvou bodech souměrných podle osy $y$.
+
+<ResenyPriklad nelin={{ typ: 'hodnotaX', predpis: 'y = 2x^2', y: 18 }} />
+
+## Předpis z jednoho bodu
+
+Lineární funkci určují dva body. Nepřímé úměrnosti stačí **jeden bod**: součin jeho souřadnic je $k$. Tahle úloha je z testu VŠB-TU Ostrava:
+
+<ResenyPriklad nelin={{ typ: 'zBodu', druh: 'neprima', bod: [-1, -3] }} />
+
+Parabole s vrcholem v počátku také stačí jeden bod. Dosadíš ho do $y = ax^2$ a dopočítáš $a$:
+
+<ResenyPriklad nelin={{ typ: 'zBodu', druh: 'kvadraticka', bod: [2, 2] }} />
+
+Když vrchol v počátku není, přečti ho z grafu. Vrchol $V[0;\ c]$ dá číslo $c$, druhý bod pak číslo $a$:
+
+<ResenyPriklad nelin={{ typ: 'zBodu', druh: 'kvadraticka', bod: [1, -1], c: -3 }} />
+
+<div class="box box-postup">
+  <div class="box-title">Předpis z bodu grafu</div>
+  <ol>
+    <li><strong>Nepřímá úměrnost:</strong> vynásob souřadnice bodu, $k = x \cdot y$. Předpis je $y = \frac{k}{x}$.</li>
+    <li><strong>Parabola s vrcholem $[0;\ 0]$:</strong> dosaď bod do $y = ax^2$, vyjde $a = y : x^2$.</li>
+    <li><strong>Parabola s vrcholem $[0;\ c]$:</strong> dosaď bod do $y = ax^2 + c$, vyjde $a = (y - c) : x^2$.</li>
+    <li><strong>Zkouška:</strong> dosaď do předpisu jiný bod, který leží na grafu přesně v mřížce.</li>
+  </ol>
+</div>
+
+## Jak poznat funkci z předpisu, z tabulky a z grafu
+
+Lineární funkce, nepřímá úměrnost a kvadratická funkce se liší ve všem: v předpisu, v tabulce i v grafu.
+
+<div class="tabulka-obal">
+<table>
+<thead><tr><th></th><th>Lineární funkce</th><th>Nepřímá úměrnost</th><th>Kvadratická funkce</th></tr></thead>
+<tbody>
+<tr><td>předpis</td><td>$y = kx + q$, třeba $y = 2x$</td><td>$y = \frac{k}{x}$, třeba $y = \frac{12}{x}$</td><td>$y = ax^2 + c$, třeba $y = 3x^2$</td></tr>
+<tr><td>graf</td><td>přímka</td><td>hyperbola, dvě větve, neprotíná osy</td><td>parabola s vrcholem na ose $y$</td></tr>
+<tr><td>dvakrát větší $x$</td><td>u přímé úměrnosti dvakrát větší $y$: $2 \cdot 6 = 2 \cdot (2 \cdot 3)$</td><td>dvakrát menší $y$: $\frac{12}{6} = \frac{1}{2} \cdot \frac{12}{3}$</td><td>u $y = ax^2$ čtyřikrát větší $y$: $3 \cdot 6^2 = 4 \cdot (3 \cdot 3^2)$</td></tr>
+<tr><td>tabulka</td><td>stejné změny $x$ dávají stejné změny $y$</td><td>součin $x \cdot y$ je pořád stejný</td><td>opačná $x$ mají stejné $y$; u $y = ax^2$ je podíl $y : x^2$ stálý</td></tr>
+</tbody>
+</table>
+</div>
+
+V předpisu se dívej, kde je $x$. Pozor na $y = \frac{x}{3}$: tady je $x$ v čitateli, je to přímá úměrnost $y = \frac{1}{3}x$. Nepřímá úměrnost má $x$ ve **jmenovateli**.
+
+<ResenyPriklad nelin={{ typ: 'druh', predpis: 'y = 12/(2x)' }} />
+
+V tabulce zkoušej vlastnosti postupně: stejné změny, stálý součin, stálý podíl $y : x^2$. Tabulka obdélníků s obsahem 24 cm² je z výkladu R. Blažkové (PdF MU):
+
+<ResenyPriklad nelin={{ typ: 'tabulkaDruh', xs: [1, 2, 3, 4, 6], ys: [24, 12, 8, 6, 4] }} />
+
+<ResenyPriklad nelin={{ typ: 'tabulkaDruh', xs: [-2, -1, 0, 1, 2], ys: [12, 3, 0, 3, 12] }} />
+
+Ke grafu najdeš předpis tak, že nejdřív podle tvaru vyřadíš funkce jiného druhu a pak dosadíš body, které leží přesně v mřížce:
+
+<ResenyPriklad nelin={{ typ: 'predpisKGrafu', predpisy: ['y = x^2 - 2', 'y = 2 - x^2', 'y = 2/x'] }} />
+
+Opačně: k předpisu najdeš graf tak, že z předpisu spočítáš pár bodů a hledáš graf, který jimi prochází.
+
+<ResenyPriklad nelin={{ typ: 'grafKPredpisu', predpis: 'y = -4/x', grafy: ['y = x - 4', 'y = 4/x', 'y = -4/x'] }} />
+
+<ResenyPriklad nelin={{ typ: 'predpisKTabulce', xs: [-2, 1, 2], ys: [-3, 6, 3], predpisy: ['y = 3x', 'y = 6/x', 'y = 1,5x^2'] }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Nepřímá úměrnost a kvadratická funkce krok za krokem</div>
+  <ol>
+    <li><strong>Druh funkce:</strong> $x$ ve jmenovateli a předpis $y = \frac{k}{x}$ je nepřímá úměrnost (hyperbola), $x^2$ je kvadratická funkce (parabola), $x$ jen v první mocnině je lineární funkce (přímka).</li>
+    <li><strong>Tabulka:</strong> dosaď každé $x$. U nepřímé úměrnosti nikdy nedosazuj nulu, u paraboly nejdřív umocni a záporné číslo dej do závorky.</li>
+    <li><strong>Graf:</strong> body z tabulky spoj plynulou křivkou, ne úsečkami. Větve hyperboly přes osu $y$ nespojuj.</li>
+    <li><strong>Vlastnosti:</strong> hyperbola pro $k > 0$ v I. a III. kvadrantu, pro $k < 0$ ve II. a IV. Parabola s vrcholem $[0;\ c]$ je pro $a > 0$ otevřená nahoru, pro $a < 0$ dolů.</li>
+    <li><strong>Předpis z bodu:</strong> $k = x \cdot y$, nebo $a = (y - c) : x^2$.</li>
+    <li><strong>Pro která x má funkce hodnotu:</strong> dosaď ji za $y$ a vyřeš rovnici. U paraboly hledej dvě opačná řešení, ve slovní úloze ponech jen to, které dává smysl.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Ve slovní úloze nejdřív urči, co je $x$ a co $y$, a rozhodni, jaký je to druh závislosti. Pomůže otázka: co se stane, když $x$ zvětším dvakrát? Výsledek ověř dosazením.
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Jak dlouho pojede?"
+  uloha="Auto má ujet 150 km stálou rychlostí. Jak dlouho pojede rychlostí 120 km/h?"
+  uvaha="Úloha je z materiálu České školní inspekce. Součin rychlosti a doby je délka cesty, 150 km. Doba jízdy $t$ (v hodinách) je nepřímo úměrná rychlosti $v$ (v km/h): $t = \frac{150}{v}$."
+  nelin={{ typ: 'hodnota', predpis: 't = 150/v', x: 120, des: true }}
+  odpoved="Auto pojede 1,25 h, tedy 1 h 15 min. Ověření: $120 \cdot 1{,}25 = 150$ km."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Jak rychle musí jet?"
+  uloha="Auto má ujet stejných 150 km. Jakou rychlostí musí jet, aby bylo v cíli za 2 hodiny?"
+  uvaha="Podle České školní inspekce dělala žákům tahle otázka největší potíže, i když čtení z grafu zvládali. Dobu $t = 2$ dosadíš do předpisu $t = \frac{150}{v}$ a vyřešíš rovnici."
+  nelin={{ typ: 'hodnotaX', predpis: 't = 150/v', y: 2, des: true }}
+  odpoved="Auto musí jet rychlostí 75 km/h. Ověření: $75 \cdot 2 = 150$ km."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Dělníci"
+  uloha="Tři dělníci vykopou příkop za 6 dní. Za kolik dní vykope stejný příkop devět dělníků, když pracují stejně rychle?"
+  uvaha="Úloha je z testu České školní inspekce. Kolikrát víc dělníků, tolikrát kratší doba: doba $t$ (ve dnech) je nepřímo úměrná počtu dělníků $n$. Předpis najdeš z jednoho známého bodu $[3;\ 6]$."
+  nelin={{ typ: 'zBodu', druh: 'neprima', bod: [3, 6], x: 'n', y: 't', graf: false }}
+  odpoved="Devět dělníků vykope příkop za $\frac{18}{9} = 2$ dny. Kontrola: třikrát víc dělníků, třikrát kratší doba, $6 : 3 = 2$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Dlaždice"
+  uloha="Čtvercová dlaždice má stranu 20 cm. Kolikrát víc glazury je potřeba na dlaždici se stranou 40 cm, když se glazuje celá horní plocha?"
+  uvaha="Množství glazury je přímo úměrné obsahu plochy. Obsah čtverce je $S = a^2$, kvadratická funkce strany. Spočítej obsah obou dlaždic."
+  nelin={{ typ: 'tabulka', predpis: 'S = a^2', xs: [20, 40] }}
+  odpoved="Strana je dvakrát delší, ale obsah je čtyřikrát větší: $1\,600 : 400 = 4$. Glazury je potřeba čtyřikrát víc, ne dvakrát."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Volný pád"
+  uloha="Kámen pustíš z mostu, který je 45 m nad vodou. Dráhu volně padajícího kamene popisuje přibližně předpis s = 5t² (s v metrech, t v sekundách). Za jak dlouho kámen dopadne do vody?"
+  uvaha="Ve fyzice je dráha volného pádu $s = \frac{1}{2}gt^2$, kde tíhové zrychlení je $g \doteq 9{,}81$ m/s². Polovina je $4{,}905$, zaokrouhleně 5. Odpor vzduchu zanedbáváme. Hledáš čas, pro který je $s = 45$. Čas nemůže být záporný."
+  nelin={{ typ: 'hodnotaX', predpis: 's = 5t^2', y: 45, kladne: true }}
+  odpoved="Kámen dopadne asi za 3 s. Za dvakrát delší dobu by urazil čtyřikrát delší dráhu: $5 \cdot 6^2 = 180 = 4 \cdot 45$ m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Vstupenky"
+  uloha="Třída má na vstupenky 360 Kč. Když stojí vstupenka 30 Kč, koupí jich 12. Za 40 Kč koupí 9 vstupenek, za 60 Kč 6, za 90 Kč 4 a za 120 Kč 3. Jaká funkce popisuje, jak počet vstupenek závisí na ceně? Najdi předpis."
+  uvaha="Cenu jedné vstupenky označíme $x$ (v Kč), počet vstupenek $y$. Za dvakrát dražší vstupenky koupí třída dvakrát méně kusů. Ověř to v tabulce."
+  nelin={{ typ: 'tabulkaDruh', xs: [30, 40, 60, 90, 120], ys: [12, 9, 6, 4, 3] }}
+  odpoved="Je to nepřímá úměrnost $y = \frac{360}{x}$: součin ceny a počtu je vždy 360 Kč. Grafem jsou jen jednotlivé body na hyperbole, protože počet vstupenek je celé číslo."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+Česká školní inspekce popisuje, že se žáci snaží nepřímou úměrnost „napasovat“ na přímou a body hyperboly spojují úsečkami. U každé chyby je dosazení, které ji prozradí.
+
+**1. „Čím víc, tím míň“ je nepřímá úměrnost.** &nbsp; U funkce $y = 10 - x$ s rostoucím $x$ klesá $y$, ale nepřímá úměrnost to není. Součin není stálý: pro $x = 1$ je $y = 9$, pro $x = 2$ je $y = 8$ a $1 \cdot 9 = 2 \cdot 8$ &nbsp;✗<br />
+U nepřímé úměrnosti se dvakrát větší $x$ musí projevit dvakrát menším $y$.
+
+**2. Body spojené úsečkami.** &nbsp; Graf $y = \frac{12}{x}$ mezi body $[2;\ 6]$ a $[4;\ 3]$ není úsečka. Uprostřed úsečky by byl bod $[3;\ 4{,}5]$, ale na grafu je $\frac{12}{3} = 4$. Body spojuj plynulou křivkou, a když si nejsi jistý/á, spočítej bod navíc.
+
+**3. Větve hyperboly spojené přes osu y.** &nbsp; Pro $x = 0$ funkce $y = \frac{12}{x}$ hodnotu nemá, nulou dělit nelze. Graf osu $y$ neprotíná, a tak se větve vlevo a vpravo nesmějí spojit.
+
+**4. Hyperbola klesající všude.** &nbsp; Funkce $y = \frac{6}{x}$ klesá na každé větvi zvlášť. Na celém definičním oboru ne: z $-1 < 1$ by u klesající funkce plynulo $f(-1) > f(1)$, ale $-6 > 6$ &nbsp;✗
+
+**5. Druhá mocnina záporného čísla.** &nbsp; U funkce $y = 2x^2$ pro $x = -3$: $2 \cdot (-3)^2 = -18$ &nbsp;✗<br />
+Druhá mocnina záporného čísla je kladná: $2 \cdot (-3)^2 = 2 \cdot 9 = 18$ ✓. Proto opačná čísla mají stejnou hodnotu.
+
+**6. Jen jedno řešení.** &nbsp; Z rovnice $2x^2 = 18$ vyjde $x^2 = 9$. Řešení je $x = 3$, ale i $x = -3$, protože $2 \cdot (-3)^2 = 18$ ✓. Jen ve slovní úloze (čas, délka) záporné řešení vynecháš.
+
+**7. Kvadratická funkce jako přímá úměrnost.** &nbsp; Dvakrát delší strana čtverce nedává dvakrát větší obsah: $4^2 = 2 \cdot 2^2$ &nbsp;✗<br />
+Obsah se zvětší čtyřikrát: $4^2 = 4 \cdot 2^2$ ✓.
+
+**8. Koeficient k jako podíl.** &nbsp; Graf nepřímé úměrnosti prochází bodem $[2;\ 3]$. Kdo počítá $k = 3 : 2$, dostane předpis $y = \frac{1{,}5}{x}$, který bodem neprochází: $\frac{1{,}5}{2} = 3$ &nbsp;✗<br />
+U nepřímé úměrnosti je stálý součin: $k = 2 \cdot 3 = 6$ ✓.
+
+**9. Číslo a bez druhé mocniny.** &nbsp; Parabola s vrcholem v počátku prochází bodem $[2;\ 8]$. Kdo počítá $a = 8 : 2 = 4$, dostane $y = 4x^2$ a pro $x = 2$: $4 \cdot 2^2 = 8$ &nbsp;✗<br />
+Dělí se druhou mocninou: $a = 8 : 2^2 = 2$ a $2 \cdot 2^2 = 8$ ✓.
+
+**10. Znaménko u k a u a.** &nbsp; Graf $y = -2x^2$ je parabola otevřená dolů: pro $x = 1$ je $y = -2$. Graf $y = -\frac{6}{x}$ leží ve II. a IV. kvadrantu: pro $x = 1$ je $y = -6$, bod je vpravo dole.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní funkci, třeba z domácího úkolu. Kalkulačka popíše vlastnosti a nakreslí graf, sestaví tabulku, spočítá hodnotu i najde všechna $x$ pro danou hodnotu, zjistí, jestli bod leží na grafu, najde předpis z bodu a rozhodne podle předpisu nebo tabulky, jaká je to funkce. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaNeprimaKvadraticka client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (hodnota funkce, čtení z grafu, druh funkce z předpisu a ze situace), *Na cestě* (tabulka podle předpisu, přiřazení tabulky ke grafu, bod na grafu, vlastnosti grafu) a *Splněno* (předpis z bodu, přiřazení předpisu ke grafu a grafu k předpisu, druh funkce z tabulky, slovní úlohy). Předpis piš jako `y = 12/x` nebo `y = 2x^2 - 3` (druhou mocninu stříškou, zlomek lomítkem `y = x^2/2`, desetinné číslo čárkou `y = 0,5x^2`). Pole pod odpovědí ukáže, jak web zápis čte.
+
+<Procvicovani client:visible sada="neprimaKvadraticka" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od hodnoty funkce a druhu funkce přes tabulku a přiřazení grafu po předpis z bodu, předpis ke grafu, druh funkce z tabulky a slovní úlohu.
+
+<KontrolniTest client:visible sada="neprimaKvadraticka" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/prima-a-neprima-umernost/`}>Přímá a nepřímá úměrnost</a> (téma 2.46), kde je nepřímá úměrnost poprvé, <a href={`${base}temata/funkce/`}>funkce, tabulka a graf</a> (téma 2.57) a <a href={`${base}temata/linearni-funkce/`}>lineární funkce</a> (téma 2.58), se kterou se tu nepřímá úměrnost a kvadratická funkce porovnávají.
+- **Souvisí:** <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá mocnina a odmocnina</a> (téma 2.13): rovnice $x^2 = 9$ má dvě řešení, $3$ a $-3$. <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24) a obsah kruhu: i tam se počítá s druhými mocninami délek.
+- **Potom:** na střední škole přijde obecná kvadratická funkce $y = ax^2 + bx + c$, jejíž parabola se posouvá i do strany, a lineární lomená funkce, posunutá hyperbola.
