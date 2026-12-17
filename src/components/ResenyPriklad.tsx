@@ -36,6 +36,8 @@ import ObrazekPyth from './ObrazekPyth';
 import { resPy, type ObrazekP, type ZadaniPy } from '../lib/pythagoras';
 import ObrazekObsah from './ObrazekObsah';
 import { resO, type ObrazekO, type ZadaniO } from '../lib/obsahy';
+import ObrazekTeleso from './ObrazekTeleso';
+import { resT, type ObrazekT, type ZadaniT } from '../lib/telesa';
 import { resC, type JizdniRadZadani, type ZadaniC } from '../lib/cas';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
@@ -167,6 +169,10 @@ interface Props {
   pythagoras?: ZadaniPy;
   /** obvody a obsahy (témata 2.18–2.20), např. {{ typ: 'obdelnik', a: '3 dm', b: '25 cm' }} nebo {{ typ: 'lichobeznik', a: '10', c: '6', v: '5', jednotka: 'cm' }} */
   obsahy?: ZadaniO;
+  /** povrch a objem krychle a kvádru (téma 2.21), např. {{ typ: 'kvadr', a: '50', b: '30', c: '40', jednotka: 'cm', na: 'l' }} nebo {{ typ: 'sitKrychle', bunky: [[0, 0], …] }} */
+  telesa?: ZadaniT;
+  /** u těles: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazekTeleso?: ObrazekT | false;
   /** u obvodů a obsahů: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekObsah?: ObrazekO | false;
   /** u Pythagorovy věty: obrázek místo výchozího, nebo false (bez obrázku) */
@@ -235,6 +241,7 @@ export default function ResenyPriklad(props: Props) {
   let stupnice: StupniceZadani | undefined;
   let obrazek: ObrazekP | undefined;
   let obrazekO: ObrazekO | undefined;
+  let obrazekT: ObrazekT | undefined;
   let dilky: DilkyZadani | undefined;
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
@@ -301,6 +308,11 @@ export default function ResenyPriklad(props: Props) {
     const x = resC(props.cas);
     r = x.r;
     titulek = x.titulek;
+  } else if (props.telesa) {
+    const x = resT(props.telesa);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekT = props.obrazekTeleso === false ? undefined : props.obrazekTeleso ?? x.obrazek;
   } else if (props.obsahy) {
     const x = resO(props.obsahy);
     r = x.r;
@@ -547,6 +559,7 @@ export default function ResenyPriklad(props: Props) {
       {stupnice && <Stupnice s={stupnice} />}
       {obrazek && <ObrazekPyth o={obrazek} />}
       {obrazekO && <ObrazekObsah o={obrazekO} />}
+      {obrazekT && <ObrazekTeleso o={obrazekT} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}

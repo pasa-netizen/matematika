@@ -1,0 +1,228 @@
+---
+tema: "2.21"
+nazev: Povrch a objem krychle a kvádru
+popis: Kvádr vyplníš krychličkami a zjistíš, proč je objem a · b · c. Rozložíš ho na síť a spočítáš povrch. Najdeš všech 11 sítí krychle, převedeš objem na litry a vyřešíš úlohy o akváriu, bazénu a krabici.
+---
+import ModelTelesa from '../../components/ModelTelesa';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaTelesa from '../../components/KalkulackaTelesa';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>popsat <strong>krychli a kvádr</strong>: vrcholy, hrany, stěny a jak se kreslí,</li>
+    <li>spočítat <strong>objem</strong> z krychliček po vrstvách a vzorcem $V = a \cdot b \cdot c$, u krychle $V = a \cdot a \cdot a$,</li>
+    <li>převádět objem na <strong>litry a hektolitry</strong>,</li>
+    <li>rozložit těleso na <strong>síť</strong> a spočítat <strong>povrch</strong>, i u nádoby <strong>bez víka</strong>,</li>
+    <li>poznat, ze kterých šesti čtverců jde složit krychle, a dopočítat <strong>hranu</strong> z objemu nebo povrchu,</li>
+    <li>vyřešit <strong>úlohy z praxe</strong>: akvárium, bazén, nádrž, krabice, pískoviště.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/obvod-a-obsah-mnohouhelniku/`}>obsah čtverce a obdélníku</a> (téma 2.18) a <a href={`${base}temata/prevody-jednotek/`}>převody jednotek objemu</a> (téma 2.16).</p>
+</div>
+
+## Krychle a kvádr
+
+Krabice od bot, cihla nebo akvárium mají tvar **kvádru**. Kvádr má **8 vrcholů**, **12 hran** a **6 stěn**. Stěny jsou obdélníky a protější stěny jsou stejné: dno a víko, přední a zadní stěna, levá a pravá stěna. Hrany vedou ve třech směrech. Jejich délky jsou **rozměry kvádru**: délka $a$, šířka $b$ a výška $c$.
+
+**Krychle** (hrací kostka) je kvádr, který má všechny hrany stejně dlouhé. Všech šest stěn jsou stejné čtverce.
+
+Na papíře kreslíme kvádr ve **volném rovnoběžném promítání**: přední stěnu ve skutečné velikosti, hrany dozadu šikmo pod úhlem $45^\circ$ a zkrácené na polovinu. Hrany, které nejsou vidět, kreslíme čárkovaně.
+
+## Objem: kolik se toho vejde dovnitř
+
+Kolik krychliček s hranou 1 cm se vejde do krabičky, která má dno 4 cm × 3 cm a je 2 cm vysoká? Na dno se vejdou 4 krychličky v řadě a takové řady jsou 3. Jedna vrstva má tedy $4 \cdot 3 = 12$ krychliček. Vrstvy jsou dvě, celkem $12 \cdot 2 = 24$ krychliček.
+
+Jedna krychlička s hranou 1 cm má objem **1 cm³** (krychlový centimetr). Krabička má proto objem 24 cm³.
+
+<ResenyPriklad telesa={{ typ: 'krychlicky', a: 4, b: 3, c: 2 }} />
+
+V modelu nastav rozměry kvádru a posouvej jezdec **Vrstvy**. Uvidíš, jak krychličky zaplňují kvádr vrstvu po vrstvě.
+
+<ModelTelesa client:visible vychozi="objem" />
+
+Počet krychliček ve vrstvě je obsah dna $a \cdot b$ a vrstev je tolik, kolik je kvádr vysoký. Tak dostaneš obecné pravidlo:
+
+<div class="box box-postup">
+  <div class="box-title">Objem kvádru a krychle</div>
+  <p>$$V = a \cdot b \cdot c \qquad\qquad V = a \cdot a \cdot a = a^3$$</p>
+  <p>Objem kvádru je <strong>obsah dna krát výška</strong>. Krychle má všechny hrany stejné, její objem je třetí mocnina hrany. Objem vychází v <strong>krychlových jednotkách</strong>: cm³, dm³, m³.</p>
+</div>
+
+<ResenyPriklad telesa={{ typ: 'kvadr', a: '50', b: '30', c: '40', jednotka: 'cm' }} />
+
+<ResenyPriklad telesa={{ typ: 'krychle', a: '4', jednotka: 'cm' }} />
+
+### Litry a jednotky objemu
+
+U tekutin se objem udává v **litrech**. Litr je přesně krychlový decimetr: $1\ \text{l} = 1\ \text{dm}^3 = 1\,000\ \text{cm}^3$. Mililitr je krychlový centimetr, $1\ \text{ml} = 1\ \text{cm}^3$. Do krychle s hranou 1 m se vejde $10 \cdot 10 \cdot 10 = 1\,000$ litrů, to je 10 hektolitrů: $1\ \text{m}^3 = 10\ \text{hl}$.
+
+Akvárium z předchozího příkladu má objem $60\,000\ \text{cm}^3$, tedy $60\,000 : 1\,000 = 60$ litrů. Když jsou hrany v různých jednotkách, nejdřív je převeď na stejnou jednotku. Teprve pak násob:
+
+<ResenyPriklad telesa={{ typ: 'kvadr', a: '3 dm', b: '25 cm', c: '1 m', na: 'l' }} />
+
+## Povrch: kolik je potřeba materiálu
+
+Kolik papíru potřebuješ na polepení krabičky 4 cm × 3 cm × 2 cm? Rozstřihni krabičku podél hran a rozlož ji do roviny. Vznikne **síť kvádru**: šest obdélníků. **Povrch** je součet obsahů všech stěn, tedy obsah celé sítě.
+
+Protější stěny jsou stejné, proto stačí spočítat tři různé obdélníky a vzít každý dvakrát. Dno a víko mají obsah $4 \cdot 3 = 12$, přední a zadní stěna $4 \cdot 2 = 8$ a boční stěny $3 \cdot 2 = 6$. Povrch je $2 \cdot (12 + 8 + 6) = 2 \cdot 26 = 52$, tedy 52 cm².
+
+<div class="box box-postup">
+  <div class="box-title">Povrch kvádru a krychle</div>
+  <p>$$S = 2 \cdot (a \cdot b + a \cdot c + b \cdot c) \qquad\qquad S = 6 \cdot a \cdot a$$</p>
+  <p>Povrch kvádru: obsahy tří různých stěn sečti a součet vynásob dvěma. Povrch krychle tvoří šest stejných čtverců. Povrch vychází ve <strong>čtverečních jednotkách</strong>: cm², dm², m².</p>
+</div>
+
+Přepni model na **Povrch**. Stejnou barvu mají protější stěny v kvádru i v síti. Zkus nastavit všechny tři hrany stejně: vznikne krychle.
+
+<ResenyPriklad telesa={{ typ: 'kvadr', a: '4', b: '3', c: '2', co: 'povrch', jednotka: 'cm' }} />
+
+<ResenyPriklad telesa={{ typ: 'krychle', a: '3', co: 'povrch', jednotka: 'cm' }} />
+
+### Nádoba bez víka
+
+Akvárium, bazén nebo krabice od bot nemají víko. Mají jen pět stěn: dno jednou, ostatní čtyři stěny ano. Při výpočtu povrchu tedy dno $a \cdot b$ vezmi jen jednou:
+
+<ResenyPriklad telesa={{ typ: 'kvadr', a: '4', b: '3', c: '2', co: 'bezVika', jednotka: 'cm' }} />
+
+## Síť krychle
+
+Síť krychle tvoří šest stejných čtverců. Ne z každých šesti čtverců ale krychle jde složit. Představ si, že jeden čtverec je dno. Čtverce kolem něj přiklopíš nahoru jako stěny. Krychle se složí, když každá stěna (dno, víko, přední, zadní, levá, pravá) vyjde **právě jednou**.
+
+<ResenyPriklad telesa={{ typ: 'sitKrychle', bunky: [[1, 3], [0, 2], [1, 2], [2, 2], [1, 1], [1, 0]] }} />
+
+<ResenyPriklad telesa={{ typ: 'sitKrychle', bunky: [[1, 1], [2, 1], [0, 0], [1, 0], [2, 0], [3, 0]] }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Kolik sítí má krychle?</div>
+  <p>Šest čtverců spojených celými hranami jde poskládat 35 různými způsoby (otočené a překlopené tvary bereme jako stejné). Krychle se dá složit jen z 11 z nich. Přepni model na <strong>Sítě krychle</strong> a zkus je najít všechny. Pomůcka: čtyři čtverce kolem jednoho rohu (blok 2 × 2) sítí krychle nikdy nejsou.</p>
+</div>
+
+## Hrana z objemu nebo povrchu
+
+Když znáš objem kvádru a jeho dno, výšku dostaneš dělením: $c = V : (a \cdot b)$. Do akvária s dnem 50 cm × 30 cm jsme nalili 60 litrů vody. Jak vysoko sahá voda?
+
+<ResenyPriklad telesa={{ typ: 'hledej', hledam: 'vyskaKvadru', V: '60 l', a: '50', b: '30', jednotka: 'cm' }} />
+
+U krychle s povrchem 96 cm² vyděl povrch šesti. Dostaneš obsah jedné stěny, $96 : 6 = 16$, a hrana je číslo, které vynásobené samo sebou dá 16:
+
+<ResenyPriklad telesa={{ typ: 'hledej', hledam: 'hranaKrychlePovrch', S: '96', jednotka: 'cm' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Povrch a objem krychle a kvádru</div>
+  <ol>
+    <li><strong>Rozmysli, co hledáš.</strong> Kolik se vejde dovnitř (voda, písek, krychličky), to je <strong>objem</strong>. Kolik materiálu je na obal (papír, barva, sklo), to je <strong>povrch</strong>.</li>
+    <li><strong>Převeď všechny hrany na stejnou jednotku.</strong></li>
+    <li><strong>Objem:</strong> $V = a \cdot b \cdot c$, krychle $V = a \cdot a \cdot a$. Výsledek je v cm³, dm³, m³. Litr je dm³.</li>
+    <li><strong>Povrch:</strong> $S = 2 \cdot (a \cdot b + a \cdot c + b \cdot c)$, krychle $S = 6 \cdot a \cdot a$. Výsledek je v cm², dm², m². Bez víka vezmi dno jen jednou.</li>
+    <li><strong>Hrana z objemu:</strong> $c = V : (a \cdot b)$. U krychle hledej číslo, které vynásobené třikrát samo sebou dá objem.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nejdřív rozhodni, jestli hledáš objem, nebo povrch.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Akvárium"
+  uloha="Akvárium tvaru kvádru má dno 120 cm × 40 cm a je 60 cm vysoké. Voda v něm sahá 5 cm pod horní okraj. Kolik litrů vody je v akváriu?"
+  uvaha="Voda tvoří kvádr s dnem akvária. Jeho výška je výška hladiny: $60 - 5 = 55$ cm. Objem převedeme na litry."
+  telesa={{ typ: 'kvadr', a: '120', b: '40', c: '55', jednotka: 'cm', na: 'l' }}
+  obrazekTeleso={{ kvadr: { a: 120, b: 40, c: 60, popisky: ['120 cm', '40 cm', '60 cm'], voda: 55, vodaText: '55 cm' } }}
+  odpoved="V akváriu je 264 litrů vody."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Bazén"
+  uloha="Bazén tvaru kvádru je 3 m dlouhý, 2 m široký a 1,5 m hluboký. Každou minutu do něj přitečou 3 hl vody. Za jak dlouho se celý naplní?"
+  uvaha="Potřebujeme objem bazénu v hektolitrech. Pak zjistíme, kolikrát se do něj vejdou 3 hl."
+  telesa={{ typ: 'kvadr', a: '3', b: '2', c: '1,5', jednotka: 'm', na: 'hl' }}
+  odpoved="Bazén pojme 90 hl vody. Naplní se za $90 : 3 = 30$ minut."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Nátěr nádrže"
+  uloha="Nádrž tvaru kvádru bez víka má dno 5 m × 4 m a je 2,5 m hluboká. Zevnitř ji natřeme barvou. Jeden litr barvy stačí na 5 m², barva se prodává v plechovkách po 2,5 litru. Kolik plechovek musíme koupit?"
+  uvaha="Natírá se dno a čtyři stěny, víko nádrž nemá. Hledáme povrch bez víka."
+  telesa={{ typ: 'kvadr', a: '5', b: '4', c: '2,5', co: 'bezVika', jednotka: 'm' }}
+  odpoved="Barvy je potřeba $65 : 5 = 13$ litrů. Jedna plechovka má 2,5 litru, $13 : 2{,}5 = 5{,}2$. Pět plechovek by nestačilo, musíme koupit 6 plechovek."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Dárková krabička"
+  uloha="Dárková krabička má tvar krychle s hranou 15 cm. Kolik dm² papíru je potřeba na její polepení, když nepočítáme s přesahy?"
+  uvaha="Papír pokryje všech šest stěn, hledáme povrch krychle. Výsledek převedeme na dm²."
+  telesa={{ typ: 'krychle', a: '15', co: 'povrch', jednotka: 'cm', na: 'dm2' }}
+  odpoved="Na polepení je potřeba 13,5 dm² papíru."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Kostky v krabici"
+  uloha="Krabice má vnitřní rozměry 30 cm × 20 cm × 10 cm. Kolik kostek s hranou 5 cm se do ní vejde, když je skládáme těsně k sobě?"
+  uvaha="Nejdřív objem krabice. Pak zjistíme, kolikrát se do něj vejde objem jedné kostky."
+  telesa={{ typ: 'kvadr', a: '30', b: '20', c: '10', jednotka: 'cm' }}
+  odpoved="Jedna kostka má objem $5 \cdot 5 \cdot 5 = 125$ cm³. Do krabice se jich vejde $6\,000 : 125 = 48$. Kontrola jinak: podél hran se vejde $30 : 5 = 6$, $20 : 5 = 4$ a $10 : 5 = 2$ kostek, celkem $6 \cdot 4 \cdot 2 = 48$ kostek."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Akvárium má v decimetrech rozměry 12 × 4 × 5,5. Odhad: $12 \cdot 4 \cdot 5 = 240$ a $12 \cdot 4 \cdot 6 = 288$. Výsledek 264 litrů leží mezi nimi, to sedí. Kontroluj i jednotky: objem musí vyjít v cm³, dm³ nebo litrech, povrch v cm² nebo m². Plechovky a balení zaokrouhlujeme <strong>nahoru</strong>, jinak by barva nestačila.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Jen tři stěny místo šesti.** &nbsp; Povrch kvádru 4 cm × 3 cm × 2 cm není 26 cm² ✗<br />
+Součet $4 \cdot 3 + 4 \cdot 2 + 3 \cdot 2 = 26$ jsou jen tři stěny. Každá je v síti dvakrát: $2 \cdot (12 + 8 + 6) = 52$ ✓
+
+**2. Povrch krychle jako šestkrát hrana.** &nbsp; Krychle s hranou 3 cm nemá povrch 18 cm² ✗<br />
+Stěna je čtverec s obsahem $3 \cdot 3 = 9$. Povrch je $6 \cdot 3 \cdot 3 = 54$, tedy 54 cm² ✓
+
+**3. Objem krychle jako trojnásobek hrany.** &nbsp; $4^3 = 3 \cdot 4$ &nbsp;✗<br />
+Třetí mocnina znamená vynásobit tři stejné hrany: $4^3 = 4 \cdot 4 \cdot 4 = 64$ ✓
+
+**4. Násobení různých jednotek.** &nbsp; Kvádr 3 dm × 25 cm × 1 m nemá objem 75 ✗<br />
+Nejdřív převeď hrany na stejnou jednotku, třeba na centimetry: $30 \cdot 25 \cdot 100 = 75\,000$. To je 75 000 cm³ neboli 75 litrů ✓
+
+**5. Litr jako centimetr krychlový.** &nbsp; $60\,000\ \text{cm}^3 = 60\,000\ \text{l}$ &nbsp;✗<br />
+Litr je krychlový decimetr, $1\ \text{l} = 1\,000\ \text{cm}^3$, proto $60\,000\ \text{cm}^3 = 60\ \text{l}$ ✓
+
+**6. Víko navíc.** &nbsp; Krabička bez víka 4 cm × 3 cm × 2 cm nemá povrch 52 cm² ✗<br />
+Dno je jen jednou: $12 + 2 \cdot 8 + 2 \cdot 6 = 40$, tedy 40 cm² ✓
+
+**7. Dvakrát delší hrana, dvakrát větší objem.** &nbsp; Krychle s hranou 2 cm nemá dvakrát větší objem než krychle s hranou 1 cm ✗<br />
+Do velké krychle se vejde $2 \cdot 2 \cdot 2 = 8$ malých. Objem je 8krát větší, povrch $2 \cdot 2 = 4$krát ✓
+
+**8. Špatná jednotka výsledku.** &nbsp; Objem kvádru 4 cm × 3 cm × 2 cm není 24 cm² ✗<br />
+Objem je v krychlových jednotkách, 24 cm³. Povrch je ve čtverečních, 52 cm² ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Kalkulačka spočítá objem a povrch kvádru i krychle, povrch bez víka, výšku kvádru z objemu a hranu krychle z objemu nebo povrchu. Výsledek umí převést třeba na litry. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaTelesa client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`2,5`).
+
+<Procvicovani client:visible sada="telesa" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od krychliček po slovní úlohu.
+
+<KontrolniTest client:visible sada="telesa" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/obvod-a-obsah-mnohouhelniku/`}>Obvod a obsah čtverce, obdélníku a mnohoúhelníku</a> (téma 2.18), <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá a třetí mocnina</a> (téma 2.13) a <a href={`${base}temata/prevody-jednotek/`}>Převody jednotek délky, obsahu a objemu</a> (téma 2.16)
+- **Potom:** povrch a objem hranolů (téma 2.22), kde podstavou bude trojúhelník nebo lichoběžník a objem spočítáš stejně jako obsah podstavy krát výška, a <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), se kterou dopočítáš úhlopříčku stěny i celého kvádru.

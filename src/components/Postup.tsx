@@ -4,6 +4,7 @@ import PisemnyVypocet from './PisemnyVypocet';
 import OsaNerovnice from './OsaNerovnice';
 import GrafSoustavy from './GrafSoustavy';
 import GrafFunkce from './GrafFunkce';
+import ObrazekTeleso from './ObrazekTeleso';
 import { popisOsy } from '../lib/nerovnice';
 import { tex } from '../lib/zlomky';
 import type { ReseniZobrazeni } from '../lib/priklad';
@@ -37,6 +38,7 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
             {k.osaNer && <OsaNerovnice od={k.osaNer.od} do={k.osaNer.do} m={k.osaNer.m} obor={k.osaNer.obor} popis={popisOsy(k.osaNer)} />}
             {k.grafSoustavy && <GrafSoustavy g={k.grafSoustavy} />}
             {k.grafFunkce && <GrafFunkce g={k.grafFunkce} />}
+            {k.teleso && <ObrazekTeleso o={k.teleso} />}
           </li>
         ))}
       </ol>

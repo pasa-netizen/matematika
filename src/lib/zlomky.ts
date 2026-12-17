@@ -5,6 +5,7 @@ import type { Mrizka } from './mrizka.ts';
 import type { OsaNer } from './nerovnice.ts';
 import type { GrafSoustavyZadani } from './soustavy.ts';
 import type { GrafFunkceZadani } from './linearni-funkce.ts';
+import type { ObrazekT } from './telesa.ts';
 
 export interface Zlomek {
   /** čitatel (může být záporný) */
@@ -28,6 +29,8 @@ export interface Krok {
   grafSoustavy?: GrafSoustavyZadani;
   /** graf lineární funkce: přímky nebo úsečky, body, schod se směrnicí (téma 2.58) */
   grafFunkce?: GrafFunkceZadani;
+  /** obrázek tělesa nebo sítě (téma 2.21) */
+  teleso?: ObrazekT;
 }
 
 // ---------------------------------------------------------------------------

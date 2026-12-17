@@ -109,7 +109,7 @@ export function prectiDelku(vstup: string, jid?: string, druh: Druh = 'delka'): 
 }
 
 /** Délky převede na stejnou (nejmenší použitou) jednotku; kroky převodu, když jsou potřeba. */
-function sjednot(delky: Delka[]): { x: R[]; j: Jednotka | null; kroky: Krok[] } {
+export function sjednot(delky: Delka[]): { x: R[]; j: Jednotka | null; kroky: Krok[] } {
   const s = delky.filter((d) => d.j);
   if (!s.length) return { x: delky.map((d) => d.x), j: null, kroky: [] };
   if (s.length !== delky.length) throw new ChybaO('Napiš jednotku u všech délek, nebo u žádné.');

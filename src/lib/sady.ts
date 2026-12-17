@@ -19,6 +19,7 @@ import { generuj as genPoradi } from './generator-poradi.ts';
 import { generuj as genJednotky } from './generator-jednotky.ts';
 import { generuj as genPythagoras } from './generator-pythagoras.ts';
 import { generujMnohouhelniky, generujRovnobezniky, generujTrojuhelniky } from './generator-obsahy.ts';
+import { generuj as genTelesa } from './generator-telesa.ts';
 import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
@@ -491,6 +492,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (4,5). Násob stranu výškou, ne dvě strany.',
+  },
+  telesa: {
+    generuj: genTelesa,
+    popisUrovni: {
+      1: 'Počet krychliček v kvádru, je to síť krychle?, objem a povrch krychle a kvádru s celými čísly.',
+      2: 'Desetinná čísla, hrany v různých jednotkách, objem v litrech, povrch nádoby bez víka, hrana nebo výška z objemu či povrchu.',
+      3: 'Slovní úlohy: akvárium, bazén v hektolitrech, nátěr nádrže, krabice a kostky, pískoviště, kámen pod vodou, zvětšená krychle.',
+    },
+    klic: 'procvicovani-telesa',
+    dovednost: 'Povrch a objem krychle a kvádru ovládáš.',
+    test: [
+      { u: 1, typ: 'krychlicky' },
+      { u: 1, typ: 'sit' },
+      { u: 1, typ: 'objem' },
+      { u: 1, typ: 'povrch' },
+      { u: 2, typ: 'jednotky' },
+      { u: 2, typ: 'bezVika' },
+      { u: 2, typ: 'zpet' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5), velké číslo můžeš psát s mezerami (60 000).',
   },
   pomer: {
     generuj: genPomer,

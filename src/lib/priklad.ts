@@ -10,6 +10,7 @@ import { zkontrolujZavorky } from './poradi.ts';
 import { prectiJednotku, prectiUdaj, type StupniceZadani } from './jednotky.ts';
 import type { ObrazekP } from './pythagoras.ts';
 import type { ObrazekO } from './obsahy.ts';
+import type { ObrazekT } from './telesa.ts';
 import { textCas, zkontrolujCas, zkontrolujDobu, type JizdniRadZadani } from './cas.ts';
 import { zkontrolujCasti, zkontrolujPomer, type DilkyZadani } from './pomer.ts';
 import { zkontrolujHodnoty, type GrafZadani } from './umernost.ts';
@@ -144,6 +145,8 @@ export interface Priklad {
   obrazek?: ObrazekP;
   /** obrázek útvaru k obvodům a obsahům: obdélník, trojúhelník, lichoběžník, útvar ve čtvercové síti (témata 2.18–2.20) */
   obrazekObsah?: ObrazekO;
+  /** obrázek tělesa nebo sítě: kvádr, krychle, síť krychle (téma 2.21) */
+  obrazekTeleso?: ObrazekT;
   /** jízdní řád u zadání (téma 2.17) */
   jizdniRad?: JizdniRadZadani;
   /** celek rozdělený na dílky podle poměru (téma 2.45) */
