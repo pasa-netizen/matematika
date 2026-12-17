@@ -38,6 +38,7 @@ import ObrazekObsah from './ObrazekObsah';
 import { resO, type ObrazekO, type ZadaniO } from '../lib/obsahy';
 import ObrazekTeleso from './ObrazekTeleso';
 import { resT, type ObrazekT, type ZadaniT } from '../lib/telesa';
+import { resH, type ZadaniH } from '../lib/hranoly';
 import { resC, type JizdniRadZadani, type ZadaniC } from '../lib/cas';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
@@ -171,6 +172,8 @@ interface Props {
   obsahy?: ZadaniO;
   /** povrch a objem krychle a kvádru (téma 2.21), např. {{ typ: 'kvadr', a: '50', b: '30', c: '40', jednotka: 'cm', na: 'l' }} nebo {{ typ: 'sitKrychle', bunky: [[0, 0], …] }} */
   telesa?: ZadaniT;
+  /** povrch a objem hranolů (téma 2.22), např. {{ typ: 'hranol', podstava: { druh: 'pravouhly', a: '3', b: '4', c: '5' }, v: '10', co: 'povrch', jednotka: 'cm' }} */
+  hranoly?: ZadaniH;
   /** u těles: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekTeleso?: ObrazekT | false;
   /** u obvodů a obsahů: obrázek místo výchozího, nebo false (bez obrázku) */
@@ -308,6 +311,11 @@ export default function ResenyPriklad(props: Props) {
     const x = resC(props.cas);
     r = x.r;
     titulek = x.titulek;
+  } else if (props.hranoly) {
+    const x = resH(props.hranoly);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekT = props.obrazekTeleso === false ? undefined : props.obrazekTeleso ?? x.obrazek;
   } else if (props.telesa) {
     const x = resT(props.telesa);
     r = x.r;

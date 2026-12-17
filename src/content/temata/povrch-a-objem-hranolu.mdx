@@ -1,0 +1,206 @@
+---
+tema: "2.22"
+nazev: Povrch a objem hranolů
+popis: Hranol poskládáš z plátků a zjistíš, proč je objem obsah podstavy krát výška. Rozložíš ho na síť a spočítáš povrch. Naučíš se trojboký hranol, hranol s lichoběžníkem i šestiúhelníkem a vyřešíš úlohy o stanu, žlabu, bazénu a příkopu.
+---
+import ModelHranoly from '../../components/ModelHranoly';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaHranoly from '../../components/KalkulackaHranoly';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>hranol</strong>, jeho <strong>podstavy</strong>, <strong>plášť</strong> a <strong>výšku</strong> a spočítat jeho vrcholy, hrany a stěny,</li>
+    <li>spočítat <strong>objem</strong> hranolu: $V = S_p \cdot v$, obsah podstavy krát výška,</li>
+    <li>rozložit hranol na <strong>síť</strong> a spočítat <strong>plášť</strong> $S_{pl} = o \cdot v$ a <strong>povrch</strong> $S = 2 \cdot S_p + S_{pl}$,</li>
+    <li>počítat s podstavou <strong>trojúhelník, rovnoběžník, kosočtverec, lichoběžník</strong> i pravidelný <strong>šestiúhelník</strong>,</li>
+    <li>dopočítat <strong>výšku hranolu</strong> z objemu,</li>
+    <li>vyřešit <strong>úlohy z praxe</strong>: stan, žlab, střecha, příkop, bazén se šikmým dnem, sloupky plotu.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/povrch-a-objem-krychle-a-kvadru/`}>povrch a objem krychle a kvádru</a> (téma 2.21), <a href={`${base}temata/obsah-trojuhelniku/`}>obsah trojúhelníku</a> (téma 2.19) a <a href={`${base}temata/obsah-rovnobezniku-a-lichobezniku/`}>obsah rovnoběžníku a lichoběžníku</a> (téma 2.20).</p>
+</div>
+
+## Co je hranol
+
+Stan, střecha domu, šestiboká tužka nebo čokoládová tyčinka s trojúhelníkovým průřezem mají tvar **hranolu**. Hranol má dvě **podstavy**. Jsou to shodné mnohoúhelníky, které leží proti sobě v rovnoběžných rovinách. Podstavy spojují **boční stěny**. Na základní škole počítáme s **kolmými hranoly**: boční hrany jsou kolmé na podstavy a boční stěny jsou obdélníky. Všechny boční stěny dohromady tvoří **plášť**.
+
+**Výška hranolu** $v$ je vzdálenost obou podstav. Když hranol leží, třeba stan nebo žlab, je jeho výška vlastně **délka**. Pozor, výška hranolu není výška podstavy. Výšku trojúhelníku v podstavě značíme $v_a$, výšku lichoběžníku $v_l$.
+
+Hranol se jmenuje podle podstavy. **Trojboký** má podstavu trojúhelník, **čtyřboký** čtyřúhelník, **šestiboký** šestiúhelník. Kvádr a krychle jsou také hranoly, čtyřboké. Podstavou je obdélník, nebo čtverec.
+
+<ResenyPriklad hranoly={{ typ: 'prvky', n: 6, co: 'hrany' }} />
+
+Platí to pro každý hranol: když má podstava $n$ stran, má hranol $2 \cdot n$ vrcholů, $3 \cdot n$ hran a $n + 2$ stěn. Trojboký hranol má 6 vrcholů, 9 hran a 5 stěn.
+
+## Objem: obsah podstavy krát výška
+
+U kvádru jsi objem počítal/a jako obsah dna krát výška. Na dno se vešlo $a \cdot b$ krychliček a vrstev bylo $c$. U hranolu to funguje stejně. Rozřež ho rovnoběžně s podstavou na plátky silné 1 cm. Každý plátek má podstavu s obsahem $S_p$, a proto objem $S_p$ krychlových centimetrů. Plátků je tolik, kolik měří výška hranolu.
+
+V modelu vyber podstavu a posouvej jezdec **Plátky**. Pak přepni na **Půl kvádru**: kvádr rozříznutý úhlopříčkou dna se rozpadne na dva stejné trojboké hranoly. Každý má poloviční objem a jeho podstava je polovina obdélníku.
+
+<ModelHranoly client:visible vychozi="platky" />
+
+<div class="box box-postup">
+  <div class="box-title">Objem hranolu</div>
+  <p>$$V = S_p \cdot v$$</p>
+  <p>Objem hranolu je <strong>obsah podstavy krát výška hranolu</strong>. Nejdřív spočítej obsah podstavy podle jejího tvaru, pak násob výškou. Objem vychází v <strong>krychlových jednotkách</strong>: cm³, dm³, m³. Pro kvádr je to známé $V = a \cdot b \cdot c$.</p>
+</div>
+
+<ResenyPriklad hranoly={{ typ: 'hranol', podstava: { druh: 'pravouhly', a: '3', b: '4' }, v: '10', jednotka: 'cm' }} />
+
+U lichoběžníku spočítej obsah podstavy podle vzorce z tématu 2.20:
+
+<ResenyPriklad hranoly={{ typ: 'hranol', podstava: { druh: 'lichobeznik', a: '10', c: '8', vl: '6' }, v: '16', jednotka: 'cm' }} />
+
+## Povrch: dvě podstavy a plášť
+
+Rozstřihni hranol podél bočních hran a rozlož ho do roviny. Vznikne **síť hranolu**: dvě shodné podstavy a plášť. Plášť tvoří obdélníky, u každé strany podstavy jeden. Všechny jsou vysoké jako hranol, takže vedle sebe tvoří **jeden dlouhý obdélník**. Jedna jeho strana je **obvod podstavy** $o$, druhá **výška hranolu** $v$.
+
+Přepni model na **Síť a povrch**. Stejnou barvu má stěna v hranolu i v síti. Změň výšku a sleduj, co se mění.
+
+<ModelHranoly client:visible vychozi="sit" />
+
+<div class="box box-postup">
+  <div class="box-title">Povrch hranolu</div>
+  <p>$$S_{pl} = o \cdot v \qquad\qquad S = 2 \cdot S_p + S_{pl}$$</p>
+  <p>Plášť je obvod podstavy krát výška hranolu. Povrch jsou <strong>obě podstavy</strong> a plášť. Povrch vychází ve <strong>čtverečních jednotkách</strong>: cm², dm², m².</p>
+</div>
+
+K obvodu potřebuješ <strong>všechny strany</strong> podstavy, u pravoúhlého trojúhelníku i přeponu:
+
+<ResenyPriklad hranoly={{ typ: 'hranol', podstava: { druh: 'pravouhly', a: '3', b: '4', c: '5' }, v: '10', co: 'povrch', jednotka: 'cm' }} />
+
+<ResenyPriklad hranoly={{ typ: 'hranol', podstava: { druh: 'trojuhelnik', a: '8', va: '3', b: '5', c: '5' }, v: '10', co: 'povrch', jednotka: 'cm' }} />
+
+<ResenyPriklad hranoly={{ typ: 'hranol', podstava: { druh: 'lichobeznik', a: '9', c: '6', vl: '4', b: '5', d: '4' }, v: '10', co: 'povrch', jednotka: 'cm' }} />
+
+### Když jedna stěna chybí
+
+Žlab, koryto nebo akvárium nemají víko. Spočítej celý povrch a chybějící stěnu odečti, nebo ji rovnou vynech. Žlab s průřezem rovnoramenného trojúhelníku je otevřený nahoře, chybí mu obdélník u strany $a$:
+
+<ResenyPriklad hranoly={{ typ: 'hranol', podstava: { druh: 'trojuhelnik', a: '6', va: '4', b: '5', c: '5' }, v: '20', co: 'povrch', otevreno: 0, otoc: 2, jednotka: 'dm' }} />
+
+## Výška z objemu
+
+Když znáš objem a obsah podstavy, výšku dostaneš dělením: $v = V : S_p$. Trojboký hranol má objem 11,1 dm³ a jeho podstava má obsah 200 cm². Než začneš dělit, převeď objem na cm³:
+
+<ResenyPriklad hranoly={{ typ: 'hledej', hledam: 'vyska', V: '11,1 dm3', podstava: { druh: 'zadana', Sp: '200 cm2' }, jednotka: 'cm' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Povrch a objem hranolu</div>
+  <ol>
+    <li><strong>Najdi podstavy.</strong> Jsou to dvě shodné stěny proti sobě, podle nich se hranol jmenuje. Výška hranolu je jejich vzdálenost. U ležícího hranolu je to jeho délka.</li>
+    <li><strong>Převeď všechny délky na stejnou jednotku.</strong></li>
+    <li><strong>Obsah podstavy</strong> $S_p$ spočítej podle jejího tvaru: trojúhelník $\frac{a \cdot v_a}{2}$, rovnoběžník $a \cdot v_a$, lichoběžník $\frac{(a + c) \cdot v_l}{2}$.</li>
+    <li><strong>Objem:</strong> $V = S_p \cdot v$. Litr je dm³.</li>
+    <li><strong>Povrch:</strong> obvod podstavy $o$ (součet všech stran), plášť $S_{pl} = o \cdot v$, povrch $S = 2 \cdot S_p + S_{pl}$. Chybí-li stěna, odečti ji.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nejdřív najdi podstavu a výšku hranolu a rozhodni, jestli hledáš objem, nebo povrch.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Stan"
+  uloha="Stan má tvar trojbokého hranolu. Vchod je rovnoramenný trojúhelník: dole je široký 3 m, vysoký 2 m a obě šikmé strany mají 2,5 m. Stan je 4 m dlouhý. Kolik m³ vzduchu je ve stanu a kolik m² látky je na celý stan i s podlahou?"
+  uvaha="Podstava hranolu je trojúhelník vchodu, výška hranolu je délka stanu. Látka pokryje obě čela, dvě šikmé stěny i podlahu, to je celý povrch. Objem: $S_p = 3 \cdot 2 : 2 = 3$ m², $V = 3 \cdot 4 = 12$ m³. Povrch spočítáme podrobně:"
+  hranoly={{ typ: 'hranol', podstava: { druh: 'trojuhelnik', a: '3', va: '2', b: '2,5', c: '2,5' }, v: '4', co: 'povrch', jednotka: 'm' }}
+  odpoved="Ve stanu je 12 m³ vzduchu. Na stan je potřeba 38 m² látky."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Žlab na krmení"
+  uloha="Žlab má tvar trojbokého hranolu. Jeho průřez je pravoúhlý trojúhelník s odvěsnami 0,4 m a 0,3 m, žlab je 2 m dlouhý. Kolik litrů krmení se do něj vejde?"
+  uvaha="Průřez je podstava, délka žlabu je výška hranolu. Hledáme objem v litrech: $1\ \text{m}^3 = 1\,000\ \text{l}$."
+  hranoly={{ typ: 'hranol', podstava: { druh: 'pravouhly', a: '0,4', b: '0,3' }, v: '2', jednotka: 'm', na: 'l' }}
+  odpoved="Do žlabu se vejde 120 litrů krmení."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Bazén se šikmým dnem"
+  uloha="Bazén je 25 m dlouhý a 10 m široký. Dno je šikmé: na mělkém konci je bazén hluboký 1 m, na hlubokém 1,8 m. Čerpadlo načerpá za hodinu 250 hl vody. Za kolik hodin bude bazén plný?"
+  uvaha="Boční stěna bazénu je lichoběžník. Jeho rovnoběžné strany jsou obě hloubky a jeho výška je délka bazénu 25 m. Ten lichoběžník je podstava hranolu a šířka bazénu 10 m je výška hranolu."
+  hranoly={{ typ: 'hranol', podstava: { druh: 'lichobeznik', a: '1,8', c: '1', vl: '25', d: '25' }, v: '10', jednotka: 'm', na: 'hl', otoc: 3 }}
+  odpoved="Bazén pojme 3 500 hl vody. Bude plný za $3\,500 : 250 = 14$ hodin."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Příkop"
+  uloha="Kopáči vyhloubili příkop dlouhý 40 m. Jeho průřez je lichoběžník: nahoře je příkop široký 1,4 m, na dně 0,6 m a je 0,5 m hluboký. Kolik jízd musí udělat auto, které najednou odveze 8 m³ zeminy?"
+  uvaha="Vykopaná zemina má tvar hranolu. Podstavou je lichoběžník průřezu, výškou hranolu je délka příkopu."
+  hranoly={{ typ: 'hranol', podstava: { druh: 'lichobeznik', a: '1,4', c: '0,6', vl: '0,5' }, v: '40', jednotka: 'm', otoc: 2 }}
+  odpoved="Zeminy je 20 m³. Auto ji odveze za $20 : 8 = 2{,}5$ jízdy. Dvě jízdy nestačí, auto musí jet 3krát."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Natírání sloupků"
+  uloha="Plot má 15 dřevěných sloupků tvaru pravidelného čtyřbokého hranolu. Podstava je čtverec se stranou 16 cm, sloupek je 180 cm vysoký. Natírá se plášť a horní podstava, spodní podstava je v zemi. Každý sloupek natřeme dvakrát a 1 kg barvy stačí na 6 m². Kolik kilogramů barvy spotřebujeme?"
+  uvaha="U jednoho sloupku natíráme jen jednu podstavu a plášť. Výsledek převedeme na m²."
+  hranoly={{ typ: 'hranol', podstava: { druh: 'ctverec', a: '16' }, v: '180', co: 'povrch', otevreno: 'podstava', jednotka: 'cm', na: 'm2' }}
+  odpoved="Patnáct sloupků natřených dvakrát: $1{,}1776 \cdot 15 \cdot 2 = 35{,}328$ m². Barvy spotřebujeme $35{,}328 : 6 = 5{,}888$ kg, tedy asi 5,9 kg."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Trojboký hranol s pravoúhlou podstavou je polovina kvádru. Žlab z úlohy 2 by jako kvádr 4 dm × 3 dm × 20 dm měl 240 litrů, polovina je 120 litrů, to sedí. Kontroluj i jednotky: objem musí vyjít v krychlových jednotkách nebo litrech, povrch ve čtverečních. Jízdy, plechovky a balení zaokrouhlujeme <strong>nahoru</strong>.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Výška podstavy místo výšky hranolu.** &nbsp; Hranol s trojúhelníkovou podstavou ($a = 8$ cm, $v_a = 3$ cm) a výškou 10 cm nemá objem $8 \cdot 3 : 2 \cdot 3 = 36$ cm³ ✗<br />
+Výška podstavy $v_a$ patří do obsahu podstavy, výška hranolu $v$ až do objemu: $12 \cdot 10 = 120$ cm³ ✓
+
+**2. Trojúhelník bez dělení dvěma.** &nbsp; Trojboký hranol s odvěsnami 3 cm a 4 cm a výškou 10 cm nemá objem $3 \cdot 4 \cdot 10 = 120$ cm³ ✗<br />
+To by byl celý kvádr. Podstava je polovina obdélníku: $3 \cdot 4 : 2 = 6$, objem $6 \cdot 10 = 60$ cm³ ✓
+
+**3. Jen jedna podstava.** &nbsp; Povrch hranolu z chyby 2 (přepona 5 cm) není $6 + 120 = 126$ cm² ✗<br />
+Hranol má dvě podstavy: $2 \cdot 6 + 120 = 132$ cm² ✓
+
+**4. Zapomenutá strana v obvodu.** &nbsp; Plášť téhož hranolu není $(3 + 4) \cdot 10 = 70$ cm² ✗<br />
+Plášť má tři obdélníky, k obvodu patří i přepona: $(3 + 4 + 5) \cdot 10 = 120$ cm² ✓
+
+**5. Kosočtverec jako čtverec.** &nbsp; Kosočtverec se stranou 5 cm a výškou 4 cm nemá obsah $5 \cdot 5 = 25$ cm² ✗<br />
+Obsah je strana krát výška: $5 \cdot 4 = 20$ cm². Hranol vysoký 10 cm má objem $20 \cdot 10 = 200$ cm³ ✓
+
+**6. Lichoběžník bez dělení dvěma.** &nbsp; Lichoběžník se základnami 10 cm a 8 cm a výškou 6 cm nemá obsah $(10 + 8) \cdot 6 = 108$ cm² ✗<br />
+Dva lichoběžníky tvoří rovnoběžník, jeden je polovina: $108 : 2 = 54$ cm² ✓
+
+**7. Násobení různých jednotek.** &nbsp; Žlab s odvěsnami 40 cm a 30 cm a délkou 2 m nemá objem 1 200 cm³ ✗<br />
+Čísla 40, 30 a 2 nejsou ve stejných jednotkách. Nejdřív převeď délku: 2 m = 200 cm. Objem je $600 \cdot 200 = 120\,000$ cm³, tedy 120 litrů ✓
+
+**8. Plášť místo povrchu.** &nbsp; Povrch hranolu z chyby 2 není 120 cm², to je jen plášť ✗<br />
+Plášť jsou jen boční stěny. K povrchu přičti obě podstavy: $S = 2 \cdot 6 + 120 = 132$ cm² ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Vyber tvar podstavy a co chceš počítat: objem, povrch, plášť, povrch nádoby bez víka, nebo výšku hranolu z objemu. Kalkulačka zkontroluje, jestli údaje k sobě sedí, a výsledek umí převést třeba na litry. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaHranoly client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`2,5`).
+
+<Procvicovani client:visible sada="hranoly" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od počítání hran po slovní úlohu.
+
+<KontrolniTest client:visible sada="hranoly" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/povrch-a-objem-krychle-a-kvadru/`}>Povrch a objem krychle a kvádru</a> (téma 2.21), <a href={`${base}temata/obsah-trojuhelniku/`}>Obsah trojúhelníku</a> (téma 2.19) a <a href={`${base}temata/obsah-rovnobezniku-a-lichobezniku/`}>Obsah rovnoběžníku a lichoběžníku</a> (téma 2.20)
+- **Potom:** <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), se kterou dopočítáš přeponu nebo rameno podstavy, když ho neznáš, kruh a kružnice (téma 2.23) a válec (téma 2.25). Válec počítáš stejně jako hranol: obsah podstavy krát výška, jen podstavou je kruh.

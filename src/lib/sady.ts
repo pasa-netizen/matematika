@@ -20,6 +20,7 @@ import { generuj as genJednotky } from './generator-jednotky.ts';
 import { generuj as genPythagoras } from './generator-pythagoras.ts';
 import { generujMnohouhelniky, generujRovnobezniky, generujTrojuhelniky } from './generator-obsahy.ts';
 import { generuj as genTelesa } from './generator-telesa.ts';
+import { generuj as genHranoly } from './generator-hranoly.ts';
 import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
@@ -514,6 +515,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5), velké číslo můžeš psát s mezerami (60 000).',
+  },
+  hranoly: {
+    generuj: genHranoly,
+    popisUrovni: {
+      1: 'Vrcholy, hrany a stěny hranolu, objem z obsahu podstavy, trojboký hranol s pravoúhlou podstavou, obsah pláště.',
+      2: 'Objem a povrch hranolu s podstavou trojúhelník, rovnoběžník, kosočtverec, lichoběžník a šestiúhelník, litry a různé jednotky, výška z objemu.',
+      3: 'Slovní úlohy: stan, žlab, půda, příkop, bazén se šikmým dnem, tyčinka, sloupky plotu, rohové akvárium.',
+    },
+    klic: 'procvicovani-hranoly',
+    dovednost: 'Povrch a objem hranolů ovládáš.',
+    test: [
+      { u: 1, typ: 'prvky' },
+      { u: 1, typ: 'objemTroj' },
+      { u: 1, typ: 'plast' },
+      { u: 2, typ: 'objem' },
+      { u: 2, typ: 'povrch' },
+      { u: 2, typ: 'jednotky' },
+      { u: 2, typ: 'vyska' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5), velké číslo můžeš psát s mezerami (36 000).',
   },
   pomer: {
     generuj: genPomer,

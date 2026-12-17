@@ -998,6 +998,10 @@ p {
   stroke: var(--accent);
   stroke-width: 1.2;
 }
+.ot-rez {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
 .obrazek-teleso .ot-jmeno {
   fill: var(--ink-2);
   font-size: 12px;
