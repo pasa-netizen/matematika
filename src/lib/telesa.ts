@@ -38,6 +38,7 @@ import { jednotka, prectiUdaj, zaokrouhli, type Jednotka } from './jednotky.ts';
 import { jObsahu, prevedR, sjednot, texL, textL, type Bod, type Delka } from './obsahy.ts';
 import { odmocninaR, zaokrouhlenaOdmocnina } from './pythagoras.ts';
 import type { ReseniZobrazeni } from './priklad.ts';
+import type { ObrazekHranolu, ObrazekSiteHranolu } from './hranoly.ts';
 
 export class ChybaT extends Error {}
 
@@ -91,7 +92,7 @@ export function prectiT(vstup: string, jid: string | undefined, druh: 'delka' | 
 }
 
 /** Údaj (obsah nebo objem) převede na jednotku, která odpovídá délkové jednotce j. */
-function udajNa(U: Delka, j: Jednotka | null, druh: 'obsah' | 'objem', kroky: Krok[]): R {
+export function udajNa(U: Delka, j: Jednotka | null, druh: 'obsah' | 'objem', kroky: Krok[]): R {
   if (!U.j || !j) {
     if (U.j || j) throw new ChybaT(`Napiš jednotku u ${druh === 'obsah' ? 'povrchu' : 'objemu'} i u délek, nebo u žádné.`);
     return U.x;
@@ -122,23 +123,23 @@ export interface ReseniT extends ReseniZobrazeni {
 }
 
 /** Konečné desetinné číslo s nejvýš třemi desetinnými místy? */
-const hezke = (x: R) => {
+export const hezke = (x: R) => {
   const v = rozvoj(x);
   return !!v && v.des.length <= 3;
 };
 
 /** Konec výpočtu: „= 12“, nebo „\doteq 6{,}67“, když nevyjde hezky. */
-function konec(x: R): { tex: string; vysl: R; priblizne: boolean } {
+export function konec(x: R): { tex: string; vysl: R; priblizne: boolean } {
   if (hezke(x)) return { tex: `= ${texR(x)}`, vysl: x, priblizne: false };
   const z = zaokrouhli(x, 2);
   return { tex: `\\doteq ${texR(z)}`, vysl: z, priblizne: true };
 }
 
 /** Dlouhé řetězy rovností zalomí, aby se vešly na telefon. */
-const zalomKroky = (kroky: Krok[]): Krok[] => kroky.map((k) => (k.latex && !k.latex.includes('\\qquad') ? { ...k, latex: zalom(k.latex, 18) } : k));
+export const zalomKroky = (kroky: Krok[]): Krok[] => kroky.map((k) => (k.latex && !k.latex.includes('\\qquad') ? { ...k, latex: zalom(k.latex, 18) } : k));
 
 /** Hotové řešení: případný převod výsledku na jinou jednotku a závěr. */
-function hotovo(kroky: Krok[], vel: string, x: R, j: Jednotka | null, zadaniTex: string, priblizne: boolean, na?: string): ReseniT {
+export function hotovo(kroky: Krok[], vel: string, x: R, j: Jednotka | null, zadaniTex: string, priblizne: boolean, na?: string): ReseniT {
   let vysl = x;
   let jj = j;
   if (na && j && na !== j.id) {
@@ -176,7 +177,7 @@ function hotovo(kroky: Krok[], vel: string, x: R, j: Jednotka | null, zadaniTex:
   };
 }
 
-const dosad = (pary: [string, R, Jednotka | null][]) => {
+export const dosad = (pary: [string, R, Jednotka | null][]) => {
   const t = pary.map(([p, x, j]) => $(`${p} = ${texL(x, j)}`));
   return t.length === 1 ? t[0] : `${t.slice(0, -1).join(', ')} a ${t[t.length - 1]}`;
 };
@@ -565,6 +566,10 @@ export interface ObrazekT {
   kvadr?: ObrazekKvadru;
   sitKvadru?: ObrazekSiteKvadru;
   sitKrychle?: ObrazekSiteKrychle;
+  /** hranol ve volném rovnoběžném promítání (téma 2.22) */
+  hranol?: ObrazekHranolu;
+  /** síť hranolu: plášť jako pás obdélníků a dvě podstavy (téma 2.22) */
+  sitHranolu?: ObrazekSiteHranolu;
 }
 
 const fmt = (x: R, j: Jednotka | null) => textL(x, j);
