@@ -28,6 +28,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.18 Obvod a obsah čtverce, obdélníku, mnohoúhelníku; útvary ve čtvercové síti | hotovo |
 | 2.19 Obsah trojúhelníku, složené útvary | hotovo |
 | 2.20 Obsah rovnoběžníku a lichoběžníku | hotovo |
+| 2.21 Povrch a objem krychle a kvádru | hotovo |
 | 2.24 Pythagorova věta | hotovo |
 | 2.45 Poměr, rozdělení v poměru, měřítko plánu a mapy | hotovo |
 | 2.46 Přímá a nepřímá úměrnost, trojčlenka | hotovo |
