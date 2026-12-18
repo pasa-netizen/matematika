@@ -39,6 +39,8 @@ import { resO, type ObrazekO, type ZadaniO } from '../lib/obsahy';
 import ObrazekTeleso from './ObrazekTeleso';
 import { resT, type ObrazekT, type ZadaniT } from '../lib/telesa';
 import { resH, type ZadaniH } from '../lib/hranoly';
+import ObrazekKruh from './ObrazekKruh';
+import { resK, type ObrazekKruhu, type ZadaniK } from '../lib/kruh';
 import { resC, type JizdniRadZadani, type ZadaniC } from '../lib/cas';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
@@ -174,6 +176,10 @@ interface Props {
   telesa?: ZadaniT;
   /** povrch a objem hranolů (téma 2.22), např. {{ typ: 'hranol', podstava: { druh: 'pravouhly', a: '3', b: '4', c: '5' }, v: '10', co: 'povrch', jednotka: 'cm' }} */
   hranoly?: ZadaniH;
+  /** kruh a kružnice (téma 2.23), např. {{ typ: 'kruh', dano: 'r', x: '5', hledam: 'S', jednotka: 'cm' }} nebo {{ typ: 'mezikruzi', R: '6', r: '4', jednotka: 'cm' }}; pi: '3,14' (výchozí), '22/7' nebo 'kalkulacka' */
+  kruh?: ZadaniK;
+  /** u kruhu: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazekKruh?: ObrazekKruhu | false;
   /** u těles: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekTeleso?: ObrazekT | false;
   /** u obvodů a obsahů: obrázek místo výchozího, nebo false (bez obrázku) */
@@ -245,6 +251,7 @@ export default function ResenyPriklad(props: Props) {
   let obrazek: ObrazekP | undefined;
   let obrazekO: ObrazekO | undefined;
   let obrazekT: ObrazekT | undefined;
+  let obrazekK: ObrazekKruhu | undefined;
   let dilky: DilkyZadani | undefined;
   let graf: GrafZadani | undefined;
   let pruh: PruhZadani | undefined;
@@ -311,6 +318,11 @@ export default function ResenyPriklad(props: Props) {
     const x = resC(props.cas);
     r = x.r;
     titulek = x.titulek;
+  } else if (props.kruh) {
+    const x = resK(props.kruh);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekK = props.obrazekKruh === false ? undefined : props.obrazekKruh ?? x.obrazek;
   } else if (props.hranoly) {
     const x = resH(props.hranoly);
     r = x.r;
@@ -568,6 +580,7 @@ export default function ResenyPriklad(props: Props) {
       {obrazek && <ObrazekPyth o={obrazek} />}
       {obrazekO && <ObrazekObsah o={obrazekO} />}
       {obrazekT && <ObrazekTeleso o={obrazekT} />}
+      {obrazekK && <ObrazekKruh o={obrazekK} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}

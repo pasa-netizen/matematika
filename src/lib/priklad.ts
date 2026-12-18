@@ -11,6 +11,7 @@ import { prectiJednotku, prectiUdaj, type StupniceZadani } from './jednotky.ts';
 import type { ObrazekP } from './pythagoras.ts';
 import type { ObrazekO } from './obsahy.ts';
 import type { ObrazekT } from './telesa.ts';
+import type { ObrazekKruhu } from './kruh.ts';
 import { textCas, zkontrolujCas, zkontrolujDobu, type JizdniRadZadani } from './cas.ts';
 import { zkontrolujCasti, zkontrolujPomer, type DilkyZadani } from './pomer.ts';
 import { zkontrolujHodnoty, type GrafZadani } from './umernost.ts';
@@ -24,7 +25,7 @@ import { zkontrolujDvojici, type GrafSoustavyZadani } from './soustavy.ts';
 import { zkontrolujBod, zkontrolujPredpis, type GrafFunkceZadani } from './linearni-funkce.ts';
 import { zkontrolujPredpisNK } from './neprima-kvadraticka.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
-import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota } from './mocniny-deseti.ts';
+import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
 
@@ -77,7 +78,7 @@ export type Odpoved =
   /** doplnění závorek do zadání tak, aby vyšel cíl; tex je jedno správné řešení (téma 2.15) */
   | { typ: 'zavorky'; zadani: string; cil: Zlomek; tex: string }
   /** údaj v dané jednotce, např. „3500“ (cm); jednotka je id z jednotky.ts, nebo jen text (°C, g); tex je výsledek s jednotkou, jak ho ukáže postup (téma 2.16) */
-  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string }
+  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string; rady?: RadaOdpovedi[] }
   /** denní doba v minutách od půlnoci, např. 17.25 (téma 2.17) */
   | { typ: 'cas'; min: number; tex: string }
   /** doba v daných jednotkách času; hodnota je v sekundách (u roků a měsíců v měsících), např. 2 h 35 min (téma 2.17) */
@@ -110,6 +111,16 @@ export type Odpoved =
   | { typ: 'bod'; x: Zlomek; y: Zlomek; osa?: 'x' | 'y'; tex: string }
   /** předpis nepřímé úměrnosti y = k/x (a = k), nebo kvadratické funkce y = ax² + c, např. „y = 12/x“, „2x^2 - 3“; správně je každý zápis stejné funkce; text je správná odpověď tak, jak ji žák napíše; tex je „y = \frac{12}{x}“ (téma 2.59) */
   | { typ: 'predpisNK'; druh: 'neprima' | 'kvadraticka'; a: Zlomek; c: Zlomek; x: string; y: string; text: string; tex: string };
+
+/**
+ * Typická chybná odpověď s radou (téma 2.23): odpověď v jednotce úlohy, která se od hodnoty
+ * liší nejvýš o toleranci (výchozí 0, tedy přesně), dostane místo obecného „špatně“ tuhle radu.
+ */
+export interface RadaOdpovedi {
+  hodnota: string;
+  zprava: string;
+  tolerance?: string;
+}
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
 export interface ReseniZobrazeni {
@@ -147,6 +158,8 @@ export interface Priklad {
   obrazekObsah?: ObrazekO;
   /** obrázek tělesa nebo sítě: kvádr, krychle, síť krychle (téma 2.21) */
   obrazekTeleso?: ObrazekT;
+  /** obrázek kruhu, kružnice, půlkruhu, mezikruží nebo kola (téma 2.23) */
+  obrazekKruh?: ObrazekKruhu;
   /** jízdní řád u zadání (téma 2.17) */
   jizdniRad?: JizdniRadZadani;
   /** celek rozdělený na dílky podle poměru (téma 2.45) */
@@ -220,7 +233,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'mocnina') return zkontrolujMocninu(o.zaklad, o.n, s);
   if (o.typ === 'hodnota') return zkontrolujHodnotu(o.hodnota, s);
   if (o.typ === 'zavorky') return zkontrolujZavorky(o.zadani, o.cil, s);
-  if (o.typ === 'velicina') return zkontrolujVelicinu(o.hodnota, o.jednotka, s);
+  if (o.typ === 'velicina') return zkontrolujVelicinu(o.hodnota, o.jednotka, s, o.rady);
   if (o.typ === 'cas') return zkontrolujCas(o.min, s);
   if (o.typ === 'doba') return zkontrolujDobu(o.hodnota, o.jednotky, s);
   if (o.typ === 'pomer') return zkontrolujPomer(o.hodnoty, s, o.meritko);
@@ -444,13 +457,28 @@ function zkontrolujHodnotu(spravne: Zlomek, vstup: string): Hodnoceni {
 }
 
 /** Údaj v jednotce: stačí číslo, jednotku žák může připsat (3500, 3 500 cm). */
-function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string): Hodnoceni {
+/** Rada k typické chybné odpovědi x (v jednotce úlohy), nebo null. */
+function radaK(x: R, rady: RadaOdpovedi[]): Hodnoceni | null {
+  for (const rd of rady) {
+    const h = prectiCislo(rd.hodnota);
+    if (!h) continue;
+    const t = prectiCislo(rd.tolerance ?? '0') ?? r(0);
+    const d = x.c * h.j - h.c * x.j;
+    // |x − h| ≤ t, tj. |d| / (x.j · h.j) ≤ t
+    if ((d < 0n ? -d : d) * t.j <= t.c * x.j * h.j) return { stav: 'spatne', zprava: rd.zprava };
+  }
+  return null;
+}
+
+function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string, rady: RadaOdpovedi[] = []): Hodnoceni {
   const h = prectiCislo(spravne)!;
   const j = prectiJednotku(jednotka);
   const nazev = j ? j.text : jednotka;
   const x = prectiCislo(vstup) ?? (vstup.endsWith(jednotka) ? prectiCislo(vstup.slice(0, -jednotka.length)) : null);
   if (x) {
     if (rovnaR(x, h)) return SPRAVNE;
+    const rada = radaK(x, rady);
+    if (rada) return rada;
     // počet procent napsaný desetinným číslem (0,25 místo 25 %, téma 2.47)
     const D = jednotka === '%' ? 100n : jednotka === '‰' ? 1000n : 0n;
     if (D && rovnaR(r(x.c * D, x.j), h)) return { stav: 'zkratit', zprava: `Hodnota sedí, ale napiš ji v ${jednotka === '%' ? 'procentech: 0,25 = 25 %' : 'promile: 0,009 = 9 ‰'}.` };
@@ -458,7 +486,7 @@ function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string): H
   }
   const u = prectiUdaj(vstup);
   if (!u) return { stav: 'neplatne', zprava: `Napiš číslo, třeba 3 500 nebo 0,25. Jednotku ${nazev} psát nemusíš.` };
-  if (j && u.j.id === j.id) return rovnaR(u.x, h) ? SPRAVNE : { stav: 'spatne', zprava: SPATNE };
+  if (j && u.j.id === j.id) return rovnaR(u.x, h) ? SPRAVNE : (radaK(u.x, rady) ?? { stav: 'spatne', zprava: SPATNE });
   if (j && u.j.druh === j.druh && rovnaR(r(u.x.c * u.j.f.c * j.f.j, u.x.j * u.j.f.j * j.f.c), h)) {
     return { stav: 'zkratit', zprava: `Hodnota sedí, ale výsledek napiš v ${j.text}.` };
   }

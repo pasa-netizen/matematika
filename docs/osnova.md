@@ -50,7 +50,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.20 | Obsah rovnoběžníku a lichoběžníku | **7.** | (složené útvary) | 7. | 7. | ZV9-005 | K, G, I |
 | 2.21 | Povrch a objem krychle a kvádru | **6.** | 7. | 6. | 6. | ZV9-005 | K, G, I |
 | 2.22 | Povrch a objem hranolů | **7.** | 7. a 9. | 7. | 7. | ZV9-005 | K, G, I |
-| 2.23 | Kruh a kružnice: délka kružnice, obsah kruhu | **8.** | 8. | 8. | 8. | ZV9-005 | K, G |
+| 2.23 | Kruh a kružnice: délka kružnice, obsah kruhu | **8.** | 8. | 8. | 8. | ZV9-005 | K, G, I |
 | 2.24 | Pythagorova věta | **8.** | 8. | 8. | 8. | ZV9-005 | K, G, I |
 | 2.25 | ⊕ Válec: povrch a objem | **8.** | – | 8. | 8. | rozšíření | K, G |
 | 2.26 | Jehlan (povrch dle RVP), ⊕ objem jehlanu, kužel, koule | **9.** | 9. (povrch jehlanu) | 9. | 9. | ZV9-005 / ⊕ | K, G |

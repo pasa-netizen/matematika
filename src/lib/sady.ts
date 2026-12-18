@@ -21,6 +21,7 @@ import { generuj as genPythagoras } from './generator-pythagoras.ts';
 import { generujMnohouhelniky, generujRovnobezniky, generujTrojuhelniky } from './generator-obsahy.ts';
 import { generuj as genTelesa } from './generator-telesa.ts';
 import { generuj as genHranoly } from './generator-hranoly.ts';
+import { generuj as genKruh } from './generator-kruh.ts';
 import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
@@ -537,6 +538,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5), velké číslo můžeš psát s mezerami (36 000).',
+  },
+  kruh: {
+    generuj: genKruh,
+    popisUrovni: {
+      1: 'Kruh a kružnice, poloměr, průměr a tětiva, převod poloměru na průměr, odhad a výpočet délky kružnice z průměru.',
+      2: 'Délka kružnice a obsah kruhu z poloměru i průměru, π ≐ 3,14 i 22/7, převody jednotek, půlkruh a čtvrtkruh.',
+      3: 'Poloměr a průměr z délky kružnice nebo obsahu, mezikruží, slovní úlohy: kolo a otáčky, pastva, záhon, ubrus, bazén, studna, hodiny, dráha, plech, pizza.',
+    },
+    klic: 'procvicovani-kruh',
+    dovednost: 'Délku kružnice a obsah kruhu ovládáš.',
+    test: [
+      { u: 1, typ: 'pojmy' },
+      { u: 1, typ: 'prumer' },
+      { u: 2, typ: 'obvod' },
+      { u: 2, typ: 'obsah' },
+      { u: 2, typ: 'cast' },
+      { u: 3, typ: 'zpet' },
+      { u: 3, typ: 'mezikruzi' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Počítej s π, které je v zadání (většinou 3,14). Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5).',
   },
   pomer: {
     generuj: genPomer,

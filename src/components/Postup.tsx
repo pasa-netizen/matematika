@@ -5,6 +5,7 @@ import OsaNerovnice from './OsaNerovnice';
 import GrafSoustavy from './GrafSoustavy';
 import GrafFunkce from './GrafFunkce';
 import ObrazekTeleso from './ObrazekTeleso';
+import ObrazekKruh from './ObrazekKruh';
 import { popisOsy } from '../lib/nerovnice';
 import { tex } from '../lib/zlomky';
 import type { ReseniZobrazeni } from '../lib/priklad';
@@ -39,6 +40,7 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
             {k.grafSoustavy && <GrafSoustavy g={k.grafSoustavy} />}
             {k.grafFunkce && <GrafFunkce g={k.grafFunkce} />}
             {k.teleso && <ObrazekTeleso o={k.teleso} />}
+            {k.kruh && <ObrazekKruh o={k.kruh} />}
           </li>
         ))}
       </ol>
