@@ -52,7 +52,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.22 | Povrch a objem hranolů | **7.** | 7. a 9. | 7. | 7. | ZV9-005 | K, G, I |
 | 2.23 | Kruh a kružnice: délka kružnice, obsah kruhu | **8.** | 8. | 8. | 8. | ZV9-005 | K, G, I |
 | 2.24 | Pythagorova věta | **8.** | 8. | 8. | 8. | ZV9-005 | K, G, I |
-| 2.25 | ⊕ Válec: povrch a objem | **8.** | – | 8. | 8. | rozšíření | K, G |
+| 2.25 | ⊕ Válec: povrch a objem | **8.** | – | 8. | 8. | rozšíření | K, G, I |
 | 2.26 | Jehlan (povrch dle RVP), ⊕ objem jehlanu, kužel, koule | **9.** | 9. (povrch jehlanu) | 9. | 9. | ZV9-005 / ⊕ | K, G |
 
 \* Krychle a kvádr (2.21): vzor NPI je řadí do 7. ročníku, obě školy do 6. Nechávám 6. ročník. Na webu to nic nemění, protože navazuje přímo na 1. stupeň.

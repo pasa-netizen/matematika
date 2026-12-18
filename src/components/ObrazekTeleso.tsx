@@ -8,6 +8,7 @@ import type { VNode } from 'preact';
 import type { Bod } from '../lib/obsahy';
 import type { ObrazekKvadru, ObrazekSiteKrychle, ObrazekSiteKvadru, ObrazekT } from '../lib/telesa';
 import type { ObrazekHranolu, ObrazekSiteHranolu } from '../lib/hranoly';
+import type { ObrazekSiteValce, ObrazekValce } from '../lib/valec';
 import { Popisek } from './ObrazekObsah';
 
 const f = (x: number) => x.toFixed(1);
@@ -402,7 +403,155 @@ export function SitHranolu({ o, maxW = 320, maxH = 300 }: { o: ObrazekSiteHranol
   );
 }
 
-/** Obrázek k zadání nebo k postupu: kvádr, síť kvádru, nebo síť krychle. */
+
+// ---------------------------------------------------------------------------
+// Válec (téma 2.25)
+
+/** Stojící válec: podstavy jako vodorovné elipsy (zploštění 0,32), zadní polovina dolní podstavy čárkovaně. Ležící válec ve volném rovnoběžném promítání: přední podstava je kruh. */
+export function Valec({ o, maxW = 300, maxH = 200 }: { o: ObrazekValce; maxW?: number; maxH?: number }) {
+  // rozměry do obrázku: příliš plochý nebo příliš dlouhý válec upravíme (popisky zůstávají skutečné)
+  const d = 2 * o.r;
+  const presne = o.voda !== undefined;
+  const v = presne ? o.v : Math.min(Math.max(o.v, 0.3 * d), 2.6 * d);
+  const prvky = [];
+  let [lo, hi] = [0, 0];
+  const pop = (el: VNode) => {
+    const { x, t, anchor = 'middle' } = el.props as unknown as { x: number; t: string; anchor?: string };
+    const dl = delkaTextu(t);
+    const [z, k2] = anchor === 'start' ? [x, x + dl] : anchor === 'end' ? [x - dl, x] : [x - dl / 2, x + dl / 2];
+    lo = Math.min(lo, z - 4);
+    hi = Math.max(hi, k2 + 4);
+    prvky.push(el);
+  };
+  let w: number;
+  let h: number;
+  if (!o.lezi) {
+    const E = 0.32;
+    const k = Math.min((maxW * 0.62) / d, maxH / (v + d * E));
+    const rx = o.r * k;
+    const ry = rx * E;
+    const okraj = 16;
+    const cx = okraj + rx;
+    const yt = 14 + ry;
+    const yb = yt + v * k;
+    w = 2 * rx + 2 * okraj;
+    h = yb + ry + 26;
+    const plast = `M ${f(cx - rx)} ${f(yt)} L ${f(cx - rx)} ${f(yb)} A ${f(rx)} ${f(ry)} 0 0 0 ${f(cx + rx)} ${f(yb)} L ${f(cx + rx)} ${f(yt)} A ${f(rx)} ${f(ry)} 0 0 1 ${f(cx - rx)} ${f(yt)} Z`;
+    prvky.push(<path key="pl" d={plast} class={o.plast ? 'ot-bocni' : 'ot-predni'} />);
+    if (o.voda !== undefined) {
+      const yw = yb - Math.min(o.voda, o.v) * k;
+      prvky.push(<path key="vo" d={`M ${f(cx - rx)} ${f(yw)} L ${f(cx - rx)} ${f(yb)} A ${f(rx)} ${f(ry)} 0 0 0 ${f(cx + rx)} ${f(yb)} L ${f(cx + rx)} ${f(yw)} A ${f(rx)} ${f(ry)} 0 0 1 ${f(cx - rx)} ${f(yw)} Z`} class="ot-voda" />);
+      prvky.push(<ellipse key="vh" cx={f(cx)} cy={f(yw)} rx={f(rx)} ry={f(ry)} class="ot-hladina" />);
+      if (o.vodaText) pop(<Popisek key="vt" x={cx + rx + 8} y={(yw + yb) / 2 + 5} t={o.vodaText} anchor="start" />);
+    }
+    // dolní podstava: zadní polovina čárkovaně, přední plně
+    prvky.push(<path key="dz" d={`M ${f(cx - rx)} ${f(yb)} A ${f(rx)} ${f(ry)} 0 0 1 ${f(cx + rx)} ${f(yb)}`} fill="none" class="ot-skryta" />);
+    prvky.push(<path key="dp" d={`M ${f(cx - rx)} ${f(yb)} A ${f(rx)} ${f(ry)} 0 0 0 ${f(cx + rx)} ${f(yb)}`} fill="none" class="ot-hrana-l" />);
+    prvky.push(<line key="sl" x1={f(cx - rx)} y1={f(yt)} x2={f(cx - rx)} y2={f(yb)} class="ot-hrana-l" />);
+    prvky.push(<line key="sp" x1={f(cx + rx)} y1={f(yt)} x2={f(cx + rx)} y2={f(yb)} class="ot-hrana-l" />);
+    prvky.push(<ellipse key="hp" cx={f(cx)} cy={f(yt)} rx={f(rx)} ry={f(ry)} class={`${o.bezVika ? 'ot-otevreno' : 'ot-horni'} ot-hrana-l`} />);
+    // poloměr a průměr na dolní podstavě (čárkovaně, je za pláštěm), u nádoby bez víka nahoře
+    const yr = o.bezVika || o.voda !== undefined ? yt : yb;
+    if (o.popisD) {
+      prvky.push(<line key="d" x1={f(cx - rx)} y1={f(yr)} x2={f(cx + rx)} y2={f(yr)} class="op-zvyrazneni" />);
+      pop(<Popisek key="dt" x={cx} y={yr === yt ? yt - ry - 6 : yb + ry + 18} t={o.popisD} />);
+    }
+    if (o.popisR) {
+      prvky.push(<circle key="s" cx={f(cx)} cy={f(yr)} r="2.6" class="ok-stred" />);
+      prvky.push(<line key="r" x1={f(cx)} y1={f(yr)} x2={f(cx + rx)} y2={f(yr)} class={o.popisD ? 'ok-usecka-2' : 'op-zvyrazneni'} />);
+      pop(<Popisek key="rt" x={cx + rx / 2} y={yr === yt ? yt - ry - 6 : yb + ry + 18} t={o.popisR} />);
+    }
+    if (o.popisV) pop(<Popisek key="vv" x={cx - rx - 7} y={(yt + yb) / 2 + 5} t={o.popisV} anchor="end" />);
+    if (o.obsah) {
+      // nízký válec: popisek vedle, jinak doprostřed pláště pod horní podstavu
+      if (yb - yt < 3 * ry + 24) pop(<Popisek key="ob" x={cx + rx + 8} y={(yt + yb) / 2 + 5} t={o.obsah} anchor="start" />);
+      else pop(<Popisek key="ob" x={cx} y={(yt + ry + yb) / 2 + 6} t={o.obsah} />);
+    }
+  } else {
+    // ležící: přední podstava kruh se středem (0, 0), zadní posunutá o hloubku do 45° v poloviční délce
+    const L = v;
+    const k = Math.min(maxW * 0.6 / (d + Q * L), maxH / (d + Q * L));
+    const R = o.r * k;
+    const okraj = 18;
+    const cx = okraj + R;
+    const cy = 12 + R + Q * L * k;
+    const [bx, by] = [cx + Q * L * k, cy - Q * L * k];
+    const n = Math.SQRT1_2 * R;
+    w = 2 * R + Q * L * k + 2 * okraj;
+    h = cy + R + (o.obsah ? 32 : 26);
+    // plášť: pás mezi tečnami kolmými ke směru hloubky
+    const plast = `M ${f(cx + n)} ${f(cy + n)} L ${f(bx + n)} ${f(by + n)} A ${f(R)} ${f(R)} 0 0 0 ${f(bx - n)} ${f(by - n)} L ${f(cx - n)} ${f(cy - n)} Z`;
+    prvky.push(<path key="pl" d={plast} class={o.plast ? 'ot-bocni' : 'ot-predni'} />);
+    prvky.push(<path key="zv" d={`M ${f(bx + n)} ${f(by + n)} A ${f(R)} ${f(R)} 0 0 0 ${f(bx - n)} ${f(by - n)}`} fill="none" class="ot-hrana-l" />);
+    prvky.push(<path key="zs" d={`M ${f(bx - n)} ${f(by - n)} A ${f(R)} ${f(R)} 0 0 0 ${f(bx + n)} ${f(by + n)}`} fill="none" class="ot-skryta" />);
+    prvky.push(<line key="t1" x1={f(cx + n)} y1={f(cy + n)} x2={f(bx + n)} y2={f(by + n)} class="ot-hrana-l" />);
+    prvky.push(<line key="t2" x1={f(cx - n)} y1={f(cy - n)} x2={f(bx - n)} y2={f(by - n)} class="ot-hrana-l" />);
+    prvky.push(<circle key="pp" cx={f(cx)} cy={f(cy)} r={f(R)} class="ot-horni ot-hrana-l" />);
+    if (o.vnitrni) {
+      const ri = o.vnitrni * k;
+      prvky.push(<circle key="ot" cx={f(cx)} cy={f(cy)} r={f(ri)} class="ot-otevreno ot-hrana-l" />);
+      prvky.push(<line key="ri" x1={f(cx)} y1={f(cy)} x2={f(cx)} y2={f(cy + ri)} class="ok-usecka-2" />);
+      if (o.popisVnitrni) pop(<Popisek key="rit" x={cx - R - 6} y={cy + R * 0.7} t={o.popisVnitrni} anchor="end" />);
+    }
+    prvky.push(<circle key="s" cx={f(cx)} cy={f(cy)} r="2.6" class="ok-stred" />);
+    if (o.popisD) {
+      prvky.push(<line key="d" x1={f(cx)} y1={f(cy - R)} x2={f(cx)} y2={f(cy + R)} class="op-zvyrazneni" />);
+      pop(<Popisek key="dt" x={cx - R - 6} y={cy + 5} t={o.popisD} anchor="end" />);
+    }
+    if (o.popisR) {
+      prvky.push(<line key="r" x1={f(cx)} y1={f(cy)} x2={f(cx - R)} y2={f(cy)} class="op-zvyrazneni" />);
+      pop(<Popisek key="rt" x={cx - R - 6} y={cy + 5} t={o.popisR} anchor="end" />);
+    }
+    if (o.popisV) pop(<Popisek key="vv" x={(cx + bx) / 2 + n + 8} y={(cy + by) / 2 + n + 12} t={o.popisV} anchor="start" />);
+    if (o.obsah) pop(<Popisek key="ob" x={cx} y={cy + R + 20} t={o.obsah} />);
+  }
+  const popis = `${o.lezi ? 'Ležící válec' : 'Stojící válec'}${o.vnitrni ? ' s otvorem (trubka)' : ''}${o.bezVika ? ' bez víka' : ''}${[o.popisR, o.popisD, o.popisV, o.popisVnitrni].some(Boolean) ? `: ${[o.popisR, o.popisD, o.popisVnitrni, o.popisV].filter(Boolean).join(', ')}` : ''}${o.voda !== undefined ? ', v něm voda' : ''}.`;
+  const W = Math.max(w, hi) - lo;
+  return (
+    <svg viewBox={`${f(lo)} 0 ${f(W)} ${f(h)}`} style={{ maxWidth: `${Math.round(W)}px` }} role="img" aria-label={popis}>
+      {prvky}
+    </svg>
+  );
+}
+
+/** Síť válce: obdélník pláště (obvod podstavy × výška) a nad ním a pod ním kruhové podstavy. */
+export function SitValce({ o, maxW = 300, maxH = 220 }: { o: ObrazekSiteValce; maxW?: number; maxH?: number }) {
+  const W = 2 * Math.PI * o.r;
+  const v = Math.min(Math.max(o.v, 0.18 * W), 1.4 * W);
+  const horni = !o.bezPodstav;
+  const dolni = !o.bezPodstav && !o.jednaPodstava;
+  const vyska = v + (horni ? 2 * o.r : 0) + (dolni ? 2 * o.r : 0);
+  const m = Math.max(16, 12 + delkaTextu(o.popisV));
+  const k = Math.min((maxW - m - 12) / W, maxH / vyska);
+  const x0 = m;
+  const y0 = 8 + (horni ? 2 * o.r * k : 0);
+  const [ww, hh] = [W * k, v * k];
+  const cx = x0 + ww * 0.22;
+  const R = o.r * k;
+  const prvky = [];
+  prvky.push(<rect key="pl" x={f(x0)} y={f(y0)} width={f(ww)} height={f(hh)} class="ot-predni ot-hrana-l" />);
+  if (horni) prvky.push(<circle key="h" cx={f(cx)} cy={f(y0 - R)} r={f(R)} class="ot-horni ot-hrana-l" />);
+  if (dolni) prvky.push(<circle key="d" cx={f(cx)} cy={f(y0 + hh + R)} r={f(R)} class="ot-horni ot-hrana-l" />);
+  if (horni && o.popisR) {
+    prvky.push(<circle key="s" cx={f(cx)} cy={f(y0 - R)} r="2.4" class="ok-stred" />);
+    prvky.push(<line key="r" x1={f(cx)} y1={f(y0 - R)} x2={f(cx + R)} y2={f(y0 - R)} class="op-zvyrazneni" />);
+    prvky.push(<Popisek key="rt" x={cx + R + 6} y={y0 - R + 5} t={o.popisR} anchor="start" />);
+  }
+  if (o.popisV) prvky.push(<Popisek key="vt" x={x0 - 7} y={y0 + hh / 2 + 5} t={o.popisV} anchor="end" />);
+  if (o.popisO) {
+    const yo = hh >= 34 ? y0 + hh / 2 + 5 : y0 + hh + (dolni ? 2 * R : 0) + 18;
+    prvky.push(<Popisek key="ot" x={x0 + ww * (hh >= 34 ? 0.62 : 0.5)} y={yo} t={o.popisO} />);
+  }
+  const h = y0 + hh + (dolni ? 2 * R : 0) + (o.popisO && hh < 34 ? 28 : 10);
+  const w = x0 + ww + 12;
+  return (
+    <svg viewBox={`0 0 ${f(w)} ${f(h)}`} style={{ maxWidth: `${Math.round(w)}px` }} role="img" aria-label={`Síť válce: plášť je obdélník, jedna strana je obvod podstavy, druhá výška válce${horni ? `, ${dolni ? 'dvě podstavy jsou kruhy' : 'jedna podstava je kruh'}` : ', bez podstav'}.`}>
+      {prvky}
+    </svg>
+  );
+}
+
+/** Obrázek k zadání nebo k postupu: kvádr, síť kvádru, síť krychle, hranol, válec nebo jejich sítě. */
 export default function ObrazekTeleso({ o }: { o: ObrazekT }) {
   return (
     <figure class="obrazek-pyth obrazek-obsah obrazek-teleso">
@@ -411,6 +560,8 @@ export default function ObrazekTeleso({ o }: { o: ObrazekT }) {
       {o.sitKrychle && <SitKrychle o={o.sitKrychle} />}
       {o.hranol && <Hranol o={o.hranol} />}
       {o.sitHranolu && <SitHranolu o={o.sitHranolu} />}
+      {o.valec && <Valec o={o.valec} />}
+      {o.sitValce && <SitValce o={o.sitValce} />}
     </figure>
   );
 }

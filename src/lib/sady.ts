@@ -22,6 +22,7 @@ import { generujMnohouhelniky, generujRovnobezniky, generujTrojuhelniky } from '
 import { generuj as genTelesa } from './generator-telesa.ts';
 import { generuj as genHranoly } from './generator-hranoly.ts';
 import { generuj as genKruh } from './generator-kruh.ts';
+import { generuj as genValec } from './generator-valec.ts';
 import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
@@ -556,6 +557,28 @@ export const SADY = {
       { u: 2, typ: 'cast' },
       { u: 3, typ: 'zpet' },
       { u: 3, typ: 'mezikruzi' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Počítej s π, které je v zadání (většinou 3,14). Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5).',
+  },
+  valec: {
+    generuj: genValec,
+    popisUrovni: {
+      1: 'Válec mezi tělesy, podstavy a plášť, síť válce, délka pláště, obsah podstavy a objem s celými čísly.',
+      2: 'Objem, plášť a povrch z poloměru i průměru, desetinná čísla, π ≐ 3,14 i 22/7, objem v litrech, nádoba bez víka.',
+      3: 'Výška a poloměr z objemu, pláště nebo povrchu, trubka, slovní úlohy: plechovka, sud, bazén, omítka, válec silnice, roura, odměrný válec, příklop, žlab, rovnostranný válec, hrnek.',
+    },
+    klic: 'procvicovani-valec',
+    dovednost: 'Povrch a objem válce ovládáš.',
+    test: [
+      { u: 1, typ: 'pojmy' },
+      { u: 1, typ: 'objemZ' },
+      { u: 2, typ: 'objem' },
+      { u: 2, typ: 'povrch' },
+      { u: 2, typ: 'litry' },
+      { u: 3, typ: 'vyska' },
+      { u: 3, typ: 'slovni' },
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu:

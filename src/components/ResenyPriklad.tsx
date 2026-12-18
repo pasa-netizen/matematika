@@ -39,6 +39,7 @@ import { resO, type ObrazekO, type ZadaniO } from '../lib/obsahy';
 import ObrazekTeleso from './ObrazekTeleso';
 import { resT, type ObrazekT, type ZadaniT } from '../lib/telesa';
 import { resH, type ZadaniH } from '../lib/hranoly';
+import { resVal, type ZadaniVal } from '../lib/valec';
 import ObrazekKruh from './ObrazekKruh';
 import { resK, type ObrazekKruhu, type ZadaniK } from '../lib/kruh';
 import { resC, type JizdniRadZadani, type ZadaniC } from '../lib/cas';
@@ -176,6 +177,8 @@ interface Props {
   telesa?: ZadaniT;
   /** povrch a objem hranolů (téma 2.22), např. {{ typ: 'hranol', podstava: { druh: 'pravouhly', a: '3', b: '4', c: '5' }, v: '10', co: 'povrch', jednotka: 'cm' }} */
   hranoly?: ZadaniH;
+  /** válec (téma 2.25), např. {{ typ: 'valec', dano: 'd', x: '12', v: '2,5 dm', co: 'S', jednotka: 'cm' }}, {{ typ: 'vyska', z: 'V', U: '1 l', dano: 'r', x: '4', jednotka: 'cm' }}; pi jako u kruhu; obrázek přes obrazekTeleso */
+  valec?: ZadaniVal;
   /** kruh a kružnice (téma 2.23), např. {{ typ: 'kruh', dano: 'r', x: '5', hledam: 'S', jednotka: 'cm' }} nebo {{ typ: 'mezikruzi', R: '6', r: '4', jednotka: 'cm' }}; pi: '3,14' (výchozí), '22/7' nebo 'kalkulacka' */
   kruh?: ZadaniK;
   /** u kruhu: obrázek místo výchozího, nebo false (bez obrázku) */
@@ -323,6 +326,11 @@ export default function ResenyPriklad(props: Props) {
     r = x.r;
     titulek = x.titulek;
     obrazekK = props.obrazekKruh === false ? undefined : props.obrazekKruh ?? x.obrazek;
+  } else if (props.valec) {
+    const x = resVal(props.valec);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekT = props.obrazekTeleso === false ? undefined : props.obrazekTeleso ?? x.obrazek;
   } else if (props.hranoly) {
     const x = resH(props.hranoly);
     r = x.r;
