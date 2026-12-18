@@ -1,0 +1,229 @@
+---
+tema: "2.23"
+nazev: Kruh a kružnice
+popis: Odvalíš kruh po přímce a zjistíš, proč je délka kružnice π krát průměr. Rozstříháš kruh na výseče a složíš z nich obdélník s obsahem π · r². Spočítáš i půlkruh, mezikruží a poloměr z délky kružnice nebo z obsahu a vyřešíš úlohy o kole, pastvě, bazénu a atletické dráze.
+---
+import ModelKruh from '../../components/ModelKruh';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaKruh from '../../components/KalkulackaKruh';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>rozlišit <strong>kružnici</strong> a <strong>kruh</strong> a poznat <strong>střed</strong>, <strong>poloměr</strong>, <strong>průměr</strong> a tětivu,</li>
+    <li>co je číslo <strong>π</strong> a proč je asi 3,14,</li>
+    <li>spočítat <strong>délku kružnice</strong> (obvod kruhu) $o = 2 \cdot \pi \cdot r = \pi \cdot d$,</li>
+    <li>spočítat <strong>obsah kruhu</strong> $S = \pi \cdot r^2$, i půlkruhu, čtvrtkruhu a mezikruží,</li>
+    <li>dopočítat <strong>poloměr nebo průměr</strong>, když znáš délku kružnice nebo obsah,</li>
+    <li>vyřešit <strong>úlohy z praxe</strong>: kolo a jeho otáčky, pastva na provaze, bazén, okno, atletická dráha.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/obvod-a-obsah-mnohouhelniku/`}>obvod a obsah čtverce a obdélníku</a> (téma 2.18) a <a href={`${base}temata/mocniny-a-odmocniny/`}>druhou mocninu a odmocninu</a> (téma 2.13).</p>
+</div>
+
+## Kružnice a kruh
+
+Zabodni hrot kružítka do papíru a otoč tuhou dokola. Tuha nakreslí **kružnici**. Všechny její body mají od hrotu stejnou vzdálenost. Bod, kde byl hrot, je **střed** $S$. Vzdálenost středu od kružnice je **poloměr** $r$. Poloměr je i každá úsečka, která vede ze středu na kružnici.
+
+**Kruh** je kružnice i se vším, co je uvnitř. Kružnice je jen čára, okraj. Kruh je plocha. Obruč nebo krajka po okraji ubrusu má tvar kružnice, tác nebo samotný ubrus tvar kruhu. Proto se říká **délka kružnice** (jak dlouhá je čára) a **obsah kruhu** (jak velká je plocha). Délce kružnice se také říká obvod kruhu.
+
+Úsečka, která spojuje dva body kružnice, je **tětiva**. Nejdelší tětiva prochází středem. To je **průměr** $d$. Skládá se ze dvou poloměrů, proto $d = 2 \cdot r$ a $r = d : 2$.
+
+<ResenyPriklad kruh={{ typ: 'kruh', dano: 'd', x: '4,5', hledam: 'r', jednotka: 'cm' }} />
+
+## Délka kružnice a číslo π
+
+Omotej provázek kolem plechovky, talíře nebo hrnku a změř, jak je dlouhý. Pak změř průměr. Provázek bude vždycky **o něco delší než tři průměry**. U velkého talíře i u malého hrnku vyjde podíl délky kružnice a průměru stejně, asi 3,14. Tomuto číslu se říká **π** (čti pí).
+
+V modelu odvaluj kruh po přímce. Za jednu otáčku urazí přesně délku své kružnice. Změň průměr a sleduj, kolik průměrů se do stopy vejde.
+
+<ModelKruh client:visible vychozi="rozvin" />
+
+Číslo π je $3{,}141\,59\ldots$ a jeho desetinná místa nikdy nekončí ani se neopakují. Na výpočty proto používáme přibližnou hodnotu. Nejčastěji $\pi \doteq 3{,}14$. Někdy se hodí zlomek $\frac{22}{7} \doteq 3{,}143$, který vyjde pěkně, když je poloměr násobkem sedmi. Už Archimédés ukázal, že π leží mezi $\frac{223}{71}$ a $\frac{22}{7}$. Číslu π se také říká **Ludolfovo číslo** podle Ludolpha van Ceulena, který spočítal 35 jeho desetinných míst.
+
+<div class="box box-postup">
+  <div class="box-title">Délka kružnice</div>
+  <p>$$o = \pi \cdot d = 2 \cdot \pi \cdot r$$</p>
+  <p>Délka kružnice je <strong>π krát průměr</strong>, nebo <strong>dvakrát π krát poloměr</strong>. Vychází v <strong>délkových jednotkách</strong>: cm, m. Za π dosaď $3{,}14$. Výsledek je pak přibližný, proto píšeme znak $\doteq$.</p>
+</div>
+
+<ResenyPriklad kruh={{ typ: 'kruh', dano: 'r', x: '2', hledam: 'o', jednotka: 'cm' }} />
+
+S průměrem nepotřebuješ dvojku. Když je poloměr násobek sedmi, počítej se zlomkem $\frac{22}{7}$. Sedmička se vykrátí:
+
+<ResenyPriklad kruh={{ typ: 'kruh', dano: 'r', x: '7', hledam: 'o', jednotka: 'cm', pi: '22/7' }} />
+
+## Obsah kruhu
+
+Rozstříhej kruh na stejné výseče, jako když krájíš dort. Horní polovinu polož špičkami dolů, dolní polovinu mezi ně špičkami nahoru. Čím víc je výsečí, tím víc se útvar podobá **obdélníku**. Jeho výška je poloměr $r$. Dlouhou stranu tvoří oblouky jedné poloviny kruhu, je to polovina kružnice, $\pi \cdot r$. Obsah je proto $\pi \cdot r \cdot r$.
+
+<ModelKruh client:visible vychozi="vysece" />
+
+<div class="box box-postup">
+  <div class="box-title">Obsah kruhu</div>
+  <p>$$S = \pi \cdot r^2 = \pi \cdot r \cdot r$$</p>
+  <p>Obsah kruhu je <strong>π krát poloměr na druhou</strong>. Na druhou je jen poloměr, ne π. Když znáš průměr, nejdřív ho vyděl dvěma. Obsah vychází ve <strong>čtverečních jednotkách</strong>: cm², m².</p>
+</div>
+
+<ResenyPriklad kruh={{ typ: 'kruh', dano: 'r', x: '5', hledam: 'S', jednotka: 'cm' }} />
+
+<ResenyPriklad kruh={{ typ: 'kruh', dano: 'd', x: '10', hledam: 'S', jednotka: 'cm' }} />
+
+Je obsah $78{,}5$ cm² rozumný? V posledním modelu je kruh mezi dvěma čtverci. Velký čtverec má stranu jako průměr, $10$ cm, a obsah $100$ cm². Malý čtverec uvnitř má obsah poloviční, $50$ cm². Kruh musí být mezi nimi, a to je.
+
+<ModelKruh client:visible vychozi="ctverce" />
+
+## Půlkruh, čtvrtkruh a mezikruží
+
+**Půlkruh** je polovina kruhu, **čtvrtkruh** čtvrtina. Obsah je polovina, nebo čtvrtina obsahu kruhu. U obvodu pozor: hranice není jen oblouk. U půlkruhu k ní patří i průměr, u čtvrtkruhu dva poloměry.
+
+<ResenyPriklad kruh={{ typ: 'cast', dil: 2, dano: 'r', x: '2', hledam: 'S', jednotka: 'cm' }} />
+
+<ResenyPriklad kruh={{ typ: 'cast', dil: 2, dano: 'r', x: '5', hledam: 'o', jednotka: 'cm' }} />
+
+**Mezikruží** je plocha mezi dvěma kružnicemi se stejným středem, třeba podložka nebo terč. Je to velký kruh bez malého: $S = \pi \cdot R^2 - \pi \cdot r^2$.
+
+<ResenyPriklad kruh={{ typ: 'mezikruzi', R: '6', r: '4', jednotka: 'cm' }} />
+
+## Poloměr z délky kružnice nebo z obsahu
+
+Když znáš délku kružnice, poloměr dostaneš dělením: $r = o : (2\pi)$. Na kalkulačce dej $2\pi$ do závorky, nebo spočítej $2 \cdot 3{,}14 = 6{,}28$ a teprve pak děl. Když napíšeš $15 : 2 \cdot \pi$, kalkulačka vydělí dvěma a pak π vynásobí.
+
+<ResenyPriklad kruh={{ typ: 'kruh', dano: 'o', x: '15', hledam: 'r', jednotka: 'cm' }} />
+
+Když znáš obsah, vyděl ho číslem π. Dostaneš $r^2$, druhou mocninu poloměru. Poloměr je její druhá odmocnina:
+
+<ResenyPriklad kruh={{ typ: 'kruh', dano: 'S', x: '78,5', hledam: 'r', jednotka: 'cm' }} />
+
+Pokud odmocnina nevyjde přesně, počítej na kalkulačce a zaokrouhli až na konci. Tady s π z kalkulačky:
+
+<ResenyPriklad kruh={{ typ: 'kruh', dano: 'S', x: '20', hledam: 'd', jednotka: 'm', pi: 'kalkulacka' }} />
+
+S π z kalkulačky vyjde výsledek trochu jinak než s $3{,}14$. Kruh s poloměrem 5 cm má s $\pi \doteq 3{,}14$ obsah $78{,}5$ cm², s π z kalkulačky $78{,}54$ cm². Obojí je správně. V úlohách počítej s tím π, které je v zadání.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Délka kružnice a obsah kruhu</div>
+  <ol>
+    <li><strong>Přečti pozorně zadání.</strong> Je dán poloměr, nebo průměr? Poloměr je polovina průměru: $r = d : 2$.</li>
+    <li><strong>Převeď délky na stejnou jednotku.</strong></li>
+    <li><strong>Délka kružnice:</strong> $o = \pi \cdot d = 2 \cdot \pi \cdot r$. Vychází v cm, m.</li>
+    <li><strong>Obsah kruhu:</strong> $S = \pi \cdot r^2$. Na druhou je jen poloměr. Vychází v cm², m².</li>
+    <li><strong>Naopak:</strong> $r = o : (2\pi)$, $d = o : \pi$, z obsahu $r^2 = S : \pi$ a pak odmocnina.</li>
+    <li><strong>Za π dosaď</strong> $3{,}14$ (nebo $\frac{22}{7}$, nebo π z kalkulačky). Zaokrouhluj až výsledek.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si náčrtek a rozmysli si, jestli hledáš délku (okraj), nebo obsah (plochu).
+
+<ResenyPriklad
+  nadpis="Úloha 1: Kolo"
+  uloha="Kolo jízdního kola má průměr 65 cm. Kolikrát se otočí na výletě dlouhém 23 km? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Při každé otáčce kolo ujede tolik, kolik měří jeho obvod. Počet otáček je, kolikrát se obvod vejde do celé trasy: trasu vydělíme obvodem."
+  kruh={{ typ: 'kolo', dano: 'd', x: '65', draha: '23 km', jednotka: 'cm' }}
+  odpoved="Kolo se otočí asi 11 269krát. Kolo s menším průměrem 56 cm by se otočilo asi 13 080krát, o 1 811 otáček víc."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Koza na provaze"
+  uloha="Koza je uvázaná na provaze dlouhém 3,5 m ke kolíku uprostřed louky. Jak velkou plochu může spást? Počítej s $\pi \doteq 3{,}14$ a výsledek zaokrouhli na desetiny."
+  uvaha="Koza dosáhne do všech míst, která jsou od kolíku nejvýš 3,5 m daleko. Je to kruh. Poloměr je délka provazu."
+  kruh={{ typ: 'kruh', dano: 'r', x: '3,5', hledam: 'S', jednotka: 'm', mist: 1 }}
+  odpoved="Koza může spást asi 38,5 m² trávy."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Plachta na bazén"
+  uloha="Kolem kruhového bazénu je napnutý provaz dlouhý 18,84 m. Kolik m² měří plachta, která bazén přesně zakryje? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Provaz vede po okraji, jeho délka je délka kružnice. Z ní spočítáme poloměr a z poloměru obsah."
+  kruh={{ typ: 'kruh', dano: 'o', x: '18,84', hledam: 'S', jednotka: 'm' }}
+  odpoved="Plachta měří 28,26 m². Bazén má poloměr 3 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Okno"
+  uloha="Okno má tvar obdélníku 1,2 m × 1,5 m, nad kterým je půlkruh. Průměr půlkruhu je 1,2 m, stejně jako šířka okna. Kolik m² skla je v okně? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Okno rozdělíme na obdélník a půlkruh. Obdélník má obsah $1{,}2 \cdot 1{,}5 = 1{,}8$ m². Obsah půlkruhu spočítáme:"
+  kruh={{ typ: 'cast', dil: 2, dano: 'd', x: '1,2', hledam: 'S', jednotka: 'm', mist: 4 }}
+  odpoved="Skla je $1{,}8 + 0{,}5652 = 2{,}3652$ m², asi 2,37 m²."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Atletická dráha"
+  uloha="Vnitřní okraj atletické dráhy tvoří dvě rovinky po 100 m a dvě půlkruhové zatáčky. Zatáčky mají průměr 64 m. Jak dlouhé je jedno kolo? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Dvě půlkruhové zatáčky dají dohromady jednu celou kružnici s průměrem 64 m. K její délce přičteme obě rovinky."
+  kruh={{ typ: 'kruh', dano: 'd', x: '64', hledam: 'o', jednotka: 'm' }}
+  obrazekKruh={{ druh: 'draha', d: 'd = 64 m', a: '100 m', delka: 1.56 }}
+  odpoved="Jedno kolo měří $200{,}96 + 2 \cdot 100 = 400{,}96$ m, skoro přesně 400 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Podložka"
+  uloha="Podložka pod šroub má tvar mezikruží. Vnější průměr je 5 cm, otvor uprostřed má průměr 2 cm. Kolik cm² měří podložka? Počítej s $\pi \doteq 3{,}14$."
+  kruh={{ typ: 'mezikruzi', R: '5', r: '2', prumery: true, jednotka: 'cm' }}
+  odpoved="Podložka měří asi 16,49 cm²."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Délka kružnice je <strong>o něco víc než trojnásobek průměru</strong>. Kolo s průměrem 65 cm ujede za otáčku asi $3 \cdot 65 = 195$ cm, tedy skoro 2 m. Na 23 km to je asi $23\,000 : 2 = 11\,500$ otáček. Vyšlo 11 269, to sedí. Obsah kruhu je mezi $2 \cdot r^2$ a $4 \cdot r^2$, asi trojnásobek $r^2$. Kontroluj i jednotky: délka v cm nebo m, obsah v cm² nebo m².</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Průměr místo poloměru.** &nbsp; Kruh s průměrem 10 cm nemá obsah $3{,}14 \cdot 10^2 = 314$ cm² ✗<br />
+Do vzorce patří poloměr: $r = 10 : 2 = 5$, $S \doteq 3{,}14 \cdot 5^2 = 78{,}5$ cm² ✓
+
+**2. Na druhou jako krát dvě.** &nbsp; Kruh s poloměrem 5 cm nemá obsah $3{,}14 \cdot 5 \cdot 2 = 31{,}4$ cm² ✗<br />
+Poloměr na druhou je poloměr krát poloměr: $3{,}14 \cdot 5 \cdot 5 = 78{,}5$ cm² ✓
+
+**3. Na druhou i π.** &nbsp; Obsah téhož kruhu není $(3{,}14 \cdot 5)^2 = 246{,}49$ cm² ✗<br />
+Na druhou je jen poloměr: $3{,}14 \cdot 5^2 = 3{,}14 \cdot 25 = 78{,}5$ cm² ✓
+
+**4. Zapomenutá dvojka.** &nbsp; Kružnice s poloměrem 5 cm není dlouhá $3{,}14 \cdot 5 = 15{,}7$ cm ✗<br />
+S poloměrem je délka kružnice $2 \cdot \pi \cdot r$: $2 \cdot 3{,}14 \cdot 5 = 31{,}4$ cm. Stejně vyjde $\pi \cdot d = 3{,}14 \cdot 10 = 31{,}4$ cm ✓
+
+**5. Dělení bez závorky.** &nbsp; Kružnice dlouhá 15 cm nemá poloměr $15 : 2 \cdot 3{,}14 = 23{,}55$ cm ✗<br />
+Poloměr je menší než kružnice. Děl celým součinem $2\pi$: $15 : (2 \cdot 3{,}14) = 15 : 6{,}28 \doteq 2{,}39$ cm ✓
+
+**6. Obvod půlkruhu bez průměru.** &nbsp; Půlkruh s poloměrem 5 cm nemá obvod $3{,}14 \cdot 5 = 15{,}7$ cm ✗<br />
+To je jen oblouk. K hranici patří i průměr: $15{,}7 + 10 = 25{,}7$ cm ✓
+
+**7. Mezikruží s rozdílem poloměrů.** &nbsp; Mezikruží s poloměry 6 cm a 4 cm nemá obsah $3{,}14 \cdot (6 - 4)^2 = 12{,}56$ cm² ✗<br />
+Od velkého kruhu odečti malý: $3{,}14 \cdot (6^2 - 4^2) = 3{,}14 \cdot 20 = 62{,}8$ cm² ✓
+
+**8. Zaokrouhlený mezivýsledek.** &nbsp; Kružnice je dlouhá 120 cm. Když poloměr zaokrouhlíš na $19{,}11$ cm, vyjde obsah $3{,}14 \cdot 19{,}11^2 \doteq 1\,146{,}7$ cm² ✗<br />
+S nezaokrouhleným poloměrem (v kalkulačce) vyjde $3{,}14 \cdot (120 : 6{,}28)^2 \doteq 1\,146{,}5$ cm². Zaokrouhluj až výsledek ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Vyber útvar, co znáš a co chceš spočítat. Kalkulačka umí kruh (poloměr, průměr, délku kružnice i obsah navzájem), půlkruh, čtvrtkruh, mezikruží a otáčky kola. Vybereš si i π: $3{,}14$, $\frac{22}{7}$, nebo π z kalkulačky. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaKruh client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Počítej s π, které je v zadání, většinou $3{,}14$. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`2,5`).
+
+<Procvicovani client:visible sada="kruh" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od poloměru a průměru po slovní úlohu.
+
+<KontrolniTest client:visible sada="kruh" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/obvod-a-obsah-mnohouhelniku/`}>Obvod a obsah čtverce, obdélníku a mnohoúhelníku</a> (téma 2.18), <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá a třetí mocnina a druhá odmocnina</a> (téma 2.13) a <a href={`${base}temata/linearni-rovnice/`}>Lineární rovnice a výpočet neznámé ze vzorce</a> (téma 2.52), kde jsi ze vzorce $o = 2\pi r$ vyjádřil/a poloměr.
+- **Potom:** <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), válec (téma 2.25), jehož podstavou je kruh a plášť se rozvine na obdélník s délkou kružnice, kužel a koule (téma 2.26), Thaletova kružnice (téma 2.34), tečna a vzájemná poloha kružnic (téma 2.35) a kruhový diagram (téma 2.40).

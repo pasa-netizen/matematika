@@ -37,6 +37,7 @@ type Token =
   | { t: 'op'; v: string }
   | { t: 'frac' }
   | { t: 'sqrt'; k: number }
+  | { t: 'pi' }
   | { t: '^' }
   | { t: '(' }
   | { t: ')' }
@@ -69,6 +70,12 @@ function tokenizuj(s: string): Token[] {
       const m = s.slice(i).match(/^\s*\[\s*(\d+)\s*\]/);
       if (m) i += m[0].length;
       out.push({ t: 'sqrt', k: m ? Number(m[1]) : 2 });
+      continue;
+    }
+    // Ludolfovo číslo (téma 2.23): iracionální, výraz s ním se vyhodnotí přibližně
+    if (/^\\pi(?![a-zA-Z])/.test(s.slice(i))) {
+      out.push({ t: 'pi' });
+      i += 3;
       continue;
     }
     if (s.startsWith('\\cdot', i)) {
@@ -115,6 +122,8 @@ interface Aritmetika<T> {
   cele: (a: T) => number | null;
   mocnina: (a: T, n: number) => T;
   odmocnina: (a: T, k: number) => T;
+  /** číslo π */
+  pi: () => T;
 }
 
 /** k-tá odmocnina z nezáporného celého čísla, když je celá, jinak null. */
@@ -151,6 +160,9 @@ const PRESNE: Aritmetika<Q> = {
     if (c === null || j === null) throw new Iracionalni();
     return q(a.c < 0n ? -c : c, j);
   },
+  pi: () => {
+    throw new Iracionalni();
+  },
 };
 
 const PRIBLIZNE: Aritmetika<number> = {
@@ -169,6 +181,7 @@ const PRIBLIZNE: Aritmetika<number> = {
     if (a < 0 && k % 2 === 0) throw new Neexistuje();
     return k === 2 ? Math.sqrt(a) : k === 3 ? Math.cbrt(a) : Math.sign(a) * Math.abs(a) ** (1 / k);
   },
+  pi: () => Math.PI,
 };
 
 function vyhodnotTokeny<T>(tok: Token[], A: Aritmetika<T>): T {
@@ -257,10 +270,11 @@ function vyhodnotTokeny<T>(tok: Token[], A: Aritmetika<T>): T {
         ber();
         return A.plus(A.cislo(x.v), zlomek());
       }
-      // 2\sqrt{3} je součin
-      if (peek()?.t === 'sqrt') return A.krat(A.cislo(x.v), mocnina());
+      // 2\sqrt{3} i 10\pi jsou součiny
+      if (peek()?.t === 'sqrt' || peek()?.t === 'pi') return A.krat(A.cislo(x.v), mocnina());
       return A.cislo(x.v);
     }
+    if (x.t === 'pi') return A.pi();
     if (x.t === 'frac') return zlomek();
     if (x.t === 'sqrt') {
       const y = peek();

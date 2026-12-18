@@ -30,6 +30,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.20 Obsah rovnoběžníku a lichoběžníku | hotovo |
 | 2.21 Povrch a objem krychle a kvádru | hotovo |
 | 2.22 Povrch a objem hranolů | hotovo |
+| 2.23 Kruh a kružnice: délka kružnice, obsah kruhu | hotovo |
 | 2.24 Pythagorova věta | hotovo |
 | 2.45 Poměr, rozdělení v poměru, měřítko plánu a mapy | hotovo |
 | 2.46 Přímá a nepřímá úměrnost, trojčlenka | hotovo |
