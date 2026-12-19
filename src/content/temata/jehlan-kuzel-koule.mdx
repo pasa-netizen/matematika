@@ -1,0 +1,289 @@
+---
+tema: "2.26"
+nazev: Jehlan, kužel a koule
+popis: Ve stěnové výšce jehlanu najdeš pravoúhlý trojúhelník a spočítáš povrch pravidelného čtyřbokého jehlanu. Třikrát přeliješ jehlan do hranolu a kužel do válce a zjistíš, proč je jejich objem třetinový. Rozvineš plášť kužele do výseče a spočítáš povrch i objem koule. Vyřešíš úlohy o střeše, stanu, hromadě písku, kornoutu a míči.
+---
+import ModelJehlan from '../../components/ModelJehlan';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaJehlan from '../../components/KalkulackaJehlan';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>jehlan</strong>, <strong>kužel</strong> a <strong>kouli</strong> a popsat jejich podstavu, plášť, výšku a <strong>stěnovou výšku</strong> (stranu kužele),</li>
+    <li>spočítat stěnovou výšku jehlanu a stranu kužele <strong>Pythagorovou větou</strong>,</li>
+    <li>spočítat <strong>povrch pravidelného čtyřbokého jehlanu</strong> $S = a^2 + 4 \cdot \frac{a \cdot v_s}{2}$,</li>
+    <li>spočítat <strong>objem jehlanu a kužele</strong>: třetina hranolu a válce se stejnou podstavou a výškou,</li>
+    <li>spočítat <strong>povrch a objem kužele</strong> a <strong>koule</strong> a dopočítat výšku nebo poloměr zpátky,</li>
+    <li>vyřešit <strong>úlohy z praxe</strong>: střecha věže, stan, těžítko, hromada písku, kornout, míč.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/pythagorova-veta/`}>Pythagorovu větu</a> (téma 2.24), <a href={`${base}temata/povrch-a-objem-hranolu/`}>povrch a objem hranolu</a> (téma 2.22) a <a href={`${base}temata/povrch-a-objem-valce/`}>válec</a> (téma 2.25). Povrch pravidelného čtyřbokého jehlanu nový RVP vyžaduje v 9. ročníku. Objem jehlanu, kužel a koule jsou <strong>rozšíření</strong>, které školy učí a které se hodí k přijímačkám.</p>
+</div>
+
+## Co je jehlan
+
+Střecha věže se čtvercovým půdorysem nebo egyptská pyramida mají tvar **jehlanu**. Jehlan má jednu **podstavu**, mnohoúhelník. Nad každou stranou podstavy je **boční stěna**, trojúhelník. Všechny boční stěny se sbíhají do jednoho bodu, **hlavního vrcholu** $V$. Boční stěny dohromady tvoří **plášť**.
+
+Na základní škole počítáme hlavně s **pravidelným čtyřbokým jehlanem**. Jeho podstava je **čtverec** s **podstavnou hranou** $a$ a vrchol leží kolmo nad průsečíkem úhlopříček podstavy. Boční stěny jsou čtyři shodné rovnoramenné trojúhelníky. Hrany, které vedou z vrcholu, jsou **boční hrany** $h$.
+
+Pozor na dvě různé výšky:
+
+- **výška jehlanu** $v$ je vzdálenost vrcholu od podstavy. Vede uvnitř jehlanu kolmo dolů do středu podstavy.
+- **stěnová výška** $v_s$ je výška boční stěny, tedy trojúhelníku. Vede po plášti z vrcholu kolmo na podstavnou hranu.
+
+<ModelJehlan client:visible vychozi="sit" />
+
+## Stěnová výška z Pythagorovy věty
+
+Podívej se v modelu na barevný trojúhelník uvnitř jehlanu. Jeho vrcholy jsou střed podstavy, střed podstavné hrany a vrchol jehlanu. Trojúhelník je **pravoúhlý**: výška jehlanu je kolmá k podstavě. Odvěsny jsou výška $v$ a úsečka od středu podstavy ke středu hrany, dlouhá $\frac{a}{2}$. Přepona je stěnová výška $v_s$.
+
+<div class="box box-postup">
+  <div class="box-title">Stěnová výška pravidelného čtyřbokého jehlanu</div>
+  <p>$$v_s = \sqrt{v^2 + \left(\frac{a}{2}\right)^2}$$</p>
+  <p>Stěnová výška je vždy delší než výška jehlanu, protože je přeponou. Když znáš stěnovou výšku a hledáš výšku, odečítáš: $v = \sqrt{v_s^2 - \left(\frac{a}{2}\right)^2}$.</p>
+</div>
+
+Pravidelný čtyřboký jehlan má podstavnou hranu 12 cm a výšku 8 cm:
+
+<ResenyPriklad jkk={{ typ: 'jehlan', a: '12', dano: 'v', x: '8', co: 'vs', jednotka: 'cm' }} />
+
+## Povrch pravidelného čtyřbokého jehlanu
+
+Povrch jehlanu je **podstava a plášť**. Rozstřihni jehlan podél bočních hran a rozlož ho. Vznikne **síť jehlanu**: čtverec a na každé jeho hraně jeden trojúhelník se základnou $a$ a výškou $v_s$.
+
+<div class="box box-postup">
+  <div class="box-title">Povrch pravidelného čtyřbokého jehlanu</div>
+  <p>$$S = S_p + S_{pl} = a^2 + 4 \cdot \frac{a \cdot v_s}{2} = a^2 + 2 \cdot a \cdot v_s$$</p>
+  <p>Do obsahu boční stěny patří <strong>stěnová výška</strong> $v_s$, ne výška jehlanu. Když je zadaná výška $v$, spočítej nejdřív stěnovou výšku Pythagorovou větou. Povrch vychází ve čtverečních jednotkách.</p>
+</div>
+
+Jehlan má podstavnou hranu 6 cm a výšku 4 cm. Stěnová výška vyjde přesně:
+
+<ResenyPriklad jkk={{ typ: 'jehlan', a: '6', dano: 'v', x: '4', co: 'S', jednotka: 'cm' }} />
+
+Často odmocnina přesně nevyjde. Pak si stěnovou výšku nech v kalkulačce nezaokrouhlenou a zaokrouhli až výsledek:
+
+<ResenyPriklad jkk={{ typ: 'jehlan', a: '12', dano: 'v', x: '5', co: 'S', jednotka: 'cm' }} />
+
+Ve sbírkách najdeš i výsledek $144 + 2 \cdot 12 \cdot 7{,}8 = 331{,}2$ cm². Ten vznikl ze stěnové výšky zaokrouhlené na desetiny. Přesnější je zaokrouhlovat až výsledek.
+
+Jehlan může být zadaný i **boční hranou** $h$. Boční stěna je rovnoramenný trojúhelník s rameny $h$, stěnová výška ho rozdělí na dva pravoúhlé trojúhelníky:
+
+<ResenyPriklad jkk={{ typ: 'jehlan', a: '12', dano: 'h', x: '10', co: 'S', jednotka: 'cm' }} />
+
+## Objem jehlanu: třetina hranolu
+
+Naplň jehlan vodou a přelij ho do hranolu se stejnou podstavou a stejnou výškou. Hranol bude plný po **třetím** přelití. Vyzkoušej to v modelu.
+
+<ModelJehlan client:visible vychozi="tretina" />
+
+<div class="box box-postup">
+  <div class="box-title">Objem jehlanu</div>
+  <p>$$V = \frac{1}{3} \cdot S_p \cdot v \qquad \text{pravidelný čtyřboký: } V = \frac{1}{3} \cdot a^2 \cdot v$$</p>
+  <p>Do objemu patří <strong>výška jehlanu</strong> $v$, ne stěnová výška. Platí to pro každý jehlan, ať má podstavu čtverec, obdélník nebo trojúhelník.</p>
+</div>
+
+<ResenyPriklad jkk={{ typ: 'jehlan', a: '12', dano: 'v', x: '5', co: 'V', jednotka: 'cm' }} />
+
+Když znáš stěnovou výšku, spočítej nejdřív výšku jehlanu. Tady je přeponou stěnová výška:
+
+<ResenyPriklad jkk={{ typ: 'jehlan', a: '6', dano: 'vs', x: '5', co: 'V', jednotka: 'cm' }} />
+
+Jehlan s **obdélníkovou podstavou** 24 cm × 13 cm a výškou 18 cm má objem stejně snadno:
+
+<ResenyPriklad jkk={{ typ: 'jehlan', a: '24', b: '13', dano: 'v', x: '18', co: 'V', jednotka: 'cm' }} />
+
+Jeho povrch je ale složitější. Stěny nad delší a nad kratší hranou mají jinou stěnovou výšku, každou spočítáš zvlášť Pythagorovou větou.
+
+Výšku z objemu dostaneš, když trojnásobek objemu vydělíš obsahem podstavy:
+
+<ResenyPriklad jkk={{ typ: 'jehlanZpet', z: 'V', U: '24', dano: 'a', x: '4', hledam: 'v', jednotka: 'dm' }} />
+
+## Kužel
+
+Kornout na zmrzlinu nebo hromada písku mají tvar **kužele**. Kužel má jednu **podstavu**, kruh s poloměrem $r$, a zakřivený **plášť**, který se zužuje do **vrcholu**. **Výška kužele** $v$ je vzdálenost vrcholu od podstavy. **Strana kužele** $s$ spojuje vrchol s okrajem podstavy.
+
+Na základní škole počítáme s **rotačním kuželem**. Vznikne, když pravoúhlý trojúhelník roztočíš kolem jedné odvěsny. Proto výška, poloměr a strana tvoří pravoúhlý trojúhelník a strana je přepona: $s^2 = r^2 + v^2$.
+
+Rozvinutý plášť kužele je **kruhová výseč**. Její poloměr je strana $s$ a oblouk je dlouhý jako obvod podstavy $2 \cdot \pi \cdot r$. Obsah výseče je $\pi \cdot r \cdot s$.
+
+<ModelJehlan client:visible vychozi="sit" teleso="kuzel" />
+
+<div class="box box-postup">
+  <div class="box-title">Povrch a objem kužele</div>
+  <p>$$S = S_p + S_{pl} = \pi \cdot r^2 + \pi \cdot r \cdot s = \pi \cdot r \cdot (r + s)$$</p>
+  <p>$$V = \frac{1}{3} \cdot \pi \cdot r^2 \cdot v$$</p>
+  <p>Do pláště patří <strong>strana</strong> $s$, do objemu <strong>výška</strong> $v$. Objem kužele je třetina objemu válce se stejnou podstavou a výškou. Přepni model <em>Objem</em> na kužel a válec.</p>
+</div>
+
+Kužel má průměr podstavy 20 cm a výšku 12 cm. Strana nevyjde přesně, proto povrch počítáme s nezaokrouhlenou stranou:
+
+<ResenyPriklad jkk={{ typ: 'kuzel', d: '20', v: '12', co: 'S', jednotka: 'cm' }} />
+
+<ResenyPriklad jkk={{ typ: 'kuzel', d: '20', v: '12', co: 'V', jednotka: 'cm' }} />
+
+Když je strana zadaná, povrch je rychlý. Kužel s poloměrem 9 cm a stranou 23 cm:
+
+<ResenyPriklad jkk={{ typ: 'kuzel', r: '9', s: '23', co: 'S', jednotka: 'cm' }} />
+
+Z objemu a poloměru dopočítáš výšku. S $\pi \doteq \frac{22}{7}$ se sedmička vykrátí a výška vyjde přesně:
+
+<ResenyPriklad jkk={{ typ: 'kuzelZpet', V: '462', dano: 'r', x: '7', hledam: 'v', jednotka: 'cm', pi: '22/7' }} />
+
+## Koule
+
+Míč, kulička nebo glóbus mají tvar **koule**. Všechny body povrchu koule jsou stejně daleko od **středu**, ve vzdálenosti **poloměru** $r$. Povrch koule se nazývá **kulová plocha**. Koule nemá žádnou rovnou plochu a **nemá síť**: kulovou plochu nejde rozvinout do roviny.
+
+<div class="box box-postup">
+  <div class="box-title">Povrch a objem koule</div>
+  <p>$$S = 4 \cdot \pi \cdot r^2 \qquad V = \frac{4}{3} \cdot \pi \cdot r^3$$</p>
+  <p>Povrch koule jsou přesně <strong>čtyři obsahy kruhu</strong> se stejným poloměrem. V objemu je poloměr <strong>na třetí</strong>. Když je dán průměr, vyděl ho dvěma.</p>
+</div>
+
+Koule má průměr 12 cm:
+
+<ResenyPriklad jkk={{ typ: 'koule', dano: 'd', x: '12', co: 'V', jednotka: 'cm' }} />
+
+<ResenyPriklad jkk={{ typ: 'koule', dano: 'd', x: '12', co: 'S', jednotka: 'cm' }} />
+
+Kouli si představ uvnitř válce, který má stejný poloměr a výšku jako průměr koule. Koule zabere **dvě třetiny** objemu válce a kužel se stejnou podstavou a výškou jednu třetinu. Kužel a koule dohromady mají stejný objem jako válec. Povrch koule je stejně velký jako plášť toho válce.
+
+<ModelJehlan client:visible vychozi="koule" />
+
+Poloměr z povrchu: povrch vyděl součinem $4 \cdot \pi$ a odmocni.
+
+<ResenyPriklad jkk={{ typ: 'kouleZpet', z: 'S', U: '200,96', hledam: 'r', jednotka: 'cm' }} />
+
+Poloměr z objemu: objem vynásob třemi, vyděl součinem $4 \cdot \pi$ a spočítej třetí odmocninu.
+
+<ResenyPriklad jkk={{ typ: 'kouleZpet', z: 'V', U: '113,04', hledam: 'r', jednotka: 'dm' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jehlan, kužel a koule</div>
+  <ol>
+    <li><strong>Načrtni těleso a vyznač, co znáš.</strong> Převeď všechny délky na stejnou jednotku. Je dán průměr? Poloměr je jeho polovina.</li>
+    <li><strong>Najdi pravoúhlý trojúhelník.</strong> U jehlanu: $v$, $\frac{a}{2}$ a stěnová výška $v_s$ (přepona). U kužele: $v$, $r$ a strana $s$ (přepona).</li>
+    <li><strong>Povrch jehlanu:</strong> $S = a^2 + 4 \cdot \frac{a \cdot v_s}{2}$. Se stěnovou výškou, ne s výškou.</li>
+    <li><strong>Povrch kužele:</strong> $S = \pi \cdot r^2 + \pi \cdot r \cdot s$. Se stranou, ne s výškou.</li>
+    <li><strong>Objem jehlanu a kužele:</strong> třetina obsahu podstavy krát výška: $V = \frac{1}{3} \cdot S_p \cdot v$.</li>
+    <li><strong>Koule:</strong> $S = 4 \cdot \pi \cdot r^2$, $V = \frac{4}{3} \cdot \pi \cdot r^3$.</li>
+    <li><strong>Zaokrouhluj až výsledek.</strong> Odmocninu, která nevyjde přesně, si nech v kalkulačce. Za π dosaď číslo ze zadání.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si těleso, vyznač údaje a rozhodni, jestli hledáš objem, celý povrch, nebo jen plášť.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Střecha"
+  uloha="Střecha má tvar pravidelného čtyřbokého jehlanu s podstavnou hranou 3,2 m a výškou 1,2 m. Kolik m² krytiny je potřeba na její pokrytí?"
+  uvaha="Pokrývá se jen plášť, podstava je strop podkroví. Stěnovou výšku spočítáme Pythagorovou větou z výšky a poloviny hrany 1,6 m."
+  jkk={{ typ: 'jehlan', a: '3,2', dano: 'v', x: '1,2', co: 'Spl', jednotka: 'm' }}
+  odpoved="Na střechu je potřeba 12,8 m² krytiny, bez rezervy na spoje."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Stan"
+  uloha="Stan má tvar pravidelného čtyřbokého jehlanu s podstavnou hranou 2,4 m a výškou 1,6 m. Kolik m² plátna je potřeba na stěny i podlahu, když na odpad počítáme 5 % navíc?"
+  uvaha="Stěny i podlaha jsou celý povrch jehlanu. Pak přidáme 5 %, tedy vynásobíme číslem 1,05."
+  jkk={{ typ: 'jehlan', a: '2,4', dano: 'v', x: '1,6', co: 'S', jednotka: 'm' }}
+  odpoved="S odpadem $15{,}36 \cdot 1{,}05 = 16{,}128$ m², asi 16,13 m² plátna."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Těžítko"
+  uloha="Těžítko má tvar pravidelného čtyřbokého jehlanu s podstavnou hranou 4 cm a výškou 6 cm. Jakou má hmotnost, když 1 cm³ materiálu váží 8 g?"
+  uvaha="Spočítáme objem těžítka v cm³ a vynásobíme hmotností jednoho cm³."
+  jkk={{ typ: 'jehlan', a: '4', dano: 'v', x: '6', co: 'V', jednotka: 'cm' }}
+  odpoved="Těžítko váží $32 \cdot 8 = 256$ g."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Hromada písku"
+  uloha="Nákladní auto uveze 5 m³ písku. Vejde se na korbu písek z hromady tvaru kužele s průměrem podstavy 4 m a výškou 1 m? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Hromada je kužel. Spočítáme jeho objem a porovnáme ho s 5 m³."
+  jkk={{ typ: 'kuzel', d: '4', v: '1', co: 'V', jednotka: 'm' }}
+  odpoved="Písku je asi 4,19 m³, to je méně než 5 m³. Auto ho uveze."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Kornout"
+  uloha="Do zmrzlinového kornoutu tvaru kužele s průměrem 5 cm se vejde 0,5 dl zmrzliny. Jak je kornout hluboký? Počítej s $\pi \doteq 3{,}14$ a výsledek zaokrouhli na setiny."
+  uvaha="Hloubka kornoutu je výška kužele. Objem převedeme: 0,5 dl = 50 ml = 50 cm³. Z objemu a průměru spočítáme výšku."
+  jkk={{ typ: 'kuzelZpet', V: '50', dano: 'd', x: '5', hledam: 'v', jednotka: 'cm' }}
+  obrazekTeleso={{ kuzel: { r: 2.5, v: 7.64, popisD: 'd = 5 cm', popisV: 'v = ?', dolu: true, voda: 7.64 } }}
+  odpoved="Kornout je hluboký asi 7,64 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Míč"
+  uloha="Míč má průměr 24 cm. Kolik litrů vzduchu je v něm? Tloušťku stěny zanedbej. Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Míč je koule s poloměrem 12 cm. Objem vyjde v cm³, převedeme ho na litry: $1\ \text{l} = 1000\ \text{cm}^3$."
+  jkk={{ typ: 'koule', dano: 'd', x: '24', co: 'V', jednotka: 'cm', na: 'l' }}
+  odpoved="V míči je asi 7,23 litru vzduchu."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Jehlan i kužel mají třetinu objemu hranolu a válce kolem nich. Koule s průměrem 12 cm se vejde do krychle s hranou 12 cm, která má objem $12^3 = 1\,728$ cm³. Koule zabere o něco víc než polovinu: vyšlo $904{,}32$ cm³. Stěnová výška musí vyjít delší než výška jehlanu a strana kužele delší než jeho výška i poloměr, protože jsou to přepony.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Výška místo stěnové výšky.** &nbsp; Jehlan s hranou 6 cm a výškou 4 cm nemá povrch $36 + 2 \cdot 6 \cdot 4 = 84$ cm² ✗<br />
+Stěnová výška je $\sqrt{4^2 + 3^2} = 5$ cm, povrch je $36 + 2 \cdot 6 \cdot 5 = 96$ cm² ✓
+
+**2. Zapomenutá podstava.** &nbsp; Povrch téhož jehlanu není $2 \cdot 6 \cdot 5 = 60$ cm² ✗<br />
+To je jen plášť. Povrch je i se čtvercovou podstavou: $36 + 60 = 96$ cm² ✓
+
+**3. Zapomenutá třetina.** &nbsp; Objem téhož jehlanu není $36 \cdot 4 = 144$ cm³ ✗<br />
+Jehlan je třetina hranolu: $\frac{1}{3} \cdot 36 \cdot 4 = 48$ cm³ ✓
+
+**4. Stěnová výška v objemu.** &nbsp; Jehlan s hranou 6 cm a stěnovou výškou 5 cm nemá objem $\frac{1}{3} \cdot 36 \cdot 5 = 60$ cm³ ✗<br />
+Do objemu patří výška $v = \sqrt{5^2 - 3^2} = 4$ cm: $\frac{1}{3} \cdot 36 \cdot 4 = 48$ cm³ ✓
+
+**5. Výška kužele v plášti.** &nbsp; Kužel s poloměrem 9 cm, výškou 12 cm a stranou 15 cm nemá plášť $3{,}14 \cdot 9 \cdot 12 = 339{,}12$ cm² ✗<br />
+Do pláště patří strana: $3{,}14 \cdot 9 \cdot 15 = 423{,}9$ cm² ✓
+
+**6. Kužel jako válec.** &nbsp; Objem téhož kužele není $3{,}14 \cdot 81 \cdot 12 = 3\,052{,}08$ cm³ ✗<br />
+Kužel je třetina válce: $\frac{1}{3} \cdot 3{,}14 \cdot 81 \cdot 12 = 1\,017{,}36$ cm³ ✓
+
+**7. Průměr místo poloměru.** &nbsp; Koule s průměrem 12 cm nemá objem $\frac{4}{3} \cdot 3{,}14 \cdot 12^3 = 7\,234{,}56$ cm³ ✗<br />
+Poloměr je 6 cm: $\frac{4}{3} \cdot 3{,}14 \cdot 6^3 = 904{,}32$ cm³ ✓
+
+**8. Povrch koule jako kruh.** &nbsp; Povrch téže koule není $3{,}14 \cdot 6^2 = 113{,}04$ cm² ✗<br />
+Povrch jsou čtyři kruhy: $4 \cdot 3{,}14 \cdot 6^2 = 452{,}16$ cm² ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Kalkulačka spočítá povrch, plášť, objem a stěnovou výšku jehlanu (z výšky, stěnové výšky nebo boční hrany), výšku a hranu jehlanu z objemu, povrch, plášť, objem a stranu kužele, výšku a poloměr kužele z objemu, objem a povrch koule i polokoule a poloměr koule z objemu nebo povrchu. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaJehlan client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Počítej s π, které je v zadání, většinou $3{,}14$. Mezivýsledky nezaokrouhluj. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`2,5`).
+
+<Procvicovani client:visible sada="jehlan" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od poznání těles po slovní úlohy.
+
+<KontrolniTest client:visible sada="jehlan" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), se kterou spočítáš stěnovou výšku a stranu kužele, <a href={`${base}temata/povrch-a-objem-hranolu/`}>Povrch a objem hranolů</a> (téma 2.22) a <a href={`${base}temata/povrch-a-objem-valce/`}>Válec: povrch a objem</a> (téma 2.25). Jehlan je třetina hranolu, kužel třetina válce.
+- **Potom:** tělesa: sítě, nárys, půdorys a bokorys, volné rovnoběžné promítání a řezy těles (téma 2.36).
