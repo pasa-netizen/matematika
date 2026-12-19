@@ -7,6 +7,7 @@ import type { GrafSoustavyZadani } from './soustavy.ts';
 import type { GrafFunkceZadani } from './linearni-funkce.ts';
 import type { ObrazekT } from './telesa.ts';
 import type { ObrazekKruhu } from './kruh.ts';
+import type { DiagramZadani } from './grafy.ts';
 
 export interface Zlomek {
   /** čitatel (může být záporný) */
@@ -34,6 +35,8 @@ export interface Krok {
   teleso?: ObrazekT;
   /** obrázek kruhu nebo jeho části (téma 2.23) */
   kruh?: ObrazekKruhu;
+  /** diagram nebo tabulka dat: sloupcový, kruhový, spojnicový, bodový, Vennův (téma 2.40) */
+  diagram?: DiagramZadani;
 }
 
 // ---------------------------------------------------------------------------

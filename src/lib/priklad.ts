@@ -25,6 +25,7 @@ import { zkontrolujDvojici, type GrafSoustavyZadani } from './soustavy.ts';
 import { zkontrolujBod, zkontrolujPredpis, type GrafFunkceZadani } from './linearni-funkce.ts';
 import { zkontrolujPredpisNK } from './neprima-kvadraticka.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
+import type { DiagramZadani } from './grafy.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -184,6 +185,8 @@ export interface Priklad {
   pruh?: PruhZadani;
   /** čtvercová síť s vybarvenými políčky (téma 2.47) */
   sit?: SitZadani;
+  /** diagram nebo tabulka dat u zadání: sloupcový, kruhový, spojnicový, bodový, Vennův (téma 2.40) */
+  diagram?: DiagramZadani;
   napoveda: string;
 }
 

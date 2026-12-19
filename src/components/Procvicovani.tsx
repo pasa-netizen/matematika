@@ -25,6 +25,7 @@ import OsaNerovnice from './OsaNerovnice';
 import VolbaOsy from './VolbaOsy';
 import GrafSoustavy from './GrafSoustavy';
 import GrafFunkce from './GrafFunkce';
+import Diagram from './Diagram';
 import { popisOsy } from '../lib/nerovnice';
 import { jednotkaC, ukazkaDoby } from '../lib/cas';
 import { NAZVY_UROVNI, zkontrolujOdpoved, type Priklad, type Uroven } from '../lib/priklad';
@@ -111,6 +112,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.osaNer && <OsaNerovnice od={p.osaNer.od} do={p.osaNer.do} m={p.osaNer.m} obor={p.osaNer.obor} popis={popisOsy(p.osaNer)} />}
         {p.grafSoustavy && <GrafSoustavy g={p.grafSoustavy} />}
         {p.grafFunkce && <GrafFunkce g={p.grafFunkce} />}
+        {p.diagram && <Diagram d={p.diagram} />}
       </>
     );
   }
@@ -138,6 +140,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.osaNer && <OsaNerovnice od={p.osaNer.od} do={p.osaNer.do} m={p.osaNer.m} obor={p.osaNer.obor} popis={popisOsy(p.osaNer)} />}
       {p.grafSoustavy && <GrafSoustavy g={p.grafSoustavy} />}
       {p.grafFunkce && <GrafFunkce g={p.grafFunkce} />}
+        {p.diagram && <Diagram d={p.diagram} />}
       {p.zobrazeniTex !== '' && <Tex t={p.zobrazeniTex ?? `${p.zadaniTex} = \\;?`} blok class="zadani-vypocet" />}
     </>
   );

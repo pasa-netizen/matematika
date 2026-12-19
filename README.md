@@ -34,6 +34,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.24 Pythagorova věta | hotovo |
 | 2.25 Válec: povrch a objem | hotovo |
 | 2.26 Jehlan, kužel a koule | hotovo |
+| 2.40 Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | hotovo |
 | 2.45 Poměr, rozdělení v poměru, měřítko plánu a mapy | hotovo |
 | 2.46 Přímá a nepřímá úměrnost, trojčlenka | hotovo |
 | 2.47 Procenta: procentová část, základ, počet procent, promile | hotovo |

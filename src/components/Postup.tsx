@@ -6,6 +6,7 @@ import GrafSoustavy from './GrafSoustavy';
 import GrafFunkce from './GrafFunkce';
 import ObrazekTeleso from './ObrazekTeleso';
 import ObrazekKruh from './ObrazekKruh';
+import Diagram from './Diagram';
 import { popisOsy } from '../lib/nerovnice';
 import { tex } from '../lib/zlomky';
 import type { ReseniZobrazeni } from '../lib/priklad';
@@ -41,13 +42,14 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
             {k.grafFunkce && <GrafFunkce g={k.grafFunkce} />}
             {k.teleso && <ObrazekTeleso o={k.teleso} />}
             {k.kruh && <ObrazekKruh o={k.kruh} />}
+            {k.diagram && <Diagram d={k.diagram} />}
           </li>
         ))}
       </ol>
       {sVysledkem && zaver && (
         <div class="vysledek-radek">
           <strong>Výsledek: </strong>
-          <Tex t={zaver} />
+          {/^\\text\{[^{}$\\]{25,}\}$/.test(zaver) ? <span class="vysledek-text">{zaver.slice(6, -1)}</span> : <Tex t={zaver} />}
         </div>
       )}
     </div>

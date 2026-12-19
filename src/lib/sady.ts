@@ -38,6 +38,7 @@ import { generuj as genSoustavy } from './generator-soustavy.ts';
 import { generuj as genLinFunkce } from './generator-linearni-funkce.ts';
 import { generuj as genFunkce } from './generator-funkce.ts';
 import { generuj as genNeprimaKvadraticka } from './generator-neprima-kvadraticka.ts';
+import { generuj as genGrafy } from './generator-grafy.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -893,6 +894,27 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Předpis piš jako y = 12/x nebo y = 2x^2 - 3 (druhou mocninu stříškou: x^2, zlomek lomítkem: y = x^2/2, desetinné číslo čárkou: y = 0,5x^2).',
+  },
+  grafy: {
+    generuj: genGrafy,
+    popisUrovni: {
+      1: 'Hodnota, rozdíl a součet ze sloupcového diagramu, četnost z dat, hodnota ze spojnicového grafu, čtení z Vennova diagramu.',
+      2: 'Relativní četnost v procentech, úhel výseče, počet z procent v kruhovém diagramu, největší nárůst a pokles, body v bodovém grafu, doplnění Vennova diagramu, volba vhodného grafu.',
+      3: 'Počet z úhlu výseče, chybějící výseč, průnik dvou množin, Vennův diagram tří množin, závislost v bodovém grafu, kolikrát víc.',
+    },
+    klic: 'procvicovani-grafy',
+    dovednost: 'Grafy a diagramy ovládáš: přečteš sloupcový, kruhový, spojnicový i bodový graf, spočítáš relativní četnost a úhel výseče, vyplníš Vennův diagram a víš, který graf se kdy hodí.',
+    test: [
+      { u: 1, typ: 'sloupecRozdil' },
+      { u: 1, typ: 'vennCteni2' },
+      { u: 2, typ: 'relativni' },
+      { u: 2, typ: 'uhelVysece' },
+      { u: 2, typ: 'spojniceZmena' },
+      { u: 3, typ: 'zUhlu' },
+      { u: 3, typ: 'venn3Oblast' },
+      { u: 3, typ: 'zavislost' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Čísla čti z grafů pozorně podle dílků na ose. Procenta a stupně piš jen číslem, desetinnou čárku čárkou (třeba 12,5).',
   },
 } satisfies Record<string, Sada>;
 

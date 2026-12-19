@@ -143,6 +143,13 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(plati('3\\,‰ = 3\\,\\%'), false);
   assert.equal(plati('20\\,\\% \\text{ z } 70\\ \\text{cm} = 14\\ \\text{cm}'), true);
   assert.equal(plati('1{,}2 \\cdot 4\\,400 = 5\\,280'), true);
+  // grafy a diagramy (téma 2.40): úhly ve stupních, zaokrouhlená procenta
+  assert.equal(plati('\\frac{4}{20} \\cdot 360^\\circ = 72^\\circ'), true);
+  assert.equal(plati('\\frac{4}{20} \\cdot 360^\\circ = 70^\\circ'), false);
+  assert.equal(plati('25 \\cdot 3{,}6^\\circ = 90^\\circ'), true);
+  assert.equal(plati('\\frac{1}{6} \\doteq 16{,}7\\,\\%'), true);
+  assert.equal(plati('\\frac{1}{6} \\doteq 16{,}6\\,\\%'), false);
+  assert.equal(plati('\\frac{1}{7} \\cdot 360^\\circ \\doteq 51{,}4^\\circ'), true);
 });
 
 /** Témata, kde rovnost výrazů s proměnnými znamená úpravu (ověřuje se i ona), ne rovnici nebo vzorec. */

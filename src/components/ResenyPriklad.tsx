@@ -66,6 +66,8 @@ import { resLF, type GrafFunkceZadani, type ZadaniLF } from '../lib/linearni-fun
 import { resF, type ZadaniF } from '../lib/funkce';
 import { resNK, type ZadaniNK } from '../lib/neprima-kvadraticka';
 import GrafFunkce from './GrafFunkce';
+import Diagram from './Diagram';
+import { resG, type DiagramZadani, type ZadaniG } from '../lib/grafy';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -224,6 +226,8 @@ interface Props {
   funkce?: ZadaniF;
   /** nepřímá úměrnost a kvadratická funkce (téma 2.59), např. {{ typ: 'tabulka', predpis: 'y = 12/x', xs: [-4, -2, 2, 4], graf: true }}; graf se nakreslí v postupu */
   nelin?: ZadaniNK;
+  /** grafy a diagramy (téma 2.40), např. {{ typ: 'zmena', graf: 'doprava', co: 'pokles' }} nebo {{ typ: 'venn2', mnoziny: ['fotbal', 'florbal'], univerzum: 'třída', celkem: 28, a: 15, b: 10, ab: 4 }}; diagram ze zadání se ukáže nad postupem */
+  grafy?: ZadaniG;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -263,7 +267,13 @@ export default function ResenyPriklad(props: Props) {
   let pruh: PruhZadani | undefined;
   let sl: ReseniSl | undefined;
   let grafF: GrafFunkceZadani | undefined;
-  if (props.nelin) {
+  let diagram: DiagramZadani | undefined;
+  if (props.grafy) {
+    const x = resG(props.grafy);
+    r = x.r;
+    titulek = x.titulek;
+    diagram = x.diagram;
+  } else if (props.nelin) {
     const x = resNK(props.nelin);
     r = x.r;
     titulek = x.titulek;
@@ -569,6 +579,7 @@ export default function ResenyPriklad(props: Props) {
         </p>
       )}
       {uloha && grafF && <GrafFunkce g={grafF} />}
+      {diagram && <Diagram d={diagram} />}
       {osa && (
         <OsaCelych
           od={osa.od}

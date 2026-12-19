@@ -1,0 +1,406 @@
+// Diagramy a grafy k tématu 2.40: sloupcový diagram (i víc řad vedle sebe), kruhový (výsečový) diagram,
+// spojnicový graf, bodový graf (s pomocnou čarou a přímkou trendu), Vennův diagram dvou a tří množin
+// a tabulka dat. Barvy kategorií jsou v pevném pořadí (--g1 … --g6 v global.css, ověřené na barvoslepost);
+// identita nikdy nestojí jen na barvě: výseče mají legendu s názvy, sloupce popisky pod osou.
+// Hodnoty se schválně neukazují při najetí myší: čtení z grafu je to, co se tu žák učí.
+
+import { useId } from 'preact/hooks';
+import TextSMat from './TextSMat';
+import { oblastiVenn, type DiagramZadani, type Osa } from '../lib/grafy';
+
+const BARVY = ['var(--g1)', 'var(--g2)', 'var(--g3)', 'var(--g4)', 'var(--g5)', 'var(--g6)'];
+const W = 320;
+
+const cislo = (x: number) => {
+  const v = Math.round(x * 1000) / 1000;
+  const [c, d] = String(Math.abs(v)).split('.');
+  const cc = c.length >= 5 ? c.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : c;
+  return `${v < 0 ? '−' : ''}${cc}${d ? `,${d}` : ''}`;
+};
+/** odhad šířky textu ve velikosti písma f */
+const sirka = (t: string, f = 11) => t.length * f * 0.56;
+
+const HALO = { 'paint-order': 'stroke', stroke: 'var(--bg-elev)', 'stroke-width': '4px', 'stroke-linejoin': 'round' } as const;
+
+function ticks(osa: Osa): number[] {
+  const [od, doo, k] = osa;
+  const n = Math.round((doo - od) / k);
+  return Array.from({ length: n + 1 }, (_, i) => Math.round((od + i * k) * 1e6) / 1e6);
+}
+
+/** Popis diagramu pro čtečku obrazovky. */
+export function popisDiagramu(d: DiagramZadani): string {
+  if (d.druh === 'sloupcovy' || d.druh === 'spojnicovy') {
+    const co = d.druh === 'sloupcovy' ? 'Sloupcový diagram' : 'Spojnicový graf';
+    return `${co}${d.popisY ? `, svislá osa: ${d.popisY}` : ''}, dílek ${cislo(d.osa[2])}. ${d.rady.map((r) => `${d.rady.length > 1 ? `${r.nazev}: ` : ''}${d.kategorie.map((k, i) => `${k} ${cislo(r.hodnoty[i])}`).join(', ')}`).join('; ')}.`;
+  }
+  if (d.druh === 'kruhovy') {
+    const j = d.popisky === 'procenta' ? ' %' : d.popisky === 'uhly' ? '°' : '';
+    return `Kruhový diagram: ${d.kategorie.map((k, i) => `${k}${d.popisky === 'nazvy' ? '' : ` ${d.skryt?.includes(i) ? 'neznámý údaj' : `${cislo(d.hodnoty[i])}${j}`}`}`).join(', ')}.`;
+  }
+  if (d.druh === 'bodovy') return `Bodový graf, vodorovná osa: ${d.popisX}, svislá osa: ${d.popisY}. Body: ${d.body.map(([x, y]) => `[${cislo(x)}; ${cislo(y)}]`).join(', ')}.`;
+  if (d.druh === 'venn') {
+    const n = oblastiVenn(d.mnoziny);
+    return `Vennův diagram, celek: ${d.univerzum}, množiny ${d.mnoziny.join(', ')}. ${d.oblasti.map((o, i) => `${n[i]}: ${o === null ? 'neznámé číslo' : cislo(o)}`).join(', ')}.`;
+  }
+  return `Tabulka: ${d.hlavicka.join(', ')}.`;
+}
+
+export default function Diagram({ d }: { d: DiagramZadani }) {
+  if (d.druh === 'tabulka') return <Tabulka d={d} />;
+  return (
+    <figure class={`diagram diagram-${d.druh}`}>
+      {d.druh === 'sloupcovy' || d.druh === 'spojnicovy' ? <Kategorie d={d} /> : d.druh === 'kruhovy' ? <Kruh d={d} /> : d.druh === 'bodovy' ? <Body d={d} /> : <Venn d={d} />}
+    </figure>
+  );
+}
+
+function Tabulka({ d }: { d: Extract<DiagramZadani, { druh: 'tabulka' }> }) {
+  return (
+    <figure class="diagram diagram-tabulka">
+      <div class="diagram-tabulka-obal">
+        <table>
+          <thead>
+            <tr>
+              {d.hlavicka.map((h, i) => (
+                <th key={i} scope="col">
+                  <TextSMat text={h} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {d.radky.map((r, i) => (
+              <tr key={i} class={i === d.zvyraznitRadek ? 'souhrn' : undefined}>
+                {r.map((c, j) =>
+                  j === 0 ? (
+                    <th key={j} scope="row">
+                      <TextSMat text={c} />
+                    </th>
+                  ) : (
+                    <td key={j}>
+                      <TextSMat text={c} />
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
+/** Svislá osa s mřížkou a popisky (společná pro sloupcový, spojnicový a bodový graf). */
+function OsaY({ osa, sy, x0, x1, popis }: { osa: Osa; sy: (v: number) => number; x0: number; x1: number; popis?: string }) {
+  const t = ticks(osa);
+  const krokPopisu = Math.max(1, Math.ceil(t.length / 11));
+  return (
+    <g>
+      {t.map((v, i) => (
+        <g key={v}>
+          <line x1={x0} x2={x1} y1={sy(v)} y2={sy(v)} stroke="var(--line)" stroke-width={1} />
+          {i % krokPopisu === 0 && (
+            <text x={x0 - 6} y={sy(v) + 4} text-anchor="end" font-size="11" fill="var(--ink-2)">
+              {cislo(v)}
+            </text>
+          )}
+        </g>
+      ))}
+      {popis && (
+        <text x={x0 - 6} y={sy(osa[1]) - 10} text-anchor="start" font-size="11" font-weight="700" fill="var(--ink-2)" transform={`translate(${-x0 + 8} 0)`}>
+          {popis}
+        </text>
+      )}
+    </g>
+  );
+}
+
+function Legenda({ polozky }: { polozky: { nazev: string; barva: string; hodnota?: string; car?: boolean }[] }) {
+  return (
+    <figcaption class="diagram-legenda">
+      {polozky.map((p, i) => (
+        <span key={i} class="diagram-polozka">
+          <span class={p.car ? 'diagram-car' : 'diagram-vzorek'} style={{ background: p.barva }} aria-hidden="true" />
+          {p.nazev}
+          {p.hodnota !== undefined && <strong>{p.hodnota}</strong>}
+        </span>
+      ))}
+    </figcaption>
+  );
+}
+
+function Kategorie({ d }: { d: Extract<DiagramZadani, { druh: 'sloupcovy' | 'spojnicovy' }> }) {
+  const k = d.kategorie.length;
+  const t = ticks(d.osa);
+  const ML = 12 + Math.max(...t.map((v) => sirka(cislo(v))));
+  const MR = 10;
+  const MT = d.popisY ? 30 : 14;
+  const slot = (W - ML - MR) / k;
+  const maxPopis = Math.max(...d.kategorie.map((c) => sirka(c)));
+  const otocit = maxPopis > slot - 4;
+  const MB = (otocit ? 14 + maxPopis * 0.72 : 22) + (d.popisX ? 18 : 0);
+  const vyska = 190;
+  const H = MT + vyska + MB;
+  const [od, doo] = d.osa;
+  const sy = (v: number) => MT + vyska - ((v - od) / (doo - od)) * vyska;
+  const sx = (i: number) => ML + slot * (i + 0.5);
+  const zv = new Set(d.zvyraznit ?? []);
+  const nr = d.rady.length;
+  const barvaRady = (r: number) => BARVY[r % BARVY.length];
+  return (
+    <>
+      <svg viewBox={`0 0 ${W} ${H.toFixed(1)}`} role="img" aria-label={popisDiagramu(d)}>
+        <OsaY osa={d.osa} sy={sy} x0={ML} x1={W - MR} popis={d.popisY} />
+        {d.druh === 'sloupcovy'
+          ? d.rady.map((r, ri) =>
+              r.hodnoty.map((v, i) => {
+                const sirkaSl = Math.min(44, (slot * 0.64) / nr);
+                const x = sx(i) - (sirkaSl * nr) / 2 + ri * sirkaSl + 1;
+                const w = sirkaSl - 2;
+                const y = sy(v);
+                const y0 = sy(Math.max(od, 0));
+                const rr = Math.min(4, w / 2, Math.abs(y0 - y));
+                const tlumeny = zv.size > 0 && !zv.has(i);
+                return (
+                  <g key={`${ri}-${i}`}>
+                    <path d={`M ${x} ${y0} V ${y + rr} Q ${x} ${y} ${x + rr} ${y} H ${x + w - rr} Q ${x + w} ${y} ${x + w} ${y + rr} V ${y0} Z`} fill={barvaRady(ri)} opacity={tlumeny ? 0.35 : 1} />
+                    {d.hodnotyNad && (
+                      <text x={x + w / 2} y={y - 5} text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">
+                        {cislo(v)}
+                      </text>
+                    )}
+                  </g>
+                );
+              }),
+            )
+          : d.rady.map((r, ri) => {
+              const body = r.hodnoty.map((v, i) => [sx(i), sy(v)] as const);
+              return (
+                <g key={ri}>
+                  <polyline points={body.map((b) => b.join(',')).join(' ')} fill="none" stroke={barvaRady(ri)} stroke-width={2} stroke-linejoin="round" />
+                  {zv.size === 2 &&
+                    (() => {
+                      const [a, b] = [...zv].sort((p, q) => p - q);
+                      return <line x1={body[a][0]} y1={body[a][1]} x2={body[b][0]} y2={body[b][1]} stroke="var(--g2)" stroke-width={5} stroke-linecap="round" />;
+                    })()}
+                  {body.map(([x, y], i) => (
+                    <g key={i}>
+                      <circle cx={x} cy={y} r={4.5} fill={zv.has(i) ? 'var(--g2)' : barvaRady(ri)} stroke="var(--bg-elev)" stroke-width={2} />
+                      {d.hodnoty && (
+                        <text x={x} y={y - 9} text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)" style={HALO}>
+                          {cislo(r.hodnoty[i])}
+                        </text>
+                      )}
+                    </g>
+                  ))}
+                </g>
+              );
+            })}
+        <line x1={ML} x2={W - MR} y1={sy(Math.max(od, 0))} y2={sy(Math.max(od, 0))} stroke="var(--ink)" stroke-width={1.5} />
+        <line x1={ML} x2={ML} y1={MT + vyska} y2={MT - 4} stroke="var(--ink)" stroke-width={1.5} />
+        {d.kategorie.map((c, i) =>
+          otocit ? (
+            <text key={i} x={sx(i) + 3} y={MT + vyska + 12} text-anchor="end" font-size="11" fill="var(--ink)" transform={`rotate(-40 ${sx(i) + 3} ${MT + vyska + 12})`}>
+              {c}
+            </text>
+          ) : (
+            <text key={i} x={sx(i)} y={MT + vyska + 15} text-anchor="middle" font-size="11" fill="var(--ink)">
+              {c}
+            </text>
+          ),
+        )}
+        {d.popisX && (
+          <text x={ML + (W - ML - MR) / 2} y={H - 4} text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">
+            {d.popisX}
+          </text>
+        )}
+      </svg>
+      {nr > 1 && <Legenda polozky={d.rady.map((r, i) => ({ nazev: r.nazev, barva: barvaRady(i), car: d.druh === 'spojnicovy' }))} />}
+    </>
+  );
+}
+
+function Kruh({ d }: { d: Extract<DiagramZadani, { druh: 'kruhovy' }> }) {
+  const cx = W / 2;
+  const r = 96;
+  // místo nahoře a dole pro popisky úzkých výsečí, které jsou mimo kruh
+  const cy = r + 24;
+  const H = cy + r + 24;
+  const n = d.hodnoty.reduce((a, b) => a + b, 0);
+  const skryt = new Set(d.skryt ?? []);
+  const zv = new Set(d.zvyraznit ?? []);
+  const pripona = d.popisky === 'procenta' ? ' %' : d.popisky === 'uhly' ? '°' : '';
+  const text = (i: number) => (skryt.has(i) ? '?' : d.popisky === 'nazvy' ? '' : `${cislo(d.hodnoty[i])}${pripona}`);
+  let a0 = -Math.PI / 2;
+  const vysece = d.hodnoty.map((v, i) => {
+    const uhel = n > 0 ? (v / n) * 2 * Math.PI : 0;
+    const a1 = a0 + uhel;
+    const s = { a0, a1, uhel, i };
+    a0 = a1;
+    return s;
+  });
+  const bod = (a: number, rr: number) => [cx + rr * Math.cos(a), cy + rr * Math.sin(a)] as const;
+  return (
+    <>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={popisDiagramu(d)}>
+        {vysece.map(({ a0: z, a1: k, uhel, i }) => {
+          if (uhel <= 0) return null;
+          const barva = BARVY[i % BARVY.length];
+          const tlumeny = zv.size > 0 && !zv.has(i);
+          if (uhel >= 2 * Math.PI - 1e-9) return <circle key={i} cx={cx} cy={cy} r={r} fill={barva} stroke="var(--bg-elev)" stroke-width={2} opacity={tlumeny ? 0.35 : 1} />;
+          const [x0, y0] = bod(z, r);
+          const [x1, y1] = bod(k, r);
+          return <path key={i} d={`M ${cx} ${cy} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${uhel > Math.PI ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`} fill={barva} stroke="var(--bg-elev)" stroke-width={2} stroke-linejoin="round" opacity={tlumeny ? 0.35 : 1} />;
+        })}
+        {vysece.map(({ a0: z, a1: k, uhel, i }) => {
+          const t = text(i);
+          if (!t || uhel <= 0) return null;
+          const uvnitr = uhel >= 0.42;
+          const [x, y] = bod((z + k) / 2, uvnitr ? r * 0.64 : r + 12);
+          const vlevo = x < cx - 4;
+          return (
+            <text key={i} x={x} y={y + 4} text-anchor={uvnitr ? 'middle' : vlevo ? 'end' : 'start'} font-size="12.5" font-weight="700" fill="var(--ink)" style={HALO}>
+              {t}
+            </text>
+          );
+        })}
+      </svg>
+      <Legenda polozky={d.kategorie.map((c, i) => ({ nazev: c, barva: BARVY[i % BARVY.length], hodnota: d.popisky === 'nazvy' ? undefined : text(i) }))} />
+    </>
+  );
+}
+
+function Body({ d }: { d: Extract<DiagramZadani, { druh: 'bodovy' }> }) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const ty = ticks(d.osaY);
+  const tx = ticks(d.osaX);
+  const ML = 12 + Math.max(...ty.map((v) => sirka(cislo(v))));
+  const MR = 12;
+  const MT = 30;
+  const MB = 40;
+  const vyska = 200;
+  const H = MT + vyska + MB;
+  const sx = (v: number) => ML + ((v - d.osaX[0]) / (d.osaX[1] - d.osaX[0])) * (W - ML - MR);
+  const sy = (v: number) => MT + vyska - ((v - d.osaY[0]) / (d.osaY[1] - d.osaY[0])) * vyska;
+  const zv = new Set(d.zvyraznit ?? []);
+  const krokPopisuX = Math.max(1, Math.ceil(tx.length / 9));
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={popisDiagramu(d)}>
+      <defs>
+        <clipPath id={`bd${id}`}>
+          <rect x={ML} y={MT} width={W - ML - MR} height={vyska} />
+        </clipPath>
+      </defs>
+      <OsaY osa={d.osaY} sy={sy} x0={ML} x1={W - MR} popis={d.popisY} />
+      {tx.map((v, i) => (
+        <g key={v}>
+          <line x1={sx(v)} x2={sx(v)} y1={MT} y2={MT + vyska} stroke="var(--line)" stroke-width={1} />
+          {i % krokPopisuX === 0 && (
+            <text x={sx(v)} y={MT + vyska + 15} text-anchor="middle" font-size="11" fill="var(--ink-2)">
+              {cislo(v)}
+            </text>
+          )}
+        </g>
+      ))}
+      <line x1={ML} x2={W - MR} y1={MT + vyska} y2={MT + vyska} stroke="var(--ink)" stroke-width={1.5} />
+      <line x1={ML} x2={ML} y1={MT + vyska} y2={MT - 4} stroke="var(--ink)" stroke-width={1.5} />
+      <text x={ML + (W - ML - MR) / 2} y={H - 6} text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">
+        {d.popisX}
+      </text>
+      <g clip-path={`url(#bd${id})`}>
+        {d.vodorovna !== undefined && <line x1={ML} x2={W - MR} y1={sy(d.vodorovna)} y2={sy(d.vodorovna)} stroke="var(--g2)" stroke-width={2} stroke-dasharray="6 4" />}
+        {d.svisla !== undefined && <line x1={sx(d.svisla)} x2={sx(d.svisla)} y1={MT} y2={MT + vyska} stroke="var(--g2)" stroke-width={2} stroke-dasharray="6 4" />}
+        {d.trend && <line x1={sx(d.trend[0])} y1={sy(d.trend[1])} x2={sx(d.trend[2])} y2={sy(d.trend[3])} stroke="var(--g2)" stroke-width={2} stroke-dasharray="6 4" />}
+      </g>
+      {d.body.map(([x, y], i) => (
+        <circle key={i} cx={sx(x)} cy={sy(y)} r={zv.has(i) ? 5.5 : 4.5} fill={zv.size > 0 && !zv.has(i) ? 'var(--ink-3)' : 'var(--g1)'} stroke="var(--bg-elev)" stroke-width={2} />
+      ))}
+    </svg>
+  );
+}
+
+function Venn({ d }: { d: Extract<DiagramZadani, { druh: 'venn' }> }) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const tri = d.mnoziny.length === 3;
+  const kruhy = tri
+    ? [
+        { cx: 130, cy: 95, r: 58 },
+        { cx: 190, cy: 95, r: 58 },
+        { cx: 160, cy: 147, r: 58 },
+      ]
+    : [
+        { cx: 125, cy: 100, r: 68 },
+        { cx: 195, cy: 100, r: 68 },
+      ];
+  const H = tri ? 240 : 200;
+  const rect = { x: 8, y: 8, w: W - 16, h: H - 16 };
+  // poloha čísel v oblastech a názvů množin
+  const mista: [number, number][] = tri
+    ? [[98, 82], [222, 82], [160, 184], [160, 74], [131, 138], [189, 138], [160, 114], [rect.x + rect.w - 12, rect.y + rect.h - 10]]
+    : [[92, 104], [228, 104], [160, 104], [rect.x + rect.w - 12, rect.y + rect.h - 10]];
+  const nazvy: [number, number, string][] = tri
+    ? [[86, 30, 'end'], [234, 30, 'start'], [160, 224, 'middle']]
+    : [[92, 24, 'middle'], [228, 24, 'middle']];
+  /** oblast i: ve kterých množinách je (true) a ve kterých ne */
+  const clen = (i: number): boolean[] => {
+    if (!tri) return [[true, false], [false, true], [true, true], [false, false]][i];
+    return [[true, false, false], [false, true, false], [false, false, true], [true, true, false], [true, false, true], [false, true, true], [true, true, true], [false, false, false]][i];
+  };
+  const zv = d.zvyraznit ?? [];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={popisDiagramu(d)}>
+      <defs>
+        {kruhy.map((k, i) => (
+          <clipPath key={i} id={`vk${id}${i}`}>
+            <circle cx={k.cx} cy={k.cy} r={k.r} />
+          </clipPath>
+        ))}
+        {zv.map((o) => {
+          const c = clen(o);
+          const uvnitr = c.map((x, i) => (x ? i : -1)).filter((i) => i >= 0);
+          const venku = c.map((x, i) => (!x ? i : -1)).filter((i) => i >= 0);
+          let zaklad = uvnitr.length ? <circle cx={kruhy[uvnitr[0]].cx} cy={kruhy[uvnitr[0]].cy} r={kruhy[uvnitr[0]].r} fill="white" /> : <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} fill="white" />;
+          for (const i of uvnitr.slice(1)) zaklad = <g clip-path={`url(#vk${id}${i})`}>{zaklad}</g>;
+          return (
+            <mask key={o} id={`vm${id}${o}`}>
+              <rect x={0} y={0} width={W} height={H} fill="black" />
+              {zaklad}
+              {venku.map((i) => (
+                <circle key={i} cx={kruhy[i].cx} cy={kruhy[i].cy} r={kruhy[i].r} fill="black" />
+              ))}
+            </mask>
+          );
+        })}
+      </defs>
+      <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} rx={8} fill="none" stroke="var(--line-strong)" stroke-width={1.5} />
+      {kruhy.map((k, i) => (
+        <circle key={i} cx={k.cx} cy={k.cy} r={k.r} fill={BARVY[i]} fill-opacity={0.13} />
+      ))}
+      {zv.map((o) => (
+        <rect key={o} x={0} y={0} width={W} height={H} fill="var(--g4)" fill-opacity={0.55} mask={`url(#vm${id}${o})`} />
+      ))}
+      {kruhy.map((k, i) => (
+        <circle key={i} cx={k.cx} cy={k.cy} r={k.r} fill="none" stroke={BARVY[i]} stroke-width={2.5} />
+      ))}
+      <text x={rect.x + 8} y={rect.y + rect.h - 10} font-size="11" font-weight="700" fill="var(--ink-3)">
+        {d.univerzum}
+      </text>
+      {nazvy.map(([x, y, a], i) => (
+        <text key={i} x={x} y={y} text-anchor={a} font-size="13" font-weight="700" fill="var(--ink)">
+          {d.mnoziny[i]}
+        </text>
+      ))}
+      {d.oblasti.map((o, i) => {
+        const [x, y] = mista[i];
+        const mimo = i === d.oblasti.length - 1;
+        return (
+          <text key={i} x={x} y={y + 5} text-anchor={mimo ? 'end' : 'middle'} font-size="15" font-weight="700" fill={o === null ? 'var(--accent)' : 'var(--ink)'} style={HALO}>
+            {o === null ? '?' : cislo(o)}
+          </text>
+        );
+      })}
+    </svg>
+  );
+}
