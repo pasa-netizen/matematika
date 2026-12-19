@@ -82,7 +82,7 @@ export function piInfo(p: Pi): PiInfo {
 // Údaje a jednotky
 
 /** Převod chyb jiných knihoven na ChybaK. */
-function chyby<T>(f: () => T): T {
+export function chyby<T>(f: () => T): T {
   try {
     return f();
   } catch (e) {
@@ -103,17 +103,17 @@ function jDelky(j: Jednotka): Jednotka {
 }
 
 /** Je číslo konečné desetinné s nejvýš d desetinnými místy? */
-const maMist = (x: R, d: number) => {
+export const maMist = (x: R, d: number) => {
   const v = rozvoj(x);
   return !!v && v.des.length <= d;
 };
 
 /** Přesnost zaokrouhlení: počet desetinných míst, nebo přímo krok (např. 0,001 dm, když se výsledek převede na cm). */
-type Presnost = number | R;
+export type Presnost = number | R;
 const krokZ = (m: Presnost): R => (typeof m === 'number' ? r(1, P10(m)) : m);
 
 /** Konec výpočtu: „= 78,5“, nebo „\doteq 31,42“ (zaokrouhleno na danou přesnost). */
-function konecK(x: R, m: Presnost, vzdyZaokrouhlit = false): { tex: string; vysl: R; priblizne: boolean } {
+export function konecK(x: R, m: Presnost, vzdyZaokrouhlit = false): { tex: string; vysl: R; priblizne: boolean } {
   const k = krokZ(m);
   const q = delR(x, k);
   if (!vzdyZaokrouhlit && q.j === 1n) return { tex: `= ${texR(x)}`, vysl: x, priblizne: false };
@@ -125,7 +125,7 @@ function konecK(x: R, m: Presnost, vzdyZaokrouhlit = false): { tex: string; vysl
  * Přesnost konečného výsledku v jednotce výpočtu: když se výsledek převádí na jinou jednotku,
  * zaokrouhluje se na mist desetinných míst v ní (2,198 m ≐ 2,2 m, tedy 220 cm).
  */
-function presnostNa(j: Jednotka | null, na: string | undefined, mist: number): Presnost {
+export function presnostNa(j: Jednotka | null, na: string | undefined, mist: number): Presnost {
   if (!j || !na || na === j.id) return mist;
   const cil = chyby(() => jednotka(na));
   if (cil.druh !== j.druh) return mist;
@@ -133,9 +133,9 @@ function presnostNa(j: Jednotka | null, na: string | undefined, mist: number): P
 }
 
 /** Koeficient před π v LaTeXu: 25\pi, 6{,}25\pi; jednička se nepíše. */
-const kPi = (k: R) => (k.c === k.j ? '\\pi' : `${texR(k)}\\pi`);
+export const kPi = (k: R) => (k.c === k.j ? '\\pi' : `${texR(k)}\\pi`);
 /** Číslo do závorky, když je to výraz. */
-const zav = (t: string) => (/^[\d{},\\]+$/.test(t) || /^\\sqrt\{[^{}]*\}$/.test(t) || (t.startsWith('(') && t.endsWith(')')) ? t : `(${t})`);
+export const zav = (t: string) => (/^[\d{},\\]+$/.test(t) || /^\\sqrt\{[^{}]*\}$/.test(t) || (t.startsWith('(') && t.endsWith(')')) ? t : `(${t})`);
 
 /** Přibližná šířka LaTeXu ve znacích. */
 const sirka = (t: string) => t.replace(/\\(cdot|doteq|pi)/g, '·').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1').replace(/\\[a-z]+|[{}\\ ]/g, '').length;
@@ -186,7 +186,7 @@ export function zalomK(latex: string, max = 20): string {
 }
 
 /** Hotové řešení (převod jednotky a závěr), kroky zalomené po svém. */
-function hotovo(kroky: Krok[], vel: string, x: R, j: Jednotka | null, zadaniTex: string, priblizne: boolean, na?: string): ReseniT {
+export function hotovoK(kroky: Krok[], vel: string, x: R, j: Jednotka | null, zadaniTex: string, priblizne: boolean, na?: string): ReseniT {
   const res = hotovoT(kroky, vel, x, j, zadaniTex, priblizne, na);
   return { ...res, kroky: kroky.map((k) => (k.latex ? { ...k, latex: zalomK(k.latex) } : k)) };
 }
@@ -198,7 +198,7 @@ export const naMist = (d: number) => MIST[d] ?? `na ${d} desetinných míst`;
 // Poloměr jako mezivýsledek
 
 /** Poloměr: hodnota (přesná, nebo velmi přesně přibližná), jak ho zapsat do dalšího výpočtu, a je-li přesný. */
-interface Polomer {
+export interface Polomer {
   x: R;
   tex: string;
   hezky: boolean;
@@ -243,7 +243,7 @@ function delkaKroky(dano: 'r' | 'd', x: R, p: Pi, mist: Presnost, kroky: Krok[])
 }
 
 /** kπ: dosazení za π a zaokrouhlení. */
-function dosadPi(k: R, vel: string, p: Pi, mist: Presnost, kroky: Krok[], P = piInfo(p)): { vysl: R; priblizne: boolean } {
+export function dosadPi(k: R, vel: string, p: Pi, mist: Presnost, kroky: Krok[], P = piInfo(p)): { vysl: R; priblizne: boolean } {
   if (p === 'kalkulacka') {
     const z = konecK(kratR(k, P.x), mist, true);
     kroky.push({ popis: dosazeni(p), latex: `${vel} = ${kPi(k)} ${z.tex}` });
@@ -272,7 +272,7 @@ function obsahKroky(rr: Polomer, p: Pi, mist: Presnost, kroky: Krok[]): { vysl: 
 }
 
 /** Poloměr z dané veličiny (krok, když je potřeba). */
-function polomerZ(dano: Velicina, x: R, p: Pi, mist: number, kroky: Krok[], cil: Velicina, kf: Presnost = mist): Polomer {
+export function polomerZ(dano: Velicina, x: R, p: Pi, mist: number, kroky: Krok[], cil: Velicina, kf: Presnost = mist): Polomer {
   const m: Presnost = cil === 'r' ? kf : mist;
   const P = piInfo(p);
   if (dano === 'r') return { x, tex: texR(x), hezky: true };
@@ -362,7 +362,7 @@ function kruhPostup_(dano: Velicina, X: Delka, hledam: Velicina, vol: VolbyK): R
       }
     }
     if (dano === 'o' || dano === 'S') pridejZkousku(kroky, hledam, vysl, dano, x, p, mist);
-    return hotovo(kroky, hledam, vysl, j, zadaniTex, priblizne, vol.na);
+    return hotovoK(kroky, hledam, vysl, j, zadaniTex, priblizne, vol.na);
   }
 
   if (hledam === 'd') {
@@ -378,29 +378,29 @@ function kruhPostup_(dano: Velicina, X: Delka, hledam: Velicina, vol: VolbyK): R
       vysl = z.vysl;
     }
     pridejZkousku(kroky, 'd', vysl, 'o', x, p, mist);
-    return hotovo(kroky, 'd', vysl, j, zadaniTex, true, vol.na);
+    return hotovoK(kroky, 'd', vysl, j, zadaniTex, true, vol.na);
   }
 
   if (hledam === 'o') {
     if (dano === 'r' || dano === 'd') {
       const v = delkaKroky(dano, x, p, kf, kroky);
-      return hotovo(kroky, 'o', v.vysl, j, zadaniTex, v.priblizne, vol.na);
+      return hotovoK(kroky, 'o', v.vysl, j, zadaniTex, v.priblizne, vol.na);
     }
     // z obsahu: nejdřív poloměr
     const rr = polomerZ('S', x, p, mist, kroky, 'o');
     if (rr.hezky) {
       const v = delkaKroky('r', rr.x, p, kf, kroky);
-      return hotovo(kroky, 'o', v.vysl, j, zadaniTex, true, vol.na);
+      return hotovoK(kroky, 'o', v.vysl, j, zadaniTex, true, vol.na);
     }
     const z = konecK(kratR(P.dva, rr.x), kf, true);
     kroky.push({ popis: `Délka kružnice je $o = 2 \\cdot \\pi \\cdot r$. Dosaď nezaokrouhlený poloměr a zaokrouhli až výsledek${p === 'kalkulacka' ? '' : `, za π dosaď ${P.vete}`}:`, latex: `o = 2 \\cdot \\pi \\cdot r \\doteq 2 \\cdot ${P.tex} \\cdot ${rr.tex} ${z.tex}` });
-    return hotovo(kroky, 'o', z.vysl, j, zadaniTex, true, vol.na);
+    return hotovoK(kroky, 'o', z.vysl, j, zadaniTex, true, vol.na);
   }
 
   // hledam === 'S'
   const rr = polomerZ(dano, x, p, mist, kroky, 'S');
   const v = obsahKroky(rr, p, kf, kroky);
-  return hotovo(kroky, 'S', v.vysl, jOb, zadaniTex, v.priblizne, vol.na);
+  return hotovoK(kroky, 'S', v.vysl, jOb, zadaniTex, v.priblizne, vol.na);
 }
 
 /** Zkouška: ze spočítaného poloměru nebo průměru zpátky délka kružnice nebo obsah. */
@@ -448,7 +448,7 @@ export function castKruhuPostup(dil: Cast, dano: 'r' | 'd', X: Delka, hledam: 'o
         latex: `S = \\frac{\\pi \\cdot r^2}{${dil}} = \\frac{\\pi \\cdot ${zav(texR(rx))}^2}{${dil}} = \\frac{${kPi(kratR(rx, rx))}}{${dil}} = ${kPi(k)}`,
       });
       const v = dosadPi(k, 'S', p, kf, kroky, P);
-      return hotovo(kroky, 'S', v.vysl, X.j && jObsahu(X.j), zadaniTex, true, vol.na);
+      return hotovoK(kroky, 'S', v.vysl, X.j && jObsahu(X.j), zadaniTex, true, vol.na);
     }
     // obvod: oblouk + rovné části (průměr u půlkruhu, dva poloměry u čtvrtkruhu)
     const k = delR(kratR(DVA, rx), D);
@@ -461,13 +461,13 @@ export function castKruhuPostup(dil: Cast, dano: 'r' | 'd', X: Delka, hledam: 'o
     if (p === 'kalkulacka') {
       const z = konecK(plusR(kratR(k, P.x), rovne), kf, true);
       kroky.push({ popis: `K oblouku přičti rovnou část hranice: ${rovneText}. π vezmi z kalkulačky a zaokrouhli až výsledek:`, latex: `o = l + 2 \\cdot r = ${kPi(k)} + ${texR(rovne)} ${z.tex}` });
-      return hotovo(kroky, 'o', z.vysl, X.j, zadaniTex, true, vol.na);
+      return hotovoK(kroky, 'o', z.vysl, X.j, zadaniTex, true, vol.na);
     }
     const l = kratR(k, P.x);
     kroky.push({ popis: `Za π dosaď ${P.vete}:`, latex: `l \\doteq ${texR(k)} \\cdot ${P.tex} ${konecK(l, 6).tex}` });
     const z = konecK(plusR(l, rovne), kf);
     kroky.push({ popis: `K oblouku přičti rovnou část hranice: ${rovneText}.`, latex: `o = l + 2 \\cdot r \\doteq ${texR(l)} + ${texR(rovne)} ${z.tex}` });
-    return hotovo(kroky, 'o', z.vysl, X.j, zadaniTex, true, vol.na);
+    return hotovoK(kroky, 'o', z.vysl, X.j, zadaniTex, true, vol.na);
   });
 }
 
@@ -496,7 +496,7 @@ export function mezikruziPostup(R1: Delka, r1: Delka, prumery: boolean, vol: Vol
       latex: `S = \\pi \\cdot R^2 - \\pi \\cdot r^2 = \\pi \\cdot (R^2 - r^2) = \\pi \\cdot (${zav(texR(Rv))}^2 - ${zav(texR(rv))}^2) = \\pi \\cdot (${texR(R2)} - ${texR(r2)}) = ${kPi(k)}`,
     });
     const v = dosadPi(k, 'S', p, presnostNa(s.j && jObsahu(s.j), vol.na, mist), kroky);
-    return hotovo(kroky, 'S', v.vysl, s.j && jObsahu(s.j), zadaniTex, true, vol.na);
+    return hotovoK(kroky, 'S', v.vysl, s.j && jObsahu(s.j), zadaniTex, true, vol.na);
   });
 }
 
@@ -524,7 +524,7 @@ export function koloPostup(dano: 'r' | 'd', X: Delka, co: { draha: Delka } | { o
       const s = kratR(n, o);
       const z = konecK(s, presnostNa(X.j, vol.na, mist), p === 'kalkulacka');
       kroky.push({ popis: `Kolo se otočí ${textR(n)}krát, ujede ${textR(n)}krát obvod:`, latex: p === 'kalkulacka' ? `s = ${texR(n)} \\cdot ${kPi(d)} ${z.tex}` : `s = ${texR(n)} \\cdot o \\doteq ${texR(n)} \\cdot ${texR(o)} ${z.tex}` });
-      return hotovo(kroky, 's', z.vysl, X.j, `${dano} = ${texL(X.x, X.j)},\\ n = ${texR(n)}`, true, vol.na);
+      return hotovoK(kroky, 's', z.vysl, X.j, `${dano} = ${texL(X.x, X.j)},\\ n = ${texR(n)}`, true, vol.na);
     }
     const sj = sjednot([X, co.draha]);
     kroky.push(...sj.kroky);

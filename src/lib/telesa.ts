@@ -39,6 +39,7 @@ import { jObsahu, prevedR, sjednot, texL, textL, type Bod, type Delka } from './
 import { odmocninaR, zaokrouhlenaOdmocnina } from './pythagoras.ts';
 import type { ReseniZobrazeni } from './priklad.ts';
 import type { ObrazekHranolu, ObrazekSiteHranolu } from './hranoly.ts';
+import type { ObrazekSiteValce, ObrazekValce } from './valec.ts';
 
 export class ChybaT extends Error {}
 
@@ -570,6 +571,10 @@ export interface ObrazekT {
   hranol?: ObrazekHranolu;
   /** síť hranolu: plášť jako pás obdélníků a dvě podstavy (téma 2.22) */
   sitHranolu?: ObrazekSiteHranolu;
+  /** válec, stojící nebo ležící, i trubka a nádoba s vodou (téma 2.25) */
+  valec?: ObrazekValce;
+  /** síť válce: obdélník pláště a dva kruhy (téma 2.25) */
+  sitValce?: ObrazekSiteValce;
 }
 
 const fmt = (x: R, j: Jednotka | null) => textL(x, j);

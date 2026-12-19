@@ -1,0 +1,240 @@
+---
+tema: "2.25"
+nazev: Válec
+popis: Obtiskneš plášť válečkem na malování a zjistíš, proč je to obdélník 2πr × v. Rozložíš válec na síť a spočítáš povrch, poskládáš ho z plátků a spočítáš objem i v litrech. Dopočítáš výšku nebo poloměr a vyřešíš úlohy o silničním válci, vodojemu, bazénu, příklopu a žlabu.
+---
+import ModelValec from '../../components/ModelValec';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaValec from '../../components/KalkulackaValec';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>válec</strong>, jeho <strong>podstavy</strong>, <strong>plášť</strong> a <strong>výšku</strong> a nakreslit jeho <strong>síť</strong>,</li>
+    <li>spočítat <strong>plášť</strong> $S_{pl} = 2 \cdot \pi \cdot r \cdot v$ a <strong>povrch</strong> $S = 2 \cdot \pi \cdot r^2 + 2 \cdot \pi \cdot r \cdot v$, i u nádoby bez víka,</li>
+    <li>spočítat <strong>objem</strong> $V = \pi \cdot r^2 \cdot v$ a převést ho na <strong>litry</strong>,</li>
+    <li>dopočítat <strong>výšku nebo poloměr</strong>, když znáš objem nebo plášť,</li>
+    <li>spočítat <strong>trubku</strong> (dutý válec) a <strong>rovnostranný válec</strong>,</li>
+    <li>vyřešit <strong>úlohy z praxe</strong>: silniční válec, vodojem, omítka bazénu, betonový příklop, okapový žlab.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/kruh-a-kruznice/`}>délku kružnice a obsah kruhu</a> (téma 2.23) a <a href={`${base}temata/povrch-a-objem-hranolu/`}>povrch a objem hranolu</a> (téma 2.22). Válec nový RVP mezi povinnými výpočty nemá, školy ho ale učí v 8. ročníku a objevuje se v přijímačkách. Je to <strong>rozšíření</strong>.</p>
+</div>
+
+## Co je válec
+
+Plechovka, hrnec, sud, roura nebo kulatá tužka mají tvar **válce**. Válec má dvě **podstavy**. Jsou to shodné **kruhy**, které leží proti sobě v rovnoběžných rovinách. Mezi nimi je zakřivená plocha, **plášť**. **Výška válce** $v$ je vzdálenost obou podstav. Když válec leží, třeba roura nebo silniční válec, je jeho výška vlastně **délka** nebo **šířka**.
+
+Na základní škole počítáme s **rotačním válcem**. Vznikne, když obdélník roztočíš kolem jedné jeho strany. Úsečky na plášti, které spojují podstavy, jsou na podstavy kolmé, stejně jako boční hrany kolmého hranolu. Podstava se popisuje **poloměrem** $r$, nebo **průměrem** $d = 2 \cdot r$.
+
+## Plášť: obdélník kolem podstavy
+
+Odlep etiketu z plechovky a rozlož ji na stůl. Je to **obdélník**. Jedna jeho strana je stejně vysoká jako plechovka. Druhá se ovinula kolem celé podstavy, je proto dlouhá jako **obvod podstavy**, délka kružnice $2 \cdot \pi \cdot r$.
+
+V modelu se váleček na malování valí po papíru. Za jednu otáčku obtiskne přesně svůj plášť. Změň poloměr a výšku a sleduj, jak se obdélník mění.
+
+<ModelValec client:visible vychozi="valecek" />
+
+<div class="box box-postup">
+  <div class="box-title">Plášť válce</div>
+  <p>$$S_{pl} = o \cdot v = 2 \cdot \pi \cdot r \cdot v$$</p>
+  <p>Plášť je obdélník: <strong>obvod podstavy krát výška</strong>. Z průměru je obvod $\pi \cdot d$, plášť pak $\pi \cdot d \cdot v$. Za π dosaď $3{,}14$. Výsledek je přibližný, proto píšeme znak $\doteq$.</p>
+</div>
+
+Roura nemá dno ani víko, je to jen plášť. Na rouru dlouhou 4,5 m s průměrem 30 cm se svaří plech $94{,}2 \times 450$ cm:
+
+<ResenyPriklad valec={{ typ: 'valec', dano: 'd', x: '30', v: '4,5 m', co: 'Spl', jednotka: 'cm', lezi: true }} />
+
+Knihovna počítá s π jako s číslem až na konci. Nejdřív vyjde $13\,500\pi$, tedy 13 500 krát π, a teprve pak dosadíme $3{,}14$. Výsledek se tak nezkreslí zaokrouhlováním po cestě.
+
+## Povrch: dvě podstavy a plášť
+
+Rozstřihni válec podél jedné přímky pláště a odstřihni podstavy. Vznikne **síť válce**: obdélník pláště a dva shodné kruhy. Přepni model na **Síť a povrch**.
+
+<ModelValec client:visible vychozi="sit" />
+
+<div class="box box-postup">
+  <div class="box-title">Povrch válce</div>
+  <p>$$S = 2 \cdot S_p + S_{pl} = 2 \cdot \pi \cdot r^2 + 2 \cdot \pi \cdot r \cdot v = 2 \cdot \pi \cdot r \cdot (r + v)$$</p>
+  <p>Povrch jsou <strong>obě podstavy</strong> a plášť. Obsah podstavy je obsah kruhu $S_p = \pi \cdot r^2$. Povrch vychází ve <strong>čtverečních jednotkách</strong>: cm², dm², m². Než začneš počítat, převeď poloměr i výšku na stejnou jednotku.</p>
+</div>
+
+Válec má průměr 12 cm a výšku 2,5 dm. Výšku nejdřív převedeme na centimetry:
+
+<ResenyPriklad valec={{ typ: 'valec', dano: 'd', x: '12', v: '2,5 dm', co: 'S', jednotka: 'cm' }} />
+
+S π z kalkulačky vyjde výsledek trochu jinak než s $3{,}14$. Obojí je správně, počítej s tím π, které je v zadání:
+
+<ResenyPriklad valec={{ typ: 'valec', dano: 'd', x: '10', v: '3', co: 'S', jednotka: 'cm', pi: 'kalkulacka' }} />
+
+Hrnec, kbelík nebo bazén nemají víko. Povrch je pak **jedna podstava** (dno) a plášť: $S = \pi \cdot r^2 + 2 \cdot \pi \cdot r \cdot v$. Kolik m² omítky potřebuje kruhový bazén s průměrem 6 m a hloubkou 2 m?
+
+<ResenyPriklad valec={{ typ: 'valec', dano: 'd', x: '6', v: '2', co: 'bezVika', jednotka: 'm' }} />
+
+## Objem: obsah podstavy krát výška
+
+Válec si představ nakrájený na plátky silné 1 cm, jako salám. Každý plátek má objem obsah podstavy krát 1 cm. Plátků je tolik, kolik centimetrů měří výška. Objem je proto **obsah podstavy krát výška**, úplně stejně jako u hranolu.
+
+<ModelValec client:visible vychozi="platky" />
+
+<div class="box box-postup">
+  <div class="box-title">Objem válce</div>
+  <p>$$V = S_p \cdot v = \pi \cdot r^2 \cdot v$$</p>
+  <p>Na druhou je jen poloměr. Objem vychází v <strong>krychlových jednotkách</strong>: cm³, dm³, m³. Litr je krychlový decimetr: $1\ \text{l} = 1\ \text{dm}^3 = 1000\ \text{cm}^3$, mililitr je krychlový centimetr. $1\ \text{m}^3 = 1000\ \text{l} = 10\ \text{hl}$.</p>
+</div>
+
+<ResenyPriklad valec={{ typ: 'valec', dano: 'd', x: '12', v: '2,5 dm', co: 'V', jednotka: 'cm' }} />
+
+Kolik litrů vody se vejde do roury z příkladu s pláštěm? Objem vyjde v cm³, převedeme ho na litry a zaokrouhlíme až nakonec:
+
+<ResenyPriklad valec={{ typ: 'valec', dano: 'd', x: '30', v: '4,5 m', co: 'V', jednotka: 'cm', na: 'l', mist: 0, lezi: true }} />
+
+Když je poloměr násobkem sedmi, hodí se $\pi \doteq \frac{22}{7}$. Sedmička se vykrátí a výsledek vyjde přesně:
+
+<ResenyPriklad valec={{ typ: 'valec', dano: 'r', x: '7', v: '10', co: 'V', jednotka: 'cm', pi: '22/7' }} />
+
+## Výška a poloměr z objemu
+
+Když znáš objem a poloměr, výšku dostaneš dělením: $v = V : S_p$. Do odměrného válce s poloměrem 4 cm nalijeme 1 000 ml vody. Do jaké výšky sahá?
+
+<ResenyPriklad valec={{ typ: 'vyska', z: 'V', U: '1000 ml', dano: 'r', x: '4', jednotka: 'cm', mist: 1 }} />
+
+Když znáš objem a výšku, vyděl objem výškou. Dostaneš obsah podstavy a z něj poloměr stejně jako u kruhu: vyděl číslem π a odmocni. Válec s objemem 10 litrů je vysoký 5 dm. Jaký má poloměr?
+
+<ResenyPriklad valec={{ typ: 'polomer', z: 'V', U: '10 l', v: '5', hledam: 'r', jednotka: 'dm', pi: 'kalkulacka' }} />
+
+Z pláště je to ještě jednodušší. Plášť vyděl výškou a dostaneš obvod podstavy. Z něj spočítáš průměr jako u kružnice: $d = o : \pi$.
+
+<ResenyPriklad valec={{ typ: 'polomer', z: 'Spl', U: '42390', v: '450', hledam: 'd', jednotka: 'cm' }} />
+
+## Trubka a rovnostranný válec
+
+**Trubka** je dutý válec. Její podstava je **mezikruží**: velký kruh bez otvoru. Objem materiálu je obsah mezikruží krát délka trubky.
+
+<ResenyPriklad valec={{ typ: 'trubka', R: '12', r: '10', v: '2 m', prumery: true, jednotka: 'cm' }} />
+
+**Rovnostranný válec** má výšku stejnou jako průměr podstavy, $v = 2 \cdot r$. Z boku vypadá jako čtverec. Jeho plášť je $2 \cdot \pi \cdot r \cdot 2r = 4 \cdot \pi \cdot r^2$, takže povrch je přesně šest dílů $\pi \cdot r^2$. Rovnostranný válec má povrch 650 cm². Jaký má objem?
+
+<ResenyPriklad valec={{ typ: 'rovnostranny', S: '650', hledam: 'V', jednotka: 'cm' }} />
+
+Kdo poloměr zaokrouhlí na $5{,}87$ cm a výšku na $11{,}74$ cm, dostane $3{,}14 \cdot 5{,}87^2 \cdot 11{,}74 \doteq 1\,270{,}2$ cm³. Kdo zaokrouhlí na tisíciny, dostane $3{,}14 \cdot 5{,}874^2 \cdot 11{,}748 \doteq 1\,272{,}8$ cm³. Oba výsledky najdeš ve sbírkách. Přesnější je zaokrouhlovat až výsledek.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Povrch a objem válce</div>
+  <ol>
+    <li><strong>Najdi podstavy a výšku.</strong> Podstavy jsou kruhy. U ležícího válce je výška jeho délka nebo šířka.</li>
+    <li><strong>Je dán průměr?</strong> Poloměr je jeho polovina: $r = d : 2$.</li>
+    <li><strong>Převeď poloměr i výšku na stejnou jednotku.</strong></li>
+    <li><strong>Obsah podstavy:</strong> $S_p = \pi \cdot r^2$. <strong>Plášť:</strong> $S_{pl} = 2 \cdot \pi \cdot r \cdot v$.</li>
+    <li><strong>Povrch:</strong> $S = 2 \cdot S_p + S_{pl}$. Bez víka jen jedna podstava, roura jen plášť.</li>
+    <li><strong>Objem:</strong> $V = S_p \cdot v = \pi \cdot r^2 \cdot v$. Litr je dm³.</li>
+    <li><strong>Za π dosaď</strong> $3{,}14$ (nebo $\frac{22}{7}$, nebo π z kalkulačky). Zaokrouhluj až výsledek.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si válec, vyznač poloměr a výšku a rozhodni, jestli hledáš objem, celý povrch, nebo jen jeho část.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Silniční válec"
+  uloha="Silniční válec má průměr 1,5 m a šířku 3 m. Kolik m² silnice uválcuje, když se otočí pětkrát? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Válec leží, jeho výška je šířka 3 m. Za jednu otáčku se o silnici otře celý plášť. Spočítáme plášť a vynásobíme pěti."
+  valec={{ typ: 'valec', dano: 'd', x: '1,5', v: '3', co: 'Spl', jednotka: 'm', lezi: true }}
+  odpoved="Za pět otáček válec uválcuje $5 \cdot 14{,}13 = 70{,}65$ m² silnice."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Vodojem"
+  uloha="Vodojem tvaru válce má průměr podstavy 4,2 m. Voda v něm sahá do výšky 2,2 m. Kolik hektolitrů vody obsahuje? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Voda má tvar válce s průměrem vodojemu. Jeho výška je výška hladiny. Objem v m³ převedeme na hektolitry: $1\ \text{m}^3 = 10\ \text{hl}$."
+  valec={{ typ: 'valec', dano: 'd', x: '4,2', v: '2,2', co: 'V', jednotka: 'm', na: 'hl' }}
+  odpoved="Ve vodojemu je asi 304,64 hl vody."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Omítka bazénu"
+  uloha="Kolik bychom v roce 1993 zaplatili zedníkovi za omítnutí vnitřní části kruhového bazénu s průměrem 6 m a hloubkou 2 m, když za omítnutí 1 m² se platilo 8,70 Kč? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Bazén nemá strop. Omítá se dno a stěny, tedy jedna podstava a plášť."
+  valec={{ typ: 'valec', dano: 'd', x: '6', v: '2', co: 'bezVika', jednotka: 'm' }}
+  odpoved="Omítka stála $65{,}94 \cdot 8{,}7 = 573{,}678$ Kč, asi 574 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Betonový příklop"
+  uloha="Betonový příklop na studnu má tvar válce s průměrem 1,2 m a tloušťkou 9 cm. Jakou má hmotnost, když 1 m³ betonu váží 2 200 kg? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Příklop je nízký válec, tloušťka je jeho výška. Aby objem vyšel v m³, převedeme tloušťku na metry."
+  valec={{ typ: 'valec', dano: 'd', x: '1,2', v: '9 cm', co: 'V', jednotka: 'm', na: 'm3', mist: 6 }}
+  odpoved="Příklop váží $0{,}101736 \cdot 2\,200 = 223{,}8192$ kg, asi 223,8 kg."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Okapový žlab"
+  uloha="Okapový žlab má tvar poloviny pláště válce s průměrem 400 mm a je dlouhý 12 m. Kolik m² plechu se na něj spotřebuje, když na spoje, záhyby a odpad přidáme 5 %? Počítej s $\pi \doteq 3{,}14$."
+  uvaha="Žlab je půlka roury. Průměr převedeme na metry, 400 mm = 0,4 m, spočítáme celý plášť a vezmeme jeho polovinu."
+  valec={{ typ: 'valec', dano: 'd', x: '0,4', v: '12', co: 'Spl', jednotka: 'm', mist: 4, lezi: true }}
+  odpoved="Žlab je polovina pláště: $15{,}072 : 2 = 7{,}536$ m². S pěti procenty navíc $7{,}536 \cdot 1{,}05 = 7{,}9128$ m², asi 7,91 m² plechu."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Válec se vejde do kvádru, jehož dno je čtverec se stranou jako průměr. Kruh zabere asi tři čtvrtiny čtverce, proto má válec asi <strong>tři čtvrtiny objemu</strong> takového kvádru. Kvádr kolem vody ve vodojemu z úlohy 2 má objem $4{,}2 \cdot 4{,}2 \cdot 2{,}2 = 38{,}808$ m³, tři čtvrtiny jsou asi 29 m³. Vyšlo $30{,}46428$ m³, to sedí. Kontroluj i jednotky: plášť a povrch ve čtverečních, objem v krychlových jednotkách nebo litrech.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Průměr místo poloměru.** &nbsp; Válec s průměrem 10 cm a výškou 3 cm nemá objem $3{,}14 \cdot 10^2 \cdot 3 = 942$ cm³ ✗<br />
+Do vzorce patří poloměr $r = 5$ cm: $3{,}14 \cdot 5^2 \cdot 3 = 235{,}5$ cm³ ✓
+
+**2. Dvojka v objemu.** &nbsp; Objem téhož válce není $2 \cdot 3{,}14 \cdot 5^2 \cdot 3 = 471$ cm³ ✗<br />
+Dvojka patří do pláště (obvod podstavy je $2 \cdot \pi \cdot r$), do objemu ne: $V = \pi \cdot r^2 \cdot v \doteq 235{,}5$ cm³ ✓
+
+**3. Jen jedna podstava.** &nbsp; Povrch téhož válce není $3{,}14 \cdot 25 + 94{,}2 = 172{,}7$ cm² ✗<br />
+Válec má dvě podstavy: $2 \cdot 3{,}14 \cdot 25 + 94{,}2 = 251{,}2$ cm² ✓. Jen jednu podstavu počítej u nádoby bez víka.
+
+**4. Plášť bez dvojky.** &nbsp; Plášť téhož válce není $3{,}14 \cdot 5 \cdot 3 = 47{,}1$ cm² ✗<br />
+Obvod podstavy je $2 \cdot \pi \cdot r$: $2 \cdot 3{,}14 \cdot 5 \cdot 3 = 94{,}2$ cm². Stejně vyjde $\pi \cdot d \cdot v = 3{,}14 \cdot 10 \cdot 3 = 94{,}2$ cm² ✓
+
+**5. Různé jednotky.** &nbsp; Válec s průměrem 12 cm a výškou 2,5 dm nemá objem $3{,}14 \cdot 6^2 \cdot 2{,}5 = 282{,}6$ cm³ ✗<br />
+Nejdřív převeď výšku: 2,5 dm = 25 cm. Objem je $3{,}14 \cdot 6^2 \cdot 25 = 2\,826$ cm³ ✓
+
+**6. Krychlové centimetry jako litry.** &nbsp; Roura s objemem 317 925 cm³ nepojme 317 925 litrů ✗<br />
+Litr je tisíc cm³: $317\,925 : 1000 = 317{,}925$, asi 318 litrů ✓
+
+**7. Podstavy u roury.** &nbsp; Na rouru s průměrem 30 cm a délkou 450 cm není potřeba $2 \cdot 3{,}14 \cdot 15^2 + 42\,390 = 43\,803$ cm² plechu ✗<br />
+Roura nemá dno ani víko. Plech je jen plášť: $3{,}14 \cdot 30 \cdot 450 = 42\,390$ cm² ✓
+
+**8. Mezikruží s rozdílem poloměrů.** &nbsp; Trubka s poloměry 6 cm a 5 cm a délkou 200 cm nemá objem $3{,}14 \cdot (6 - 5)^2 \cdot 200 = 628$ cm³ ✗<br />
+Od velkého kruhu odečti otvor: $3{,}14 \cdot (6^2 - 5^2) \cdot 200 = 6\,908$ cm³ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Kalkulačka spočítá objem, povrch, plášť, povrch bez víka a obsah podstavy, výšku z objemu, pláště nebo povrchu, poloměr z objemu nebo pláště, objem trubky a rovnostranný válec z povrchu. Vybereš si i π: $3{,}14$, $\frac{22}{7}$, nebo π z kalkulačky. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaValec client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Počítej s π, které je v zadání, většinou $3{,}14$. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (`2,5`).
+
+<Procvicovani client:visible sada="valec" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od poznání válce po slovní úlohy.
+
+<KontrolniTest client:visible sada="valec" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/kruh-a-kruznice/`}>Kruh a kružnice: délka kružnice, obsah kruhu</a> (téma 2.23), ze kterých válec skládáš, a <a href={`${base}temata/povrch-a-objem-hranolu/`}>Povrch a objem hranolů</a> (téma 2.22), kde objem i plášť počítáš stejně: obsah podstavy krát výška, obvod podstavy krát výška.
+- **Potom:** jehlan, kužel a koule (téma 2.26). Kužel se stejnou podstavou a výškou jako válec má třetinový objem.
