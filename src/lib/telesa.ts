@@ -40,6 +40,7 @@ import { odmocninaR, zaokrouhlenaOdmocnina } from './pythagoras.ts';
 import type { ReseniZobrazeni } from './priklad.ts';
 import type { ObrazekHranolu, ObrazekSiteHranolu } from './hranoly.ts';
 import type { ObrazekSiteValce, ObrazekValce } from './valec.ts';
+import type { ObrazekJehlanu, ObrazekKoule, ObrazekKuzele, ObrazekSiteJehlanu, ObrazekSiteKuzele } from './jehlan-kuzel-koule.ts';
 
 export class ChybaT extends Error {}
 
@@ -575,6 +576,16 @@ export interface ObrazekT {
   valec?: ObrazekValce;
   /** síť válce: obdélník pláště a dva kruhy (téma 2.25) */
   sitValce?: ObrazekSiteValce;
+  /** pravidelný čtyřboký jehlan (i s obdélníkovou podstavou), pravoúhlý trojúhelník se stěnovou výškou (téma 2.26) */
+  jehlan?: ObrazekJehlanu;
+  /** síť jehlanu: podstava a čtyři trojúhelníky (téma 2.26) */
+  sitJehlanu?: ObrazekSiteJehlanu;
+  /** rotační kužel, i špičkou dolů (kornout) (téma 2.26) */
+  kuzel?: ObrazekKuzele;
+  /** síť kužele: kruhová výseč a kruh (téma 2.26) */
+  sitKuzele?: ObrazekSiteKuzele;
+  /** koule nebo polokoule (téma 2.26) */
+  koule?: ObrazekKoule;
 }
 
 const fmt = (x: R, j: Jednotka | null) => textL(x, j);

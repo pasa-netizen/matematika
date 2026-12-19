@@ -2,13 +2,15 @@
 // (hrany do hloubky pod úhlem 45° v poloviční délce, neviditelné hrany čárkovaně), krychličky na
 // stěnách, voda v nádobě, nádoba bez víka, síť kvádru se stěnami obarvenými po dvojicích a síť
 // krychle ze čtverců; hranol s libovolnou podstavou (ležící, nebo stojící) a jeho síť (téma 2.22).
-// Rozměry a popisky počítají knihovny telesa.ts a hranoly.ts, tady se jen kreslí.
+// Válec a jeho síť (téma 2.25), jehlan, kužel, koule a sítě jehlanu a kužele (téma 2.26).
+// Rozměry a popisky počítají knihovny telesa.ts, hranoly.ts, valec.ts a jehlan-kuzel-koule.ts, tady se jen kreslí.
 
 import type { VNode } from 'preact';
 import type { Bod } from '../lib/obsahy';
 import type { ObrazekKvadru, ObrazekSiteKrychle, ObrazekSiteKvadru, ObrazekT } from '../lib/telesa';
 import type { ObrazekHranolu, ObrazekSiteHranolu } from '../lib/hranoly';
 import type { ObrazekSiteValce, ObrazekValce } from '../lib/valec';
+import type { ObrazekJehlanu, ObrazekKoule, ObrazekKuzele, ObrazekSiteJehlanu, ObrazekSiteKuzele } from '../lib/jehlan-kuzel-koule';
 import { Popisek } from './ObrazekObsah';
 
 const f = (x: number) => x.toFixed(1);
@@ -551,7 +553,335 @@ export function SitValce({ o, maxW = 300, maxH = 220 }: { o: ObrazekSiteValce; m
   );
 }
 
-/** Obrázek k zadání nebo k postupu: kvádr, síť kvádru, síť krychle, hranol, válec nebo jejich sítě. */
+// ---------------------------------------------------------------------------
+// Jehlan, kužel a koule (téma 2.26)
+
+type P3 = [number, number, number];
+const proj3 = ([x, y, z]: P3): Bod => [x + Q * y, -(z + Q * y)];
+const minus3 = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const krat3 = (u: P3, w: P3): P3 => [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+const jednotkovy = (u: P3): P3 => {
+  const d = Math.hypot(...u) || 1;
+  return [u[0] / d, u[1] / d, u[2] / d];
+};
+/** Viditelná stěna: normála míří proti směru promítání (−Q, 1, −Q), stejně jako u hranolu. */
+const vid3 = (n: P3) => -Q * n[0] + n[1] - Q * n[2] < -1e-9;
+
+/** Sběr popisků s jejich šířkou, aby se obrázek rozšířil a nic se neuřízlo. */
+function sberPopisku() {
+  const prvky: VNode[] = [];
+  let [lo, hi] = [Infinity, -Infinity];
+  return {
+    prvky,
+    meze: () => [lo, hi] as const,
+    rozsah: (x1: number, x2: number) => {
+      lo = Math.min(lo, x1);
+      hi = Math.max(hi, x2);
+    },
+    pop: (el: VNode) => {
+      const { x, t, anchor = 'middle' } = el.props as unknown as { x: number; t: string; anchor?: string };
+      const d = delkaTextu(t);
+      const [z, k] = anchor === 'start' ? [x, x + d] : anchor === 'end' ? [x - d, x] : [x - d / 2, x + d / 2];
+      lo = Math.min(lo, z - 4);
+      hi = Math.max(hi, k + 4);
+      prvky.push(el);
+    },
+    pridej: (el: VNode) => prvky.push(el),
+  };
+}
+
+function svgObrazku(s: ReturnType<typeof sberPopisku>, h: number, popis: string) {
+  const [lo, hi] = s.meze();
+  const W = hi - lo;
+  return (
+    <svg viewBox={`${f(lo)} 0 ${f(W)} ${f(h)}`} style={{ maxWidth: `${Math.round(W)}px` }} role="img" aria-label={popis}>
+      {s.prvky}
+    </svg>
+  );
+}
+
+/** Pravidelný čtyřboký jehlan (nebo jehlan s obdélníkovou podstavou) ve volném rovnoběžném promítání. */
+export function Jehlan({ o, maxW = 300, maxH = 210 }: { o: ObrazekJehlanu; maxW?: number; maxH?: number }) {
+  const m = Math.max(o.a, o.b ?? o.a);
+  const a = Math.max(o.a, 0.3 * m);
+  const b = Math.max(o.b ?? o.a, 0.3 * m);
+  const v = Math.min(Math.max(o.v, 0.45 * m), 2.2 * m);
+  const B3: P3[] = [
+    [0, 0, 0],
+    [a, 0, 0],
+    [a, b, 0],
+    [0, b, 0],
+  ];
+  const V3: P3 = [a / 2, b / 2, v];
+  const S3: P3 = [a / 2, b / 2, 0];
+  const raw = [...B3, V3].map(proj3);
+  const minX = Math.min(...raw.map((p) => p[0]));
+  const maxX = Math.max(...raw.map((p) => p[0]));
+  const minY = Math.min(...raw.map((p) => p[1]));
+  const maxY = Math.max(...raw.map((p) => p[1]));
+  const k = Math.min((maxW * 0.7) / (maxX - minX), maxH / (maxY - minY));
+  const OY = 16;
+  const P = (p: P3): Bod => {
+    const [x, y] = proj3(p);
+    return [(x - minX) * k, OY + (y - minY) * k];
+  };
+  const s = sberPopisku();
+  s.rozsah(-6, (maxX - minX) * k + 6);
+  const bocni = B3.map((p, i) => vid3(krat3(minus3(B3[(i + 1) % 4], p), minus3(V3, p))));
+  const vidPodstava = vid3([0, 0, -1]);
+  const Bn = B3.map(P);
+  const Vn = P(V3);
+  // stěny
+  B3.forEach((_, i) => {
+    if (bocni[i]) s.pridej(<polygon key={`st${i}`} points={body([Bn[i], Bn[(i + 1) % 4], Vn])} class={o.plast ? 'ot-bocni' : i % 2 ? 'ot-bocni' : 'ot-predni'} />);
+  });
+  // trojúhelník se stěnovou výškou nebo boční hranou
+  const pravy = (vrchol: P3, k1: P3, k2: P3) => {
+    const u = 0.09 * Math.min(a, b, v);
+    const e1 = jednotkovy(minus3(k1, vrchol));
+    const e2 = jednotkovy(minus3(k2, vrchol));
+    const q1: P3 = [vrchol[0] + u * e1[0], vrchol[1] + u * e1[1], vrchol[2] + u * e1[2]];
+    const q2: P3 = [q1[0] + u * e2[0], q1[1] + u * e2[1], q1[2] + u * e2[2]];
+    const q3: P3 = [vrchol[0] + u * e2[0], vrchol[1] + u * e2[1], vrchol[2] + u * e2[2]];
+    return <polyline key="pr" points={body([q1, q2, q3].map(P))} class="ot-pravy" />;
+  };
+  const M3: P3 = [a / 2, 0, 0];
+  const Mb3: P3 = [a, b / 2, 0];
+  if (o.trojuhelnik === 'vs') {
+    s.pridej(<polygon key="tr" points={body([S3, M3, V3].map(P))} class="ot-trojuhelnik" />);
+    s.pridej(pravy(S3, M3, V3));
+  }
+  if (o.trojuhelnik === 'h') {
+    s.pridej(<polygon key="tr" points={body([Mb3, B3[1], V3].map(P))} class="ot-trojuhelnik" />);
+    s.pridej(pravy(Mb3, B3[1], V3));
+  }
+  // hrany
+  const hrany: [Bod, Bod, boolean, string][] = [];
+  B3.forEach((_, i) => {
+    hrany.push([Bn[i], Bn[(i + 1) % 4], vidPodstava || bocni[i], `p${i}`]);
+    hrany.push([Bn[i], Vn, bocni[i] || bocni[(i + 3) % 4], `b${i}`]);
+  });
+  for (const [p, q, vv, kl] of hrany) if (!vv) s.pridej(<line key={kl} x1={f(p[0])} y1={f(p[1])} x2={f(q[0])} y2={f(q[1])} class="ot-skryta" />);
+  for (const [p, q, vv, kl] of hrany) if (vv) s.pridej(<line key={kl} x1={f(p[0])} y1={f(p[1])} x2={f(q[0])} y2={f(q[1])} class="ot-hrana-l" />);
+  // výška (uvnitř tělesa, čárkovaně) a stěnová výška na přední stěně
+  const Sn = P(S3);
+  if (o.popisV || o.trojuhelnik === 'vs') {
+    s.pridej(<line key="v" x1={f(Sn[0])} y1={f(Sn[1])} x2={f(Vn[0])} y2={f(Vn[1])} class="ot-vyska" />);
+    s.pridej(<circle key="sv" cx={f(Sn[0])} cy={f(Sn[1])} r="2.4" class="ok-stred" />);
+  }
+  if (o.popisV) {
+    // popisek výšky uvnitř tělesa, vlevo od výšky, nad zadními hranami podstavy
+    const ym = Sn[1] + (Vn[1] - Sn[1]) * 0.6;
+    s.pop(<Popisek key="pv" x={Sn[0] - 5} y={ym + 5} t={o.popisV} anchor="end" />);
+  }
+  const Mn = P(o.trojuhelnik === 'h' ? Mb3 : M3);
+  if (o.popisVs || o.trojuhelnik) {
+    s.pridej(<line key="vs" x1={f(Mn[0])} y1={f(Mn[1])} x2={f(Vn[0])} y2={f(Vn[1])} class="op-zvyrazneni" />);
+  }
+  if (o.popisVs) s.pop(<Popisek key="pvs" x={Mn[0] + (Vn[0] - Mn[0]) * 0.18 + 8} y={Mn[1] + (Vn[1] - Mn[1]) * 0.18 + 6} t={o.popisVs} anchor="start" />);
+  if (o.popisH) {
+    const Bp = Bn[1];
+    s.pridej(<line key="h" x1={f(Bp[0])} y1={f(Bp[1])} x2={f(Vn[0])} y2={f(Vn[1])} class="ok-usecka-2" />);
+    s.pop(<Popisek key="ph" x={(Bp[0] + Vn[0]) / 2 - 6} y={(Bp[1] + Vn[1]) / 2 + 5} t={o.popisH} anchor="end" />);
+  }
+  const dole = Math.max(Bn[0][1], Bn[1][1]);
+  if (o.popisA) s.pop(<Popisek key="pa" x={(Bn[0][0] + Bn[1][0]) / 2} y={dole + 18} t={o.popisA} />);
+  if (o.popisB) s.pop(<Popisek key="pb" x={(Bn[1][0] + Bn[2][0]) / 2 + 8} y={(Bn[1][1] + Bn[2][1]) / 2 + 12} t={o.popisB} anchor="start" />);
+  let h = dole + (o.popisA ? 28 : 12);
+  if (o.obsah) {
+    s.pop(<Popisek key="po" x={(Bn[0][0] + Bn[1][0]) / 2} y={h + 12} t={o.obsah} />);
+    h += 20;
+  }
+  const popis = `${o.b ? 'Jehlan s obdélníkovou podstavou' : 'Pravidelný čtyřboký jehlan'}${[o.popisA, o.popisB, o.popisV, o.popisVs, o.popisH].some(Boolean) ? `: ${[o.popisA, o.popisB, o.popisV, o.popisVs, o.popisH].filter(Boolean).join(', ').replace(/_/g, '')}` : ''}${o.trojuhelnik ? ', vyznačený pravoúhlý trojúhelník' : ''}.`;
+  return svgObrazku(s, h, popis);
+}
+
+/** Síť jehlanu: podstava a na každé její hraně trojúhelník (boční stěna) se stěnovou výškou. */
+export function SitJehlanu({ o, maxW = 300, maxH = 280 }: { o: ObrazekSiteJehlanu; maxW?: number; maxH?: number }) {
+  const a = o.a;
+  const b = o.b ?? o.a;
+  const va = o.vs;
+  const vb = o.vsB ?? o.vs;
+  const w0 = a + 2 * vb;
+  const h0 = b + 2 * va;
+  const k = Math.min((maxW - 40) / w0, maxH / h0);
+  const x0 = 20 + vb * k;
+  const y0 = 10 + va * k;
+  const [A, B, C, D]: Bod[] = [
+    [x0, y0 + b * k],
+    [x0 + a * k, y0 + b * k],
+    [x0 + a * k, y0],
+    [x0, y0],
+  ];
+  const s = sberPopisku();
+  s.rozsah(0, w0 * k + 40);
+  const tr: [Bod, Bod, Bod][] = [
+    [A, B, [x0 + (a * k) / 2, y0 + b * k + va * k]],
+    [B, C, [x0 + a * k + vb * k, y0 + (b * k) / 2]],
+    [C, D, [x0 + (a * k) / 2, y0 - va * k]],
+    [D, A, [x0 - vb * k, y0 + (b * k) / 2]],
+  ];
+  tr.forEach((t, i) => s.pridej(<polygon key={`t${i}`} points={body(t)} class={`${i % 2 ? 'ot-bocni' : 'ot-predni'} ot-hrana-l`} />));
+  s.pridej(<polygon key="p" points={body([A, B, C, D])} class={o.bezPodstavy ? 'ot-otevreno ot-skryta' : 'ot-horni ot-hrana-l'} />);
+  // stěnová výška v horním trojúhelníku
+  const [, , T] = tr[2];
+  const Mh: Bod = [x0 + (a * k) / 2, y0];
+  s.pridej(<line key="vs" x1={f(Mh[0])} y1={f(Mh[1])} x2={f(T[0])} y2={f(T[1])} class="op-zvyrazneni" />);
+  if (o.popisVs) s.pop(<Popisek key="pvs" x={Mh[0] + 6} y={(Mh[1] + T[1]) / 2 + 9} t={o.popisVs} anchor="start" />);
+  if (o.popisA) s.pop(<Popisek key="pa" x={x0 + (a * k) / 2} y={y0 + b * k - 8} t={o.popisA} />);
+  if (o.popisB) s.pop(<Popisek key="pb" x={x0 + a * k - 8} y={y0 + (b * k) / 2 + 5} t={o.popisB} anchor="end" />);
+  const h = y0 + b * k + va * k + 10;
+  return svgObrazku(s, h, `Síť jehlanu: ${o.bezPodstavy ? 'bez podstavy, ' : `podstava je ${o.b ? 'obdélník' : 'čtverec'}, `}na každé hraně podstavy je rovnoramenný trojúhelník (boční stěna) s výškou rovnou stěnové výšce.`);
+}
+
+/** Rotační kužel: podstava jako elipsa, zadní polovina čárkovaně; i špičkou dolů (kornout) s náplní. */
+export function Kuzel({ o, maxW = 300, maxH = 210 }: { o: ObrazekKuzele; maxW?: number; maxH?: number }) {
+  const v = o.voda !== undefined ? o.v : Math.min(Math.max(o.v, 0.7 * o.r), 3 * o.r);
+  const E = 0.32;
+  const k = Math.min((maxW * 0.62) / (2 * o.r), maxH / (v + 2 * o.r * E));
+  const rx = o.r * k;
+  const ry = rx * E;
+  const H = v * k;
+  const cx = 0;
+  const s = sberPopisku();
+  s.rozsah(-rx - 8, rx + 8);
+  // tečny z vrcholu k elipse podstavy
+  const xt = rx * Math.sqrt(Math.max(1 - (ry / H) ** 2, 0));
+  const dolu = !!o.dolu;
+  const yPod = dolu ? 14 + ry : 14 + H;
+  const yVrch = dolu ? yPod + H : 14;
+  const yt = dolu ? yPod + (ry * ry) / H : yPod - (ry * ry) / H;
+  const L: Bod = [cx - xt, yt];
+  const Rr: Bod = [cx + xt, yt];
+  const V: Bod = [cx, yVrch];
+  if (!dolu) {
+    s.pridej(<path key="pl" d={`M ${f(V[0])} ${f(V[1])} L ${f(L[0])} ${f(L[1])} A ${f(rx)} ${f(ry)} 0 1 0 ${f(Rr[0])} ${f(Rr[1])} Z`} class={o.plast ? 'ot-bocni' : 'ot-predni'} />);
+    s.pridej(<path key="zad" d={`M ${f(L[0])} ${f(L[1])} A ${f(rx)} ${f(ry)} 0 0 1 ${f(Rr[0])} ${f(Rr[1])}`} fill="none" class="ot-skryta" />);
+    s.pridej(<path key="pr" d={`M ${f(L[0])} ${f(L[1])} A ${f(rx)} ${f(ry)} 0 1 0 ${f(Rr[0])} ${f(Rr[1])}`} fill="none" class="ot-hrana-l" />);
+  } else {
+    s.pridej(<path key="pl" d={`M ${f(V[0])} ${f(V[1])} L ${f(L[0])} ${f(L[1])} A ${f(rx)} ${f(ry)} 0 0 0 ${f(Rr[0])} ${f(Rr[1])} Z`} class="ot-predni" />);
+    s.pridej(<ellipse key="ok" cx={f(cx)} cy={f(yPod)} rx={f(rx)} ry={f(ry)} class="ot-otevreno ot-hrana-l" />);
+    if (o.voda !== undefined && o.voda > 0) {
+      const t = Math.min(o.voda / o.v, 1);
+      const yw = yVrch - t * H;
+      const rw = rx * t;
+      const ryw = ry * t;
+      const xtw = rw * Math.sqrt(Math.max(1 - (ryw / (t * H)) ** 2, 0));
+      const ytw = yw + (ryw * ryw) / (t * H);
+      s.pridej(<path key="vo" d={`M ${f(V[0])} ${f(V[1])} L ${f(cx - xtw)} ${f(ytw)} A ${f(rw)} ${f(ryw)} 0 0 0 ${f(cx + xtw)} ${f(ytw)} Z`} class="ot-voda" />);
+      s.pridej(<ellipse key="vh" cx={f(cx)} cy={f(yw)} rx={f(rw)} ry={f(ryw)} class="ot-hladina" />);
+    }
+  }
+  s.pridej(<line key="sl" x1={f(V[0])} y1={f(V[1])} x2={f(L[0])} y2={f(L[1])} class="ot-hrana-l" />);
+  s.pridej(<line key="sp" x1={f(V[0])} y1={f(V[1])} x2={f(Rr[0])} y2={f(Rr[1])} class="ot-hrana-l" />);
+  const Pr: Bod = [cx + rx, yPod];
+  if (o.trojuhelnik) {
+    s.pridej(<polygon key="tr" points={body([[cx, yPod], Pr, V])} class="ot-trojuhelnik" />);
+    const u = Math.min(9, rx * 0.2);
+    const sm = dolu ? 1 : -1;
+    s.pridej(<polyline key="pu" points={body([[cx + u, yPod], [cx + u, yPod + sm * u], [cx, yPod + sm * u]])} class="ot-pravy" />);
+  }
+  if (o.popisV || o.trojuhelnik) s.pridej(<line key="v" x1={f(cx)} y1={f(yPod)} x2={f(V[0])} y2={f(V[1])} class="ot-vyska" />);
+  if (o.popisV || o.popisR || o.popisD || o.trojuhelnik) s.pridej(<circle key="st" cx={f(cx)} cy={f(yPod)} r="2.4" class="ok-stred" />);
+  if (o.popisV) {
+    // uvnitř kužele vlevo od výšky, v horní části (dole je podstava)
+    const ym = yPod + (V[1] - yPod) * 0.55;
+    s.pop(<Popisek key="pv" x={cx - 5} y={ym + 5} t={o.popisV} anchor="end" />);
+  }
+  const yPopPod = dolu ? yPod - ry - 7 : yPod + ry + 18;
+  if (o.popisD) {
+    s.pridej(<line key="d" x1={f(cx - rx)} y1={f(yPod)} x2={f(cx + rx)} y2={f(yPod)} class="op-zvyrazneni" />);
+    s.pop(<Popisek key="pd" x={cx} y={yPopPod} t={o.popisD} />);
+  }
+  if (o.popisR) {
+    s.pridej(<line key="r" x1={f(cx)} y1={f(yPod)} x2={f(Pr[0])} y2={f(Pr[1])} class={o.popisD ? 'ok-usecka-2' : 'op-zvyrazneni'} />);
+    s.pop(<Popisek key="pr2" x={cx + rx / 2} y={yPopPod} t={o.popisR} />);
+  }
+  if (o.popisS) s.pop(<Popisek key="ps" x={(V[0] + Pr[0]) / 2 + 9} y={(V[1] + Pr[1]) / 2 + (dolu ? 12 : 0)} t={o.popisS} anchor="start" />);
+  let h = Math.max(yPod + ry, yVrch) + (dolu ? 12 : o.popisR || o.popisD ? 28 : 12);
+  if (o.obsah) {
+    s.pop(<Popisek key="po" x={cx} y={h + 8} t={o.obsah} />);
+    h += 18;
+  }
+  const popis = `${dolu ? 'Kužel špičkou dolů (kornout)' : 'Rotační kužel'}${[o.popisR, o.popisD, o.popisV, o.popisS].some(Boolean) ? `: ${[o.popisR, o.popisD, o.popisV, o.popisS].filter(Boolean).join(', ')}` : ''}${o.trojuhelnik ? ', vyznačený pravoúhlý trojúhelník z výšky, poloměru a strany' : ''}${o.voda ? ', uvnitř náplň' : ''}.`;
+  return svgObrazku(s, h, popis);
+}
+
+/** Síť kužele: plášť je kruhová výseč s poloměrem s a obloukem dlouhým jako obvod podstavy, pod ní kruh. */
+export function SitKuzele({ o, maxW = 300, maxH = 260 }: { o: ObrazekSiteKuzele; maxW?: number; maxH?: number }) {
+  const al = (2 * Math.PI * o.r) / o.s;
+  const t1 = Math.PI / 2 + al / 2;
+  const t2 = Math.PI / 2 - al / 2;
+  // meze výseče (jednotky s = 1 od vrcholu)
+  const body0: Bod[] = [[0, 0]];
+  for (let i = 0; i <= 40; i++) {
+    const t = t2 + ((t1 - t2) * i) / 40;
+    body0.push([Math.cos(t), Math.sin(t)]);
+  }
+  const mnx = Math.min(...body0.map((p) => p[0]));
+  const mxx = Math.max(...body0.map((p) => p[0]));
+  const mny = Math.min(...body0.map((p) => p[1]));
+  const rr = o.r / o.s;
+  const vys = 1 - mny + (o.bezPodstavy ? 0 : 2 * rr);
+  const k = Math.min((maxW * 0.8) / (mxx - mnx), maxH / vys);
+  const S = k;
+  const cy = 8 - mny * k;
+  const P = (t: number): Bod => [S * Math.cos(t), cy + S * Math.sin(t)];
+  const s = sberPopisku();
+  s.rozsah(mnx * k - 8, mxx * k + 8);
+  const [p1, p2] = [P(t1), P(t2)];
+  s.pridej(<path key="v" d={`M 0 ${f(cy)} L ${f(p1[0])} ${f(p1[1])} A ${f(S)} ${f(S)} 0 ${al > Math.PI ? 1 : 0} 0 ${f(p2[0])} ${f(p2[1])} Z`} class="ot-predni ot-hrana-l" />);
+  const R = rr * k;
+  const yk = cy + S + R;
+  if (!o.bezPodstavy) s.pridej(<circle key="k" cx="0" cy={f(yk)} r={f(R)} class="ot-horni ot-hrana-l" />);
+  if (o.popisS) {
+    s.pridej(<line key="s" x1="0" y1={f(cy)} x2={f(p1[0])} y2={f(p1[1])} class="op-zvyrazneni" />);
+    s.pop(<Popisek key="ps" x={p1[0] / 2 - 8} y={(cy + p1[1]) / 2} t={o.popisS} anchor="end" />);
+  }
+  const pm = P(Math.PI / 2 - Math.min(al / 2, Math.PI / 2) * 0.6);
+  s.pop(<Popisek key="po" x={pm[0] + 8} y={pm[1] + 14} t="oblouk = 2πr" anchor="start" />);
+  if (!o.bezPodstavy && o.popisR) {
+    s.pridej(<circle key="st" cx="0" cy={f(yk)} r="2.4" class="ok-stred" />);
+    s.pridej(<line key="r" x1="0" y1={f(yk)} x2={f(R)} y2={f(yk)} class="op-zvyrazneni" />);
+    s.pop(<Popisek key="pr" x={R + 6} y={yk + 5} t={o.popisR} anchor="start" />);
+  }
+  const h = (o.bezPodstavy ? cy + S : yk + R) + 22;
+  return svgObrazku(s, h, `Síť kužele: plášť je kruhová výseč s poloměrem rovným straně kužele, její oblouk je dlouhý jako obvod podstavy${o.bezPodstavy ? '' : '; podstava je kruh'}.`);
+}
+
+/** Koule (nebo polokoule): obrys, rovník jako elipsa se zadní polovinou čárkovaně, poloměr ze středu. */
+export function Koule({ o, maxW = 220, maxH = 190 }: { o: ObrazekKoule; maxW?: number; maxH?: number }) {
+  const R = Math.min(maxW * 0.36, (o.polokoule ? maxH * 0.8 : maxH / 2) - 6);
+  const ry = R * 0.3;
+  const cy = 10 + R;
+  const s = sberPopisku();
+  s.rozsah(-R - 8, R + 8);
+  if (o.polokoule) {
+    s.pridej(<path key="k" d={`M ${f(-R)} ${f(cy)} A ${f(R)} ${f(R)} 0 0 1 ${f(R)} ${f(cy)} A ${f(R)} ${f(ry)} 0 0 1 ${f(-R)} ${f(cy)} Z`} class="ot-predni" />);
+    s.pridej(<path key="o" d={`M ${f(-R)} ${f(cy)} A ${f(R)} ${f(R)} 0 0 1 ${f(R)} ${f(cy)}`} fill="none" class="ot-hrana-l" />);
+  } else {
+    s.pridej(<circle key="k" cx="0" cy={f(cy)} r={f(R)} class="ot-predni ot-hrana-l" />);
+  }
+  s.pridej(<path key="rz" d={`M ${f(-R)} ${f(cy)} A ${f(R)} ${f(ry)} 0 0 1 ${f(R)} ${f(cy)}`} fill="none" class="ot-skryta" />);
+  s.pridej(<path key="rp" d={`M ${f(-R)} ${f(cy)} A ${f(R)} ${f(ry)} 0 0 0 ${f(R)} ${f(cy)}`} fill="none" class="ot-hrana-l" />);
+  s.pridej(<circle key="st" cx="0" cy={f(cy)} r="2.6" class="ok-stred" />);
+  if (o.popisD) {
+    s.pridej(<line key="d" x1={f(-R)} y1={f(cy)} x2={f(R)} y2={f(cy)} class="op-zvyrazneni" />);
+    s.pop(<Popisek key="pd" x={0} y={o.polokoule ? cy - ry - 6 : cy + ry + 18} t={o.popisD} />);
+  }
+  if (o.popisR) {
+    s.pridej(<line key="r" x1="0" y1={f(cy)} x2={f(R)} y2={f(cy)} class={o.popisD ? 'ok-usecka-2' : 'op-zvyrazneni'} />);
+    s.pop(<Popisek key="pr" x={R / 2} y={o.polokoule ? cy - ry - (o.popisD ? 24 : 6) : cy + ry + (o.popisD ? 36 : 18)} t={o.popisR} />);
+  }
+  let h = (o.polokoule ? cy + ry : cy + R) + 12;
+  if (o.obsah) {
+    s.pop(<Popisek key="po" x={0} y={h + 10} t={o.obsah} />);
+    h += 20;
+  }
+  return svgObrazku(s, h, `${o.polokoule ? 'Polokoule' : 'Koule'} se středem${o.popisR ? `, ${o.popisR}` : ''}${o.popisD ? `, ${o.popisD}` : ''}.`);
+}
+
+/** Obrázek k zadání nebo k postupu: kvádr, síť kvádru, síť krychle, hranol, válec, jehlan, kužel, koule nebo jejich sítě. */
 export default function ObrazekTeleso({ o }: { o: ObrazekT }) {
   return (
     <figure class="obrazek-pyth obrazek-obsah obrazek-teleso">
@@ -562,6 +892,11 @@ export default function ObrazekTeleso({ o }: { o: ObrazekT }) {
       {o.sitHranolu && <SitHranolu o={o.sitHranolu} />}
       {o.valec && <Valec o={o.valec} />}
       {o.sitValce && <SitValce o={o.sitValce} />}
+      {o.jehlan && <Jehlan o={o.jehlan} />}
+      {o.sitJehlanu && <SitJehlanu o={o.sitJehlanu} />}
+      {o.kuzel && <Kuzel o={o.kuzel} />}
+      {o.sitKuzele && <SitKuzele o={o.sitKuzele} />}
+      {o.koule && <Koule o={o.koule} />}
     </figure>
   );
 }

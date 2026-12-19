@@ -23,6 +23,7 @@ import { generuj as genTelesa } from './generator-telesa.ts';
 import { generuj as genHranoly } from './generator-hranoly.ts';
 import { generuj as genKruh } from './generator-kruh.ts';
 import { generuj as genValec } from './generator-valec.ts';
+import { generuj as genJehlan } from './generator-jehlan-kuzel-koule.ts';
 import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
@@ -583,6 +584,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Počítej s π, které je v zadání (většinou 3,14). Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5).',
+  },
+  jehlan: {
+    generuj: genJehlan,
+    popisUrovni: {
+      1: 'Jehlan, kužel a koule mezi tělesy, stěny a hrany jehlanu, síť jehlanu a kužele, plášť a povrch jehlanu ze stěnové výšky, objem jehlanu s celými čísly.',
+      2: 'Stěnová výška z Pythagorovy věty, povrch a objem pravidelného čtyřbokého jehlanu, objem a povrch kužele, objem a povrch koule, litry.',
+      3: 'Výška a hrana jehlanu z objemu, stěnová výška z povrchu, boční hrana, kužel a koule zpátky, slovní úlohy: střecha věže, stan, těžítko, hromada písku, kornout, míč, kopule, kulička, dopravní kužel, trychtýř.',
+    },
+    klic: 'procvicovani-jehlan',
+    dovednost: 'Jehlan, kužel a kouli ovládáš.',
+    test: [
+      { u: 1, typ: 'pojmy' },
+      { u: 1, typ: 'plastJehlanu' },
+      { u: 2, typ: 'povrchJehlanu' },
+      { u: 2, typ: 'objemKuzele' },
+      { u: 2, typ: 'koule' },
+      { u: 3, typ: 'zpetJehlan' },
+      { u: 3, typ: 'slovni' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Počítej s π, které je v zadání (většinou 3,14). Mezivýsledky nezaokrouhluj. Piš jen číslo, jednotka je u políčka. Desetinné číslo piš s čárkou (2,5).',
   },
   pomer: {
     generuj: genPomer,
