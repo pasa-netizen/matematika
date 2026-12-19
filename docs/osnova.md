@@ -81,7 +81,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 
 | ID | Téma | Ročník | NPI | VEL | ORL | OVU | Nástroj |
 |---|---|---|---|---|---|---|---|
-| 2.40 | Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | **7.–9.** | 7. a 9. | 7. | 8. | ZV9-011 | I |
+| 2.40 | Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | **7.–9.** | 7. a 9. | 7. | 8. | ZV9-011 | K, G, I |
 | 2.41 | Aritmetický průměr | **6.** | 6. | 8. | 6. | ZV9-012 | K |
 | 2.42 | Medián, modus, odlehlé hodnoty, výběr vzorku | **8.** | 8. | 8. | 8. | ZV9-012 | K |
 | 2.43 | ★ Kombinatorika: všechny možnosti, stromový diagram, s vracením / bez vracení | **9.** | 9. | – | – | ZV9-014 | G, I |

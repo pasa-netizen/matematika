@@ -410,6 +410,13 @@ function plati(a: Hodnota, v: Vztah, b: Hodnota): boolean {
  * Vrací null, když pravá strana není jen číslo.
  */
 function platiZaokrouhleni(h: Hodnota, prava: string): boolean | null {
+  // zaokrouhlená procenta a promile (téma 2.40): \frac{1}{6} ≐ 16,7 % porovná 100 · 1/6 s 16,7
+  const pr = prava.trim().match(/^\(\s*(\d+(?:\.\d+)?)\s*\/\s*(100|1000)\s*\)$/);
+  if (pr) {
+    const k = BigInt(pr[2]);
+    const h2: Hodnota = 'q' in h ? { q: krat(h.q, q(k)) } : 'f' in h ? { f: h.f * Number(k) } : h;
+    return platiZaokrouhleni(h2, pr[1]);
+  }
   const m = prava.trim().match(/^(\d+)(?:\.(\d+))?$/);
   if (!m) return null;
   let u: Q;
@@ -436,6 +443,8 @@ function platiZaokrouhleni(h: Hodnota, prava: string): boolean | null {
 function normalizuj(s: string): string {
   return s
     .replace(/\\begin\{[a-z]+\}(\{[^}]*\})?|\\end\{[a-z]+\}/g, ' ')
+    // stupně (téma 2.40): 90^\circ je číslo 90, úhly se porovnávají jako čísla (°C zůstává jednotkou)
+    .replace(/\^\s*\{?\s*\\circ\s*\}?(?!\s*\\?\s*\\text\{\s*C)|°(?!\s*C)/g, ' ')
     // zalomený řetěz rovností (aligned): „a &= b \\ &= c“ je pořád jeden řetěz a = b = c
     .replace(/\\\\\s*&\s*(?=[=<>≐]|\\doteq|\\le|\\ge|\\ne)/g, ' ')
     .replace(/&\s*(?=[=<>≐]|\\doteq|\\le|\\ge|\\ne)/g, '')

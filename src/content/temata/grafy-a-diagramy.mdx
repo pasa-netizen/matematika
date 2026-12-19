@@ -1,0 +1,302 @@
+---
+tema: "2.40"
+nazev: "Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy"
+popis: Uspořádáš data do tabulky četností a spočítáš relativní četnost. Přečteš a nakreslíš sloupcový a kruhový diagram včetně úhlů výsečí, ze spojnicového grafu zjistíš, kdy hodnota nejvíc rostla a klesala, v bodovém grafu poznáš, jestli dvě veličiny souvisejí, a vyplníš Vennův diagram pro dvě i tři množiny. Naučíš se taky vybrat vhodný graf a poznat graf, který klame.
+---
+import ModelGrafy from '../../components/ModelGrafy';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaGrafy from '../../components/KalkulackaGrafy';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>uspořádat data do <strong>tabulky četností</strong> a spočítat <strong>relativní četnost</strong> v procentech,</li>
+    <li>číst a kreslit <strong>sloupcový diagram</strong>: hodnota, o kolik a kolikrát víc,</li>
+    <li>číst a kreslit <strong>kruhový (výsečový) diagram</strong>: úhel výseče, počet z procent i z úhlu,</li>
+    <li>číst <strong>spojnicový graf</strong>: změna, největší nárůst a největší pokles,</li>
+    <li>číst <strong>bodový graf</strong> a poznat, jestli spolu dvě veličiny souvisejí,</li>
+    <li>vyplnit <strong>Vennův diagram</strong> pro dvě i tři množiny a číst z něj,</li>
+    <li>vybrat <strong>vhodný graf</strong> a poznat graf, který <strong>klame</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět počítat s <a href={`${base}temata/procenta/`}>procenty</a> (téma 2.47) a se <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>zlomky</a> (téma 2.05). Hodí se vědět, že celý kruh má $360^\circ$.</p>
+</div>
+
+## Od dat k tabulce četností
+
+Ptáš se 20 kamarádů, jaký druh filmu mají nejraději. Odpovědi si zapisuješ, jak přicházejí: komedie, akční, romantický, romantický … Takový seznam je nepřehledný. Kolik kamarádů má nejraději komedie, z něj hned nevyčteš. Data proto **uspořádáš do tabulky**: ke každé odpovědi spočítáš, kolikrát se objevila. Data jsou z webu Math is Fun.
+
+<div class="box box-postup">
+  <div class="box-title">Pojmy ze statistiky</div>
+  <ul>
+    <li><strong>Statistický soubor</strong> je skupina, kterou zkoumáš (20 kamarádů). Počet jeho členů je <strong>rozsah souboru</strong>.</li>
+    <li><strong>Znak</strong> je to, co u každého člena zjišťuješ (oblíbený druh filmu). Možné odpovědi jsou <strong>hodnoty znaku</strong> neboli kategorie.</li>
+    <li><strong>Četnost</strong> je počet, kolikrát se hodnota v datech objevila. Všechny četnosti dohromady dají rozsah souboru.</li>
+    <li><strong>Relativní četnost</strong> je četnost dělená rozsahem souboru. Říká, jakou část celku hodnota tvoří. Často se píše v procentech: $\frac{5}{20} = 0{,}25 = 25\,\%$.</li>
+    <li>Relativní četnosti všech hodnot dají dohromady celek: $1$, tedy $100\,\%$.</li>
+  </ul>
+</div>
+
+<ResenyPriklad grafy={{ typ: 'tabulka', znak: 'oblíbený druh filmu', kategorie: ['komedie', 'akční', 'romantický', 'drama', 'sci-fi'], data: ['komedie', 'akční', 'romantický', 'romantický', 'sci-fi', 'akční', 'komedie', 'romantický', 'drama', 'akční', 'sci-fi', 'romantický', 'komedie', 'akční', 'sci-fi', 'romantický', 'akční', 'komedie', 'sci-fi', 'romantický'], procenta: true }} />
+
+Tabulka je přehledná, ale **na první pohled** ji nepřečteš. Proto se data kreslí do grafů. Každý druh grafu se hodí na něco jiného.
+
+## Sloupcový diagram
+
+Stejná data jako sloupce: každá kategorie má jeden sloupec, **výška sloupce** je četnost. Sloupcový diagram se hodí, když chceš **porovnat**, které kategorie je nejvíc a nejmíň a o kolik.
+
+<ResenyPriklad grafy={{ typ: 'rozdil', graf: 'filmySloupce', i: 2, j: 3 }} />
+
+„O kolik víc“ zjistíš odčítáním, „kolikrát víc“ dělením. Romantických filmů je o 5 víc než dramat, ale je jich taky šestkrát víc:
+
+<ResenyPriklad grafy={{ typ: 'kolikrat', graf: 'filmySloupce', i: 2, j: 3 }} />
+
+<div class="box box-postup">
+  <div class="box-title">Jak nakreslit sloupcový diagram</div>
+  <ol>
+    <li>Na vodorovnou osu napiš kategorie. Všechny sloupce mají <strong>stejnou šířku</strong> a mezi nimi jsou stejné mezery.</li>
+    <li>Na svislou osu napiš četnosti. Osa <strong>začíná nulou</strong> a dílky jsou stejně velké (po 1, 2, 5, 10 …).</li>
+    <li>Výška každého sloupce je jeho četnost. Popiš osy: co na nich je a v jakých jednotkách.</li>
+  </ol>
+</div>
+
+## Kruhový diagram
+
+Kruhový diagram (taky **výsečový** nebo koláčový) ukazuje, jakou **část celku** tvoří každá kategorie. Celý kruh je celek, tedy $100\,\%$ a $360^\circ$. Každá kategorie dostane **výseč**: takovou část kruhu, jakou částí celku je.
+
+Komedie mají 4 kamarádi z 20, to je $\frac{4}{20} = \frac{1}{5}$ celku. Výseč komedií je proto pětina kruhu: $\frac{1}{5} \cdot 360^\circ = 72^\circ$. Stejně spočítáš úhly všech výsečí. Na konci si zkontroluj, že dají dohromady $360^\circ$:
+
+<ResenyPriklad grafy={{ typ: 'tabulka', znak: 'oblíbený druh filmu', kategorie: ['komedie', 'akční', 'romantický', 'drama', 'sci-fi'], cetnosti: [4, 5, 6, 1, 4], procenta: true, uhly: true, diagram: 'kruhovy' }} />
+
+Když jsou data v procentech, je to ještě jednodušší. Jedno procento kruhu je $360^\circ : 100 = 3{,}6^\circ$:
+
+<ResenyPriklad grafy={{ typ: 'uhel', kategorie: ['jídlo', 'bydlení', 'ostatní'], hodnoty: [35, 40, 25], i: 0, procenta: true }} />
+
+Z kruhového diagramu čteš obráceně. Když znáš celek a procento výseče, počet je procentová část. Chybí-li u jedné výseče údaj, dopočítáš ho do $100\,\%$:
+
+<ResenyPriklad grafy={{ typ: 'zKruhu', kategorie: ['pěšky', 'autobus', 'kolo', 'auto'], hodnoty: [40, 30, null, 10], jednotky: 'procenta', celek: 600, i: 2, coCelek: 'žáků' }} />
+
+U výseče může být místo procent úhel. Výseč s úhlem $90^\circ$ je čtvrtina kruhu, a tak patří ke čtvrtině celku:
+
+<ResenyPriklad grafy={{ typ: 'zKruhu', kategorie: ['ano', 'ne'], hodnoty: [90, 270], jednotky: 'uhly', celek: 48, i: 0, coCelek: 'žáků' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Kruhový diagram</div>
+  <ul>
+    <li><strong>Úhel výseče</strong> = četnost : celek · $360^\circ$. Z procent: počet procent · $3{,}6^\circ$.</li>
+    <li>Úhly všech výsečí dají $360^\circ$, procenta $100\,\%$. Tím si výpočet zkontroluješ.</li>
+    <li><strong>Kreslení:</strong> narýsuj kruh a poloměr nahoru (na „dvanáctku“). Úhloměrem odměř první výseč, od její hrany další a tak dál.</li>
+    <li><strong>Čtení:</strong> počet = procento z celku, nebo úhel : $360^\circ$ · celek.</li>
+    <li>Kruhový diagram se hodí jen pro data, která tvoří <strong>jeden celek</strong>, a pro <strong>málo kategorií</strong>. Úzké výseče se špatně čtou.</li>
+  </ul>
+</div>
+
+## Spojnicový graf
+
+Žáci 8. třídy zjišťovali, jak se mění doprava na ulici před školou. Každou hodinu počítali 10 minut projíždějící vozidla. Úloha je z materiálů České školní inspekce. Údaje jdou v čase za sebou, a tak je spojíme čarou: vznikne **spojnicový graf**. Z čáry hned vidíš, kdy počet aut rostl a kdy klesal.
+
+<ResenyPriklad grafy={{ typ: 'rozdil', graf: 'doprava', i: 6, j: 5 }} />
+
+Největší pokles najdeš tak, že spočítáš změnu mezi každými dvěma sousedními body. V grafu je to místo, kde čára klesá **nejprudčeji**:
+
+<ResenyPriklad grafy={{ typ: 'zmena', graf: 'doprava', co: 'pokles' }} />
+
+Stejně čteš graf, který ukazuje vývoj během let. Podíl domácností s připojením k internetu v Česku podle Českého statistického úřadu rostl každý rok. Nejvíc přibylo mezi lety 2007 a 2008. Pozor: rozdíl dvou procent se udává v <strong>procentních bodech</strong>, protože jde o rozdíl dvou údajů v procentech (víc v tématu <a href={`${base}temata/procenta/`}>procenta</a>).
+
+<ResenyPriklad grafy={{ typ: 'zmena', graf: 'internet', co: 'narust' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Spojnicový graf</div>
+  <ul>
+    <li>Hodí se pro údaje, které jdou <strong>v čase za sebou</strong> (teplota během dne, počet obyvatel v letech). Čára ukáže, jak se hodnota vyvíjela.</li>
+    <li><strong>Změna</strong> = pozdější hodnota − dřívější. Kladná je nárůst, záporná pokles.</li>
+    <li><strong>Čím strmější úsek, tím větší změna.</strong> Vodorovný úsek znamená, že se hodnota nezměnila.</li>
+    <li>Body spojuj jen tehdy, když spolu údaje souvisejí v čase. U rychlostí různých zvířat by čára nedávala smysl.</li>
+  </ul>
+</div>
+
+## Bodový graf
+
+Zmrzlinárna zapisovala 12 dní, jaká byla teplota a kolik zmrzliny prodala (v dolarech, data z webu Math is Fun). U každého dne má **dvě čísla**. Každý den proto nakreslíš jako jeden **bod**: vodorovně teplota, svisle tržba. Bodům se neříká sloupce ani se nespojují. Vznikne **bodový graf**.
+
+<ResenyPriklad grafy={{ typ: 'pocetBodu', graf: 'zmrzlina', osa: 'y', znak: '>', hodnota: 400 }} />
+
+Z bodového grafu poznáš hlavně to, jestli spolu veličiny **souvisejí**. Body zmrzlinárny stoupají zleva dole doprava nahoru:
+
+<ResenyPriklad grafy={{ typ: 'zavislost', graf: 'zmrzlina', texty: ['čím vyšší teplota, tím vyšší tržba', 'čím vyšší teplota, tím nižší tržba'] }} />
+
+<div class="box box-postup">
+  <div class="box-title">Bodový graf a závislost</div>
+  <ul>
+    <li><strong>Body stoupají</strong> zleva doprava: čím větší je jedna veličina, tím většinou větší je i druhá (výška a délka chodidla).</li>
+    <li><strong>Body klesají</strong>: čím větší je jedna veličina, tím většinou menší je druhá (stáří auta a jeho cena).</li>
+    <li><strong>Body jsou rozházené</strong> bez pořádku: veličiny spolu nesouvisejí (výška a známka z matematiky).</li>
+    <li>Závislost platí „většinou“, ne pro každou dvojici bodů. Jeden den, kdy bylo teplo a prodalo se málo, ji nezruší.</li>
+    <li>Graf ukáže, <strong>že</strong> veličiny souvisejí, ale ne <strong>proč</strong>. Prodej zmrzliny i počet lidí na koupališti v létě rostou spolu. Zmrzlina ale lidi na koupaliště nepřivádí, obojí způsobuje teplé počasí.</li>
+  </ul>
+</div>
+
+## Vennovy diagramy
+
+Ve třídě je 28 žáků. Na fotbal chodí 15 z nich, na florbal 10 a na oba kroužky 4. Kolik žáků nechodí ani na jeden? Když sečteš $15 + 10 = 25$, čtyři žáky, kteří chodí na oba kroužky, počítáš **dvakrát**. Pomůže **Vennův diagram**: obdélník je celá třída, každý kruh je jeden kroužek. Kde se kruhy překrývají, jsou žáci v obou kroužcích (**průnik**).
+
+<ResenyPriklad grafy={{ typ: 'venn2', mnoziny: ['fotbal', 'florbal'], univerzum: 'třída', celkem: 28, a: 15, b: 10, ab: 4 }} />
+
+Diagram dvou množin má **4 části**: jen první, jen druhá, obě a ani jedna. Diagram tří množin má **8 částí**. Vyplňuješ ho stejně, **od středu ven**. Ve třídě je 30 žáků: psa má 17 z nich, kočku 12, rybičky 8, psa i kočku 5, psa i rybičky 3, kočku i rybičky 2 a všechna tři zvířata 1. Žák, který má všechna tři zvířata, je započítaný i ve všech dvojicích:
+
+<ResenyPriklad grafy={{ typ: 'venn3', mnoziny: ['pes', 'kočka', 'rybičky'], univerzum: 'třída', celkem: 30, a: 17, b: 12, c: 8, ab: 5, ac: 3, bc: 2, abc: 1 }} />
+
+Z hotového diagramu čteš sčítáním částí. Kolik žáků má psa, ale nemá kočku? Jsou to části „jen pes“ a „jen pes a rybičky“:
+
+<ResenyPriklad grafy={{ typ: 'vennCteni', mnoziny: ['pes', 'kočka', 'rybičky'], oblasti: [10, 6, 4, 4, 2, 1, 1, 2], univerzum: 'třída', ktere: [0, 4], otazka: 'kdo má psa, ale nemá kočku' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Vennův diagram</div>
+  <ol>
+    <li>Obdélník je celek (třída, škola), kruhy jsou skupiny. Každé číslo patří jen do <strong>jedné části</strong> diagramu.</li>
+    <li>Začni <strong>uprostřed</strong>: v průniku všech skupin.</li>
+    <li>U tří množin pak odečti střed od průniků dvojic, zbudou „jen dvojice“.</li>
+    <li>„Jen jedna skupina“ = celá skupina − všechny části, které už v jejím kruhu jsou.</li>
+    <li>Mimo kruhy je zbytek: celek − součet všech čísel v kruzích. Kontrola: všechny části dají celek.</li>
+  </ol>
+</div>
+
+## Který graf vybrat a graf, který klame
+
+Tři kamarádky chtěly nakreslit největší rychlosti zvířat: hlemýžď 5 m/h, želva 500 m/h … až sokol 200 km/h. Úloha je z materiálů České školní inspekce, která zdůvodňuje, proč se nehodí žádný ze tří grafů. **Sloupcový**: rozdíly jsou tak velké, že by sloupec hlemýždě měl prakticky nulovou výšku. **Spojnicový**: rychlosti zvířat spolu v čase nesouvisejí a čára by naznačovala souvislost, která neexistuje. **Kruhový**: rychlosti netvoří žádný celek a výsečí by bylo moc.
+
+<ResenyPriklad grafy={{ typ: 'volba', situace: 'Počty vozidel před školou v sedmi časech během dopoledne.', druh: 'spojnicovy' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Který graf se kdy hodí</div>
+  <ul>
+    <li><strong>Sloupcový diagram:</strong> porovnání velikostí několika kategorií.</li>
+    <li><strong>Kruhový diagram:</strong> části jednoho celku (procenta dají $100\,\%$), málo kategorií.</li>
+    <li><strong>Spojnicový graf:</strong> vývoj v čase, nárůst a pokles.</li>
+    <li><strong>Bodový graf:</strong> dvě čísla u každého jedince, souvisejí spolu?</li>
+    <li><strong>Vennův diagram:</strong> skupiny, které se překrývají.</li>
+  </ul>
+</div>
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Graf, který klame</div>
+  <p>Dvě firmy mají 52 a 48 zákazníků. Graf v reklamě ale začíná svislou osu až na 46. Sloupec první firmy je pak vysoký $52 - 46 = 6$ dílků, druhý jen $48 - 46 = 2$ dílky. Vypadá to, že první firma má třikrát víc zákazníků: $6 : 2 = 3$. Ve skutečnosti jich má jen asi o 8 % víc: $52 : 48 \doteq 1{,}08$.</p>
+  <p>Proto u každého grafu zkontroluj, <strong>kde začíná osa</strong> a jaký je dílek. Klamat umí i prostorový (3D) kruhový diagram: přední výseče v něm vypadají větší, než jsou.</p>
+</div>
+
+Vyzkoušej si všechno v modelu. V první záložce měň počty a sleduj, jak se mění tabulka, sloupce i výseče. Ve druhé posouvej úsek po spojnicovém grafu, ve třetí hranici v bodovém grafu a ve čtvrté nastavuj počty ve Vennově diagramu. Pod každou záložkou jsou úkoly.
+
+<ModelGrafy client:visible />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Grafy a diagramy krok za krokem</div>
+  <ol>
+    <li><strong>Tabulka četností:</strong> ke každé hodnotě spočítej, kolikrát se objevila. Součet četností = rozsah souboru.</li>
+    <li><strong>Relativní četnost:</strong> četnost : rozsah souboru, v procentech krát 100.</li>
+    <li><strong>Čtení z grafu:</strong> nejdřív osy, jednotky a dílek. Pak hodnota: od sloupce nebo bodu vodorovně na svislou osu.</li>
+    <li><strong>Sloupcový diagram:</strong> „o kolik“ odčítáním, „kolikrát“ dělením. Osa začíná nulou.</li>
+    <li><strong>Kruhový diagram:</strong> úhel = četnost : celek · $360^\circ$, z procent krát $3{,}6^\circ$. Počet = procento z celku, nebo úhel : $360^\circ$ · celek.</li>
+    <li><strong>Spojnicový graf:</strong> změna = pozdější − dřívější. Největší změna je nejstrmější úsek.</li>
+    <li><strong>Bodový graf:</strong> body stoupají, klesají, nebo jsou rozházené. Závislost neříká proč.</li>
+    <li><strong>Vennův diagram:</strong> vyplňuj od středu ven, mimo kruhy je zbytek do celku.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si projdi postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Rodinný rozpočet"
+  uloha="Rodina měsíčně utratí 40 000 Kč. Kruhový diagram ukazuje, kolik procent jde na bydlení (30 %), jídlo (25 %), dopravu (15 %) a ostatní výdaje. Údaj u výseče „ostatní“ chybí. Kolik korun měsíčně jde na ostatní výdaje?"
+  uvaha="Všechny výseče dohromady dají celek, $100\,\%$. Nejdřív dopočítej chybějící procento, pak vypočítej procentovou část z 40 000 Kč."
+  grafy={{ typ: 'zKruhu', kategorie: ['bydlení', 'jídlo', 'doprava', 'ostatní'], hodnoty: [30, 25, 15, null], jednotky: 'procenta', celek: 40000, i: 3, coCelek: 'Kč' }}
+  odpoved="Na ostatní výdaje jde 12 000 Kč měsíčně. Je to stejně jako na bydlení, protože obě výseče mají $30\,\%$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Volby do školního parlamentu"
+  uloha="Ve volbách do školního parlamentu dostala Adéla 45 hlasů, Bára 60, Cyril 30 a Dan 45. Výsledky chce škola ukázat kruhovým diagramem. Jaký úhel bude mít výseč každého kandidáta?"
+  uvaha="Výsledky voleb tvoří jeden celek (všechny hlasy), a tak se kruhový diagram hodí. Celek je součet všech hlasů."
+  grafy={{ typ: 'tabulka', znak: 'kandidát', kategorie: ['Adéla', 'Bára', 'Cyril', 'Dan'], cetnosti: [45, 60, 30, 45], uhly: true, diagram: 'kruhovy' }}
+  odpoved="Adéla a Dan dostanou $90^\circ$ (čtvrtinu kruhu), Bára $120^\circ$ (třetinu) a Cyril $60^\circ$ (šestinu)."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Internet v domácnostech"
+  uloha="Podle Českého statistického úřadu mělo v roce 2001 připojení k internetu 5,8 % domácností a v roce 2008 už 39,5 %. O kolik procentních bodů podíl vzrostl? Kolikrát víc domácností mělo internet v roce 2008 než v roce 2001?"
+  uvaha="Rozdíl dvou údajů v procentech se udává v procentních bodech. „Kolikrát“ zjistíš dělením: $39{,}5 : 5{,}8 \doteq 6{,}8$."
+  grafy={{ typ: 'rozdil', graf: 'internet', i: 7, j: 0 }}
+  odpoved="Podíl vzrostl o 33,7 procentního bodu. Domácností s internetem bylo v roce 2008 asi 6,8krát víc než v roce 2001 (počet domácností se za tu dobu měnil jen málo)."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Lyže a brusle"
+  uloha="Ve třídě je 32 žáků. Lyžovat umí 20 z nich a bruslit 15. Čtyři žáci neumí ani jedno. Kolik žáků umí lyžovat i bruslit?"
+  uvaha="Neznáš průnik, ale víš, kolik žáků je mimo oba kruhy. Ostatní umí aspoň jedno. Součet $20 + 15 = 35$ je větší, protože žáky, kteří umí obojí, počítá dvakrát."
+  grafy={{ typ: 'venn2', mnoziny: ['lyže', 'brusle'], univerzum: 'třída', celkem: 32, a: 20, b: 15, mimo: 4 }}
+  odpoved="Lyžovat i bruslit umí 7 žáků. Jen lyžovat umí 13 a jen bruslit 8."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Cizí jazyky"
+  uloha="V 9. ročníku je 60 žáků. Angličtinu se učí 50 z nich, němčinu 20, ruštinu 8. Angličtinu i němčinu 15, angličtinu i ruštinu 6, němčinu i ruštinu 3 a všechny tři jazyky 2. Kolik žáků se neučí ani jeden z těchto jazyků? Kolik se učí jen angličtinu?"
+  uvaha="Tři množiny vyplňuj od středu: všechny tři jazyky, pak dvojice bez středu, pak „jen jeden jazyk“ a nakonec zbytek mimo kruhy."
+  grafy={{ typ: 'venn3', mnoziny: ['angličtina', 'němčina', 'ruština'], univerzum: '9. ročník', celkem: 60, a: 50, b: 20, c: 8, ab: 15, ac: 6, bc: 3, abc: 2 }}
+  odpoved="Žádný z těchto jazyků se neučí 4 žáci. Jen angličtinu se učí 31 žáků."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+U každé chyby je, jak ji poznáš a jak to má být správně.
+
+**1. Přehlédnutý dílek.** &nbsp; Sloupec sahá do výšky 4 dílků, ale jeden dílek jsou 2 žáci. Hodnota není 4, ale $4 \cdot 2 = 8$ ✓. Vždy si nejdřív přečti čísla na ose.
+
+**2. Osa, která nezačíná nulou.** &nbsp; Sloupce 52 a 48 na ose od 46 vypadají jako $6 : 2 = 3$, tedy třikrát víc. Ve skutečnosti je to $52 : 48 \doteq 1{,}08$ ✓. Než začneš porovnávat výšky, podívej se, kde osa začíná.
+
+**3. Procenta místo stupňů.** &nbsp; Výseč s $25\,\%$ nemá úhel $25^\circ$. Má $25 \cdot 3{,}6^\circ = 90^\circ$ ✓, čtvrtinu kruhu.
+
+**4. Úhly, které nedají celý kruh.** &nbsp; Když úhly všech výsečí nedají dohromady $360^\circ$ (nebo procenta $100\,\%$), někde je chyba. Kontrolu dělej vždy.
+
+**5. Kruhový diagram pro data bez celku.** &nbsp; Rychlosti zvířat nebo teploty v různých dnech netvoří žádný celek. Kruhový diagram se hodí jen pro části jednoho celku.
+
+**6. Celá skupina do části „jen“.** &nbsp; Ve Vennově diagramu napíše 15 fotbalistů do části „jen fotbal“, i když 4 z nich chodí i na florbal. Pak vyjde $15 + 10 + 4 = 29$, víc žáků, než má třída. Správně je jen fotbal $15 - 4 = 11$ ✓.
+
+**7. „O kolik“ a „kolikrát“.** &nbsp; Romantických filmů je 6 a dramat 1. Romantických je o $6 - 1 = 5$ víc, ale $6 : 1 = 6$krát víc. Odčítání a dělení nepleť.
+
+**8. Relativní četnost z jiného celku.** &nbsp; Relativní četnost komedií je $\frac{4}{20} = 20\,\%$ ✓, ne $\frac{4}{16}$, kdyby ses omylem dělil/a počtem ostatních odpovědí. Dělí se vždy rozsahem celého souboru.
+
+**9. Závislost jako příčina.** &nbsp; Z bodového grafu poznáš, že dvě veličiny souvisejí. Neříká ale, že jedna způsobuje druhou.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní data, třeba z ankety ve třídě nebo z domácího úkolu. Kalkulačka sestaví tabulku četností, spočítá relativní četnosti a úhly výsečí a nakreslí sloupcový a kruhový diagram. Umí taky vyplnit Vennův diagram pro dvě nebo tři množiny a najít největší nárůst a pokles v údajích v čase. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaGrafy client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (čtení ze sloupcového a spojnicového grafu, četnost, čtení z Vennova diagramu), *Na cestě* (relativní četnost, úhel výseče, počet z procent, největší nárůst a pokles, bodový graf, doplnění Vennova diagramu, volba grafu) a *Splněno* (počet z úhlu výseče, chybějící výseč, průnik, Vennův diagram tří množin, závislost v bodovém grafu). Procenta a stupně piš jen číslem.
+
+<Procvicovani client:visible sada="grafy" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh: sloupcový diagram, Vennův diagram, relativní četnost, úhel výseče, spojnicový graf, počet z kruhového diagramu, Vennův diagram tří množin a závislost v bodovém grafu.
+
+<KontrolniTest client:visible sada="grafy" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/procenta/`}>Procenta</a> (téma 2.47), protože relativní četnost a kruhový diagram jsou procenta z celku.
+- **Souvisí:** <a href={`${base}temata/funkce/`}>Funkce a čtení z grafu</a> (téma 2.57), kde čteš z grafu závislosti hodnotu, největší a nejmenší hodnotu i to, kdy funkce roste a klesá.
+- **Potom:** aritmetický průměr (téma 2.41) a medián a modus (téma 2.42), kterými data shrneš jedním číslem. V pravděpodobnosti (téma 2.44) se ti budou hodit tabulky četností a diagramy.

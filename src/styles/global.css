@@ -39,6 +39,13 @@
   --dl-plus-soft: #bfe6cf;
   --dl-minus: #b42318;
   --dl-minus-soft: #f6cbc6;
+  /* diagramy a grafy (téma 2.40): kategorie v pevném pořadí, ověřeno na barvoslepost */
+  --g1: #257de0;
+  --g2: #f47230;
+  --g3: #00b894;
+  --g4: #f2a600;
+  --g5: #ee7fac;
+  --g6: #6a4ce2;
 
   --radius: 12px;
   --radius-sm: 8px;
@@ -84,6 +91,12 @@
     --dl-plus-soft: #1d4a33;
     --dl-minus: #ff8a80;
     --dl-minus-soft: #4d201c;
+    --g1: #338ced;
+    --g2: #e76624;
+    --g3: #00a888;
+    --g4: #d28e05;
+    --g5: #e24d8b;
+    --g6: #9887ef;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
     color-scheme: dark;
   }
@@ -121,6 +134,12 @@
   --dl-plus-soft: #1d4a33;
   --dl-minus: #ff8a80;
   --dl-minus-soft: #4d201c;
+  --g1: #338ced;
+  --g2: #e76624;
+  --g3: #00a888;
+  --g4: #d28e05;
+  --g5: #e24d8b;
+  --g6: #9887ef;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
   color-scheme: dark;
 }
@@ -1247,15 +1266,123 @@ p {
     margin-left: -34px;
   }
 }
+/* diagramy a grafy (Diagram.tsx, téma 2.40): sloupcový, kruhový, spojnicový, bodový, Vennův, tabulka */
+.diagram {
+  margin: 12px auto;
+  max-width: 420px;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.diagram text {
+  font-family: var(--font);
+}
+.diagram-kruhovy {
+  max-width: 340px;
+}
+.diagram-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: center;
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.diagram-polozka {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.diagram-polozka strong {
+  font-weight: 700;
+}
+.diagram-vzorek {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.diagram-car {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+.diagram-tabulka {
+  max-width: 100%;
+}
+.diagram-tabulka-obal {
+  overflow-x: auto;
+}
+.diagram-tabulka table {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.diagram-tabulka th,
+.diagram-tabulka td {
+  border: 1px solid var(--line-strong);
+  padding: 4px 10px;
+  text-align: center;
+}
+.diagram-tabulka thead th {
+  background: var(--bg-sunk);
+  font-weight: 700;
+}
+.diagram-tabulka tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+.diagram-tabulka tr.souhrn th,
+.diagram-tabulka tr.souhrn td {
+  font-weight: 700;
+  border-top: 2px solid var(--ink-3);
+}
+@media (max-width: 480px) {
+  .postup li .diagram {
+    margin-left: -34px;
+  }
+  .diagram-tabulka th,
+  .diagram-tabulka td {
+    padding: 4px 4px;
+  }
+  .diagram-tabulka table {
+    font-size: 0.85rem;
+  }
+  /* tabulka v kroku postupu využije celou šířku rámečku (i místo pod číslem kroku) */
+  .postup li .diagram-tabulka {
+    margin-left: -40px;
+    margin-right: -6px;
+    max-width: none;
+  }
+  /* v rámečku řešeného příkladu je seznam kroků ještě odsazený */
+  .box-postup .postup li .diagram-tabulka {
+    margin-left: -64px;
+  }
+}
 /* výběr jedné z možností (VolbaMoznosti.tsx, téma 2.46) */
+.volba-moznosti {
+  max-width: 100%;
+}
 .volba-moznosti button {
   font-size: 0.95rem;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 /* čtyři a více možností (téma 2.59): na telefonu ve dvou sloupcích, aby se vešly */
 @media (max-width: 640px) {
+  .seg.volba-vety {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
   .seg.volba-ctyri {
     grid-auto-flow: row;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .volba-moznosti button[aria-pressed='true'] {
