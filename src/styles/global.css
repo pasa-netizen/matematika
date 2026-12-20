@@ -1304,6 +1304,216 @@ p {
   stroke-width: 3;
   fill-opacity: 0.3;
 }
+/* shodná zobrazení: síť, osy, středy, vzor a obraz (ObrazekZobrazeni.tsx, témata 2.29 a 2.30) */
+.obrazek-zobrazeni {
+  margin: 8px auto 12px;
+  text-align: center;
+}
+.obrazek-zobrazeni svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.obrazek-zobrazeni text {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 15px;
+  paint-order: stroke;
+  stroke: var(--bg-elev);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.oz-sit {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.oz-vzor-vypln {
+  fill: var(--frac-a-soft);
+  fill-opacity: 0.55;
+}
+.oz-vzor-cara {
+  stroke: var(--frac-a);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.oz-vzor-bod {
+  fill: var(--frac-a);
+}
+.oz-vzor-jmeno {
+  fill: var(--frac-a);
+}
+.oz-obraz-vypln {
+  fill: var(--frac-b-soft);
+  fill-opacity: 0.55;
+}
+.oz-obraz-cara {
+  stroke: var(--frac-b);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.oz-obraz-bod {
+  fill: var(--frac-b);
+}
+.oz-obraz-jmeno {
+  fill: var(--frac-b);
+}
+.oz-obraz2-vypln {
+  fill: var(--frac-c-soft);
+  fill-opacity: 0.55;
+}
+.oz-obraz2-cara {
+  stroke: var(--frac-c);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.oz-obraz2-bod {
+  fill: var(--frac-c);
+}
+.oz-obraz2-jmeno {
+  fill: var(--frac-c);
+}
+.oz-navrh-vypln {
+  fill: none;
+}
+.oz-navrh-cara {
+  stroke: var(--ink-3);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.oz-navrh-bod {
+  fill: var(--ink-3);
+}
+.oz-navrh-jmeno {
+  fill: var(--ink-3);
+}
+.oz-osa {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 12 4 2 4;
+}
+.oz-osa-jmeno,
+.oz-stred-jmeno,
+.oz-popisek {
+  fill: var(--ink);
+  font-style: italic;
+}
+.oz-stred {
+  fill: var(--ink);
+  stroke: var(--bg-elev);
+  stroke-width: 1.5;
+}
+.oz-pomocna {
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+}
+.oz-pomocna-plna {
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+}
+.oz-pomocna-hrot {
+  fill: var(--ink-3);
+}
+.oz-uhel {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+.oz-sipka {
+  stroke: var(--accent);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+.oz-sipka-hrot,
+.oz-sipka-bod {
+  fill: var(--accent);
+}
+.oz-sipka-jmeno {
+  fill: var(--accent);
+}
+.oz-otoceni {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+.oz-otoceni-hrot {
+  fill: var(--accent);
+}
+.oz-vybrany {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.oz-vybrany-bod {
+  fill: var(--accent);
+}
+.oz-vybrany-jmeno {
+  fill: var(--accent);
+}
+.oz-klik {
+  fill: transparent;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.oz-klikaci,
+.oz-tahni {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.oz-uchop {
+  fill: var(--accent);
+  fill-opacity: 0.14;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  cursor: grab;
+  touch-action: none;
+}
+.oz-uchop:focus-visible {
+  outline: none;
+  stroke-width: 3;
+  fill-opacity: 0.3;
+}
+.oz-utvar-vypln {
+  fill: var(--frac-a-soft);
+  fill-opacity: 0.6;
+  stroke: var(--frac-a);
+  stroke-width: 2.6;
+}
+.oz-utvar-cara {
+  stroke: var(--frac-a);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.oz-pismeno {
+  stroke: var(--frac-a);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.zobrazeni-galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 4px 12px;
+  align-items: center;
+  margin: 8px 0 16px;
+}
+.zobrazeni-galerie .obrazek-zobrazeni {
+  margin: 0 auto;
+}
+.volba-bodu-radek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.volba-bodu-stav {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
 /* tělesa: kvádr, krychle a jejich sítě (ObrazekTeleso.tsx, téma 2.21) */
 .ot-predni {
   fill: var(--frac-a-soft);

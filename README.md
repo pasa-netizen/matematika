@@ -36,6 +36,8 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.26 Jehlan, kužel a koule | hotovo |
 | 2.27 Úhel: druhy, měření, úhloměr, výpočty s úhly; vedlejší, vrcholové, souhlasné, střídavé úhly | hotovo |
 | 2.28 Trojúhelník: druhy, trojúhelníková nerovnost, součet úhlů, výšky, těžnice, kružnice opsaná a vepsaná | hotovo |
+| 2.29 Osová souměrnost | hotovo |
+| 2.30 Středová souměrnost, posunutí, otočení | hotovo |
 | 2.40 Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | hotovo |
 | 2.41 Aritmetický průměr | hotovo |
 | 2.42 Medián, modus, odlehlé hodnoty, výběr vzorku | hotovo |

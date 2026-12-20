@@ -1,0 +1,222 @@
+---
+tema: "2.29"
+nazev: Osová souměrnost
+popis: Sestrojíš obraz bodu, úsečky i trojúhelníku v osové souměrnosti, ve čtvercové síti i podle šikmé osy. Poznáš osově souměrné útvary a spočítáš, kolik mají os souměrnosti.
+---
+import ModelZobrazeni from '../../components/ModelZobrazeni';
+import ObrazekZobrazeni from '../../components/ObrazekZobrazeni';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaZobrazeni from '../../components/KalkulackaZobrazeni';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>co je <strong>osová souměrnost</strong> a jak najdeš <strong>obraz bodu</strong>: na kolmici k ose, na druhé straně, stejně daleko,</li>
+    <li>sestrojit obraz bodu, úsečky a trojúhelníku <strong>ve čtvercové síti</strong> podle svislé, vodorovné i <strong>šikmé osy</strong>,</li>
+    <li>poznat, které body zůstanou na místě (<strong>samodružné body</strong>) a co se při souměrnosti nemění,</li>
+    <li>poznat <strong>osově souměrné útvary</strong> a určit, kolik mají <strong>os souměrnosti</strong>.</li>
+  </ul>
+  <p>Hodí se umět narýsovat kolmici a znát <a href={`${base}temata/uhly/`}>úhly</a> (téma 2.27) a <a href={`${base}temata/trojuhelnik/`}>trojúhelník</a> (téma 2.28).</p>
+</div>
+
+## Co je osová souměrnost
+
+Kápni na papír kaňku barvy, přelož papír napůl a zase ho rozlož. Na druhé polovině je otisk kaňky. Leží přesně naproti přes přehyb a je od přehybu stejně daleko jako kaňka. Stejně vzniká obraz v **osové souměrnosti**. Přehyb je **osa souměrnosti**, značí se $o$.
+
+<div class="box box-postup">
+  <div class="box-title">Obraz bodu v osové souměrnosti</div>
+  <p>Obrazem bodu $A$ je bod $A'$ (čti „A s čárkou“), pro který platí:</p>
+  <ul>
+    <li>$A'$ leží na <strong>kolmici k ose</strong>, která prochází bodem $A$,</li>
+    <li>$A'$ je na <strong>druhé straně osy</strong>, <strong>stejně daleko</strong> od osy jako $A$.</li>
+  </ul>
+  <p>Osa proto prochází středem úsečky $AA'$ a je k ní kolmá. Bod, který leží <strong>na ose</strong>, se zobrazí sám na sebe. Takovým bodům říkáme <strong>samodružné body</strong>.</p>
+  <p>Zápis: $O(o)\colon A \to A'$. Čti: „v osové souměrnosti s osou $o$ je obrazem bodu $A$ bod $A'$“.</p>
+</div>
+
+Bodu $A$ říkáme **vzor**, bodu $A'$ **obraz**. Posouvej v modelu vrcholy trojúhelníku i osu a sleduj obraz. Vyzkoušej i šikmou osu:
+
+<ModelZobrazeni client:visible rezimy={['osova']} />
+
+## Obraz bodu ve čtvercové síti
+
+Ve čtvercové síti nepotřebuješ ani úhelník, stačí počítat čtverečky. Je-li osa svislá, kolmice k ní vede vodorovně po řádku sítě. Spočítej, kolik čtverečků je bod od osy, a stejný počet odpočítej na druhou stranu. Je-li bod 4 čtverečky vlevo od osy, obraz je 4 čtverečky vpravo a bod s obrazem jsou od sebe $4 + 4 = 8$ čtverečků.
+
+<ResenyPriklad zobrazeni={{ typ: 'bod', z: { typ: 'osova', osa: { smer: 'svisla', k: 6 } }, A: [2, 3], sit: [10, 6] }} />
+
+U vodorovné osy vede kolmice svisle, po sloupci:
+
+<ResenyPriklad zobrazeni={{ typ: 'bod', z: { typ: 'osova', osa: { smer: 'vodorovna', k: 3 } }, A: [4, 5], sit: [10, 6] }} />
+
+Bod na ose je od osy vzdálený nula čtverečků. Zůstane proto na místě:
+
+<ResenyPriklad zobrazeni={{ typ: 'bod', z: { typ: 'osova', osa: { smer: 'svisla', k: 5 } }, A: [5, 2], sit: [10, 5] }} />
+
+## Obraz úsečky a trojúhelníku
+
+Obrazem úsečky je úsečka **stejně dlouhá**. Nemusíš zobrazovat každý její bod, stačí oba krajní body a spojit je. U trojúhelníku zobrazíš všechny tři vrcholy.
+
+<ResenyPriklad zobrazeni={{ typ: 'utvar', z: { typ: 'osova', osa: { smer: 'svisla', k: 6 } }, body: [[1, 1], [4, 2], [2, 5]], sit: [12, 6] }} />
+
+Obraz je s trojúhelníkem **shodný**: má stejně dlouhé strany i stejně velké úhly. Osová souměrnost je proto **shodné zobrazení**. Něco se ale přece jen změní. Obraz je **překlopený**, jako když papírový trojúhelník obrátíš rubem nahoru. Když vrcholy $A$, $B$, $C$ jdou kolem dokola proti směru hodinových ručiček, vrcholy $A'$, $B'$, $C'$ jdou po směru.
+
+## Šikmá osa
+
+Vede-li osa šikmo, úhlopříčně přes čtverečky, kolmice k ní vede také úhlopříčně, ale druhým směrem. Počítej úhlopříčky čtverečků k ose a stejný počet za osu:
+
+<ResenyPriklad zobrazeni={{ typ: 'bod', z: { typ: 'osova', osa: { smer: 'rostouci', k: 0 } }, A: [1, 5], sit: [8, 6] }} />
+
+## Bez čtvercové sítě
+
+Na čistém papíře postupuješ stejně, jen potřebuješ rýsovací pomůcky:
+
+<div class="box box-postup">
+  <div class="box-title">Konstrukce obrazu bodu A</div>
+  <ol>
+    <li>Trojúhelníkem s ryskou veď bodem $A$ <strong>kolmici</strong> k ose $o$. Průsečík kolmice s osou označ $P$ (pata kolmice).</li>
+    <li>Zapíchni kružítko do bodu $P$ a naber vzdálenost $|PA|$.</li>
+    <li>Tuto vzdálenost přenes na kolmici <strong>na druhou stranu osy</strong>. Vznikne bod $A'$ a platí $|AP| = |PA'|$.</li>
+  </ol>
+</div>
+
+## Osově souměrné útvary
+
+Útvar je **osově souměrný**, když ho jde přeložit podle přímky tak, že se obě poloviny přesně kryjí. Jinak řečeno: v osové souměrnosti podle této přímky se útvar zobrazí sám na sebe. Taková přímka je **osa souměrnosti útvaru**. Některé útvary nemají žádnou osu, jiné jednu nebo víc.
+
+<div class="tabulka-obal">
+
+| Útvar | Počet os souměrnosti | Kde osy leží |
+|---|---|---|
+| úsečka | 2 | přímka, na které leží, a kolmice jejím středem |
+| čtverec | 4 | dvě úhlopříčky a dvě spojnice středů protějších stran, $2 + 2 = 4$ |
+| obdélník (ne čtverec) | 2 | spojnice středů protějších stran |
+| kosočtverec (ne čtverec) | 2 | úhlopříčky |
+| kosodélník | 0 | žádná |
+| rovnoramenný lichoběžník | 1 | spojnice středů obou základen |
+| rovnostranný trojúhelník | 3 | výšky (zároveň osy stran) |
+| rovnoramenný trojúhelník | 1 | osa základny |
+| různostranný trojúhelník | 0 | žádná |
+| pravidelný šestiúhelník | 6 | tři nejdelší úhlopříčky a tři spojnice středů protějších stran, $3 + 3 = 6$ |
+| kruh, kružnice | nekonečně mnoho | každá přímka středem |
+
+</div>
+
+Pozor na obdélník. Jeho úhlopříčka ho sice rozdělí na dva shodné trojúhelníky, ale po přeložení podle úhlopříčky se poloviny **nekryjí**. Osou souměrnosti obdélníku úhlopříčka není:
+
+<ResenyPriklad zobrazeni={{ typ: 'osy', id: 'obdelnik' }} />
+
+<ResenyPriklad zobrazeni={{ typ: 'osy', id: 'trojRovnostranny' }} />
+
+Osově souměrná jsou i některá písmena. Písmena A, M, T, V mají svislou osu, písmeno E vodorovnou, písmena H a X dvě osy. Písmena F, L, N a Z osově souměrná nejsou.
+
+<div class="zobrazeni-galerie">
+  <ObrazekZobrazeni o={{ druh: 'utvar', id: 'A', osy: true }} />
+  <ObrazekZobrazeni o={{ druh: 'utvar', id: 'E', osy: true }} />
+  <ObrazekZobrazeni o={{ druh: 'utvar', id: 'H', osy: true }} />
+  <ObrazekZobrazeni o={{ druh: 'utvar', id: 'N', osy: true }} />
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Osová souměrnost</div>
+  <ol>
+    <li><strong>Kolmice:</strong> bodem $A$ veď kolmici k ose. Ve čtvercové síti: u svislé osy po řádku, u vodorovné po sloupci, u šikmé úhlopříčně.</li>
+    <li><strong>Stejně daleko:</strong> spočítej, jak daleko je bod od osy, a stejně daleko za osu umísti obraz $A'$. Osa půlí úsečku $AA'$.</li>
+    <li><strong>Bod na ose</strong> zůstane na místě, je samodružný.</li>
+    <li><strong>Úsečka, trojúhelník:</strong> zobraz krajní body nebo vrcholy a spoj je. Obraz je shodný se vzorem, jen překlopený.</li>
+    <li><strong>Osa souměrnosti útvaru</strong> je přímka, podle které se útvar po přeložení kryje sám se sebou.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si obrázek a vyznač osu.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Přeložený papír"
+  uloha="Ema přeložila papír napůl a kružítkem ho propíchla 3,5 cm od přehybu. Pak papír rozložila. Jak daleko od sebe jsou obě dírky?"
+  uvaha="Přehyb je osa souměrnosti, druhá dírka je obraz první. Leží na kolmici k přehybu na druhé straně, stejně daleko."
+  zobrazeni={{ typ: 'vzdalenost', d: '3,5', od: 'osa' }}
+  odpoved="Dírky jsou od sebe $2 \cdot 3{,}5 = 7$ cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Souměrný domeček"
+  uloha="Tereza kreslí do čtverečkovaného sešitu domeček souměrný podle svislé osy $o$. Levý roh střechy $A$ už má. Kam patří pravý roh?"
+  uvaha="Pravý roh je obraz bodu $A$ v osové souměrnosti podle osy $o$."
+  zobrazeni={{ typ: 'bod', z: { typ: 'osova', osa: { smer: 'svisla', k: 5 } }, A: [2, 4], sit: [10, 7] }}
+  odpoved="Bod $A$ je od osy $5 - 2 = 3$ čtverečky vlevo, pravý roh střechy proto leží 3 čtverečky vpravo od osy, ve stejné výšce jako $A$. Od bodu $A$ je to $3 + 3 = 6$ čtverečků."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Motýl"
+  uloha="Jakub kreslí motýla souměrného podle svislé osy. Levé křídlo už má hotové, jeho nejvzdálenější bod je 4,5 cm od osy. Jak široký bude celý motýl?"
+  uvaha="Pravé křídlo je obraz levého. Jeho nejvzdálenější bod je od osy také 4,5 cm, jen na druhé straně."
+  zobrazeni={{ typ: 'vzdalenost', d: '4,5', od: 'osa' }}
+  odpoved="Motýl bude široký $2 \cdot 4{,}5 = 9$ cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Obraz trojúhelníku"
+  uloha="Lucka sestrojila obraz trojúhelníku $ABC$ v osové souměrnosti podle osy, která leží mimo trojúhelník. Které vrcholy obrazu jsou nejblíž k ose?"
+  uvaha="Každý vrchol obrazu je od osy stejně daleko jako jeho vzor. Nejblíž ose bude obraz vrcholu, který je nejblíž ose."
+  zobrazeni={{ typ: 'utvar', z: { typ: 'osova', osa: { smer: 'vodorovna', k: 4 } }, body: [[1, 5], [5, 6], [3, 8]], sit: [8, 8] }}
+  odpoved="Vrchol $A$ je od osy jen $5 - 4 = 1$ čtvereček, proto je i $A'$ od osy 1 čtvereček. Obrazy $B'$ a $C'$ jsou dál: $6 - 4 = 2$ a $8 - 4 = 4$ čtverečky."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Spoj bod a jeho obraz. Úsečka musí být kolmá k ose a osa ji musí půlit. Bod na ose se nikam nepohne. Obraz trojúhelníku má stejně dlouhé strany jako vzor, jen je překlopený.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Obraz na nestejnou vzdálenost.** &nbsp; Bod je 3 čtverečky od osy, obraz je za osou 2 čtverečky ✗<br />
+Obraz je od osy **stejně daleko** jako bod: 3 čtverečky. Celkem jsou bod a obraz od sebe $2 \cdot 3 = 6$ čtverečků ✓
+
+**2. Vzdálenost od osy místo vzdálenosti od obrazu.** &nbsp; Bod je 2,5 cm od osy, a tak je od obrazu také 2,5 cm ✗<br />
+Obraz je za osou ještě jednou tak daleko: $2 \cdot 2{,}5 = 5$ cm ✓
+
+**3. Kolmice k šikmé ose vodorovně.** &nbsp; U šikmé osy odpočítáš čtverečky po řádku ✗<br />
+Kolmice k šikmé ose vede **úhlopříčně**, druhým směrem než osa ✓
+
+**4. Posunutí místo překlopení.** &nbsp; Celý trojúhelník přesuneš za osu, ale nepřeklopíš ho ✗<br />
+Zobraz **každý vrchol zvlášť**. Vrchol, který je blíž ose, má blíž k ose i obraz ✓
+
+**5. Úhlopříčka obdélníku jako osa.** &nbsp; Obdélník má čtyři osy souměrnosti, i obě úhlopříčky ✗<br />
+Po přeložení podle úhlopříčky se poloviny obdélníku nekryjí. Obdélník má jen **dvě** osy ✓
+
+**6. Bod na ose se přesune.** &nbsp; Bod na ose zobrazíš o čtvereček vedle ✗<br />
+Bod na ose je od ní vzdálený nula, zůstane na místě: $A' = A$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní úlohu ze sešitu. Klikáním do sítě umísti body (jeden bod, úsečku, nebo trojúhelník) a osu. Kalkulačka sestrojí obraz a vypíše postup. Nejdřív rýsuj sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaZobrazeni client:visible typy={['osova']} />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Obraz bodu vybereš kliknutím do sítě (nebo šipkami pod sítí). Délky piš v centimetrech, jednotku psát nemusíš.
+
+<Procvicovani client:visible sada="osova" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od obrazu bodu po šikmou osu a slovní úlohu.
+
+<KontrolniTest client:visible sada="osova" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/uhly/`}>Úhly</a> (téma 2.27) a <a href={`${base}temata/trojuhelnik/`}>trojúhelník</a> (téma 2.28), kde je osa strany a osa úhlu.
+- **Potom:** <a href={`${base}temata/stredova-soumernost-posunuti-otoceni/`}>středová souměrnost, posunutí a otočení</a> (téma 2.30), čtyřúhelníky a jejich osy souměrnosti (téma 2.31), shodnost trojúhelníků (téma 2.32) a konstrukce osy úsečky a osy úhlu (téma 2.33).

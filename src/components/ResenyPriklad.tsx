@@ -75,6 +75,8 @@ import ObrazekUhel from './ObrazekUhel';
 import { resU, type ObrazekU, type ZadaniU } from '../lib/uhly';
 import ObrazekTrojuhelnik from './ObrazekTrojuhelnik';
 import { resT as resTroj, type ObrazekTr, type ZadaniT as ZadaniTroj } from '../lib/trojuhelnik';
+import ObrazekZobrazeni from './ObrazekZobrazeni';
+import { resZ, type ObrazekZ, type ZadaniZ } from '../lib/zobrazeni';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -249,6 +251,10 @@ interface Props {
   trojuhelnik?: ZadaniTroj;
   /** u trojúhelníku: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekTrojuhelnik?: ObrazekTr | false;
+  /** shodná zobrazení (témata 2.29, 2.30), např. {{ typ: 'bod', z: { typ: 'osova', osa: { smer: 'svisla', k: 5 } }, A: [2, 3] }}, {{ typ: 'osy', id: 'obdelnik' }} */
+  zobrazeni?: ZadaniZ;
+  /** u shodných zobrazení: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazekZobrazeni?: ObrazekZ | false;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -291,7 +297,13 @@ export default function ResenyPriklad(props: Props) {
   let diagram: DiagramZadani | undefined;
   let obrazekU: ObrazekU | undefined;
   let obrazekTr: ObrazekTr | undefined;
-  if (props.trojuhelnik) {
+  let obrazekZ: ObrazekZ | undefined;
+  if (props.zobrazeni) {
+    const x = resZ(props.zobrazeni);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekZ = props.obrazekZobrazeni === false ? undefined : props.obrazekZobrazeni ?? x.obrazek;
+  } else if (props.trojuhelnik) {
     const x = resTroj(props.trojuhelnik);
     r = x.r;
     titulek = x.titulek;
@@ -616,7 +628,7 @@ export default function ResenyPriklad(props: Props) {
             props.nadpis ?? 'Slovní úloha'
           ) : (
             <>
-              {props.nadpis ?? 'Řešený příklad'}: {titulek.map((t, i) => (i % 2 ? <Tex key={i} t={t} /> : t))}
+              {props.nadpis ?? 'Řešený příklad'}: {titulek.map((t, i) => (i % 2 ? <Tex key={i} t={t} /> : t.includes('$') ? <TextSMat key={i} text={t} /> : t))}
             </>
           )}
         </span>
@@ -658,6 +670,7 @@ export default function ResenyPriklad(props: Props) {
       {obrazekK && <ObrazekKruh o={obrazekK} />}
       {obrazekU && <ObrazekUhel o={obrazekU} />}
       {obrazekTr && <ObrazekTrojuhelnik o={obrazekTr} />}
+      {obrazekZ && <ObrazekZobrazeni o={obrazekZ} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}

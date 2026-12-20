@@ -45,6 +45,8 @@ import { generuj as genPst } from './generator-pravdepodobnost.ts';
 import { generuj as genKombinatorika } from './generator-kombinatorika.ts';
 import { generuj as genUhly } from './generator-uhly.ts';
 import { generuj as genTrojuhelnik } from './generator-trojuhelnik.ts';
+import { generuj as genOsova } from './generator-osova.ts';
+import { generuj as genShodnosti } from './generator-shodnosti.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1047,6 +1049,48 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: "Vyřeš všechny příklady, pak klikni na Vyhodnotit. Úhel piš ve stupních a minutách, třeba 63° 35' nebo jen 63 35 (stupně, mezera, minuty). Délky piš v centimetrech, jednotku psát nemusíš.",
+  },
+  osova: {
+    generuj: genOsova,
+    popisUrovni: {
+      1: 'Obraz bodu podle svislé a vodorovné osy ve čtvercové síti, je útvar osově souměrný?, vzdálenost bodu od obrazu.',
+      2: 'Obraz vrcholu trojúhelníku, je trojúhelník obrazem jiného?, počet os souměrnosti útvaru, délky a úhly obrazu.',
+      3: 'Šikmá osa, která přímka je osou souměrnosti, pravdivá tvrzení, slovní úlohy: přeložený papír, motýl, domeček, dlaždice.',
+    },
+    klic: 'procvicovani-osova',
+    dovednost: 'Osovou souměrnost ovládáš: sestrojíš obraz bodu i podle šikmé osy, poznáš osově souměrné útvary a spočítáš jejich osy.',
+    test: [
+      { u: 1, typ: 'obrazBodu' },
+      { u: 1, typ: 'soumerny' },
+      { u: 1, typ: 'vzdalenost' },
+      { u: 2, typ: 'obrazVrcholu' },
+      { u: 2, typ: 'pocetOs' },
+      { u: 2, typ: 'jeObrazem' },
+      { u: 3, typ: 'sikmaOsa' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Obraz bodu vyber kliknutím do sítě (nebo šipkami pod sítí). Délky piš v centimetrech, jednotku psát nemusíš.',
+  },
+  shodnosti: {
+    generuj: genShodnosti,
+    popisUrovni: {
+      1: 'Obraz bodu ve středové souměrnosti a v posunutí ve čtvercové síti, vzdálenost bodu od obrazu, je útvar středově souměrný?',
+      2: 'Obraz bodu v otočení o 90° a 180°, ve kterém zobrazení vznikl obraz trojúhelníku, obraz vrcholu, úhel a směr otočení.',
+      3: 'Dvě zobrazení po sobě: obraz bodu, čím je nahradit, o kolik se útvar posune nebo otočí; tvrzení a slovní úlohy.',
+    },
+    klic: 'procvicovani-shodnosti',
+    dovednost: 'Shodná zobrazení ovládáš: sestrojíš obraz ve středové souměrnosti, v posunutí i v otočení, poznáš typ zobrazení a umíš dvě zobrazení složit.',
+    test: [
+      { u: 1, typ: 'stredovaBod' },
+      { u: 1, typ: 'posunutiBod' },
+      { u: 1, typ: 'stredoveSoumerny' },
+      { u: 2, typ: 'otoceniBod' },
+      { u: 2, typ: 'typZobrazeni' },
+      { u: 2, typ: 'otoceniSmer' },
+      { u: 3, typ: 'slozeni' },
+      { u: 3, typ: 'slozeniTyp' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Obraz bodu vyber kliknutím do sítě (nebo šipkami pod sítí).',
   },
 } satisfies Record<string, Sada>;
 
