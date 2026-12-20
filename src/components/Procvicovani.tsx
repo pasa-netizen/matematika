@@ -13,6 +13,8 @@ import ObrazekTeleso from './ObrazekTeleso';
 import ObrazekKruh from './ObrazekKruh';
 import ObrazekUhel from './ObrazekUhel';
 import ObrazekTrojuhelnik from './ObrazekTrojuhelnik';
+import ObrazekZobrazeni from './ObrazekZobrazeni';
+import VolbaBodu from './VolbaBodu';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
 import VolbaMoznosti from './VolbaMoznosti';
@@ -59,6 +61,7 @@ const nahodnySeed = () => Math.floor(Math.random() * 2 ** 31);
 export function ZobrazReseni({ p }: { p: Priklad }) {
   return (
     <div class="reseni-obal">
+      {p.obrazekReseni && <ObrazekZobrazeni o={p.obrazekReseni} />}
       {p.reseni.map((r, i) => (
         <div key={i} class="reseni-cast">
           {r.nadpis && (
@@ -104,6 +107,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.obrazekKruh && <ObrazekKruh o={p.obrazekKruh} />}
         {p.obrazekUhel && <ObrazekUhel o={p.obrazekUhel} />}
         {p.obrazekTrojuhelnik && <ObrazekTrojuhelnik o={p.obrazekTrojuhelnik} />}
+        {p.obrazekZobrazeni && <ObrazekZobrazeni o={p.obrazekZobrazeni} />}
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
         {p.dilky && <Dilky d={p.dilky} />}
         {p.graf && <GrafUmernosti g={p.graf} />}
@@ -135,6 +139,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.obrazekKruh && <ObrazekKruh o={p.obrazekKruh} />}
         {p.obrazekUhel && <ObrazekUhel o={p.obrazekUhel} />}
         {p.obrazekTrojuhelnik && <ObrazekTrojuhelnik o={p.obrazekTrojuhelnik} />}
+        {p.obrazekZobrazeni && <ObrazekZobrazeni o={p.obrazekZobrazeni} />}
       {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
       {p.dilky && <Dilky d={p.dilky} />}
       {p.graf && <GrafUmernosti g={p.graf} />}
@@ -173,6 +178,7 @@ export function PoleOdpovedi({
     return <VolbaZnaku hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} leva={o.leva} prava={o.prava} stitek={stitek} />;
   }
   if (o.typ === 'anoNe') return <VolbaAnoNe hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
+  if (o.typ === 'bodSite') return <VolbaBodu obrazek={o.obrazek} jmeno={o.jmeno} hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
   if (o.typ === 'volba') return <VolbaMoznosti moznosti={o.moznosti} hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
   if (o.typ === 'hodnoty') {
     return (

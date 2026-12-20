@@ -1,0 +1,284 @@
+---
+tema: "2.30"
+nazev: Středová souměrnost, posunutí, otočení
+popis: Sestrojíš obraz bodu a trojúhelníku ve středové souměrnosti, v posunutí a v otočení. Poznáš, ve kterém zobrazení obraz vznikl, a zjistíš, co vznikne, když dvě zobrazení provedeš po sobě.
+---
+import ModelZobrazeni from '../../components/ModelZobrazeni';
+import ObrazekZobrazeni from '../../components/ObrazekZobrazeni';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaZobrazeni from '../../components/KalkulackaZobrazeni';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>sestrojit obraz bodu a trojúhelníku ve <strong>středové souměrnosti</strong>, v <strong>posunutí</strong> a v <strong>otočení</strong>, ve čtvercové síti i bez ní,</li>
+    <li>poznat <strong>středově souměrné útvary</strong>,</li>
+    <li>u dvojice shodných útvarů <strong>určit, ve kterém zobrazení</strong> obraz vznikl,</li>
+    <li>provést <strong>dvě zobrazení po sobě</strong> a říct, kterým jediným zobrazením je jde nahradit.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/osova-soumernost/`}>osovou souměrnost</a> (téma 2.29) a znát <a href={`${base}temata/uhly/`}>úhly</a> (téma 2.27).</p>
+</div>
+
+## Shodná zobrazení
+
+V <a href={`${base}temata/osova-soumernost/`}>osové souměrnosti</a> má obraz stejný tvar i velikost jako vzor, je s ním **shodný**. Takovým zobrazením se říká **shodná zobrazení**. Kromě osové souměrnosti jsou to ještě tři: **středová souměrnost**, **posunutí** a **otočení**. Liší se tím, jak se útvar pohne:
+
+- **posunutí** útvar posune, nijak ho neotočí,
+- **otočení** útvar otočí kolem bodu,
+- **středová souměrnost** ho otočí o půl otáčky, vzhůru nohama,
+- **osová souměrnost** ho překlopí, jako když obrátíš papír rubem nahoru.
+
+Posouvej v modelu vrcholy trojúhelníku, střed a šipku a přepínej zobrazení:
+
+<ModelZobrazeni client:visible rezimy={['stredova', 'posunuti', 'otoceni', 'dveOsy']} />
+
+## Středová souměrnost
+
+Otoč hrací kartu se dvěma králi vzhůru nohama. Vypadá pořád stejně: každý bod obrázku přešel přes střed karty na druhou stranu. Tak funguje **středová souměrnost**. Určuje ji jeden bod, **střed souměrnosti** $S$.
+
+<div class="box box-postup">
+  <div class="box-title">Obraz bodu ve středové souměrnosti</div>
+  <p>Obrazem bodu $A$ je bod $A'$, pro který platí:</p>
+  <ul>
+    <li>$A'$ leží na <strong>přímce $AS$</strong>, na <strong>opačné straně</strong> od středu $S$ než bod $A$,</li>
+    <li>$A'$ je od středu <strong>stejně daleko</strong> jako $A$: $|SA'| = |SA|$.</li>
+  </ul>
+  <p>Střed $S$ je tedy středem úsečky $AA'$. Na místě zůstane jen sám střed $S$, je to jediný <strong>samodružný bod</strong>.</p>
+  <p>Zápis: $S(S)\colon A \to A'$.</p>
+</div>
+
+Ve čtvercové síti spočítej cestu od bodu ke středu: kolik čtverečků doprava nebo doleva a kolik nahoru nebo dolů. Stejnou cestu ujdi ještě jednou za střed:
+
+<ResenyPriklad zobrazeni={{ typ: 'bod', z: { typ: 'stredova', S: [5, 3] }, A: [2, 4], sit: [10, 6] }} />
+
+Od bodu $A$ k obrazu $A'$ je to dvakrát cesta ke středu: o $2 \cdot 3 = 6$ čtverečků doprava a o $2 \cdot 1 = 2$ čtverečky dolů.
+
+<ResenyPriklad zobrazeni={{ typ: 'utvar', z: { typ: 'stredova', S: [6, 4] }, body: [[2, 2], [5, 1], [3, 5]], sit: [12, 8] }} />
+
+Obraz je otočený o půl otáčky, o $180^\circ$. Každá strana obrazu je **rovnoběžná** s odpovídající stranou vzoru, jen míří opačně. Vrcholy obrazu jdou kolem dokola **stejným směrem** jako vrcholy vzoru, obraz není překlopený.
+
+Na čistém papíře narýsuješ polopřímku $AS$ a kružítkem se středem v bodě $S$ přeneseš vzdálenost $|SA|$ za střed na opačnou polopřímku.
+
+### Středově souměrné útvary
+
+Útvar je **středově souměrný**, když se ve středové souměrnosti podle nějakého bodu zobrazí sám na sebe. Po otočení o $180^\circ$ kolem tohoto bodu vypadá stejně.
+
+- **Středově souměrné** jsou: úsečka (střed je její střed), každý **rovnoběžník**, tedy čtverec, obdélník, kosočtverec i kosodélník (střed je průsečík úhlopříček), pravidelný šestiúhelník, kruh a kružnice (střed kruhu). Z písmen třeba H, I, N, S, X, Z.
+- **Středově souměrný není** žádný trojúhelník ani jiný mnohoúhelník s lichým počtem vrcholů. Lichoběžník, který není rovnoběžníkem, také ne.
+
+Kosodélník nemá žádnou osu souměrnosti, a přesto je středově souměrný:
+
+<ResenyPriklad zobrazeni={{ typ: 'osy', id: 'kosodelnik' }} obrazekZobrazeni={{ druh: 'utvar', id: 'kosodelnik', stred: true }} />
+
+<div class="zobrazeni-galerie">
+  <ObrazekZobrazeni o={{ druh: 'utvar', id: 'N', stred: true }} />
+  <ObrazekZobrazeni o={{ druh: 'utvar', id: 'Z', stred: true }} />
+  <ObrazekZobrazeni o={{ druh: 'utvar', id: 'sestiuhelnik', stred: true }} />
+  <ObrazekZobrazeni o={{ druh: 'utvar', id: 'H', stred: true }} />
+</div>
+
+## Posunutí
+
+Posuvné dveře, schod na eskalátoru nebo šuplík: všechny jejich body se pohnou **stejným směrem o stejný kus**. To je **posunutí**. Určuje ho **šipka** $XY$ (orientovaná úsečka, říká se jí také vektor posunutí). Šipka ukazuje směr i délku posunutí.
+
+<div class="box box-postup">
+  <div class="box-title">Obraz bodu v posunutí</div>
+  <p>Od bodu $A$ ujdi stejnou cestu jako šipka $XY$: stejným směrem a stejně daleko. Tam leží $A'$. Šipky $AA'$ a $XY$ jsou stejně dlouhé, rovnoběžné a míří stejně.</p>
+  <p>Posunutí nemá <strong>žádný samodružný bod</strong>, pohne se úplně každý bod.</p>
+</div>
+
+<ResenyPriklad zobrazeni={{ typ: 'bod', z: { typ: 'posunuti', v: [4, 1], od: [1, 5], jmena: ['X', 'Y'] }, A: [2, 1], sit: [10, 7] }} />
+
+<ResenyPriklad zobrazeni={{ typ: 'utvar', z: { typ: 'posunuti', v: [5, -2], od: [0, 7], jmena: ['X', 'Y'] }, body: [[1, 3], [4, 4], [2, 6]], sit: [11, 8] }} />
+
+Strany obrazu jsou rovnoběžné se stranami vzoru a míří **stejně**. Útvar se neotočil ani nepřeklopil.
+
+## Otočení
+
+Ručičky hodin, volant nebo kolotoč se **otáčejí** kolem jednoho bodu. **Otočení** určuje **střed otočení** $S$, **úhel** a **směr**. Otáčet můžeš proti směru hodinových ručiček (v matematice je to **kladný smysl**) nebo po směru hodinových ručiček.
+
+<div class="box box-postup">
+  <div class="box-title">Obraz bodu v otočení</div>
+  <p>Obrazem bodu $A$ v otočení kolem středu $S$ o úhel $\alpha$ je bod $A'$, pro který platí:</p>
+  <ul>
+    <li>$A'$ je od středu <strong>stejně daleko</strong> jako $A$: $|SA'| = |SA|$,</li>
+    <li>úsečky $SA$ a $SA'$ svírají úhel $\alpha$, otočený daným směrem.</li>
+  </ul>
+  <p>Na místě zůstane jen střed $S$. Otočení o $180^\circ$ je totéž co středová souměrnost se středem $S$. Je to také dvakrát po sobě otočení o $90^\circ$ stejným směrem: $90^\circ + 90^\circ = 180^\circ$.</p>
+</div>
+
+Ve čtvercové síti umíš přesně otočit o $90^\circ$. Spočítej cestu od středu k bodu. Při otočení o $90^\circ$ **proti směru** hodinových ručiček se každý krok cesty otočí o čtvrt otáčky doleva: z „doprava“ bude „nahoru“, z „nahoru“ „doleva“, z „doleva“ „dolů“ a z „dolů“ „doprava“. Po směru hodinových ručiček je to naopak.
+
+<ResenyPriklad zobrazeni={{ typ: 'bod', z: { typ: 'otoceni', S: [4, 3], uhel: 90 }, A: [7, 4], sit: [9, 7] }} />
+
+<ResenyPriklad zobrazeni={{ typ: 'bod', z: { typ: 'otoceni', S: [4, 4], uhel: -90 }, A: [6, 6], sit: [9, 7] }} />
+
+<ResenyPriklad zobrazeni={{ typ: 'utvar', z: { typ: 'otoceni', S: [5, 3], uhel: 90 }, body: [[6, 2], [9, 3], [7, 5]], sit: [10, 8] }} />
+
+Bez sítě otáčíš o jakýkoli úhel, třeba o $40^\circ$:
+
+<div class="box box-postup">
+  <div class="box-title">Konstrukce obrazu bodu A v otočení</div>
+  <ol>
+    <li>Narýsuj polopřímku $SA$.</li>
+    <li>Úhloměrem naneseš od polopřímky $SA$ úhel $40^\circ$ v daném směru a narýsuješ druhé rameno.</li>
+    <li>Kružítkem se středem v bodě $S$ přeneseš vzdálenost $|SA|$ na druhé rameno. Vznikne bod $A'$.</li>
+  </ol>
+</div>
+
+## Jak poznat, o jaké zobrazení jde
+
+Máš dva shodné trojúhelníky $ABC$ a $A'B'C'$ a chceš zjistit, ve kterém zobrazení je druhý obrazem prvního. Pomůže ti tabulka:
+
+<div class="tabulka-obal">
+
+| Zobrazení | Vrcholy kolem dokola | Strany obrazu oproti stranám vzoru | Samodružné body |
+|---|---|---|---|
+| osová souměrnost | opačným směrem (překlopený) | obecně různoběžné | všechny body osy |
+| středová souměrnost | stejným směrem | rovnoběžné, míří opačně | jen střed $S$ |
+| posunutí | stejným směrem | rovnoběžné, míří stejně | žádné |
+| otočení o $90^\circ$ | stejným směrem | kolmé | jen střed $S$ |
+
+</div>
+
+Osová souměrnost jako jediná útvar překlopí. Ostatní tři zobrazení zachovávají orientaci: útvar posunou nebo otočí, ale nepřeklopí.
+
+## Dvě zobrazení po sobě
+
+Útvar můžeš zobrazit jedním zobrazením a jeho obraz pak dalším. Vznikne obraz obrazu, značí se dvěma čárkami: $A''$.
+
+<ResenyPriklad zobrazeni={{ typ: 'slozeni', z1: { typ: 'osova', osa: { smer: 'svisla', k: 3 }, jmeno: 'o_1' }, z2: { typ: 'osova', osa: { smer: 'svisla', k: 6 }, jmeno: 'o_2' }, A: [1, 2], sit: [9, 4] }} />
+
+Osy jsou od sebe 3 čtverečky a bod se posunul o $2 \cdot 3 = 6$ čtverečků, o dvojnásobek vzdálenosti os. Tak to vyjde u každého bodu, i u bodu mezi osami. Dvě překlopení přes **rovnoběžné osy** dají dohromady **posunutí**. Podívej se do modelu na režim „Dvě osy“ a vyzkoušej i kolmé osy.
+
+<ResenyPriklad zobrazeni={{ typ: 'slozeni', z1: { typ: 'stredova', S: [3, 2], jmeno: 'S_1' }, z2: { typ: 'stredova', S: [5, 3], jmeno: 'S_2' }, A: [1, 4], sit: [8, 6] }} />
+
+Od středu $S_1$ ke středu $S_2$ vede cesta o 2 čtverečky doprava a 1 nahoru. Bod $A''$ je od bodu $A$ o $2 \cdot 2 = 4$ čtverečky doprava a $2 \cdot 1 = 2$ nahoru: dvě středové souměrnosti daly posunutí o dvojnásobek cesty mezi středy.
+
+<div class="box box-postup">
+  <div class="box-title">Co vznikne složením dvou zobrazení</div>
+  <ul>
+    <li>Dvě osové souměrnosti se <strong>stejnou osou</strong>: útvar se vrátí na své místo.</li>
+    <li>Dvě osové souměrnosti s <strong>rovnoběžnými osami</strong>: <strong>posunutí</strong> kolmo k osám o dvojnásobek vzdálenosti os.</li>
+    <li>Dvě osové souměrnosti s <strong>různoběžnými osami</strong>: <strong>otočení</strong> kolem průsečíku os o dvojnásobek úhlu, který osy svírají. U kolmých os je to otočení o $2 \cdot 90^\circ = 180^\circ$, tedy středová souměrnost.</li>
+    <li>Dvě středové souměrnosti: <strong>posunutí</strong> o dvojnásobek vzdálenosti středů, ve směru od prvního středu ke druhému.</li>
+  </ul>
+</div>
+
+<ResenyPriklad zobrazeni={{ typ: 'slozeniSoumernosti', druh: 'rovnobezne', d: '2,5' }} />
+
+<ResenyPriklad zobrazeni={{ typ: 'slozeniSoumernosti', druh: 'ruznobezne', d: '30' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Středová souměrnost, posunutí, otočení</div>
+  <ol>
+    <li><strong>Středová souměrnost:</strong> od bodu ke středu $S$ a stejně daleko za něj. Střed půlí úsečku $AA'$.</li>
+    <li><strong>Posunutí:</strong> každý bod posuň stejně jako šipku: stejným směrem, stejně daleko.</li>
+    <li><strong>Otočení:</strong> bod a obraz jsou od středu stejně daleko a úsečky $SA$, $SA'$ svírají úhel otočení. Ve čtvercové síti při otočení o $90^\circ$ otoč každý krok cesty od středu.</li>
+    <li><strong>Útvar:</strong> zobraz vrcholy a spoj je. Obraz je se vzorem shodný.</li>
+    <li><strong>Typ zobrazení:</strong> překlopený obraz je z osové souměrnosti; strany rovnoběžné a stejně mířící: posunutí; rovnoběžné, opačně mířící: středová souměrnost; kolmé: otočení o $90^\circ$.</li>
+    <li><strong>Dvě zobrazení po sobě:</strong> nejdřív první, pak druhé. Rovnoběžné osy nebo dva středy dají posunutí, různoběžné osy otočení.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Ventilek kola"
+  uloha="Ventilek jízdního kola je 32 cm od středu kola. Kolo se otočí o půl otáčky. Jak daleko je nová poloha ventilku od původní?"
+  uvaha="Půl otáčky je otočení o $180^\circ$, tedy středová souměrnost se středem ve středu kola. Nová poloha leží naproti přes střed, stejně daleko od středu."
+  zobrazeni={{ typ: 'vzdalenost', d: '32', od: 'stred' }}
+  odpoved="Nová poloha ventilku je $2 \cdot 32 = 64$ cm od původní. To je průměr kružnice, po které ventilek obíhá."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Posuvné dveře"
+  uloha="Na plánku je 1 čtvereček 10 cm. Posuvné dveře se otevřou posunutím podle šipky $XY$. Kam se posune klika $A$?"
+  uvaha="Při posunutí se každý bod dveří posune stejně jako šipka, tedy i klika."
+  zobrazeni={{ typ: 'bod', z: { typ: 'posunuti', v: [-8, 0], od: [10, 5], jmena: ['X', 'Y'] }, A: [9, 2], sit: [11, 6] }}
+  odpoved="Klika se posune o 8 čtverečků doleva, tedy o $8 \cdot 10 = 80$ cm, stejně jako celé dveře."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Ventilátor"
+  uloha="Ventilátor má 4 stejné lopatky pravidelně rozmístěné kolem středu. O jaký nejmenší úhel se musí otočit, aby vypadal stejně jako na začátku?"
+  uvaha="Lopatky dělí celou otáčku $360^\circ$ na 4 stejné díly. Po otočení o jeden díl se každá lopatka dostane na místo vedlejší."
+  uhly={{ typ: 'vypocet', a: '360°', op: ':', b: '4' }}
+  odpoved="Ventilátor vypadá stejně po otočení o $90^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Minutová ručička"
+  uloha="O jaký úhel se otočí minutová ručička hodin za 20 minut?"
+  uvaha="Celou otáčku $360^\circ$ udělá minutová ručička za 60 minut, za minutu tedy $360^\circ : 60 = 6^\circ$. Za 20 minut je to dvacetkrát víc:"
+  uhly={{ typ: 'vypocet', a: '6°', op: '·', b: '20' }}
+  odpoved="Minutová ručička se za 20 minut otočí o $120^\circ$ po směru hodinových ručiček."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Dvě rovnoběžné osy"
+  uloha="Petr zobrazil obrázek v osové souměrnosti podle osy $o_1$ a obraz pak podle osy $o_2$. Osy jsou rovnoběžné a vzdálené 4 cm. O kolik se obrázek posunul?"
+  uvaha="Dvě osové souměrnosti s rovnoběžnými osami dají posunutí o dvojnásobek vzdálenosti os."
+  zobrazeni={{ typ: 'slozeniSoumernosti', druh: 'rovnobezne', d: '4' }}
+  odpoved="Obrázek se posunul o $2 \cdot 4 = 8$ cm, kolmo k osám, ve směru od osy $o_1$ k ose $o_2$."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Obraz musí být se vzorem shodný: stejně dlouhé strany, stejné úhly. Ve středové souměrnosti musí střed půlit úsečku $AA'$. V posunutí jsou všechny šipky $AA'$, $BB'$, $CC'$ stejné. V otočení je bod i jeho obraz stejně daleko od středu. Překlopený obraz vznikne jen v osové souměrnosti.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Středová souměrnost jako osová.** &nbsp; Bod překlopíš přes svislou čáru, která prochází středem ✗<br />
+Ve středové souměrnosti jdi **přes střed** $S$: od bodu ke středu a stejnou cestu ještě jednou za něj ✓
+
+**2. Vzdálenost od středu místo vzdálenosti od obrazu.** &nbsp; Bod je 3 cm od středu, a tak je 3 cm od obrazu ✗<br />
+Obraz je za středem ještě jednou tak daleko: $2 \cdot 3 = 6$ cm ✓
+
+**3. Posunutí opačným směrem.** &nbsp; Bod posuneš proti šipce ✗<br />
+Šipka $XY$ míří od $X$ k $Y$. Bod posuň **ve směru šipky** ✓
+
+**4. Otočení na opačnou stranu.** &nbsp; Otočíš o $90^\circ$ po směru hodinových ručiček, i když máš proti směru ✗<br />
+Kladný smysl je **proti směru** hodinových ručiček: z „doprava“ je „nahoru“ ✓
+
+**5. Prohozené pořadí zobrazení.** &nbsp; U dvou zobrazení po sobě začneš druhým ✗<br />
+Nejdřív první zobrazení, pak druhé. U některých dvojic (třeba osa a střed) vyjde v opačném pořadí jiný bod ✓
+
+**6. Trojúhelník jako středově souměrný.** &nbsp; Rovnostranný trojúhelník je středově souměrný podle svého středu ✗<br />
+Po otočení o $180^\circ$ by stál na vrcholu. Žádný trojúhelník středově souměrný není ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní úlohu ze sešitu. Vyber zobrazení, klikáním do sítě umísti body (jeden bod, úsečku nebo trojúhelník) a střed nebo šipku. Kalkulačka sestrojí obraz a vypíše postup. Nejdřív rýsuj sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaZobrazeni client:visible typy={['stredova', 'posunuti', 'otoceni', 'osova']} />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Obraz bodu vybereš kliknutím do sítě (nebo šipkami pod sítí).
+
+<Procvicovani client:visible sada="shodnosti" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od obrazu bodu po dvě zobrazení po sobě.
+
+<KontrolniTest client:visible sada="shodnosti" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/osova-soumernost/`}>Osová souměrnost</a> (téma 2.29) a <a href={`${base}temata/uhly/`}>úhly</a> (téma 2.27), které potřebuješ u otočení.
+- **Potom:** čtyřúhelníky a jejich souměrnosti (téma 2.31), shodnost trojúhelníků a věty sss, sus, usu (téma 2.32), konstrukční úlohy (téma 2.33) a zobrazení útvarů v kartézské soustavě souřadnic (téma 2.37).
