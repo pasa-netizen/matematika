@@ -226,7 +226,7 @@ function normujKroky(d: number, m: number, v: number): Krok[] {
   if (v >= 60) {
     const q = Math.floor(v / 60);
     const puv = texDMV(d, m, v, true);
-    kroky.push({ popis: `Vteřin je ${v}, to je víc než 60. Převeď je na minuty a vteřiny ($1' = 60''$):`, latex: pod([zbytek(v, 60), `${v}'' = ${texDMV(0, q, v % 60)}`]) });
+    kroky.push({ popis: v === 60 ? `Vteřin je přesně 60, to je jedna minuta ($1' = 60''$):` : `Vteřin je ${v}, to je víc než 60. Převeď je na minuty a vteřiny ($1' = 60''$):`, latex: pod([zbytek(v, 60), `${v}'' = ${texDMV(0, q, v % 60)}`]) });
     m += q;
     v %= 60;
     kroky.push({ popis: 'Přičti k minutám:', latex: `${puv} = ${texDMV(d, m, v, true)}` });
@@ -234,8 +234,8 @@ function normujKroky(d: number, m: number, v: number): Krok[] {
   if (m >= 60) {
     const q = Math.floor(m / 60);
     kroky.push({
-      popis: `Minut je ${m}, to je víc než 60. Převeď je na stupně a minuty ($1^\\circ = 60'$):`,
-      latex: m < 120 ? `${m}' = 60' + ${m - 60}' = ${texDMV(1, m - 60, 0, true)}` : pod([zbytek(m, 60), `${m}' = ${texDMV(q, m % 60, 0, true)}`]),
+      popis: m === 60 ? `Minut je přesně 60, to je jeden stupeň ($1^\\circ = 60'$):` : `Minut je ${m}, to je víc než 60. Převeď je na stupně a minuty ($1^\\circ = 60'$):`,
+      latex: m === 60 ? `60' = 1^\\circ` : m < 120 ? `${m}' = 60' + ${m - 60}' = ${texDMV(1, m - 60, 0, true)}` : pod([zbytek(m, 60), `${m}' = ${texDMV(q, m % 60, 0, true)}`]),
     });
     kroky.push({ popis: 'Přičti ke stupňům:', latex: `${texDMV(d, m, v, true)} = ${texDMV(d + q, m % 60, v, true)}` });
   }

@@ -62,7 +62,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | ID | Téma | Ročník | NPI | VEL | ORL | OVU | Nástroj |
 |---|---|---|---|---|---|---|---|
 | 2.27 | Úhel: druhy, měření, úhloměr, výpočty s úhly; vedlejší, vrcholové, souhlasné, střídavé úhly | **6.** | 6. | 6. | 6. | ZV9-007, ZV9-004 | K, G, I |
-| 2.28 | Trojúhelník: druhy, trojúhelníková nerovnost, součet úhlů, výšky, těžnice, kružnice opsaná a vepsaná | **6.** | 6. | 6. | 6. | ZV9-007 | I, G |
+| 2.28 | Trojúhelník: druhy, trojúhelníková nerovnost, součet úhlů, výšky, těžnice, kružnice opsaná a vepsaná | **6.** | 6. | 6. | 6. | ZV9-007 | K, G, I |
 | 2.29 | Osová souměrnost | **6.** | 7. | 6. | 6. | ZV9-007 | I |
 | 2.30 | Středová souměrnost, posunutí, otočení | **7.** | 7. | 7. | 7. | ZV9-007 | I |
 | 2.31 | Čtyřúhelníky: rovnoběžníky, lichoběžníky, vlastnosti a třídění | **7.** | 6. (klasifikace útvarů) | 7. | 7. | ZV9-007 | G, I |

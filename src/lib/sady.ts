@@ -44,6 +44,7 @@ import { generuj as genMedian } from './generator-median.ts';
 import { generuj as genPst } from './generator-pravdepodobnost.ts';
 import { generuj as genKombinatorika } from './generator-kombinatorika.ts';
 import { generuj as genUhly } from './generator-uhly.ts';
+import { generuj as genTrojuhelnik } from './generator-trojuhelnik.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1025,6 +1026,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: "Vyřeš všechny příklady, pak klikni na Vyhodnotit. Úhel piš ve stupních a minutách, třeba 37° 25' nebo jen 37 25 (stupně, mezera, minuty). Minut musí být méně než 60.",
+  },
+  trojuhelnik: {
+    generuj: genTrojuhelnik,
+    popisUrovni: {
+      1: 'Trojúhelníková nerovnost, druh trojúhelníku podle stran, třetí úhel ze součtu 180°, výška, těžnice, osa strany a osa úhlu v obrázku.',
+      2: 'Druh podle úhlů, třetí úhel ve stupních a minutách, úhly rovnoramenného trojúhelníku, vnější úhel, meze pro třetí stranu, těžiště 2 : 1.',
+      3: 'Kde leží ortocentrum a středy kružnic, pravdivá tvrzení o trojúhelníku, slovní úlohy: úhly v poměru, střecha, špejle, těžiště, Thaletova kružnice.',
+    },
+    klic: 'procvicovani-trojuhelnik',
+    dovednost: 'Trojúhelník ovládáš: rozhodneš, jestli trojúhelník existuje, určíš jeho druh, dopočítáš úhly a víš, kde leží těžiště, ortocentrum a středy kružnic.',
+    test: [
+      { u: 1, typ: 'nerovnost' },
+      { u: 1, typ: 'druhStran' },
+      { u: 1, typ: 'pojmy' },
+      { u: 2, typ: 'tretiUhel' },
+      { u: 2, typ: 'rovnoramenny' },
+      { u: 2, typ: 'teziste' },
+      { u: 3, typ: 'poloha' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: "Vyřeš všechny příklady, pak klikni na Vyhodnotit. Úhel piš ve stupních a minutách, třeba 63° 35' nebo jen 63 35 (stupně, mezera, minuty). Délky piš v centimetrech, jednotku psát nemusíš.",
   },
 } satisfies Record<string, Sada>;
 

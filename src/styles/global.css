@@ -1136,6 +1136,174 @@ p {
   stroke-linecap: round;
 }
 
+/* trojúhelník (ObrazekTrojuhelnik.tsx, téma 2.28) */
+.obrazek-trojuhelnik {
+  margin: 8px auto 12px;
+  text-align: center;
+}
+.obrazek-trojuhelnik svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.obrazek-trojuhelnik text {
+  font-family: var(--font);
+  paint-order: stroke;
+  stroke: var(--bg-elev);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.otr-trojuhelnik {
+  fill: var(--frac-a-soft);
+  fill-opacity: 0.35;
+  stroke: none;
+}
+.otr-strana {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.otr-a-cara {
+  stroke: var(--frac-a);
+  stroke-width: 3;
+}
+.otr-b-cara {
+  stroke: var(--frac-b);
+  stroke-width: 3;
+}
+.otr-vrchol,
+.otr-tecka {
+  fill: var(--ink);
+}
+.otr-stred {
+  fill: var(--accent);
+  stroke: var(--bg-elev);
+  stroke-width: 1.5;
+}
+.otr-oblouk {
+  stroke-width: 2;
+}
+.otr-a {
+  stroke: var(--frac-a);
+}
+.otr-b {
+  stroke: var(--frac-b);
+}
+.otr-a-vypln {
+  fill: var(--frac-a-soft);
+  stroke: none;
+}
+.otr-b-vypln {
+  fill: var(--frac-b-soft);
+  stroke: none;
+}
+.otr-c {
+  stroke: var(--frac-c);
+}
+.otr-c-vypln {
+  fill: var(--frac-c-soft);
+  stroke: none;
+}
+.otr-znacka {
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+.otr-carka {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.otr-cara {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.otr-vyska {
+  stroke: var(--frac-b);
+}
+.otr-teznice {
+  stroke: var(--frac-c);
+}
+.otr-osa {
+  stroke: var(--frac-a);
+  stroke-dasharray: 7 4;
+}
+.otr-osa-uhlu {
+  stroke: var(--frac-a);
+}
+.otr-prodlouzeni {
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+}
+.otr-prodlouzeni-plne {
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+}
+.otr-kruznice {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.otr-kruzitko {
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+.otr-popisek {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.otr-nezname {
+  fill: var(--accent);
+  font-weight: 700;
+}
+.otr-jmeno-uhlu {
+  fill: var(--ink);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 700;
+}
+.otr-jmeno {
+  fill: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+.otr-bod-jmeno {
+  fill: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+.otr-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 16px;
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+.otr-nezname-text {
+  color: var(--accent);
+}
+.otr-tahni {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.otr-uchop {
+  fill: var(--accent);
+  fill-opacity: 0.14;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  cursor: grab;
+  touch-action: none;
+}
+.otr-uchop:focus-visible {
+  outline: none;
+  stroke-width: 3;
+  fill-opacity: 0.3;
+}
 /* tělesa: kvádr, krychle a jejich sítě (ObrazekTeleso.tsx, téma 2.21) */
 .ot-predni {
   fill: var(--frac-a-soft);

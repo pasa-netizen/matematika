@@ -73,6 +73,8 @@ import { resPst, type ZadaniPst } from '../lib/pravdepodobnost';
 import { resKomb, type ZadaniKomb } from '../lib/kombinatorika';
 import ObrazekUhel from './ObrazekUhel';
 import { resU, type ObrazekU, type ZadaniU } from '../lib/uhly';
+import ObrazekTrojuhelnik from './ObrazekTrojuhelnik';
+import { resT as resTroj, type ObrazekTr, type ZadaniT as ZadaniTroj } from '../lib/trojuhelnik';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -243,6 +245,10 @@ interface Props {
   uhly?: ZadaniU;
   /** u úhlů: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekUhel?: ObrazekU | false;
+  /** trojúhelník (téma 2.28), např. {{ typ: 'nerovnost', a: '3', b: '4', c: '5' }}, {{ typ: 'tretiUhel', alfa: '50°', beta: '60°' }}, {{ typ: 'teziste', x: '9', dano: 'teznice', hledam: 'kVrcholu' }} */
+  trojuhelnik?: ZadaniTroj;
+  /** u trojúhelníku: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazekTrojuhelnik?: ObrazekTr | false;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -284,7 +290,13 @@ export default function ResenyPriklad(props: Props) {
   let grafF: GrafFunkceZadani | undefined;
   let diagram: DiagramZadani | undefined;
   let obrazekU: ObrazekU | undefined;
-  if (props.uhly) {
+  let obrazekTr: ObrazekTr | undefined;
+  if (props.trojuhelnik) {
+    const x = resTroj(props.trojuhelnik);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekTr = props.obrazekTrojuhelnik === false ? undefined : props.obrazekTrojuhelnik ?? x.obrazek;
+  } else if (props.uhly) {
     const x = resU(props.uhly);
     r = x.r;
     titulek = x.titulek;
@@ -645,6 +657,7 @@ export default function ResenyPriklad(props: Props) {
       {obrazekT && <ObrazekTeleso o={obrazekT} />}
       {obrazekK && <ObrazekKruh o={obrazekK} />}
       {obrazekU && <ObrazekUhel o={obrazekU} />}
+      {obrazekTr && <ObrazekTrojuhelnik o={obrazekTr} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}
