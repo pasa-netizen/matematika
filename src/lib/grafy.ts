@@ -66,7 +66,7 @@ export interface Rada {
 
 export type DiagramZadani =
   /** sloupcový diagram: kategorie na vodorovné ose, jedna nebo víc řad (sloupce vedle sebe) */
-  | { druh: 'sloupcovy'; kategorie: string[]; rady: Rada[]; osa: Osa; popisY?: string; popisX?: string; hodnotyNad?: boolean; zvyraznit?: number[] }
+  | { druh: 'sloupcovy'; kategorie: string[]; rady: Rada[]; osa: Osa; popisY?: string; popisX?: string; hodnotyNad?: boolean; zvyraznit?: number[]; cara?: { hodnota: number; popis: string } }
   /** kruhový diagram: popisky výsečí v procentech, hodnotách, stupních, nebo jen názvy; skryt: místo čísla „?“ */
   | { druh: 'kruhovy'; kategorie: string[]; hodnoty: number[]; popisky: 'procenta' | 'hodnoty' | 'uhly' | 'nazvy'; skryt?: number[]; zvyraznit?: number[] }
   /** spojnicový graf: kategorie (časy) na vodorovné ose, jedna nebo dvě řady */
@@ -75,6 +75,8 @@ export type DiagramZadani =
   | { druh: 'bodovy'; body: [number, number][]; osaX: Osa; osaY: Osa; popisX: string; popisY: string; vodorovna?: number; svisla?: number; trend?: [number, number, number, number]; zvyraznit?: number[] }
   /** Vennův diagram: 2 množiny (oblasti jen A, jen B, A∩B, mimo) nebo 3 (jen A, jen B, jen C, A∩B, A∩C, B∩C, A∩B∩C, mimo); null = „?“ */
   | { druh: 'venn'; mnoziny: string[]; oblasti: (number | null)[]; univerzum: string; zvyraznit?: number[] }
+  /** tečkový diagram (témata 2.41 a 2.42): hodnoty na číselné ose, stejné hodnoty nad sebou; značky průměru a mediánu */
+  | { druh: 'teckovy'; hodnoty: number[]; osa: Osa; popis?: string; prumer?: number; median?: number; zvyraznit?: number[] }
   /** tabulka: hlavička a řádky (text, matematika mezi $…$) */
   | { druh: 'tabulka'; hlavicka: string[]; radky: string[][]; zvyraznitRadek?: number };
 

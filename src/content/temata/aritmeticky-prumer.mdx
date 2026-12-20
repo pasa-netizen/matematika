@@ -1,0 +1,198 @@
+---
+tema: "2.41"
+nazev: "Aritmetický průměr"
+popis: Spočítáš aritmetický průměr ze seznamu čísel, z tabulky četností i z diagramu. Dopočítáš chybějící hodnotu, když znáš průměr, a zjistíš, jak se průměr změní, když hodnotu přidáš nebo odebereš. Naučíš se taky správně spojit průměry dvou skupin.
+---
+import ModelPrumer from '../../components/ModelPrumer';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaStatistika from '../../components/KalkulackaStatistika';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>spočítat <strong>aritmetický průměr</strong>: součet všech hodnot vydělený jejich počtem,</li>
+    <li>spočítat průměr z <strong>tabulky četností</strong> (průměrná známka) a ze sloupcového diagramu,</li>
+    <li>dopočítat <strong>chybějící hodnotu</strong>, když znáš průměr,</li>
+    <li>poznat, jak se průměr změní, když hodnotu <strong>přidáš nebo odebereš</strong>,</li>
+    <li>správně spojit <strong>průměry dvou skupin</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>dělit desetinná čísla</a> (téma 2.04) a <a href={`${base}temata/desetinna-cisla/`}>zaokrouhlovat</a> (téma 2.03).</p>
+</div>
+
+## Co je aritmetický průměr
+
+Jana čte knížku. V pondělí přečetla 15 stran, v úterý 19, ve středu 20, ve čtvrtek nečetla a v pátek přečetla 36 stran. Kolik stran přečetla **v průměru** za den? Tuhle úlohu uvádí jako příklad revidovaný RVP. Otázka zní: kolik stran by Jana přečetla každý den, kdyby četla **každý den stejně** a za pět dní přečetla stejně stran jako doopravdy?
+
+Všechny stránky dáme dohromady a rozdělíme rovným dílem mezi pět dní:
+
+<ResenyPriklad statistika={{ typ: 'prumer', data: [15, 19, 20, 0, 36], graf: { kategorie: ['po', 'út', 'st', 'čt', 'pá'], popisY: 'počet stran' } }} />
+
+Ve čtvrtek Jana přečetla 0 stran. Nula se do součtu nic nepřidá, ale je to jedna z pěti hodnot. Proto dělíme pěti, ne čtyřmi.
+
+<div class="box box-postup">
+  <div class="box-title">Aritmetický průměr</div>
+  <p><strong>Aritmetický průměr = součet všech hodnot : počet hodnot</strong></p>
+  <p>Zapisuje se taky $\bar{x}$ (čti „x s pruhem“). Pro hodnoty $x_1, x_2, \ldots, x_n$ je $\bar{x} = \frac{x_1 + x_2 + \ldots + x_n}{n}$.</p>
+  <ul>
+    <li>Průměr říká, kolik by připadlo na každou hodnotu, kdyby se všechno <strong>rozdělilo rovným dílem</strong>.</li>
+    <li>Průměr vždy leží mezi nejmenší a největší hodnotou. Tím si výsledek zkontroluješ.</li>
+    <li>Průměr nemusí být žádnou z hodnot. Průměr čísel 6, 11 a 7 je $\frac{6 + 11 + 7}{3} = \frac{24}{3} = 8$, i když osmička mezi nimi není.</li>
+    <li>Když dělení nevyjde beze zbytku, průměr se zaokrouhluje, nejčastěji na setiny nebo desetiny.</li>
+  </ul>
+</div>
+
+Vyzkoušej si průměr jako vyrovnání. Kostky nad čarou průměru přesně vyplní mezery pod ní. Tlačítkem je přesuneš a všechny sloupce budou stejně vysoké.
+
+<ModelPrumer client:visible />
+
+Průměr často nevyjde celé číslo. Eliška dostala z matematiky známky 1, 2 a 2. Její průměr zaokrouhlíme na setiny:
+
+<ResenyPriklad statistika={{ typ: 'prumer', data: [1, 2, 2] }} />
+
+## Průměr z tabulky četností
+
+Když se hodnoty opakují, bývají zapsané v tabulce. Učitelka má v tabulce, kolik žáků dostalo jakou známku. Pět jedniček znamená, že se jednička do součtu přičte pětkrát: $1 \cdot 5 = 5$. Každou hodnotu proto vynásobíme její **četností** (kolikrát se vyskytuje). Takovému průměru se říká **vážený průměr**, protože každá hodnota má jinou „váhu“.
+
+<ResenyPriklad statistika={{ typ: 'vazeny', hodnoty: [1, 2, 3, 4, 5], cetnosti: [5, 8, 4, 2, 1], znak: 'známka', co: 'žáků' }} />
+
+Stejně počítáš průměr ze sloupcového diagramu, ve kterém výška sloupce je četnost. Pozor: dělíš počtem všech žáků (20), ne počtem známek (5).
+
+## Když znáš průměr
+
+Průměr je součet dělený počtem. Platí to i obráceně: **součet = průměr · počet hodnot**. Když průměr 4 čísel je 7, jejich součet je $7 \cdot 4 = 28$. Díky tomu dopočítáš hodnotu, která chybí.
+
+Tereza hraje hokej a chce mít na konci sezóny průměr aspoň 3 góly na zápas. V prvních čtyřech zápasech dala 2, 4, 1 a 3 góly. Čeká ji ještě jeden zápas. Kolik gólů musí dát nejméně? (Ilustrativní úloha z RVP.)
+
+<ResenyPriklad statistika={{ typ: 'chybejici', zname: [2, 4, 1, 3], prumer: 3, n: 5, aspon: true }} />
+
+## Jak se průměr změní
+
+Když k číslům přidáš další hodnotu, průměry nesčítej. Spočítej původní součet, přičti novou hodnotu a vyděl novým počtem. Tři čísla mají průměr 8 a přidáme k nim číslo 12:
+
+<ResenyPriklad statistika={{ typ: 'zmena', prumer: 8, n: 3, x: 12, co: 'pridat' }} />
+
+Jestli se průměr zvětší, nebo zmenší, poznáš i bez počítání. RVP se ptá: jak se změní průměr čísel 20, 80, 70 a 75, když z nich odebereme dvacítku?
+
+<ResenyPriklad statistika={{ typ: 'vliv', data: [20, 80, 70, 75], co: 'odebrat', x: 20, ch: 'prumer' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Přidání a odebrání hodnoty</div>
+  <ul>
+    <li>Přidaná hodnota <strong>větší</strong> než průměr průměr <strong>zvětší</strong>, menší ho zmenší, stejná ho nezmění.</li>
+    <li>Odebraná hodnota <strong>menší</strong> než průměr průměr <strong>zvětší</strong>, větší ho zmenší.</li>
+    <li>Nový průměr: (průměr · počet ± hodnota) : nový počet.</li>
+  </ul>
+</div>
+
+## Průměr dvou skupin
+
+Třída A má 20 žáků a v testu získali v průměru 80 bodů. Třída B má 32 žáků s průměrem 90 bodů. Jaký je průměr všech 52 žáků? Lákavé je spočítat $\frac{80 + 90}{2} = 85$. To by ale platilo, jen kdyby byly třídy stejně velké. Větší třída B musí mít větší váhu. Příklad je z Wikipedie (heslo Vážený průměr).
+
+<ResenyPriklad statistika={{ typ: 'spojeni', skupiny: [{ nazev: 'třída A', n: 20, p: 80 }, { nazev: 'třída B', n: 32, p: 90 }] }} />
+
+Společný průměr leží blíž průměru větší třídy.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Aritmetický průměr krok za krokem</div>
+  <ol>
+    <li><strong>Sečti všechny hodnoty.</strong> Nulu nevynechávej. Hodnoty z tabulky nejdřív vynásob četností.</li>
+    <li><strong>Spočítej, kolik je hodnot.</strong> U tabulky je to součet četností.</li>
+    <li><strong>Vyděl součet počtem hodnot.</strong> Když to nevyjde beze zbytku, zaokrouhli.</li>
+    <li><strong>Zkontroluj:</strong> průměr leží mezi nejmenší a největší hodnotou.</li>
+    <li><strong>Známý průměr:</strong> součet = průměr · počet. Chybějící hodnota = tento součet − součet známých hodnot.</li>
+    <li><strong>Změna dat a spojení skupin:</strong> průměry nesčítej. Vždy se vrať k součtu a počtu.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si projdi postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Polední teploty"
+  uloha="Od pondělí do pátku naměřili žáci v poledne 12, 15, 14, 9 a 10 °C. Jaká byla průměrná polední teplota?"
+  statistika={{ typ: 'prumer', data: [12, 15, 14, 9, 10] }}
+  odpoved="Průměrná polední teplota byla 12 °C."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Vysvědčení"
+  uloha="Petr má na vysvědčení z devíti předmětů známky 1, 2, 1, 3, 2, 1, 2, 2 a 1. Jaký je jeho průměr? Zaokrouhli ho na setiny."
+  uvaha="Každá známka je jedna hodnota, i když se opakuje. Hodnot je devět."
+  statistika={{ typ: 'prumer', data: [1, 2, 1, 3, 2, 1, 2, 2, 1] }}
+  odpoved="Petr má průměr asi 1,67."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Pátý test"
+  uloha="Ema napsala čtyři testy a získala 18, 15, 20 a 13 bodů. Kolik bodů potřebuje v pátém testu, aby měla ze všech pěti testů průměr 17 bodů?"
+  uvaha="Průměr 17 z pěti testů znamená součet $17 \cdot 5 = 85$ bodů. Kolik z toho Emě chybí?"
+  statistika={{ typ: 'chybejici', zname: [18, 15, 20, 13], prumer: 17, n: 5 }}
+  odpoved="Ema potřebuje v pátém testu 19 bodů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Basketbalisté"
+  uloha="Pět basketbalistů na hřišti má průměrnou výšku 182 cm. Hráč s výškou 190 cm odejde na lavičku a nikdo za něj nepřijde. Jaká je průměrná výška zbylých čtyř hráčů?"
+  uvaha="Odchází hráč vyšší, než je průměr. Průměr se proto zmenší."
+  statistika={{ typ: 'zmena', prumer: 182, n: 5, x: 190, co: 'odebrat' }}
+  odpoved="Zbylí čtyři hráči mají průměrnou výšku 180 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Chyba v zápisu"
+  uloha="Učitel spočítal, že 25 žáků získalo v testu v průměru 14 bodů. Pak zjistil, že jednomu žákovi zapsal 8 bodů místo 18. Jaký je správný průměr?"
+  uvaha="Všech 25 výsledků znovu sčítat nemusíš. Stačí opravit součet."
+  statistika={{ typ: 'oprava', prumer: 14, n: 25, spatne: 8, spravne: 18 }}
+  odpoved="Správný průměr je 14,4 bodu."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+U každé chyby je, jak ji poznáš a jak to má být správně.
+
+**1. Vynechaná nula.** &nbsp; Jana ve čtvrtek nečetla. Kdo nulu vynechá, dělí jen čtyřmi: $90 : 4 = 22{,}5$. To je průměr jen ze čtyř dnů. Za pět dní je to $90 : 5 = 18$ stran ✓.
+
+**2. Dělení počtem řádků tabulky.** &nbsp; Ze známek v tabulce vyšel součet 46. Kdo ho vydělí pěti (počtem různých známek), dostane $46 : 5 = 9{,}2$. Taková známka neexistuje. Dělí se počtem žáků: $46 : 20 = 2{,}3$ ✓.
+
+**3. Průměr průměrů.** &nbsp; Třídy s 20 a 32 žáky nemají společný průměr 85, ale $\frac{4\,480}{52} \doteq 86{,}15$ ✓. Průměr průměrů platí jen pro stejně velké skupiny.
+
+**4. Sčítání průměru s novou hodnotou.** &nbsp; Tři čísla s průměrem 8 a přidané číslo 12 nemají průměr 10 (to by byl průměr dvou čísel 8 a 12). Správně $\frac{8 \cdot 3 + 12}{4} = 9$ ✓.
+
+**5. Průměr mimo rozsah.** &nbsp; Když průměr vyjde menší než nejmenší hodnota nebo větší než největší, je ve výpočtu chyba. Nejčastěji se špatně sečetlo nebo dělilo jiným počtem.
+
+**6. Zaokrouhlení v půlce výpočtu.** &nbsp; Zaokrouhluj až výsledek. Součet a počet hodnot nech přesné.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní čísla, třeba své známky nebo výsledky měření. Kalkulačka spočítá průměr ze seznamu i z tabulky četností a umí dopočítat chybějící hodnotu. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaStatistika client:visible tema="prumer" />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (průměr čísel, průměr ze slovní úlohy a z diagramu, součet z průměru), *Na cestě* (desetinná čísla, průměrná známka z tabulky, chybějící hodnota, kolik nejméně, přidání hodnoty, jak se průměr změní) a *Splněno* (průměr dvou tříd, odebrání hodnoty, oprava chyby, průměr z diagramu četností). Desetinnou čárku piš čárkou.
+
+<Procvicovani client:visible sada="prumer" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh: průměr ze slovní úlohy a z diagramu, průměrná známka, chybějící hodnota, nový průměr, průměr dvou tříd, oprava chyby a průměr z diagramu četností.
+
+<KontrolniTest client:visible sada="prumer" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/nasobeni-a-deleni-desetinnych-cisel/`}>Násobení a dělení desetinných čísel</a> (téma 2.04), protože průměr často vyjde desetinné číslo.
+- **Souvisí:** <a href={`${base}temata/grafy-a-diagramy/`}>Grafy a diagramy</a> (téma 2.40), kde se naučíš číst data z tabulek a diagramů.
+- **Potom:** <a href={`${base}temata/median-modus-a-vyber-vzorku/`}>Medián, modus, odlehlé hodnoty a výběr vzorku</a> (téma 2.42). Průměr totiž není jediné číslo, které data shrne, a někdy ani to nejlepší.

@@ -39,6 +39,8 @@ import { generuj as genLinFunkce } from './generator-linearni-funkce.ts';
 import { generuj as genFunkce } from './generator-funkce.ts';
 import { generuj as genNeprimaKvadraticka } from './generator-neprima-kvadraticka.ts';
 import { generuj as genGrafy } from './generator-grafy.ts';
+import { generuj as genPrumer } from './generator-prumer.ts';
+import { generuj as genMedian } from './generator-median.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -915,6 +917,48 @@ export const SADY = {
       { u: 3, typ: 'zavislost' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Čísla čti z grafů pozorně podle dílků na ose. Procenta a stupně piš jen číslem, desetinnou čárku čárkou (třeba 12,5).',
+  },
+  prumer: {
+    generuj: genPrumer,
+    popisUrovni: {
+      1: 'Průměr čísel, průměr ze slovní úlohy (i s nulou), průměr ze sloupcového diagramu, součet z průměru.',
+      2: 'Průměr desetinných čísel, průměrná známka z tabulky, chybějící hodnota, kolik nejméně pro daný průměr, nový průměr po přidání hodnoty, jak se průměr změní.',
+      3: 'Společný průměr dvou tříd, průměr po odebrání hodnoty, oprava chybně zapsané hodnoty, průměr z diagramu četností.',
+    },
+    klic: 'procvicovani-prumer',
+    dovednost: 'Aritmetický průměr ovládáš: spočítáš ho ze seznamu, z tabulky i z diagramu, dopočítáš chybějící hodnotu, víš, jak se průměr změní po přidání nebo odebrání hodnoty, a spojíš průměry dvou skupin.',
+    test: [
+      { u: 1, typ: 'prumerSlovni' },
+      { u: 1, typ: 'prumerZGrafu' },
+      { u: 2, typ: 'prumerZnamek' },
+      { u: 2, typ: 'chybejici' },
+      { u: 2, typ: 'pridani' },
+      { u: 3, typ: 'spojeni' },
+      { u: 3, typ: 'oprava' },
+      { u: 3, typ: 'vazenyZGrafu' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinnou čárku piš čárkou (třeba 2,35). Když má výsledek zaokrouhlit, napiš přesně tolik desetinných míst, kolik úloha chce.',
+  },
+  median: {
+    generuj: genMedian,
+    popisUrovni: {
+      1: 'Modus čísel i slov, medián lichého počtu hodnot, rozpětí.',
+      2: 'Medián sudého počtu hodnot, porovnání dvou tříd (průměr, medián, rozpětí), jak se změní průměr nebo medián po přidání či odebrání hodnoty, která hodnota je odlehlá.',
+      3: 'Medián z tabulky četností, průměr bez odlehlé hodnoty, chybějící číslo z mediánu, která charakteristika se hodí, výběr vzorku, odhad z náhodného vzorku.',
+    },
+    klic: 'procvicovani-median',
+    dovednost: 'Medián, modus a rozpětí ovládáš: spočítáš je ze seznamu i z tabulky, poznáš odlehlou hodnotu a její vliv na průměr a medián, vybereš vhodnou charakteristiku i vhodný vzorek a odhadneš výsledek z náhodného vzorku.',
+    test: [
+      { u: 1, typ: 'modus' },
+      { u: 1, typ: 'medianLichy' },
+      { u: 2, typ: 'medianSudy' },
+      { u: 2, typ: 'vliv' },
+      { u: 3, typ: 'medianTabulka' },
+      { u: 3, typ: 'odlehlaPrumer' },
+      { u: 3, typ: 'volbaCh' },
+      { u: 3, typ: 'vzorek' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinnou čárku piš čárkou (třeba 12,5). U mediánu vždy nejdřív seřaď hodnoty.',
   },
 } satisfies Record<string, Sada>;
 

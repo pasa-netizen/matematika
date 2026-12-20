@@ -1,0 +1,247 @@
+---
+tema: "2.42"
+nazev: "Medián, modus, odlehlé hodnoty, výběr vzorku"
+popis: Najdeš medián lichého i sudého počtu hodnot a z tabulky četností, modus čísel i slov a rozpětí dat. Poznáš odlehlou hodnotu a zjistíš, proč s průměrem pohne a s mediánem skoro ne. Naučíš se vybrat, která charakteristika se do situace hodí, posoudit, jestli je vzorek dobře vybraný, a odhadnout z něj výsledek pro celek.
+---
+import ModelMedian from '../../components/ModelMedian';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaStatistika from '../../components/KalkulackaStatistika';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>najít <strong>medián</strong> lichého i sudého počtu hodnot a z tabulky četností,</li>
+    <li>najít <strong>modus</strong> čísel i slov, i když je modů víc,</li>
+    <li>spočítat <strong>rozpětí</strong> a porovnat dva soubory dat,</li>
+    <li>poznat <strong>odlehlou hodnotu</strong> a její vliv na průměr a medián,</li>
+    <li>vybrat, jestli se do situace hodí <strong>průměr, medián, nebo modus</strong>,</li>
+    <li>posoudit, jestli je <strong>vzorek</strong> dobře vybraný, a odhadnout z něj výsledek pro celek.</li>
+  </ul>
+  <p>Měl/a bys umět spočítat <a href={`${base}temata/aritmeticky-prumer/`}>aritmetický průměr</a> (téma 2.41) a číst <a href={`${base}temata/grafy-a-diagramy/`}>tabulky četností</a> (téma 2.40).</p>
+</div>
+
+## Proč nestačí průměr
+
+V malé firmě pracují tři lidé. Dva berou 20 a 30 tisíc korun, majitel 70 tisíc. Průměrná mzda je $\frac{20 + 30 + 70}{3} = 40$ tisíc. Pod průměrem jsou ale dva ze tří lidí. Jedna velká hodnota průměr „vytáhla“ nahoru. Lépe obvyklou mzdu popíše **medián**: mzda toho, kdo je uprostřed, tedy 30 tisíc. Příklad je z Wikipedie (heslo Medián).
+
+Stejně je to v celém Česku. Podle Českého statistického úřadu byla ve 4. čtvrtletí 2024 průměrná hrubá mzda 49 229 Kč, ale medián jen 41 739 Kč, o $49\,229 - 41\,739 = 7\,490$ Kč méně. Úřad k tomu píše, že zhruba dvě třetiny zaměstnanců mají mzdu nižší než celostátní průměr. Malý počet velmi vysokých mezd průměr zvedá, medián ne.
+
+## Medián
+
+**Medián** je prostřední hodnota dat seřazených podle velikosti. Polovina hodnot je menší nebo stejná, polovina větší nebo stejná. Hráči basketbalu dali v zápase 8, 15, 3, 12, 20, 5 a 9 bodů:
+
+<ResenyPriklad statistika={{ typ: 'median', data: [8, 15, 3, 12, 20, 5, 9], diagram: true }} />
+
+Při sudém počtu hodnot jsou uprostřed dvě. Medián je pak **jejich průměr**. Tento příklad se 14 čísly je z webu Math is Fun:
+
+<ResenyPriklad statistika={{ typ: 'median', data: [3, 13, 7, 5, 21, 23, 23, 40, 23, 14, 12, 56, 23, 29] }} />
+
+Medián 22 mezi daty není. To nevadí: sedm hodnot je menších a sedm větších.
+
+<div class="box box-postup">
+  <div class="box-title">Jak najít medián</div>
+  <ol>
+    <li>Seřaď hodnoty od nejmenší po největší. Opakované hodnoty piš tolikrát, kolikrát se vyskytují.</li>
+    <li>Spočítej hodnoty. Při lichém počtu $n$ je medián hodnota na místě $\frac{n + 1}{2}$. Ze 7 hodnot je to $\frac{7 + 1}{2} = 4$. hodnota.</li>
+    <li>Při sudém počtu jsou uprostřed hodnoty na místech $\frac{n}{2}$ a $\frac{n}{2} + 1$. Medián je jejich průměr. Ze 14 hodnot je to průměr $\frac{14}{2} = 7$. a $7 + 1 = 8$. hodnoty.</li>
+  </ol>
+</div>
+
+Když jsou data v tabulce četností, nemusíš je vypisovat. Stačí zjistit, kolikátá hodnota je uprostřed, a sčítat četnosti, dokud k ní nedojdeš. Velikosti bot 20 žáků:
+
+<ResenyPriklad statistika={{ typ: 'medianTabulka', hodnoty: [36, 37, 38, 39, 40], cetnosti: [3, 5, 6, 4, 2], znak: 'velikost bot' }} />
+
+## Modus
+
+**Modus** je hodnota, která se v datech vyskytuje **nejčastěji**. V datech 6, 3, 9, 6, 6, 5, 9, 3 (Math is Fun) je to šestka:
+
+<ResenyPriklad statistika={{ typ: 'modus', data: [6, 3, 9, 6, 6, 5, 9, 3] }} />
+
+Modus nemusí být jen jeden. V datech 1, 3, 3, 3, 4, 4, 6, 6, 6, 9 se trojka i šestka vyskytují třikrát. Data mají **dva mody**:
+
+<ResenyPriklad statistika={{ typ: 'modus', data: [1, 3, 3, 3, 4, 4, 6, 6, 6, 9] }} />
+
+Když se každá hodnota vyskytuje stejně často (třeba každá jen jednou), žádná není nejčastější a modus neurčujeme. Velkou výhodou modu je, že jde najít i u dat, která **nejsou čísla**. Průměrné ovoce ani medián barev spočítat nejde, nejčastější odpověď ano:
+
+<ResenyPriklad statistika={{ typ: 'modus', data: ['jablko', 'pomeranč', 'hruška', 'pomeranč', 'jablko', 'jablko', 'hruška'] }} />
+
+## Rozpětí
+
+Průměr, medián a modus říkají, kde data leží. **Rozpětí** říká, jak jsou **rozházená**: je to největší hodnota minus nejmenší. Ranní teploty během pěti dní byly −3, 5, 2, 0 a 4 °C:
+
+<ResenyPriklad statistika={{ typ: 'rozpeti', data: [-3, 5, 2, 0, 4] }} />
+
+Rozpětí se hodí, když porovnáváš dva soubory dat. Třída A získala v testu 12, 15, 15, 16, 18, 19 a 20 bodů, třída B 5, 10, 16, 17, 19, 20 a 20 bodů. Průměr třídy A je $\frac{115}{7} \doteq 16{,}43$, třídy B $\frac{107}{7} \doteq 15{,}29$. Medián je ale vyšší ve třídě B: 17 proti 16. A rozpětí je ve třídě B skoro dvakrát větší: $20 - 5 = 15$ proti $20 - 12 = 8$. Ve třídě B je většina žáků lepší než prostřední žák třídy A, ale dva žáci tam hodně zaostali. To jeden údaj sám neukáže.
+
+## Odlehlé hodnoty
+
+**Odlehlá hodnota** se výrazně liší od ostatních: je mnohem větší, nebo mnohem menší než skoro všechny ostatní hodnoty. Math is Fun ukazuje data 3, 4, 4, 5 a 104:
+
+<ResenyPriklad statistika={{ typ: 'odlehla', data: [3, 4, 4, 5, 104], i: 4 }} />
+
+Průměr 24 data vůbec nepopisuje: čtyři hodnoty z pěti jsou menší než 6. Medián i modus jsou 4, a ty sedí. Odlehlá hodnota **táhne průměr k sobě**, medián se posune nanejvýš o jedno místo v pořadí.
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Odlehlou hodnotu jen tak nemaž</div>
+  <p>Nejdřív zjisti, odkud se vzala. Je to chyba v zápisu (místo 10 někdo napsal 100)? Pak ji oprav. Nebo je skutečná, jako mzda majitele firmy? Pak k datům patří a nemaž ji. Jen ji popiš mediánem místo průměru. Když už odlehlou hodnotu vynecháš, vždy napiš, že jsi to udělal/a a proč.</p>
+</div>
+
+Také přidání nebo odebrání jedné hodnoty pohne průměrem víc než mediánem. Ilustrativní úloha z RVP: data 20, 80, 70 a 75, odebereme dvacítku.
+
+<ResenyPriklad statistika={{ typ: 'vliv', data: [20, 80, 70, 75], co: 'odebrat', x: 20, ch: 'median' }} />
+
+Průměr se při tom změnil z $\frac{245}{4} = 61{,}25$ na $\frac{225}{3} = 75$, tedy o $75 - 61{,}25 = 13{,}75$. Medián jen o $75 - 72{,}5 = 2{,}5$.
+
+## Průměr, medián, nebo modus?
+
+Na oslavě je 6 dětí ve věku 13 let a 5 miminek ve věku 1 roku. Strýček podle průměrného věku vybírá program. Tento příklad uvádí Math is Fun:
+
+<ResenyPriklad statistika={{ typ: 'vazeny', hodnoty: [13, 1], cetnosti: [6, 5], znak: 'věk', co: 'hostů', d: 1 }} />
+
+Průměr $\frac{83}{11} \doteq 7{,}5$ roku je spočítaný správně. Program pro sedmileté by ale nebavil nikoho: na oslavě žádný sedmiletý host není. Medián a modus jsou 13 let, a ty popisují většinu hostů lépe:
+
+<ResenyPriklad statistika={{ typ: 'medianTabulka', hodnoty: [1, 13], cetnosti: [5, 6], znak: 'věk' }} />
+
+<div class="box box-postup">
+  <div class="box-title">Kterou charakteristiku vybrat</div>
+  <ul>
+    <li><strong>Aritmetický průměr:</strong> čísla bez odlehlých hodnot, nebo když chceš vědět, kolik připadne na každého při rozdělení rovným dílem. Využije všechny hodnoty.</li>
+    <li><strong>Medián:</strong> data s odlehlými hodnotami (mzdy, ceny domů, časy, kdy někdo upadl). Ukáže hodnotu „uprostřed“.</li>
+    <li><strong>Modus:</strong> nejčastější hodnota, nebo data, která nejsou čísla (barvy, značky, velikosti). Obchod objedná nejvíc bot té velikosti, která je modus.</li>
+    <li>Když si nejsi jistý/á, spočítej všechny tři a porovnej je. Velký rozdíl mezi průměrem a mediánem prozradí odlehlé hodnoty.</li>
+  </ul>
+</div>
+
+## Výběr vzorku
+
+Zjistit údaj o všech je často nemožné nebo zbytečně drahé. Český statistický úřad nezjišťuje zaměstnanost v každém bytě v Česku. Pro výběrové šetření pracovních sil ve 3. čtvrtletí 2026 vybral **náhodně** 22,7 tisíce bytů, což je 0,5 % všech obydlených bytů, a z nich spolehlivě odhaduje údaje za celou republiku.
+
+<div class="box box-postup">
+  <div class="box-title">Pojmy</div>
+  <ul>
+    <li><strong>Základní soubor</strong> je celek, o kterém chceš něco zjistit (všichni žáci školy).</li>
+    <li><strong>Vzorek</strong> (výběrový soubor) je ta část, kterou opravdu zkoumáš (50 žáků). Počet jeho členů je <strong>rozsah výběru</strong>.</li>
+    <li>Vzorek je <strong>reprezentativní</strong>, když se co nejvíc podobá celku. Pak se i jeho průměr nebo medián blíží průměru nebo mediánu celku.</li>
+    <li><strong>Náhodný výběr:</strong> každý z celku má stejnou šanci, že bude vybrán (los, náhodná čísla ze seznamu).</li>
+    <li><strong>Větší vzorek</strong> dává přesnější odhad. Jiný náhodný vzorek dá vždy trochu jiný výsledek.</li>
+  </ul>
+</div>
+
+Vzorek je **zkreslený**, když některé skupiny zvýhodňuje. Kdo se na koupališti ptá „Umíte plavat?“, dostane skoro 100 % odpovědí „ano“ (příklad z Math is Fun). Anketa, kterou vyplní jen ti, kdo sami chtějí, zachytí hlavně lidi, které téma zajímá. Takový samovýběr je nespolehlivý (Wikipedie, heslo Pravděpodobnostní výběr). A průzkum jen v jednom kraji nevypovídá o celé republice.
+
+Z dobře vybraného vzorku můžeš odhadnout výsledek pro celek. Ve vzorku je stejná část jako v celku, jen přibližně:
+
+<ResenyPriklad statistika={{ typ: 'odhad', vzorek: 50, kolik: 18, celek: 600, co: 'autobusem' }} />
+
+Vyzkoušej si obojí v modelu. V první záložce měníš cestu do školy jednoho žáka a sleduješ, co dělá průměr a co medián. Ve druhé vybíráš vzorky ze smyšlené školy s 300 žáky a porovnáváš jejich průměrnou výšku s průměrem celé školy. Pod každou záložkou jsou úkoly.
+
+<ModelMedian client:visible />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Medián, modus, rozpětí a vzorek krok za krokem</div>
+  <ol>
+    <li><strong>Medián:</strong> seřaď hodnoty. Lichý počet: prostřední hodnota. Sudý počet: průměr dvou prostředních.</li>
+    <li><strong>Medián z tabulky:</strong> zjisti, kolikátá hodnota je uprostřed, a sčítej četnosti shora, dokud k ní nedojdeš.</li>
+    <li><strong>Modus:</strong> spočítej, kolikrát se která hodnota vyskytuje. Nejčastější je modus. Může jich být víc, nebo žádný.</li>
+    <li><strong>Rozpětí:</strong> největší hodnota minus nejmenší.</li>
+    <li><strong>Odlehlá hodnota:</strong> zjisti, odkud je. Průměr ovlivní hodně, medián málo.</li>
+    <li><strong>Volba charakteristiky:</strong> odlehlé hodnoty: medián. Nejčastější nebo nečíselné: modus. Jinak průměr.</li>
+    <li><strong>Vzorek:</strong> náhodně z celku a dost velký. Odhad pro celek: stejná část jako ve vzorku.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si projdi postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Platy ve firmě"
+  uloha="Devět zaměstnanců firmy bere 32, 34, 35, 35, 36, 38, 40, 42 a 45 tisíc korun měsíčně, ředitel 250 tisíc. Jaký je průměrný plat a jaký medián? Který údaj lépe popisuje obvyklý plat ve firmě?"
+  uvaha="Ředitelův plat je odlehlá hodnota. Porovnej průměr a medián se všemi deseti platy a bez ředitele."
+  statistika={{ typ: 'odlehla', data: [32, 34, 35, 35, 36, 38, 40, 42, 45, 250], i: 9 }}
+  odpoved="Průměrný plat je 58,7 tisíce, medián 37 tisíc korun. Obvyklý plat lépe popisuje medián: devět lidí z deseti bere méně, než je průměr."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Běh na 60 metrů"
+  uloha="Šest žáků uběhlo 60 m za 9,2; 8,7; 9,8; 10,1; 8,9 a 9,5 sekundy. Jaký je medián časů?"
+  uvaha="Časů je šest, sudý počet. Uprostřed jsou dva."
+  statistika={{ typ: 'median', data: [9.2, 8.7, 9.8, 10.1, 8.9, 9.5] }}
+  odpoved="Medián časů je 9,35 s. Tři žáci běželi rychleji, tři pomaleji."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Obchod s obuví"
+  uloha="Obchod za den prodal boty těchto velikostí: 38, 40, 39, 38, 42, 38, 40, 41, 39, 38 a 40. Kterou velikost má objednat nejvíc?"
+  uvaha="Obchod zajímá, která velikost se prodává nejčastěji. To je modus. Průměrná velikost by mohla vyjít třeba 39,4, a takové boty se nevyrábějí."
+  statistika={{ typ: 'modus', data: [38, 40, 39, 38, 42, 38, 40, 41, 39, 38, 40] }}
+  odpoved="Nejvíc má objednat velikost 38."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Knihy o prázdninách"
+  uloha="Dvacet žáků napsalo, kolik knih přečetli o prázdninách. Žádnou 4 žáci, jednu 6 žáků, dvě 5 žáků, tři 3 žáci, čtyři 1 žák a jeden žák přečetl 10 knih. Jaký je medián?"
+  uvaha="Hodnot je 20. Uprostřed je 10. a 11. hodnota v pořadí."
+  statistika={{ typ: 'medianTabulka', hodnoty: [0, 1, 2, 3, 4, 10], cetnosti: [4, 6, 5, 3, 1, 1], znak: 'počet knih' }}
+  odpoved="Medián je 1,5 knihy. Průměr by vyšel 1,95 knihy, víc ho zvedá žák s deseti knihami."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Školní jídelna"
+  uloha="Ze 80 náhodně vybraných žáků školy jich 28 chodí na oběd do školní jídelny. Škola má 520 žáků. Kolik žáků školy chodí na oběd do jídelny přibližně?"
+  uvaha="Vzorek je vybraný náhodně z celé školy, a tak je v něm přibližně stejná část žáků jako v celé škole."
+  statistika={{ typ: 'odhad', vzorek: 80, kolik: 28, celek: 520, co: 'na obědy' }}
+  odpoved="Do jídelny chodí přibližně 182 žáků."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+U každé chyby je, jak ji poznáš a jak to má být správně.
+
+**1. Medián bez seřazení.** &nbsp; U dat 7, 2, 9 je uprostřed zápisu dvojka. Medián je ale prostřední hodnota **po seřazení** 2, 7, 9, tedy 7 ✓.
+
+**2. Jen jedna ze dvou prostředních hodnot.** &nbsp; Ze šesti časů 8,7; 8,9; 9,2; 9,5; 9,8; 10,1 není medián 9,2 ani 9,5, ale $\frac{9{,}2 + 9{,}5}{2} = 9{,}35$ ✓.
+
+**3. Modus je četnost.** &nbsp; V datech 6, 3, 9, 6, 6, 5, 9, 3 není modus 3 (tolikrát se vyskytuje šestka). Modus je hodnota, která je nejčastější: 6 ✓.
+
+**4. Prostřední řádek tabulky.** &nbsp; V tabulce knih jsou řádky 0, 1, 2, 3, 4 a 10. Prostřední řádky jsou 2 a 3, ale medián není 2,5. Medián je prostřední hodnota ze všech 20 žáků: 1,5 ✓.
+
+**5. Rozpětí jako „od–do“.** &nbsp; Rozpětí teplot od −3 do 5 °C není „−3 až 5“, ale jedno číslo: $5 - (-3) = 8$ ✓.
+
+**6. Odlehlá hodnota smazaná bez důvodu.** &nbsp; Plat ředitele je skutečný a k datům patří. Nemaž ho, jen ho popiš mediánem.
+
+**7. Zkreslený nebo malý vzorek.** &nbsp; Na průměrnou výšku žáků školy se neptej basketbalistů a na plavání lidí na koupališti. Pět dotázaných je moc málo. Vybírej náhodně z celku a dost lidí.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní data, třeba výsledky testu nebo vlastní měření. Kalkulačka spočítá průměr, medián, modus a rozpětí a nakreslí tečkový diagram se značkami průměru a mediánu. Umí počítat i z tabulky četností a najít modus slov. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaStatistika client:visible tema="median" />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (modus čísel i slov, medián lichého počtu hodnot, rozpětí), *Na cestě* (medián sudého počtu hodnot, porovnání dvou tříd, jak se změní průměr nebo medián, odlehlá hodnota) a *Splněno* (medián z tabulky, průměr bez odlehlé hodnoty, chybějící číslo z mediánu, volba charakteristiky, výběr vzorku, odhad z vzorku). Desetinnou čárku piš čárkou.
+
+<Procvicovani client:visible sada="median" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh: modus, medián lichého a sudého počtu hodnot, vliv přidání nebo odebrání hodnoty, medián z tabulky, průměr bez odlehlé hodnoty, volba charakteristiky a výběr vzorku.
+
+<KontrolniTest client:visible sada="median" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/aritmeticky-prumer/`}>Aritmetický průměr</a> (téma 2.41).
+- **Souvisí:** <a href={`${base}temata/grafy-a-diagramy/`}>Grafy a diagramy</a> (téma 2.40). Graf, který klame, a zkreslený vzorek jsou dvě nejčastější cesty, jak se z dat vyvodí špatný závěr. Odhad z vzorku je výpočet části celku jako v tématu <a href={`${base}temata/procenta/`}>procenta</a> (téma 2.47).
+- **Potom:** pravděpodobnost (téma 2.44). Náhodný výběr je náhodný pokus a relativní četnost ve vzorku je odhad pravděpodobnosti.

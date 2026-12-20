@@ -68,6 +68,7 @@ import { resNK, type ZadaniNK } from '../lib/neprima-kvadraticka';
 import GrafFunkce from './GrafFunkce';
 import Diagram from './Diagram';
 import { resG, type DiagramZadani, type ZadaniG } from '../lib/grafy';
+import { resS, type ZadaniS } from '../lib/statistika';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -228,6 +229,8 @@ interface Props {
   nelin?: ZadaniNK;
   /** grafy a diagramy (téma 2.40), např. {{ typ: 'zmena', graf: 'doprava', co: 'pokles' }} nebo {{ typ: 'venn2', mnoziny: ['fotbal', 'florbal'], univerzum: 'třída', celkem: 28, a: 15, b: 10, ab: 4 }}; diagram ze zadání se ukáže nad postupem */
   grafy?: ZadaniG;
+  /** průměr, medián, modus, odlehlé hodnoty, vzorek (témata 2.41 a 2.42), např. {{ typ: 'prumer', data: [15, 19, 20, 0, 36] }} nebo {{ typ: 'median', data: [3, 13, 7, 5] }} */
+  statistika?: ZadaniS;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -268,7 +271,12 @@ export default function ResenyPriklad(props: Props) {
   let sl: ReseniSl | undefined;
   let grafF: GrafFunkceZadani | undefined;
   let diagram: DiagramZadani | undefined;
-  if (props.grafy) {
+  if (props.statistika) {
+    const x = resS(props.statistika);
+    r = x.r;
+    titulek = x.titulek;
+    diagram = x.diagram;
+  } else if (props.grafy) {
     const x = resG(props.grafy);
     r = x.r;
     titulek = x.titulek;
