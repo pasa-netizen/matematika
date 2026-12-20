@@ -14,6 +14,7 @@ import ObrazekKruh from './ObrazekKruh';
 import ObrazekUhel from './ObrazekUhel';
 import ObrazekTrojuhelnik from './ObrazekTrojuhelnik';
 import ObrazekZobrazeni from './ObrazekZobrazeni';
+import ObrazekCtyruhelnik from './ObrazekCtyruhelnik';
 import VolbaBodu from './VolbaBodu';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
@@ -108,6 +109,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.obrazekUhel && <ObrazekUhel o={p.obrazekUhel} />}
         {p.obrazekTrojuhelnik && <ObrazekTrojuhelnik o={p.obrazekTrojuhelnik} />}
         {p.obrazekZobrazeni && <ObrazekZobrazeni o={p.obrazekZobrazeni} />}
+        {p.obrazekCtyruhelnik && <ObrazekCtyruhelnik o={p.obrazekCtyruhelnik} />}
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
         {p.dilky && <Dilky d={p.dilky} />}
         {p.graf && <GrafUmernosti g={p.graf} />}
@@ -140,6 +142,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.obrazekUhel && <ObrazekUhel o={p.obrazekUhel} />}
         {p.obrazekTrojuhelnik && <ObrazekTrojuhelnik o={p.obrazekTrojuhelnik} />}
         {p.obrazekZobrazeni && <ObrazekZobrazeni o={p.obrazekZobrazeni} />}
+        {p.obrazekCtyruhelnik && <ObrazekCtyruhelnik o={p.obrazekCtyruhelnik} />}
       {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
       {p.dilky && <Dilky d={p.dilky} />}
       {p.graf && <GrafUmernosti g={p.graf} />}

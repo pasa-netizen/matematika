@@ -30,6 +30,7 @@ import { zkontrolujPst } from './pravdepodobnost.ts';
 import { zkontrolujVypis } from './kombinatorika.ts';
 import { zkontrolujUhel, type ObrazekU, type RadaUhlu, type TvarUhlu } from './uhly.ts';
 import type { ObrazekTr } from './trojuhelnik.ts';
+import type { ObrazekC } from './ctyruhelniky.ts';
 import { zkontrolujBodSite, type ObrazekSit, type ObrazekZ, type RadaBodu } from './zobrazeni.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
 
@@ -208,6 +209,8 @@ export interface Priklad {
   obrazekZobrazeni?: ObrazekZ;
   /** obrázek k postupu řešení: vzor, obraz a konstrukce (témata 2.29, 2.30) */
   obrazekReseni?: ObrazekZ;
+  /** čtyřúhelník s popisky úhlů a stran, značkami rovnoběžných a shodných stran, úhlopříčkami a osami (téma 2.31) */
+  obrazekCtyruhelnik?: ObrazekC;
   napoveda: string;
 }
 

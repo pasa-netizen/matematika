@@ -1,0 +1,330 @@
+---
+tema: "2.31"
+nazev: Čtyřúhelníky
+popis: Roztřídíš čtyřúhelníky na rovnoběžníky, lichoběžníky a různoběžníky a poznáš čtverec, obdélník, kosočtverec, kosodélník i druhy lichoběžníků. Zjistíš, které vlastnosti stran, úhlů a úhlopříček má každý z nich, a dopočítáš chybějící úhly.
+---
+import ModelCtyruhelnik from '../../components/ModelCtyruhelnik';
+import ObrazekCtyruhelnik from '../../components/ObrazekCtyruhelnik';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaCtyruhelnik from '../../components/KalkulackaCtyruhelnik';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+import { TABULKA, VLASTNOSTI, bodyRovnobezniku, vzorovy } from '../../lib/ctyruhelniky';
+import TextSMat from '../../components/TextSMat';
+
+export const base = import.meta.env.BASE_URL;
+
+export const SLOUPCE = ['čtverec', 'obdélník', 'kosočtverec', 'kosodélník', 'rovnoramenný lichoběžník'];
+export const RADKY = ['protejsiShodne', 'vseStranyShodne', 'vsePrave', 'protejsiUhlyShodne', 'sousedni180', 'pulíSe', 'shodneUhlopricky', 'kolmeUhlopricky', 'pulíUhly', 'stredove'];
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>popsat čtyřúhelník: <strong>vrcholy</strong>, <strong>strany</strong> (sousední a protější), <strong>úhly</strong> a <strong>úhlopříčky</strong>,</li>
+    <li>využít <strong>součet vnitřních úhlů 360°</strong>,</li>
+    <li>roztřídit čtyřúhelníky podle rovnoběžných stran na <strong>rovnoběžníky, lichoběžníky a různoběžníky</strong>,</li>
+    <li>poznat <strong>čtverec, obdélník, kosočtverec a kosodélník</strong> a <strong>obecný, rovnoramenný a pravoúhlý lichoběžník</strong>,</li>
+    <li>používat jejich <strong>vlastnosti</strong>: shodné strany a úhly, úhlopříčky, osy a střed souměrnosti,</li>
+    <li>dopočítat <strong>úhly rovnoběžníku a lichoběžníku</strong> a úhly, které svírají úhlopříčky.</li>
+  </ul>
+  <p>Měl/a bys znát <a href={`${base}temata/uhly/`}>úhly u rovnoběžek</a> (téma 2.27), <a href={`${base}temata/trojuhelnik/`}>součet úhlů v trojúhelníku</a> (téma 2.28) a <a href={`${base}temata/osova-soumernost/`}>osovou</a> a <a href={`${base}temata/stredova-soumernost-posunuti-otoceni/`}>středovou souměrnost</a> (témata 2.29 a 2.30).</p>
+</div>
+
+## Co je čtyřúhelník
+
+Rozhlédni se: okno, dveře, stránka sešitu, dlaždice, papírový drak nebo boční stěna střechy. Všechno jsou čtyřúhelníky. Liší se tím, jestli mají rovnoběžné strany, pravé úhly a stejně dlouhé strany. Podle toho je budeme třídit.
+
+Čtyřúhelník $ABCD$ má čtyři **vrcholy** $A$, $B$, $C$, $D$ a čtyři **strany** $AB$, $BC$, $CD$, $DA$. Vrcholy jdou v názvu po obvodu za sebou.
+
+- **Sousední strany** mají společný vrchol, třeba $AB$ a $BC$. **Protější strany** společný vrchol nemají: $AB$ a $CD$, $BC$ a $DA$.
+- **Vnitřní úhly** značíme $\alpha$ u vrcholu $A$, $\beta$ u $B$, $\gamma$ u $C$ a $\delta$ (delta) u $D$. Protější úhly jsou $\alpha$ a $\gamma$, $\beta$ a $\delta$.
+- **Úhlopříčka** spojuje dva vrcholy, které spolu nesousedí. Čtyřúhelník má dvě úhlopříčky: $AC$ a $BD$.
+
+<ObrazekCtyruhelnik o={{ body: vzorovy('různoběžník'), uhly: ['α', 'β', 'γ', 'δ'], uhlopricky: true, znacky: false }} popis="Čtyřúhelník ABCD s vnitřními úhly alfa, beta, gama, delta a s čárkovanými úhlopříčkami AC a BD." />
+
+Většina čtyřúhelníků je **konvexní**: všechny vnitřní úhly jsou menší než $180^\circ$ a obě úhlopříčky leží uvnitř. **Nekonvexní** čtyřúhelník má jeden vrchol „vmáčknutý“ dovnitř, úhel u něj je větší než $180^\circ$. Dál budeme pracovat hlavně s konvexními čtyřúhelníky.
+
+## Součet vnitřních úhlů
+
+Vystřihni z papíru libovolný čtyřúhelník, utrhni mu všechny čtyři rohy a přilož je k sobě vrcholy do jednoho bodu. Vyplní kolem bodu celý plný úhel.
+
+Proč? Úhlopříčka rozdělí čtyřúhelník na **dva trojúhelníky**. Úhly obou trojúhelníků dohromady tvoří přesně úhly čtyřúhelníku. Každý trojúhelník má součet úhlů $180^\circ$, dva trojúhelníky $2 \cdot 180^\circ = 360^\circ$. Posouvej v modelu vrcholy a sleduj součet. Platí i pro nekonvexní čtyřúhelník, jen musíš vzít úhlopříčku, která leží uvnitř.
+
+<ModelCtyruhelnik client:visible vychozi="uhly" />
+
+<div class="box box-postup">
+  <div class="box-title">Součet vnitřních úhlů čtyřúhelníku</div>
+  <p>V každém čtyřúhelníku je $$\alpha + \beta + \gamma + \delta = 360^\circ$$</p>
+  <p>Čtvrtý úhel dopočítáš tak, že od $360^\circ$ odečteš součet tří známých úhlů.</p>
+</div>
+
+<ResenyPriklad ctyruhelnik={{ typ: 'ctvrtyUhel', alfa: '80°', beta: '100°', gama: '70°' }} />
+
+Se stupni a minutami počítáš stejně jako v tématu 2.27: $360^\circ = 359^\circ\,60'$.
+
+<ResenyPriklad ctyruhelnik={{ typ: 'ctvrtyUhel', alfa: "82° 35'", beta: '104°', gama: "71° 50'" }} />
+
+## Třídění podle rovnoběžných stran
+
+Nejdůležitější je, kolik dvojic **rovnoběžných stran** čtyřúhelník má. Rovnoběžné mohou být jen protější strany, dvojice jsou tedy nejvýš dvě:
+
+- **rovnoběžník** má obě dvojice protějších stran rovnoběžné,
+- **lichoběžník** má rovnoběžnou **právě jednu** dvojici protějších stran,
+- **různoběžník** nemá žádné dvě strany rovnoběžné.
+
+Na obrázcích se rovnoběžné strany označují šipkami, shodné strany čárkami a pravý úhel obloučkem s tečkou. Vyber v modelu ukázkový čtyřúhelník, nebo posouvej vrcholy ve čtvercové síti, a sleduj, kam čtyřúhelník patří.
+
+<ModelCtyruhelnik client:visible vychozi="trideni" />
+
+## Rovnoběžníky
+
+Rovnoběžníky se dál dělí podle dvou otázek: **Má pravý úhel?** a **Jsou sousední strany shodné?**
+
+<div class="tabulka-obal">
+
+| Rovnoběžník | sousední strany shodné | sousední strany různé |
+|---|---|---|
+| **pravoúhlý** (všechny úhly pravé) | **čtverec** | **obdélník** |
+| **kosoúhlý** (dva úhly ostré, dva tupé) | **kosočtverec** | **kosodélník** |
+
+</div>
+
+<div class="ctyr-galerie">
+  <figure><ObrazekCtyruhelnik o={{ body: vzorovy('čtverec') }} /><figcaption>čtverec</figcaption></figure>
+  <figure><ObrazekCtyruhelnik o={{ body: vzorovy('obdélník') }} /><figcaption>obdélník</figcaption></figure>
+  <figure><ObrazekCtyruhelnik o={{ body: vzorovy('kosočtverec') }} /><figcaption>kosočtverec</figcaption></figure>
+  <figure><ObrazekCtyruhelnik o={{ body: vzorovy('kosodélník') }} /><figcaption>kosodélník</figcaption></figure>
+</div>
+
+<div class="box box-pozor">
+  <div class="box-title">Čtverec a obdélník</div>
+  <p>Ve škole čtverec a obdélník rozlišujeme: obdélník má sousední strany různě dlouhé. Čtverec ale splňuje <strong>všechno, co platí pro každý obdélník</strong>, a také všechno, co platí pro každý kosočtverec. Někde se proto čtverci říká „zvláštní obdélník“. Na druhu nezáleží, jak je útvar natočený: čtverec postavený „na špičku“ je pořád čtverec.</p>
+</div>
+
+### Vlastnosti každého rovnoběžníku
+
+Z rovnoběžnosti stran plyne, že v každém rovnoběžníku:
+
+- jsou **protější strany shodné**,
+- jsou **protější úhly shodné**: $\gamma = \alpha$, $\delta = \beta$,
+- mají **sousední úhly dohromady $180^\circ$**: $\alpha + \beta = 180^\circ$. Strany $AD$ a $BC$ jsou rovnoběžné a strana $AB$ je jejich příčka, jako u rovnoběžek v tématu 2.27,
+- se **úhlopříčky navzájem půlí**, protínají se ve středu obou,
+- je útvar **středově souměrný** podle průsečíku úhlopříček.
+
+Proto nemůže mít rovnoběžník jen jeden pravý úhel. Sousední úhel k pravému má $180^\circ - 90^\circ = 90^\circ$ a protější úhly jsou shodné, takže pravé jsou všechny čtyři: $4 \cdot 90^\circ = 360^\circ$. Když pravý úhel nemá, má dva ostré a dva tupé úhly.
+
+<ResenyPriklad ctyruhelnik={{ typ: 'rovnobeznik', alfa: '65°' }} />
+
+Protější strany jsou shodné, proto má rovnoběžník dvě strany délky $a$ a dvě délky $b$:
+
+<ResenyPriklad ctyruhelnik={{ typ: 'obvod', druh: 'rovnobeznik', a: '4,5', b: '3' }} />
+
+## Úhlopříčky a souměrnost
+
+Úhlopříčky prozradí o rovnoběžníku hodně. Přepni model na úhlopříčky a vyzkoušej ukázkové útvary: kdy jsou úhlopříčky stejně dlouhé, kdy kolmé a kolik os souměrnosti útvar má.
+
+<ModelCtyruhelnik client:visible vychozi="uhlopricky" />
+
+<div class="tabulka-obal">
+  <table>
+    <thead>
+      <tr>
+        <th>Má…</th>
+        {SLOUPCE.map((d) => <th key={d}>{d}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {RADKY.map((v) => (
+        <tr key={v}>
+          <td><TextSMat text={VLASTNOSTI[v]} /></td>
+          {SLOUPCE.map((d) => <td key={d}>{TABULKA[d][v] ? '✓' : '–'}</td>)}
+        </tr>
+      ))}
+      <tr>
+        <td>počet os souměrnosti</td>
+        {SLOUPCE.map((d) => <td key={d}>{TABULKA[d].osy}</td>)}
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Z tabulky vyčteš, jak rovnoběžníky poznat podle úhlopříček: **stejně dlouhé** úhlopříčky mají jen pravoúhlé rovnoběžníky (čtverec a obdélník), **kolmé** úhlopříčky jen rovnoběžníky se shodnými stranami (čtverec a kosočtverec). Kosočtverec je souměrný podle obou úhlopříček, a proto jeho úhlopříčky **půlí vnitřní úhly**:
+
+<ResenyPriklad ctyruhelnik={{ typ: 'kosoctverec', alfa: '64°', hledam: 'AC' }} />
+
+Úhlopříčky obdélníku jsou stejně dlouhé a půlí se. Od průsečíku $S$ jsou proto všechny čtyři vrcholy stejně daleko a trojúhelník $ABS$ je **rovnoramenný**:
+
+<ResenyPriklad ctyruhelnik={{ typ: 'obdelnik', phi: '35°' }} />
+
+## Lichoběžníky
+
+Rovnoběžné strany lichoběžníku jsou **základny**, zbylé dvě strany jsou **ramena**. Vzdálenost základen je **výška** lichoběžníku. Podle ramen rozlišujeme:
+
+- **obecný** lichoběžník: ramena jsou různá a žádné není kolmé k základnám,
+- **rovnoramenný** lichoběžník: ramena jsou shodná,
+- **pravoúhlý** lichoběžník: jedno rameno je kolmé k základnám, u něj jsou **dva pravé úhly**. Rameno kolmé k jedné základně je kolmé i ke druhé: $180^\circ - 90^\circ = 90^\circ$.
+
+<div class="ctyr-galerie">
+  <figure><ObrazekCtyruhelnik o={{ body: vzorovy('obecný lichoběžník') }} /><figcaption>obecný</figcaption></figure>
+  <figure><ObrazekCtyruhelnik o={{ body: vzorovy('rovnoramenný lichoběžník') }} /><figcaption>rovnoramenný</figcaption></figure>
+  <figure><ObrazekCtyruhelnik o={{ body: vzorovy('pravoúhlý lichoběžník') }} /><figcaption>pravoúhlý</figcaption></figure>
+</div>
+
+Základny jsou rovnoběžné a rameno je jejich příčka. Proto mají **úhly při jednom rameni dohromady $180^\circ$**: $\alpha + \delta = 180^\circ$ a $\beta + \gamma = 180^\circ$. Úhly při téže základně, třeba $\alpha$ a $\beta$, spolu obecně nesouvisí.
+
+<ResenyPriklad ctyruhelnik={{ typ: 'lichobeznik', druh: 'obecny', x: '70°', y: '55°', hledam: 'gama' }} />
+
+Rovnoramenný lichoběžník je **osově souměrný** podle přímky, která prochází středy obou základen. Proto má **shodné úhly při každé základně** a **stejně dlouhé úhlopříčky**. Úhlopříčky lichoběžníku se ale nikdy nepůlí, to umí jen rovnoběžník.
+
+<ResenyPriklad ctyruhelnik={{ typ: 'lichobeznik', druh: 'rovnoramenny', x: "62° 40'", hledam: 'delta' }} />
+
+<ResenyPriklad ctyruhelnik={{ typ: 'lichobeznik', druh: 'pravouhly', x: '58°', hledam: 'gama' }} />
+
+## Různoběžníky a deltoid
+
+Různoběžník nemá žádné rovnoběžné strany. Zvláštní různoběžník je **deltoid**, tvar papírového draka. Má **dvě dvojice shodných sousedních stran**, je souměrný podle jedné úhlopříčky a jeho úhlopříčky jsou **kolmé**. Kolmé úhlopříčky tedy nemá jen čtverec a kosočtverec.
+
+<ResenyPriklad ctyruhelnik={{ typ: 'osy', druh: 'deltoid' }} />
+
+## Jak poznat druh čtyřúhelníku
+
+Postupuj od nejhrubšího třídění k jemnějšímu. Nejdřív rozhodni podle rovnoběžných stran, jestli je to rovnoběžník, lichoběžník, nebo různoběžník. Pak se ptej na pravý úhel a na shodné strany (u lichoběžníku na ramena):
+
+<ResenyPriklad ctyruhelnik={{ typ: 'druh', dvojic: 2, pravy: false, sousedni: true }} />
+
+<ResenyPriklad ctyruhelnik={{ typ: 'druh', dvojic: 1, pravy: true, ramena: false }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Čtyřúhelníky</div>
+  <ol>
+    <li><strong>Součet úhlů:</strong> $\alpha + \beta + \gamma + \delta = 360^\circ$. Úhlopříčka rozdělí čtyřúhelník na dva trojúhelníky.</li>
+    <li><strong>Skupina:</strong> spočítej dvojice rovnoběžných stran. Dvě: rovnoběžník, právě jedna: lichoběžník, žádná: různoběžník.</li>
+    <li><strong>Rovnoběžník:</strong> pravý úhel a shodné sousední strany: čtverec; pravý úhel a různé strany: obdélník; bez pravého úhlu se shodnými stranami: kosočtverec; bez pravého úhlu s různými stranami: kosodélník.</li>
+    <li><strong>Každý rovnoběžník:</strong> protější strany i úhly shodné, sousední úhly dohromady $180^\circ$, úhlopříčky se půlí, je středově souměrný.</li>
+    <li><strong>Úhlopříčky:</strong> stejně dlouhé má čtverec a obdélník, kolmé čtverec a kosočtverec. U kosočtverce a čtverce půlí vnitřní úhly.</li>
+    <li><strong>Lichoběžník:</strong> úhly při jednom rameni dají $180^\circ$. Rovnoramenný má shodné úhly při základně a stejně dlouhé úhlopříčky, pravoúhlý dva pravé úhly.</li>
+    <li><strong>Osy souměrnosti:</strong> čtverec 4, obdélník a kosočtverec 2, rovnoramenný lichoběžník a deltoid 1, kosodélník 0.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si čtyřúhelník a vyznač, co znáš a co hledáš.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Dlaždice"
+  uloha="Dlaždice má tvar kosočtverce, jeho ostrý úhel měří $54^\circ$. Jak velký je tupý úhel dlaždice?"
+  uvaha="Kosočtverec je rovnoběžník. Ostrý a tupý úhel jsou sousední, leží u jedné strany."
+  ctyruhelnik={{ typ: 'rovnobeznik', alfa: '54°', hledam: 'beta' }}
+  odpoved="Tupý úhel dlaždice měří $126^\circ$. Dlaždice má dva úhly $54^\circ$ a dva úhly $126^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Průčelí chaty"
+  uloha="Průčelí chaty má tvar rovnoramenného lichoběžníku: dole je široké, nahoře užší a obě šikmé hrany jsou stejně dlouhé. Šikmá hrana svírá se spodní hranou úhel $62^\circ$. Jaký úhel svírá šikmá hrana s horní hranou?"
+  uvaha="Spodní a horní hrana jsou základny, šikmé hrany jsou ramena. Úhel u spodní a u horní hrany leží u téhož ramene."
+  ctyruhelnik={{ typ: 'lichobeznik', druh: 'rovnoramenny', x: '62°', hledam: 'delta' }}
+  odpoved="Šikmá hrana svírá s horní hranou úhel $118^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Pozemek"
+  uloha="Pozemek má tvar čtyřúhelníku $ABCD$. Geodet změřil v rozích $A$, $B$ a $C$ úhly $92^\circ\,15'$, $78^\circ\,40'$ a $105^\circ\,20'$. Jaký úhel naměří v rohu $D$?"
+  uvaha="Součet vnitřních úhlů čtyřúhelníku je $360^\circ$."
+  ctyruhelnik={{ typ: 'ctvrtyUhel', alfa: "92° 15'", beta: "78° 40'", gama: "105° 20'" }}
+  odpoved="V rohu $D$ naměří úhel $83^\circ\,45'$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Plot kolem zahrady"
+  uloha="Zahrada má tvar rovnoběžníku se stranami 32,5 m a 18 m. Kolik metrů pletiva je potřeba na plot kolem celé zahrady?"
+  uvaha="Délka plotu je obvod rovnoběžníku. Protější strany jsou shodné."
+  ctyruhelnik={{ typ: 'obvod', druh: 'rovnobeznik', a: '32,5', b: '18' }}
+  odpoved="Na plot je potřeba 101 m pletiva."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Vlajka"
+  uloha="Na obdélníkové vlajce jsou namalované obě úhlopříčky. Každá svírá s delší stranou vlajky úhel $34^\circ$. Úhlopříčky se protínají ve středu vlajky $S$. Jak velký je úhel $ASB$, kde $A$ a $B$ jsou dolní rohy vlajky?"
+  uvaha="Úhlopříčky obdélníku jsou stejně dlouhé a půlí se, trojúhelník $ABS$ je rovnoramenný."
+  ctyruhelnik={{ typ: 'obdelnik', phi: '34°' }}
+  odpoved="Úhlopříčky svírají úhel $112^\circ$. Druhý úhel mezi nimi, $BSC$, je vedlejší: $180^\circ - 112^\circ = 68^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Zahradní mřížka"
+  uloha="Zahradní mřížka je z latěk, které tvoří kosočtverce s ostrým úhlem $64^\circ$. Vodorovný drát vede po úhlopříčkách, které půlí ostré úhly. Jaký úhel svírá drát s laťkou?"
+  uvaha="Úhlopříčky kosočtverce půlí jeho vnitřní úhly."
+  ctyruhelnik={{ typ: 'kosoctverec', alfa: '64°', hledam: 'AC' }}
+  odpoved="Drát svírá s laťkou úhel $32^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Zkosený rám"
+  uloha="Rám obrazu je sbitý ze dvou lišt dlouhých 60 cm a dvou lišt dlouhých 40 cm, protější lišty jsou stejně dlouhé a rovnoběžné. Při převážení se rám zkosil, už nemá pravé úhly. Jaký čtyřúhelník teď rám tvoří?"
+  uvaha="Protější lišty zůstaly rovnoběžné. Sousední lišty jsou různě dlouhé a pravý úhel zmizel."
+  ctyruhelnik={{ typ: 'druh', dvojic: 2, pravy: false, sousedni: false }}
+  obrazekCtyruhelnik={{ body: bodyRovnobezniku(66, 6, 4), strany: ['60 cm', '40 cm', null, null] }}
+  odpoved="Rám tvoří kosodélník. Truhlář pozná, že rám zase má pravé úhly, když budou obě úhlopříčky stejně dlouhé."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Čtyři vnitřní úhly musí dát dohromady přesně $360^\circ$. V rovnoběžníku jsou protější úhly stejné a ostrý úhel leží vždy vedle tupého. V lichoběžníku dá $180^\circ$ každá dvojice úhlů u jednoho ramene. Úhel mezi úhlopříčkou a stranou kosočtverce je vždy ostrý, je to polovina vnitřního úhlu.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Součet úhlů 180°.** &nbsp; $\delta = 180^\circ - 80^\circ - 100^\circ - 70^\circ$, jako v trojúhelníku ✗<br />
+Čtyřúhelník se skládá ze dvou trojúhelníků: $\delta = 360^\circ - 80^\circ - 100^\circ - 70^\circ = 110^\circ$ ✓
+
+**2. Shodné sousední úhly rovnoběžníku.** &nbsp; $\alpha = 70^\circ$, tak $\beta = 70^\circ$, sousední úhly jsou prý shodné ✗<br />
+Shodné jsou **protější** úhly. Sousední mají dohromady $180^\circ$: $\beta = 180^\circ - 70^\circ = 110^\circ$ ✓
+
+**3. Lichoběžník: úhel od jiného ramene.** &nbsp; $\alpha = 70^\circ$, $\beta = 55^\circ$, tak $\gamma = 180^\circ - 70^\circ = 110^\circ$, doplněk úhlu u vrcholu A ✗<br />
+Úhel $\gamma$ leží u ramene $BC$ spolu s $\beta$: $\gamma = 180^\circ - 55^\circ = 125^\circ$ ✓
+
+**4. Natočený čtverec je kosočtverec.** &nbsp; Čtverec postavený na špičku vypadá jako kosočtverec ✗<br />
+Druh nezávisí na natočení. Má pravé úhly a shodné strany, je to čtverec ✓
+
+**5. Kosočtverec má pravé úhly.** &nbsp; Kosočtverec je „šikmý čtverec“, takže má pravé úhly ✗<br />
+Kosočtverec má všechny strany shodné, ale **žádný** pravý úhel. Se shodnými stranami a pravým úhlem by to byl čtverec ✓
+
+**6. Kolmé úhlopříčky obdélníku.** &nbsp; Úhlopříčky obdélníku jsou na sebe kolmé ✗<br />
+Úhlopříčky obdélníku jsou stejně dlouhé a půlí se. Kolmé jsou jen u čtverce a kosočtverce ✓
+
+**7. Nepůlený úhel kosočtverce.** &nbsp; $\alpha = 64^\circ$, úhlopříčka $AC$ svírá se stranou $AB$ úhel $64^\circ$, jako celý úhel ✗<br />
+Úhlopříčka úhel půlí: $64^\circ : 2 = 32^\circ$ ✓
+
+**8. Rovnoramenný lichoběžník: špatná dvojice shodných úhlů.** &nbsp; $\alpha = 62^\circ$, tak $\delta = 62^\circ$, protože úhly lichoběžníku jsou prý souměrné ✗<br />
+Shodné jsou úhly při **téže základně**: $\beta = \alpha$. Úhly při rameni dají $180^\circ$: $\delta = 180^\circ - 62^\circ = 118^\circ$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Kalkulačka dopočítá čtvrtý úhel, úhly rovnoběžníku i lichoběžníku, úhly s úhlopříčkami kosočtverce a obdélníku, obvod a druh čtyřúhelníku z jeho vlastností. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaCtyruhelnik client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Úhel piš ve stupních a minutách, třeba `63° 35'` nebo jen `63 35`. Délky piš bez jednotky.
+
+<Procvicovani client:visible sada="ctyruhelniky" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od pojmenování čtyřúhelníku po vlastnosti úhlopříček a slovní úlohu.
+
+<KontrolniTest client:visible sada="ctyruhelniky" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/trojuhelnik/`}>trojúhelník</a> (téma 2.28) a <a href={`${base}temata/uhly/`}>úhly u rovnoběžek</a> (téma 2.27), <a href={`${base}temata/osova-soumernost/`}>osová</a> a <a href={`${base}temata/stredova-soumernost-posunuti-otoceni/`}>středová souměrnost</a> (témata 2.29 a 2.30).
+- **Potom:** shodnost trojúhelníků a věty sss, sus, usu (téma 2.32), kterými se vlastnosti rovnoběžníku dají dokázat, a konstrukce čtyřúhelníků (téma 2.33).
+- **Souvisí:** <a href={`${base}temata/obsah-rovnobezniku-a-lichobezniku/`}>obsah rovnoběžníku a lichoběžníku</a> (téma 2.20), <a href={`${base}temata/obvod-a-obsah-mnohouhelniku/`}>obvod a obsah čtverce a obdélníku</a> (téma 2.18) a <a href={`${base}temata/povrch-a-objem-hranolu/`}>hranoly</a> (téma 2.22), jejichž podstavou bývá čtyřúhelník.

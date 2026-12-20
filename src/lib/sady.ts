@@ -47,6 +47,7 @@ import { generuj as genUhly } from './generator-uhly.ts';
 import { generuj as genTrojuhelnik } from './generator-trojuhelnik.ts';
 import { generuj as genOsova } from './generator-osova.ts';
 import { generuj as genShodnosti } from './generator-shodnosti.ts';
+import { generuj as genCtyruhelniky } from './generator-ctyruhelniky.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1091,6 +1092,27 @@ export const SADY = {
       { u: 3, typ: 'slozeniTyp' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Obraz bodu vyber kliknutím do sítě (nebo šipkami pod sítí).',
+  },
+  ctyruhelniky: {
+    generuj: genCtyruhelniky,
+    popisUrovni: {
+      1: 'Pojmenuj čtyřúhelník podle značek, skupina podle rovnoběžných stran ve čtvercové síti, protější strany a úhlopříčky, čtvrtý úhel ze součtu 360°.',
+      2: 'Úhly rovnoběžníku a lichoběžníku, čtvrtý úhel ve stupních a minutách, druh podle vlastností stran a úhlopříček, počet os souměrnosti.',
+      3: 'Platí vlastnost pro každý útvar?, pravdivá tvrzení, úhly s úhlopříčkami kosočtverce a obdélníku, slovní úlohy: rám, dlaždice, štít, pozemek, plot.',
+    },
+    klic: 'procvicovani-ctyruhelniky',
+    dovednost: 'Čtyřúhelníky ovládáš: roztřídíš je podle definujících vlastností, víš, které vlastnosti má každý druh, a dopočítáš jejich úhly.',
+    test: [
+      { u: 1, typ: 'pojmenuj' },
+      { u: 1, typ: 'skupina' },
+      { u: 1, typ: 'ctvrtyUhel' },
+      { u: 2, typ: 'rovnobeznik' },
+      { u: 2, typ: 'lichobeznik' },
+      { u: 2, typ: 'podleVlastnosti' },
+      { u: 3, typ: 'vlastnost' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: "Vyřeš všechny příklady, pak klikni na Vyhodnotit. Úhel piš ve stupních a minutách, třeba 63° 35' nebo jen 63 35 (stupně, mezera, minuty). Délky piš bez jednotky.",
   },
 } satisfies Record<string, Sada>;
 
