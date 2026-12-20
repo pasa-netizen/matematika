@@ -6,7 +6,7 @@
 
 import { useId } from 'preact/hooks';
 import TextSMat from './TextSMat';
-import { oblastiVenn, type DiagramZadani, type Osa, type UzelStromu } from '../lib/grafy';
+import { oblastiVenn, type DiagramZadani, type Osa, type UzelStromu, type UzelStromuPst } from '../lib/grafy';
 
 const BARVY = ['var(--g1)', 'var(--g2)', 'var(--g3)', 'var(--g4)', 'var(--g5)', 'var(--g6)'];
 const W = 320;
@@ -53,11 +53,33 @@ export function popisDiagramu(d: DiagramZadani): string {
     d.deti.forEach((u) => projdi(u, [u.popis]));
     return `Stromový diagram, ${cesty.length} ${cesty.length >= 2 && cesty.length <= 4 ? 'cesty' : 'cest'}: ${cesty.join('; ')}.`;
   }
-  return `Tabulka: ${d.hlavicka.join(', ')}.`;
+  if (d.druh === 'stupnicePst') return `Stupnice pravděpodobnosti od 0 (nemožný jev) přes 1/2 do 1 (jistý jev). ${d.body.map((b) => `${b.popis}: ${zlomekText(b.p)}`).join('; ')}.`;
+  if (d.druh === 'stromPst') {
+    const cesty: string[] = [];
+    const projdi = (u: UzelStromuPst[], pred: string[]) =>
+      u.forEach((x) => {
+        const c = [...pred, `${x.nazev} (${zlomekText(x.p, d.desetinne)})`];
+        if (x.deti) projdi(x.deti, c);
+        else cesty.push(`${c.join(', potom ')}${x.soucin ? `, celkem ${zlomekText(x.soucin, d.desetinne)}` : ''}${x.zvyraznit ? ', vyznačeno' : ''}`);
+      });
+    projdi(d.uzly, []);
+    return `Stromový diagram${d.urovne ? ` (${d.urovne.join(', ')})` : ''}. Cesty: ${cesty.join('; ')}.`;
+  }
+  return `Tabulka: ${d.hlavicka.filter(Boolean).join(', ')}.`;
+}
+
+/** Zlomek [c, j] jako text „3/8“, nebo desetinné číslo „0,375“. */
+function zlomekText([c, j]: [number, number], desetinne = false): string {
+  if (desetinne) {
+    for (let k = 0; k <= 4; k++) if (Number.isInteger((c * 10 ** k) / j)) return cislo(c / j);
+  }
+  return j === 1 ? String(c) : `${c}/${j}`;
 }
 
 export default function Diagram({ d }: { d: DiagramZadani }) {
   if (d.druh === 'tabulka') return <Tabulka d={d} />;
+  if (d.druh === 'stupnicePst') return <figure class="diagram diagram-stupnice"><StupnicePst d={d} /></figure>;
+  if (d.druh === 'stromPst') return <figure class="diagram diagram-strompst"><StromPst d={d} /></figure>;
   if (d.druh === 'strom') return <Strom d={d} />;
   return (
     <figure class={`diagram diagram-${d.druh}`}>
@@ -68,7 +90,7 @@ export default function Diagram({ d }: { d: DiagramZadani }) {
 
 function Tabulka({ d }: { d: Extract<DiagramZadani, { druh: 'tabulka' }> }) {
   return (
-    <figure class="diagram diagram-tabulka">
+    <figure class={`diagram diagram-tabulka${d.mrizka ? ' diagram-tabulka-mrizka' : ''}${d.souhrnnySloupec ? ' diagram-tabulka-souhrn' : ''}`}>
       <div class="diagram-tabulka-obal">
         <table>
           <thead>
@@ -83,17 +105,22 @@ function Tabulka({ d }: { d: Extract<DiagramZadani, { druh: 'tabulka' }> }) {
           <tbody>
             {d.radky.map((r, i) => (
               <tr key={i} class={i === d.zvyraznitRadek ? 'souhrn' : undefined}>
-                {r.map((c, j) =>
-                  j === 0 ? (
-                    <th key={j} scope="row">
+                {r.map((c, j) => {
+                  const zv = d.zvyraznitBunky?.some(([a, b]) => a === i && b === j) ? 'bunka-zv' : '';
+                  const tl = !zv && d.ztlumitBunky?.some(([a, b]) => a === i && b === j) ? 'bunka-tl' : '';
+                  const sum = d.souhrnnySloupec && j === r.length - 1 ? 'souhrn-sloupec' : '';
+                  const cls = [zv, tl, sum].filter(Boolean).join(' ') || undefined;
+                  return j === 0 ? (
+                    <th key={j} scope="row" class={cls}>
                       <TextSMat text={c} />
                     </th>
                   ) : (
-                    <td key={j} class={d.zvyraznitBunky?.some(([a, b]) => a === i && b === j) ? 'bunka-zv' : d.ztlumitBunky?.some(([a, b]) => a === i && b === j) ? 'bunka-tl' : undefined}>
+                    <td key={j} class={cls}>
+                      {zv && <span class="visually-hidden">vyznačeno: </span>}
                       <TextSMat text={c} />
                     </td>
-                  ),
-                )}
+                  );
+                })}
               </tr>
             ))}
           </tbody>
@@ -490,6 +517,141 @@ function Venn({ d }: { d: Extract<DiagramZadani, { druh: 'venn' }> }) {
           </text>
         );
       })}
+    </svg>
+  );
+}
+
+/** Stupnice pravděpodobnosti od 0 do 1 se slovy a vyznačenými jevy (téma 2.44). */
+function StupnicePst({ d }: { d: Extract<DiagramZadani, { druh: 'stupnicePst' }> }) {
+  const x0 = 22;
+  const x1 = W - 22;
+  const sx = (p: number) => x0 + p * (x1 - x0);
+  // popisky bodů nad osou do řádků, aby se nepřekrývaly
+  const radky: [number, number][][] = [];
+  const body = [...d.body]
+    .map((b) => ({ ...b, v: b.p[0] / b.p[1], text: `${b.popis} (${zlomekText(b.p)})` }))
+    .sort((a, b) => a.v - b.v)
+    .map((b) => {
+      const w = sirka(b.text, 12.5) + 8;
+      const x = Math.min(Math.max(sx(b.v), x0 - 14 + w / 2), x1 + 14 - w / 2);
+      let r = 0;
+      while ((radky[r] ?? []).some(([a, c]) => x - w / 2 < c && x + w / 2 > a)) r++;
+      (radky[r] ??= []).push([x - w / 2, x + w / 2]);
+      return { ...b, x, r };
+    });
+  const nR = Math.max(1, radky.length);
+  const y = 20 + nR * 20;
+  const H = y + 56;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={popisDiagramu(d)}>
+      <rect x={x0} y={y - 4} width={(x1 - x0) / 2} height={8} rx={4} fill="var(--g1)" opacity={0.25} />
+      <rect x={sx(0.5)} y={y - 4} width={(x1 - x0) / 2} height={8} rx={4} fill="var(--g3)" opacity={0.3} />
+      <line x1={x0} y1={y} x2={x1} y2={y} stroke="var(--ink-2)" stroke-width={1.5} />
+      {[0, 0.25, 0.5, 0.75, 1].map((p) => (
+        <line key={p} x1={sx(p)} y1={y - (p === 0.25 || p === 0.75 ? 4 : 8)} x2={sx(p)} y2={y + (p === 0.25 || p === 0.75 ? 4 : 8)} stroke="var(--ink-2)" stroke-width={1.5} />
+      ))}
+      <text x={sx(0)} y={y + 22} text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">0</text>
+      <text x={sx(0.5)} y={y + 22} text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">1/2</text>
+      <text x={sx(1)} y={y + 22} text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">1</text>
+      <text x={x0 - 14} y={y + 40} font-size="12" fill="var(--ink-2)">nemožný</text>
+      <text x={sx(0.25)} y={y + 22} text-anchor="middle" font-size="12" fill="var(--ink-2)">málo pravděp.</text>
+      <text x={sx(0.5)} y={y + 40} text-anchor="middle" font-size="12" fill="var(--ink-2)">půl na půl</text>
+      <text x={sx(0.75)} y={y + 22} text-anchor="middle" font-size="12" fill="var(--ink-2)">pravděpodobný</text>
+      <text x={x1 + 14} y={y + 40} text-anchor="end" font-size="12" fill="var(--ink-2)">jistý</text>
+      {body.map((b, i) => {
+        const ty = y - 17 - b.r * 20;
+        return (
+          <g key={i}>
+            <line x1={sx(b.v)} y1={y - 6} x2={sx(b.v)} y2={ty + 4} stroke="var(--accent)" stroke-width={1.2} />
+            <circle cx={sx(b.v)} cy={y} r={5.5} fill="var(--accent)" stroke="var(--bg-elev)" stroke-width={1.5} />
+            <text x={b.x} y={ty} text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)" style={HALO}>
+              {b.text}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** Stromový diagram (téma 2.44): uzly po sloupcích, na větvích pravděpodobnosti, u listů pravděpodobnost cesty. */
+function StromPst({ d }: { d: Extract<DiagramZadani, { druh: 'stromPst' }> }) {
+  interface Bod {
+    u: UzelStromuPst;
+    x: number;
+    y: number;
+    w: number;
+    zv: boolean;
+    rodic: number;
+  }
+  const hloubka = (u: UzelStromuPst[]): number => 1 + Math.max(0, ...u.map((x) => (x.deti ? hloubka(x.deti) : 0)));
+  const D = hloubka(d.uzly);
+  const listu = (u: UzelStromuPst[]): number => u.reduce((s, x) => s + (x.deti ? listu(x.deti) : 1), 0);
+  const L = listu(d.uzly);
+  const sp = L > 6 ? 30 : 36;
+  const top = d.urovne ? 24 : 8;
+  const H = top + L * sp + 2;
+  // dvoustupňový strom se vejde na užší plátno, a tak se na telefonu vykreslí větší
+  const WS = D <= 2 ? 284 : W;
+  const prava = 80;
+  const x0 = 10;
+  const dx = (WS - prava - x0) / D;
+  const body: Bod[] = [];
+  let dalsiList = 0;
+  const vyznacen = (u: UzelStromuPst): boolean => (u.deti ? u.deti.some(vyznacen) : !!u.zvyraznit);
+  const umisti = (u: UzelStromuPst, k: number, rodic: number): number => {
+    const i = body.length;
+    body.push({ u, x: x0 + (k + 1) * dx, y: 0, w: sirka(u.nazev, 13.5) + 6, zv: vyznacen(u), rodic });
+    if (u.deti) {
+      const ys = u.deti.map((c) => body[umisti(c, k + 1, i)].y);
+      body[i].y = (Math.min(...ys) + Math.max(...ys)) / 2;
+    } else {
+      body[i].y = top + sp * (dalsiList++ + 0.5);
+    }
+    return i;
+  };
+  d.uzly.forEach((u) => umisti(u, 0, -1));
+  const koren = { x: x0, y: (Math.min(...body.filter((b) => b.rodic === -1).map((b) => b.y)) + Math.max(...body.filter((b) => b.rodic === -1).map((b) => b.y))) / 2 };
+  return (
+    <svg viewBox={`0 0 ${WS} ${H}`} role="img" aria-label={popisDiagramu(d)}>
+      {d.urovne?.map((t, k) => (
+        <text key={k} x={x0 + (k + 1) * dx - dx / 2} y={14} text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-3)">
+          {t}
+        </text>
+      ))}
+      {body.map((b, i) => {
+        const r = b.rodic >= 0 ? body[b.rodic] : null;
+        const ax = r ? r.x + r.w / 2 : koren.x;
+        const ay = r ? r.y : koren.y;
+        const bx = b.x - b.w / 2;
+        return <line key={`l${i}`} x1={ax} y1={ay} x2={bx} y2={b.y} stroke={b.zv ? 'var(--accent)' : 'var(--line-strong)'} stroke-width={b.zv ? 2.6 : 1.5} />;
+      })}
+      <circle cx={koren.x} cy={koren.y} r={3.5} fill="var(--ink-2)" />
+      {body.map((b, i) => {
+        const r = b.rodic >= 0 ? body[b.rodic] : null;
+        const ax = r ? r.x + r.w / 2 : koren.x;
+        const ay = r ? r.y : koren.y;
+        const bx = b.x - b.w / 2;
+        // popisek u konce větve (blíž k dítěti), aby se popisky sousedních větví nepřekrývaly
+        const t = 0.6;
+        return (
+          <text key={`p${i}`} x={ax + (bx - ax) * t} y={ay + (b.y - ay) * t + 4} text-anchor="middle" font-size="12.5" font-weight="600" fill={b.zv ? 'var(--accent)' : 'var(--ink-2)'} style={HALO}>
+            {zlomekText(b.u.p, d.desetinne)}
+          </text>
+        );
+      })}
+      {body.map((b, i) => (
+        <g key={`u${i}`}>
+          <text x={b.x} y={b.y + 5} text-anchor="middle" font-size="13.5" font-weight="700" fill={b.zv ? 'var(--accent)' : 'var(--ink)'}>
+            {b.u.nazev}
+          </text>
+          {b.u.soucin && (
+            <text x={b.x + b.w / 2 + 3} y={b.y + 4.5} font-size="12" font-weight={b.u.zvyraznit ? 700 : 400} fill={b.u.zvyraznit ? 'var(--accent)' : 'var(--ink-2)'}>
+              {`${b.u.konec && b.u.konec.length <= 4 ? `${b.u.konec}: ` : ''}${zlomekText(b.u.soucin, d.desetinne)}`}
+            </text>
+          )}
+        </g>
+      ))}
     </svg>
   );
 }
