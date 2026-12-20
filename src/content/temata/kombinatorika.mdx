@@ -1,0 +1,236 @@
+---
+tema: "2.43"
+nazev: "Kombinatorika: všechny možnosti, stromový diagram, s vracením / bez vracení"
+popis: Najdeš všechny možnosti, které splňují dané podmínky, a vypíšeš je systematicky, aby žádná nechyběla a žádná se neopakovala. Nakreslíš stromový diagram a spočítáš možnosti pravidlem součinu. Rozlišíš výběr s vracením a bez vracení i situace, kdy na pořadí záleží a kdy ne. Naučíš se počítat přes negaci.
+---
+import ModelKombinatorika from '../../components/ModelKombinatorika';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaKombinatorika from '../../components/KalkulackaKombinatorika';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>najít <strong>všechny možnosti</strong>, které splňují víc podmínek, a počítat s <strong>negací</strong> („ne“, „ani“, „aspoň jeden“),</li>
+    <li><strong>systematicky vypsat</strong> všechny možnosti a nakreslit <strong>stromový diagram</strong>,</li>
+    <li>spočítat možnosti <strong>pravidlem součinu</strong>, i když je jich tolik, že se vypsat nedají,</li>
+    <li>rozlišit výběr <strong>s vracením</strong> a <strong>bez vracení</strong>,</li>
+    <li>poznat, kdy <strong>na pořadí záleží</strong> a kdy ne,</li>
+    <li>spočítat, kolik čísel jde složit z daných číslic, třeba jen sudých.</li>
+  </ul>
+  <p>Hodí se umět číst <a href={`${base}temata/grafy-a-diagramy/`}>Vennovy diagramy</a> (téma 2.40) a zapsat součin stejných čísel <a href={`${base}temata/mocniny-velka-a-mala-cisla/`}>mocninou</a> (téma 2.14).</p>
+</div>
+
+## Kolik je možností?
+
+Ráno si v bufetu kupuješ svačinu: jedno pečivo (rohlík, bagetu, nebo housku) a jedno pití (čaj, nebo džus). Kolik různých svačin si můžeš koupit? Podobnou „svačinovou kombinaci“ uvádí jako ilustraci i RVP. Nejjistější je vypsat všechny možnosti. Aby žádná nechyběla, nakresli **stromový diagram**: z jednoho bodu vedou větve pro pečivo a z konce každé z nich větve pro pití.
+
+<ResenyPriklad kombinatorika={{ typ: 'soucin', skupiny: [{ nazev: 'pečivo', moznosti: ['rohlík', 'bageta', 'houska'] }, { nazev: 'pití', moznosti: ['čaj', 'džus'] }] }} />
+
+Každá **cesta** stromem zleva doprava je jedna svačina. Cest je 6, protože z každé ze 3 větví pečiva vedou 2 větve pití. Stejný počet ti dá násobení $3 \cdot 2 = 6$.
+
+## Systematický výpis a stromový diagram
+
+Ilustrativní úloha z RVP: Martin hodí najednou mincí 1 Kč, 2 Kč a 5 Kč. Každá mince padne lícem (L), nebo rubem (R). Jaké jsou všechny možné výsledky?
+
+<ResenyPriklad kombinatorika={{ typ: 'soucin', skupiny: [{ nazev: '1 Kč', moznosti: ['L', 'R'] }, { nazev: '2 Kč', moznosti: ['L', 'R'] }, { nazev: '5 Kč', moznosti: ['L', 'R'] }] }} />
+
+Strom má 8 cest: LLL, LLR, LRL, LRR, RLL, RLR, RRL, RRR. Výsledek LLR (koruna a dvoukoruna lícem, pětikoruna rubem) je jiný než RLL, protože každá mince je jiná.
+
+<div class="box box-postup">
+  <div class="box-title">Jak vypsat všechny možnosti</div>
+  <ol>
+    <li>Rozděl situaci na <strong>kroky</strong>: první mince, druhá mince, třetí mince. Nebo pečivo, pak pití.</li>
+    <li>Vypisuj <strong>podle pravidla</strong>: první krok podrž a postupně měň jen poslední krok. Až vyčerpáš všechny možnosti, posuň o jedno dřív (jako u počítadla kilometrů). Náhodný výpis skoro vždy něco vynechá, nebo zopakuje.</li>
+    <li>Pomůže <strong>stromový diagram</strong> nebo <strong>tabulka</strong>. Každá cesta stromem je jeden výsledek.</li>
+    <li><strong>Zkontroluj počet</strong> pravidlem součinu (níže). U mincí $2 \cdot 2 \cdot 2 = 8$.</li>
+  </ol>
+</div>
+
+## Pravidlo součinu
+
+Strom se rychle rozrůstá. Když máš 4 trička, 5 tepláků a 3 mikiny, je oblečení $4 \cdot 5 \cdot 3 = 60$ (příklad z Third Space Learning). Strom se 60 cestami kreslit nechceš. Nemusíš: stačí znát, kolik možností má každý krok.
+
+<div class="box box-postup">
+  <div class="box-title">Pravidlo součinu</div>
+  <p>Když má první krok $a$ možností a ke každé z nich má druhý krok $b$ možností, je všech možností $a \cdot b$. Při dalších krocích násobíš dál.</p>
+</div>
+
+Zámek na kolo se třemi kolečky s číslicemi 0 až 9 má $10 \cdot 10 \cdot 10 = 1\,000$ kódů (Math is Fun). Šestimístný kód má $10^6 = 1\,000\,000$ možností (Wikipedie, heslo Variace). Proto je delší kód bezpečnější.
+
+## S vracením, nebo bez vracení?
+
+V sáčku je 5 kuliček s čísly 1 až 5. Vytáhneš kuličku, zapíšeš číslo, **vrátíš ji zpět** a táhneš znovu (ilustrativní úloha RVP). Ve druhém tahu jsou v sáčku zase všechny kuličky, a tak může padnout i stejné číslo:
+
+<ResenyPriklad kombinatorika={{ typ: 'vyber', prvky: ['1', '2', '3', '4', '5'], k: 2, vraceni: true, poradi: true, tabulka: true, co: 'první číslo' }} />
+
+Jiná ilustrativní úloha RVP: máš čtyři karty, žlutou (Ž), modrou (M), červenou (Č) a zelenou (Z). Vytáhneš kartu, **nevrátíš ji** a vytáhneš druhou. Karta, kterou už držíš, podruhé přijít nemůže. Druhý tah má proto o jednu možnost méně:
+
+<ResenyPriklad kombinatorika={{ typ: 'vyber', prvky: ['Ž', 'M', 'Č', 'Z'], k: 2, vraceni: false, poradi: true, urovne: ['1. karta', '2. karta'], co: 'první kartu' }} />
+
+<div class="box box-postup">
+  <div class="box-title">S vracením a bez vracení</div>
+  <ul>
+    <li><strong>S vracením</strong> (předmět se vrací, číslice nebo písmeno se smí opakovat): každý krok má zase všech $n$ možností. Dva tahy: $n \cdot n$.</li>
+    <li><strong>Bez vracení</strong> (předmět se nevrací, každý může být vybrán jen jednou): každý další krok má o jednu možnost méně. Dva tahy: $n \cdot (n - 1)$, tři tahy: $n \cdot (n - 1) \cdot (n - 2)$.</li>
+  </ul>
+</div>
+
+Bez vracení se vybírají třeba místa na stupních vítězů. V závodě s 20 účastníky může být 1., 2. a 3. místo obsazeno $20 \cdot 19 \cdot 18 = 6\,840$ způsoby (Wikipedie, heslo Variace). Kdo vyhrál, nemůže být zároveň druhý. Tři kamarády A, B, C seřadíš do řady $3 \cdot 2 \cdot 1 = 6$ způsoby: ABC, ACB, BAC, BCA, CAB, CBA (Wikipedie, heslo Permutace).
+
+## Záleží na pořadí?
+
+Ilustrativní úloha RVP: turnaje se účastní 4 družstva A, B, C, D a každé hraje s každým jedním zápasem. Kolik zápasů se odehraje? Zápas A s B je **tentýž** jako zápas B s A. Na pořadí nezáleží:
+
+<ResenyPriklad kombinatorika={{ typ: 'vyber', prvky: ['A', 'B', 'C', 'D'], k: 2, vraceni: false, poradi: false, urovne: ['družstvo', 'soupeř'] }} />
+
+Porovnej dvě podobné úlohy z Third Space Learning. Ze 24 žáků se volí předseda a zástupce: předseda Eva a zástupce Jan je jiná volba než naopak, na pořadí záleží a možností je $24 \cdot 23 = 552$. V lize 15 týmů hraje každý s každým jednou: zápas A–B je totéž co B–A, a tak se dělí dvěma: $\frac{15 \cdot 14}{2} = 105$ zápasů.
+
+<div class="box box-postup">
+  <div class="box-title">Dvě otázky před každým výpočtem</div>
+  <ol>
+    <li><strong>Vrací se vybraný prvek?</strong> Ano: $n \cdot n$. Ne: $n \cdot (n - 1)$.</li>
+    <li><strong>Záleží na pořadí?</strong> Když ne a vybíráš bez vracení dva prvky, vyděl výsledek dvěma, protože AB i BA jsi započítal/a jako dvě možnosti. U tří prvků dělíš $3 \cdot 2 \cdot 1 = 6$, protože tolika způsoby se dá seřadit každá trojice.</li>
+    <li>Když si nejsi jistý/á, vypiš si malou verzi úlohy (třeba se 3 prvky) a ověř, jestli vzorec sedí.</li>
+  </ol>
+</div>
+
+Někdy jsou v sáčku stejné předměty. Ilustrativní úloha RVP: v krabici jsou 3 bílé, 4 červené a 1 černá kulička. Náhodně vytáhneme dvojici. Jaké barvy může mít? Kuličky stejné barvy od sebe nerozeznáš, a tak výsledky zapisuješ jen barvami:
+
+<ResenyPriklad kombinatorika={{ typ: 'sacek', obsah: [['bílá', 3], ['červená', 4], ['černá', 1]], poradi: false }} />
+
+Dvojice černá–černá mezi výsledky není: černá kulička je jen jedna a bez vracení ji dvakrát vytáhnout nejde.
+
+## Podmínky a negace
+
+Často nejde o všechny možnosti, ale jen o ty, které **splňují podmínku**. Někdy je jednodušší spočítat ty, které ji **nesplňují** (negace), a odečíst je.
+
+Ilustrativní úloha RVP: ve třídě je 20 žáků. Florbal nebo tenis hraje 15 žáků, tenis 8 žáků a 2 z nich hrají obojí. Kolik žáků nehraje tenis?
+
+<ResenyPriklad kombinatorika={{ typ: 'venn', venn: { mnoziny: ['florbal', 'tenis'], celkem: 20, aNeboB: 15, b: 8, ab: 2 }, otazka: 'neB' }} />
+
+Z diagramu přečteš i další odpovědi: jen florbal hraje $15 - 8 = 7$ žáků, ani jeden sport $20 - 15 = 5$ žáků a jen jeden sport $7 + 6 = 13$ žáků.
+
+Čísla, která splňují dvě podmínky, vypíšeš tak, že nejdřív vypíšeš všechna čísla podle jedné podmínky a pak škrtáš:
+
+<ResenyPriklad kombinatorika={{ typ: 'podminky', od: 1, do: 50, podminky: [{ druh: 'nasobek', d: 4 }, { druh: 'neniNasobek', d: 3 }] }} />
+
+Kolik trojciferných čísel složíš z číslic 1, 2, 3 a 4? Wikipedie (heslo Variace) uvádí, že bez opakování číslic je jich $4 \cdot 3 \cdot 2 = 24$, s opakováním $4 \cdot 4 \cdot 4 = 64$. S podmínkou začni vždy **místem, kde podmínka je**. Sudé číslo končí sudou číslicí. A pozor na nulu: na začátku čísla být nesmí.
+
+<ResenyPriklad kombinatorika={{ typ: 'cisla', cifry: [0, 1, 2, 3], delka: 3, opakovani: false, podminka: 'sude' }} />
+
+Negace pomůže hlavně u slov **„aspoň jeden“**. Hodíš dvakrát kostkou. Ve kolika výsledcích padne aspoň jedna šestka? Spočítat výsledky bez šestky je snazší:
+
+<ResenyPriklad kombinatorika={{ typ: 'aspon', n: 6, k: 2, co1: 'šestka', co2: 'šestky', celek: 'výsledky' }} />
+
+Vyzkoušej si to v modelu. V první záložce měníš, z kolika druhů pečiva, náplně a pití vybíráš, a sleduješ, jak roste strom. Ve druhé táhneš dvě kuličky ze sáčku a přepínáš, jestli se kulička vrací a jestli záleží na pořadí. V tabulce uvidíš, které dvojice vypadnou. Pod každou záložkou jsou úkoly.
+
+<ModelKombinatorika client:visible />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Kolik je možností krok za krokem</div>
+  <ol>
+    <li><strong>Rozděl situaci na kroky</strong> (první volba, druhá volba …) a zjisti, kolik možností má každý krok.</li>
+    <li><strong>Výpis:</strong> postupuj systematicky, první krok podrž a měň poslední. Pomůže stromový diagram nebo tabulka.</li>
+    <li><strong>Pravidlo součinu:</strong> počty možností jednotlivých kroků vynásob.</li>
+    <li><strong>S vracením</strong> má každý krok všech $n$ možností, <strong>bez vracení</strong> každý další krok o jednu méně.</li>
+    <li><strong>Nezáleží na pořadí?</strong> Dvojice vyděl dvěma, trojice číslem $3 \cdot 2 \cdot 1 = 6$.</li>
+    <li><strong>Podmínka:</strong> začni místem s podmínkou (poslední číslice sudého čísla, nula ne na začátku).</li>
+    <li><strong>Negace:</strong> „aspoň jeden“ = všechny možnosti minus ty, kde to není ani jednou.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si projdi postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Podání rukou"
+  uloha="Na oslavě se sešlo 8 kamarádů a každý si s každým jednou podal ruku. Kolikrát si podali ruce?"
+  uvaha="Podání rukou A s B je totéž jako B s A: na pořadí nezáleží. Sám se sebou si nikdo ruku nepodává (bez vracení)."
+  kombinatorika={{ typ: 'vyber', prvky: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], k: 2, vraceni: false, poradi: false, strom: false }}
+  odpoved="Ruce si podali 28krát."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Předseda a místopředseda"
+  uloha="Třída má 24 žáků. Volí se předseda a místopředseda třídy. Kolik je možností, když jeden žák nemůže mít obě funkce?"
+  uvaha="Na pořadí záleží: předseda Eva a místopředseda Jan je jiná volba než předseda Jan a místopředseda Eva. Kdo je předseda, už místopředsedou být nemůže."
+  kombinatorika={{ typ: 'vyber', prvky: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24'], k: 2, vraceni: false, poradi: true, strom: false, co: 'předsedu' }}
+  odpoved="Je 552 možností."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Kartičky s číslicemi"
+  uloha="Máš kartičky s číslicemi 0, 2, 5 a 7. Kolik trojciferných lichých čísel z nich složíš? Každou kartičku můžeš použít jen jednou."
+  uvaha="Liché číslo končí lichou číslicí (5, nebo 7). Začni proto posledním místem. Nula nesmí být na začátku."
+  kombinatorika={{ typ: 'cisla', cifry: [0, 2, 5, 7], delka: 3, opakovani: false, podminka: 'liche' }}
+  odpoved="Složíš 8 lichých trojciferných čísel."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: PIN s nulou"
+  uloha="PIN má 4 číslice od 0 do 9 a číslice se mohou opakovat. Kolik PINů obsahuje aspoň jednu nulu?"
+  uvaha="„Aspoň jedna nula“ znamená jednu, dvě, tři i čtyři nuly. Rychlejší je negace: PINy úplně bez nuly."
+  kombinatorika={{ typ: 'aspon', n: 10, k: 4, co1: 'nula', co2: 'nuly', celek: 'PINy' }}
+  odpoved="Aspoň jednu nulu obsahuje 3 439 PINů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Kolo štěstí a mince"
+  uloha="Kolo štěstí má tři pole: 1, 2 a 3. Roztočíš ho a pak hodíš mincí, která padne lícem (L), nebo rubem (R). Vypiš všechny možné výsledky."
+  uvaha="Dva kroky: kolo (3 možnosti) a mince (2 možnosti). Pro každé číslo na kole vypiš oba výsledky mince."
+  kombinatorika={{ typ: 'soucin', skupiny: [{ nazev: 'kolo', moznosti: ['1', '2', '3'] }, { nazev: 'mince', moznosti: ['L', 'R'] }] }}
+  odpoved="Výsledků je 6: 1L, 1R, 2L, 2R, 3L, 3R."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+U každé chyby je, jak ji poznáš a jak to má být správně.
+
+**1. Sčítání místo násobení.** &nbsp; Ke 3 druhům pečiva a 2 druhům pití není 5 svačin. Ke každému pečivu patří obě pití: $3 \cdot 2 = 6$ ✓. Strom to ukáže: 6 cest.
+
+**2. Bez vracení se neubírá.** &nbsp; Dvě karty ze čtyř bez vracení nejsou $4 \cdot 4 = 16$ možností. Kartu, kterou držíš, znovu nevytáhneš: $4 \cdot 3 = 12$ ✓.
+
+**3. AB i BA, když na pořadí nezáleží.** &nbsp; Turnaj 4 družstev každé s každým nemá $4 \cdot 3 = 12$ zápasů. Každý zápas tak počítáš dvakrát (A–B i B–A): $\frac{4 \cdot 3}{2} = 6$ ✓.
+
+**4. Výpis bez pravidla.** &nbsp; Kdo vypisuje „jak ho napadne“, skoro vždy něco vynechá nebo zopakuje. Podrž první krok, měň poslední a na konci zkontroluj počet pravidlem součinu.
+
+**5. Nula na začátku.** &nbsp; Trojciferných čísel z číslic 0, 1, 2, 3 bez opakování není $4 \cdot 3 \cdot 2 = 24$, protože 012 není trojciferné číslo. Na první místo smějí jen 3 číslice: $3 \cdot 3 \cdot 2 = 18$ ✓.
+
+**6. Podmínka až na konci.** &nbsp; U sudých čísel nezačínej prvním místem. Začni posledním místem, kde podmínka je, a teprve pak doplň ostatní.
+
+**7. „Aspoň jedna“ sčítáním.** &nbsp; Aspoň jedna šestka na dvou kostkách není $6 + 6 = 12$ výsledků: výsledek 66 bys počítal/a dvakrát. Správně přes negaci: $36 - 25 = 11$ ✓.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní úlohu: skupiny, ze kterých vybíráš (svačina, oblečení), sadu, ze které taháš s vracením nebo bez něj, nebo číslice, ze kterých skládáš čísla. Kalkulačka nakreslí strom, vypíše všechny výsledky a ukáže výpočet. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaKombinatorika client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (čísla podle dvou podmínek a negace, dvě skupiny ve Vennově diagramu, dvě volby za sebou a jejich výpis), *Na cestě* (tři volby, turnaj, kódy, pořadí, který výpočet se hodí, čtení ze stromu) a *Splněno* (systematický výpis s vracením i bez vracení, dvojice bez ohledu na pořadí, sáček s kuličkami, čísla z číslic, „aspoň jeden“). Výsledky vypisuj oddělené čárkou, třeba AB, AC, BC.
+
+<Procvicovani client:visible sada="kombinatorika" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh: dvě skupiny s překryvem, pravidlo součinu, turnaj, kódy, výpis tahů bez vracení, výpis dvojic, čísla z číslic a negace „aspoň jeden“.
+
+<KontrolniTest client:visible sada="kombinatorika" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/grafy-a-diagramy/`}>Grafy a diagramy</a> (téma 2.40), hlavně Vennovy diagramy. Pravidlo součinu s mnoha stejnými činiteli je <a href={`${base}temata/mocniny-velka-a-mala-cisla/`}>mocnina</a> (téma 2.14): $10 \cdot 10 \cdot 10 = 10^3$.
+- **Souvisí:** <a href={`${base}temata/delitelnost/`}>Dělitelnost</a> (téma 2.01). Znaky dělitelnosti říkají, na kterou číslici má číslo končit.
+- **Potom:** pravděpodobnost (téma 2.44). Výpis všech výsledků je první krok k pravděpodobnosti: když víš, že tři mince dají 8 stejně možných výsledků a právě jeden z nich je LLL, je pravděpodobnost tří líců $\frac{1}{8}$.

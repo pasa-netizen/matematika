@@ -1338,6 +1338,17 @@ p {
   text-align: left;
   font-weight: 600;
 }
+.diagram-tabulka td.bunka-zv {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+.diagram-tabulka td.bunka-tl {
+  color: var(--ink-3);
+  background: var(--bg-sunk);
+}
+.diagram-strom {
+  max-width: 100%;
+}
 .diagram-tabulka tr.souhrn th,
 .diagram-tabulka tr.souhrn td {
   font-weight: 700;

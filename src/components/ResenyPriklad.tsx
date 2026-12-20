@@ -69,6 +69,7 @@ import GrafFunkce from './GrafFunkce';
 import Diagram from './Diagram';
 import { resG, type DiagramZadani, type ZadaniG } from '../lib/grafy';
 import { resS, type ZadaniS } from '../lib/statistika';
+import { resKomb, type ZadaniKomb } from '../lib/kombinatorika';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -231,6 +232,8 @@ interface Props {
   grafy?: ZadaniG;
   /** průměr, medián, modus, odlehlé hodnoty, vzorek (témata 2.41 a 2.42), např. {{ typ: 'prumer', data: [15, 19, 20, 0, 36] }} nebo {{ typ: 'median', data: [3, 13, 7, 5] }} */
   statistika?: ZadaniS;
+  /** kombinatorika (téma 2.43), např. {{ typ: 'soucin', skupiny: [{ nazev: 'pečivo', moznosti: ['rohlík', 'bageta'] }, …] }} nebo {{ typ: 'vyber', prvky: ['A', 'B', 'C'], k: 2, vraceni: false, poradi: false }} */
+  kombinatorika?: ZadaniKomb;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -271,7 +274,12 @@ export default function ResenyPriklad(props: Props) {
   let sl: ReseniSl | undefined;
   let grafF: GrafFunkceZadani | undefined;
   let diagram: DiagramZadani | undefined;
-  if (props.statistika) {
+  if (props.kombinatorika) {
+    const x = resKomb(props.kombinatorika);
+    r = x.r;
+    titulek = x.titulek;
+    diagram = x.diagram;
+  } else if (props.statistika) {
     const x = resS(props.statistika);
     r = x.r;
     titulek = x.titulek;

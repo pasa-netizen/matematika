@@ -6,7 +6,7 @@
 
 import { useId } from 'preact/hooks';
 import TextSMat from './TextSMat';
-import { oblastiVenn, type DiagramZadani, type Osa } from '../lib/grafy';
+import { oblastiVenn, type DiagramZadani, type Osa, type UzelStromu } from '../lib/grafy';
 
 const BARVY = ['var(--g1)', 'var(--g2)', 'var(--g3)', 'var(--g4)', 'var(--g5)', 'var(--g6)'];
 const W = 320;
@@ -47,11 +47,18 @@ export function popisDiagramu(d: DiagramZadani): string {
     const n = oblastiVenn(d.mnoziny);
     return `Vennův diagram, celek: ${d.univerzum}, množiny ${d.mnoziny.join(', ')}. ${d.oblasti.map((o, i) => `${n[i]}: ${o === null ? 'neznámé číslo' : cislo(o)}`).join(', ')}.`;
   }
+  if (d.druh === 'strom') {
+    const cesty: string[] = [];
+    const projdi = (u: UzelStromu, cesta: string[]) => (u.deti?.length ? u.deti.forEach((x) => projdi(x, [...cesta, x.popis])) : cesty.push(cesta.join(' – ')));
+    d.deti.forEach((u) => projdi(u, [u.popis]));
+    return `Stromový diagram, ${cesty.length} ${cesty.length >= 2 && cesty.length <= 4 ? 'cesty' : 'cest'}: ${cesty.join('; ')}.`;
+  }
   return `Tabulka: ${d.hlavicka.join(', ')}.`;
 }
 
 export default function Diagram({ d }: { d: DiagramZadani }) {
   if (d.druh === 'tabulka') return <Tabulka d={d} />;
+  if (d.druh === 'strom') return <Strom d={d} />;
   return (
     <figure class={`diagram diagram-${d.druh}`}>
       {d.druh === 'sloupcovy' || d.druh === 'spojnicovy' ? <Kategorie d={d} /> : d.druh === 'kruhovy' ? <Kruh d={d} /> : d.druh === 'bodovy' ? <Body d={d} /> : d.druh === 'teckovy' ? <Tecky d={d} /> : <Venn d={d} />}
@@ -82,7 +89,7 @@ function Tabulka({ d }: { d: Extract<DiagramZadani, { druh: 'tabulka' }> }) {
                       <TextSMat text={c} />
                     </th>
                   ) : (
-                    <td key={j}>
+                    <td key={j} class={d.zvyraznitBunky?.some(([a, b]) => a === i && b === j) ? 'bunka-zv' : d.ztlumitBunky?.some(([a, b]) => a === i && b === j) ? 'bunka-tl' : undefined}>
                       <TextSMat text={c} />
                     </td>
                   ),
@@ -484,5 +491,99 @@ function Venn({ d }: { d: Extract<DiagramZadani, { druh: 'venn' }> }) {
         );
       })}
     </svg>
+  );
+}
+
+/**
+ * Stromový diagram zleva doprava (téma 2.43): z kořene vedou větve prvního kroku, z konce každé větve
+ * větve dalšího kroku. Listy jsou pod sebou, rodič je uprostřed svých dětí; vpravo je výsledek celé cesty.
+ * Šířka sloupců se řídí nejdelším popiskem, SVG se na úzkém displeji zmenší (bez vodorovného posouvání).
+ */
+function Strom({ d }: { d: Extract<DiagramZadani, { druh: 'strom' }> }) {
+  const RADEK = 26;
+  const F = 13;
+  // hloubka a popisky po úrovních
+  const urovne: UzelStromu[][] = [];
+  const projdi = (u: UzelStromu, h: number) => {
+    (urovne[h] ??= []).push(u);
+    u.deti?.forEach((x) => projdi(x, h + 1));
+  };
+  d.deti.forEach((u) => projdi(u, 0));
+  const sirkaPopisu = urovne.map((u, i) => Math.max(sirka(d.urovne?.[i] ?? '', 11) - 30, ...u.map((x) => sirka(x.popis, F))));
+  const CARA = 30;
+  const X0 = 12;
+  // x levého okraje popisku na úrovni i
+  const xUr: number[] = [];
+  let x = X0 + CARA;
+  sirkaPopisu.forEach((w, i) => {
+    xUr[i] = x;
+    x += w + 8 + CARA;
+  });
+  const xVysl = x - CARA + 14;
+  const listy: { u: UzelStromu; y: number }[] = [];
+  const nahore = d.urovne ? 26 : 10;
+  // y uzlů: listy pod sebou, rodič uprostřed
+  const poloha = new Map<UzelStromu, number>();
+  const umisti = (u: UzelStromu): number => {
+    let y: number;
+    if (u.deti?.length) {
+      const ys = u.deti.map(umisti);
+      y = (ys[0] + ys[ys.length - 1]) / 2;
+    } else {
+      y = nahore + listy.length * RADEK + RADEK / 2;
+      listy.push({ u, y });
+    }
+    poloha.set(u, y);
+    return y;
+  };
+  d.deti.forEach(umisti);
+  // u slov (rohlík–čaj) se výsledek nevypisuje: cestu přečteš z větví a strom zůstane čitelný i na telefonu
+  const ukazVysl = listy.every((l) => l.u.vysledek !== undefined && !l.u.vysledek.includes('–'));
+  const sirkaVysl = ukazVysl ? Math.max(0, ...listy.map((l) => sirka(l.u.vysledek ?? '', F))) : 0;
+  const W = Math.max(200, ukazVysl ? xVysl + Math.max(sirkaVysl, d.urovne ? sirka('výsledek', 11) : 0) + 8 : xVysl - 8);
+  const H = nahore + listy.length * RADEK + 6;
+  const y0 = (poloha.get(d.deti[0])! + poloha.get(d.deti[d.deti.length - 1])!) / 2;
+  const hrany: preact.JSX.Element[] = [];
+  const popisky: preact.JSX.Element[] = [];
+  const kresli = (u: UzelStromu, h: number, odX: number, odY: number) => {
+    const y = poloha.get(u)!;
+    const zv = !u.deti?.length && u.zvyraznit;
+    hrany.push(<line key={`h${hrany.length}`} x1={odX} y1={odY} x2={xUr[h] - 3} y2={y} stroke="var(--ink-3)" stroke-width={1.3} />);
+    popisky.push(
+      <text key={`p${popisky.length}`} x={xUr[h]} y={y + 4.5} font-size={F} fill="var(--ink)" font-weight={zv ? 700 : 500} {...HALO}>
+        {u.popis}
+      </text>,
+    );
+    const konec = xUr[h] + sirka(u.popis, F) + 3;
+    if (u.deti?.length) u.deti.forEach((c) => kresli(c, h + 1, konec, y));
+    else if (ukazVysl && u.vysledek !== undefined) {
+      hrany.push(<line key={`h${hrany.length}`} x1={konec + 2} y1={y} x2={xVysl - 4} y2={y} stroke="var(--line-strong)" stroke-width={1} stroke-dasharray="2 3" />);
+      popisky.push(
+        <text key={`p${popisky.length}`} x={xVysl} y={y + 4.5} font-size={F} font-weight={700} fill={zv ? 'var(--accent)' : 'var(--ink)'}>
+          {u.vysledek}
+        </text>,
+      );
+      if (zv) popisky.unshift(<rect key={`z${popisky.length}`} x={xVysl - 4} y={y - 10} width={sirka(u.vysledek, F) + 8} height={20} rx={5} fill="var(--accent-soft)" />);
+    }
+  };
+  d.deti.forEach((u) => kresli(u, 0, X0 + 4, y0));
+  return (
+    <figure class="diagram diagram-strom" style={{ maxWidth: `${Math.round(W * 1.05)}px` }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={popisDiagramu(d)}>
+        {d.urovne?.map((t, i) => (
+          <text key={`u${i}`} x={xUr[i]} y={14} font-size={11} font-weight={700} fill="var(--ink-2)">
+            {t}
+          </text>
+        ))}
+        {d.urovne && ukazVysl && (
+          <text x={xVysl} y={14} font-size={11} font-weight={700} fill="var(--ink-2)">
+            výsledek
+          </text>
+        )}
+        {hrany}
+        <circle cx={X0} cy={y0} r={4} fill="var(--ink-2)" />
+        {popisky}
+      </svg>
+    </figure>
   );
 }
