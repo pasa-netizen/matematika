@@ -29,6 +29,7 @@ import type { DiagramZadani } from './grafy.ts';
 import { zkontrolujPst } from './pravdepodobnost.ts';
 import { zkontrolujVypis } from './kombinatorika.ts';
 import { zkontrolujUhel, type ObrazekU, type RadaUhlu, type TvarUhlu } from './uhly.ts';
+import type { ObrazekTr } from './trojuhelnik.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -196,6 +197,8 @@ export interface Priklad {
   sit?: SitZadani;
   /** úhel, úhloměr, různoběžky, rovnoběžky s příčkou nebo hodiny u zadání (téma 2.27) */
   obrazekUhel?: ObrazekU;
+  /** trojúhelník s popisky stran a úhlů, výškami, těžnicemi, osami a kružnicemi, nebo trojúhelníková nerovnost (téma 2.28) */
+  obrazekTrojuhelnik?: ObrazekTr;
   /** diagram nebo tabulka dat u zadání: sloupcový, kruhový, spojnicový, bodový, Vennův (téma 2.40) */
   diagram?: DiagramZadani;
   napoveda: string;

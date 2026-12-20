@@ -1,0 +1,326 @@
+---
+tema: "2.28"
+nazev: Trojúhelník
+popis: Poznáš druhy trojúhelníků podle stran i podle úhlů, rozhodneš, jestli ze tří úseček trojúhelník vůbec sestrojíš, a dopočítáš chybějící úhel ze součtu 180°. Najdeš výšky, těžnice, těžiště a středy kružnice opsané a vepsané a zjistíš, kde leží.
+---
+import ModelTrojuhelnik from '../../components/ModelTrojuhelnik';
+import ObrazekTrojuhelnik from '../../components/ObrazekTrojuhelnik';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaTrojuhelnik from '../../components/KalkulackaTrojuhelnik';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+import { bodyZUhlu } from '../../lib/trojuhelnik';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>popsat trojúhelník: <strong>vrcholy</strong>, <strong>strany</strong> a <strong>vnitřní úhly</strong>,</li>
+    <li>poznat trojúhelník <strong>různostranný, rovnoramenný a rovnostranný</strong> a trojúhelník <strong>ostroúhlý, pravoúhlý a tupoúhlý</strong>,</li>
+    <li>pomocí <strong>trojúhelníkové nerovnosti</strong> rozhodnout, jestli ze tří úseček trojúhelník sestrojíš,</li>
+    <li>využít <strong>součet vnitřních úhlů 180°</strong>, úhly rovnoramenného trojúhelníku a <strong>vnější úhel</strong>,</li>
+    <li>najít <strong>výšky</strong>, <strong>těžnice</strong> a <strong>těžiště</strong>, které dělí těžnici v poměru $2 : 1$,</li>
+    <li>najít střed <strong>kružnice opsané</strong> a <strong>vepsané</strong> a říct, kde leží.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/uhly/`}>počítat s úhly</a> (téma 2.27): druhy úhlů, stupně a minuty, vedlejší a střídavé úhly.</p>
+</div>
+
+## Co je trojúhelník
+
+Podívej se na štít střechy, výstražnou dopravní značku nebo rám kola. Všude najdeš trojúhelník. Je to nejjednodušší mnohoúhelník a je **pevný**: tři tyče spojené v rozích se nedají zdeformovat. Čtyřúhelník z tyčí se dá „zmáčknout“, trojúhelník ne. Proto ho uvidíš u mostů, jeřábů i střech.
+
+Trojúhelník $ABC$ má tři **vrcholy** $A$, $B$, $C$ a tři **strany**. Stranu označujeme malým písmenem vrcholu, který leží **naproti**: strana $a = BC$ leží naproti vrcholu $A$, strana $b = CA$ naproti $B$ a strana $c = AB$ naproti $C$. **Vnitřní úhly** označujeme řeckými písmeny: $\alpha$ u vrcholu $A$, $\beta$ u $B$ a $\gamma$ u $C$.
+
+<ObrazekTrojuhelnik o={{ druh: 'trojuhelnik', body: bodyZUhlu(64, 50, 6), strany: ['a', 'b', 'c'], uhly: ['α', 'β', 'γ'] }} popis="Trojúhelník ABC. Strana a leží naproti vrcholu A, strana b naproti B, strana c naproti C. Úhel alfa je u vrcholu A, beta u B, gama u C." />
+
+## Druhy trojúhelníků podle stran
+
+Porovnej délky stran:
+
+- **různostranný** (obecný) trojúhelník: žádné dvě strany nejsou stejně dlouhé,
+- **rovnoramenný** trojúhelník: dvě strany jsou shodné. Říká se jim **ramena**, třetí strana je **základna**. Vrchol naproti základně je **hlavní vrchol**,
+- **rovnostranný** trojúhelník: všechny tři strany jsou shodné.
+
+Shodné strany se v obrázku označují stejným počtem čárek. Posouvej v modelu vrcholy, nebo vyber ukázkový trojúhelník, a sleduj, jak se mění jeho druh.
+
+<ModelTrojuhelnik client:visible vychozi="druhy" />
+
+<ResenyPriklad trojuhelnik={{ typ: 'druhStran', a: '6', b: '4', c: '6' }} />
+
+## Druhy trojúhelníků podle úhlů
+
+Podle největšího úhlu je trojúhelník:
+
+- **ostroúhlý**: všechny tři úhly jsou ostré,
+- **pravoúhlý**: jeden úhel je pravý. Strany, které ho svírají, jsou **odvěsny**. Strana naproti pravému úhlu je **přepona**, nejdelší strana,
+- **tupoúhlý**: jeden úhel je tupý.
+
+Zbylé dva úhly jsou v pravoúhlém i tupoúhlém trojúhelníku vždy ostré. Proč, to zjistíš o kousek dál u součtu úhlů.
+
+<ObrazekTrojuhelnik o={{ druh: 'trojuhelnik', body: bodyZUhlu(90, 36, 5), strany: ['přepona', 'odvěsna', 'odvěsna'], uhly: ['', null, null] }} popis="Pravoúhlý trojúhelník s pravým úhlem u vrcholu A. Strany b a c svírají pravý úhel, jsou to odvěsny. Strana a naproti pravému úhlu je přepona." />
+
+## Trojúhelníková nerovnost
+
+Tomáš má špejle dlouhé 2 cm, 3 cm a 6 cm. Ať se snaží, jak chce, trojúhelník z nich nesloží. Dvě krátké špejle jsou dohromady dlouhé jen $2 + 3 = 5$ cm a na sebe nad dlouhou špejlí nedosáhnou.
+
+<div class="box box-postup">
+  <div class="box-title">Trojúhelníková nerovnost</div>
+  <p>V každém trojúhelníku je <strong>součet dvou stran větší než třetí strana</strong>:</p>
+  <p>$$a + b > c \qquad b + c > a \qquad a + c > b$$</p>
+  <p>Stačí ověřit, že <strong>součet dvou kratších stran je větší než nejdelší strana</strong>. Ostatní dvě nerovnosti pak platí samy.</p>
+</div>
+
+V modelu měň délky stran. Ze strany $c$ vedou kružítkem oblouky s poloměry $b$ a $a$. Kde se protnou, je vrchol $C$.
+
+<ModelTrojuhelnik client:visible vychozi="nerovnost" />
+
+<ResenyPriklad trojuhelnik={{ typ: 'nerovnost', a: '3', b: '4', c: '6' }} />
+
+<ResenyPriklad trojuhelnik={{ typ: 'nerovnost', a: '2', b: '3', c: '6' }} />
+
+Pozor na rovnost. Ze stran 2 cm, 3 cm a 5 cm trojúhelník také nevznikne. Kratší strany by ležely přímo na nejdelší straně a z trojúhelníku by zbyla úsečka:
+
+<ResenyPriklad trojuhelnik={{ typ: 'nerovnost', a: '2', b: '3', c: '5' }} />
+
+Z nerovnosti zjistíš i to, jak dlouhá může být třetí strana. Musí být **kratší než součet** a **delší než rozdíl** obou známých stran:
+
+<ResenyPriklad trojuhelnik={{ typ: 'tretiStrana', a: '5', b: '3' }} />
+
+## Součet vnitřních úhlů
+
+Vystřihni z papíru libovolný trojúhelník, utrhni mu všechny tři rohy a přilož je k sobě vrcholy do jednoho bodu. Rohy vždy vyplní přímý úhel. Ať je trojúhelník jakýkoli.
+
+Proč to platí, ukazuje model. Vrcholem $C$ vede přímka rovnoběžná se stranou $AB$. Úhly $\alpha$ a $\beta$ se u vrcholu $C$ objeví znovu jako **střídavé úhly** u rovnoběžek, které znáš z tématu 2.27. Spolu s úhlem $\gamma$ leží vedle sebe na přímce.
+
+<ModelTrojuhelnik client:visible vychozi="uhly" />
+
+<div class="box box-postup">
+  <div class="box-title">Součet vnitřních úhlů</div>
+  <p>V každém trojúhelníku je $$\alpha + \beta + \gamma = 180^\circ$$</p>
+  <p>Proto má trojúhelník nejvýš jeden pravý nebo tupý úhel. Dva pravé úhly by daly samy $90^\circ + 90^\circ = 180^\circ$ a na třetí úhel by nezbylo nic.</p>
+</div>
+
+<ResenyPriklad trojuhelnik={{ typ: 'tretiUhel', alfa: '50°', beta: '60°' }} />
+
+Se stupni a minutami počítáš stejně jako v tématu 2.27: $180^\circ = 179^\circ\,60'$.
+
+<ResenyPriklad trojuhelnik={{ typ: 'tretiUhel', alfa: "47° 35'", beta: "68° 50'" }} />
+
+Druh trojúhelníku podle úhlů poznáš podle největšího úhlu. Často ho musíš nejdřív dopočítat:
+
+<ResenyPriklad trojuhelnik={{ typ: 'druhUhlu', alfa: '35°', beta: '55°' }} />
+
+### Úhly rovnoramenného a rovnostranného trojúhelníku
+
+V rovnoramenném trojúhelníku jsou **úhly při základně shodné**. Proti shodným stranám leží shodné úhly. Rovnostranný trojúhelník má shodné všechny strany, a proto i všechny úhly: $180^\circ : 3 = 60^\circ$.
+
+<ResenyPriklad trojuhelnik={{ typ: 'rovnoramenny', x: '50°', dano: 'zakladna' }} />
+
+<ResenyPriklad trojuhelnik={{ typ: 'rovnoramenny', x: '40°', dano: 'vrchol' }} />
+
+### Vnější úhel
+
+Prodluž jednu stranu trojúhelníku za vrchol. Mezi prodloužením a druhou stranou vznikne **vnější úhel**. Vnější úhel $\gamma'$ a vnitřní úhel $\gamma$ jsou vedlejší úhly, dohromady mají $180^\circ$.
+
+<ResenyPriklad trojuhelnik={{ typ: 'vnejsi', alfa: '70°' }} />
+
+Vnější úhel můžeš spočítat i bez úhlu $\gamma$. Je roven **součtu vnitřních úhlů u zbývajících dvou vrcholů**: $\gamma' = \alpha + \beta$.
+
+<ResenyPriklad trojuhelnik={{ typ: 'vnejsi', alfa: '50°', beta: '60°' }} />
+
+## Výšky trojúhelníku
+
+Výška je **kolmice** z vrcholu na protější stranu. Měří, jak vysoko je vrchol nad stranou. Každý trojúhelník má tři výšky: $v_a$ na stranu $a$, $v_b$ na stranu $b$ a $v_c$ na stranu $c$. Výšky potřebuješ pro <a href={`${base}temata/obsah-trojuhelniku/`}>obsah trojúhelníku</a> (téma 2.19).
+
+V tupoúhlém trojúhelníku leží pata výšky z vrcholu ostrého úhlu **mimo stranu**. Stranu prodloužíš (čárkovaně) a výšku vedeš kolmo k prodloužení:
+
+<ObrazekTrojuhelnik o={{ druh: 'trojuhelnik', body: bodyZUhlu(32, 118, 6), cary: ['vysky'], jen: 0 }} popis="Tupoúhlý trojúhelník ABC s tupým úhlem u vrcholu B. Výška z vrcholu A dopadá na prodloužení strany BC za vrchol B." />
+
+Přímky všech tří výšek se protínají v jednom bodě. Je to **průsečík výšek** neboli **ortocentrum**, značí se $V$. Přepni v modelu na výšky a posouvej vrcholy:
+
+<ModelTrojuhelnik client:visible vychozi="cary" cara="vysky" />
+
+- V **ostroúhlém** trojúhelníku leží ortocentrum **uvnitř**.
+- V **pravoúhlém** trojúhelníku leží ve **vrcholu pravého úhlu**. Dvě výšky jsou tam přímo odvěsny.
+- V **tupoúhlém** trojúhelníku leží **vně**, za vrcholem tupého úhlu.
+
+## Těžnice a těžiště
+
+**Těžnice** spojuje vrchol se **středem protější strany**. Trojúhelník má tři těžnice $t_a$, $t_b$, $t_c$ a ty se protínají v jednom bodě, v **těžišti** $T$. Těžiště leží vždy uvnitř trojúhelníku. Trojúhelník vystřižený z kartonu vyvážíš na špičce tužky, když ji podložíš přesně v těžišti.
+
+<ObrazekTrojuhelnik o={{ druh: 'trojuhelnik', body: bodyZUhlu(64, 50, 6), cary: ['teznice'] }} popis="Trojúhelník ABC se třemi těžnicemi. Každá spojuje vrchol se středem protější strany. Protínají se v těžišti T." />
+
+<div class="box box-postup">
+  <div class="box-title">Těžiště dělí těžnici v poměru 2 : 1</div>
+  <p>Úsek od vrcholu k těžišti je <strong>dvakrát delší</strong> než úsek od těžiště ke středu strany. Rozděl těžnici na 3 díly: k vrcholu patří 2 díly, ke straně 1 díl.</p>
+</div>
+
+<ResenyPriklad trojuhelnik={{ typ: 'teziste', x: '9', dano: 'teznice', hledam: 'kVrcholu' }} />
+
+## Kružnice opsaná a vepsaná
+
+**Kružnice opsaná** prochází všemi třemi vrcholy. Její střed $S$ má od všech vrcholů stejnou vzdálenost, a proto leží na **osách stran**. Osa strany je přímka, která prochází středem strany a je k ní kolmá. Střed kružnice opsané je **průsečík os stran**.
+
+**Kružnice vepsaná** leží uvnitř trojúhelníku a dotýká se všech tří stran. Její střed má od všech stran stejnou vzdálenost, a proto leží na **osách vnitřních úhlů**. Střed kružnice vepsané je **průsečík os úhlů**. Poloměr kružnice vepsané se značí $\rho$ (ró).
+
+V modelu přepni na osy stran a na osy úhlů a posouvej vrcholy. Sleduj, kam se posune střed:
+
+<ModelTrojuhelnik client:visible vychozi="cary" cara="osyStran" />
+
+<div class="tabulka-obal">
+
+| Bod | ostroúhlý | pravoúhlý | tupoúhlý |
+|---|---|---|---|
+| průsečík výšek (ortocentrum) | uvnitř | ve vrcholu pravého úhlu | vně |
+| střed kružnice opsané | uvnitř | ve středu přepony | vně |
+| těžiště | uvnitř | uvnitř | uvnitř |
+| střed kružnice vepsané | uvnitř | uvnitř | uvnitř |
+
+</div>
+
+Kružnice opsaná pravoúhlému trojúhelníku je **Thaletova kružnice**. Její střed leží ve středu přepony a přepona je její průměr:
+
+<ResenyPriklad trojuhelnik={{ typ: 'thalet', c: '10' }} />
+
+V rovnostranném trojúhelníku je každá výška zároveň těžnicí, osou strany i osou úhlu. Ortocentrum, těžiště a středy obou kružnic proto **splývají v jednom bodě**. Poloměry obou kružnic spočítáš z výšky, protože těžiště ji dělí v poměru $2 : 1$:
+
+<ResenyPriklad trojuhelnik={{ typ: 'rovnostranny', v: '6', hledam: 'opsana' }} />
+
+<ResenyPriklad trojuhelnik={{ typ: 'rovnostranny', v: '6', hledam: 'vepsana' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Trojúhelník</div>
+  <ol>
+    <li><strong>Existuje?</strong> Součet dvou kratších stran musí být <em>větší</em> než nejdelší strana. Rovnost nestačí.</li>
+    <li><strong>Druh podle stran:</strong> žádné shodné strany: různostranný, dvě shodné: rovnoramenný, tři shodné: rovnostranný.</li>
+    <li><strong>Druh podle úhlů:</strong> rozhoduje největší úhel. Ostrý: ostroúhlý, pravý: pravoúhlý, tupý: tupoúhlý.</li>
+    <li><strong>Úhly:</strong> $\alpha + \beta + \gamma = 180^\circ$. V rovnoramenném trojúhelníku jsou úhly při základně shodné, v rovnostranném mají všechny $60^\circ$.</li>
+    <li><strong>Vnější úhel:</strong> $\gamma' = 180^\circ - \gamma = \alpha + \beta$.</li>
+    <li><strong>Výška</strong> je kolmice z vrcholu na protější stranu (i na její prodloužení). Výšky se protínají v ortocentru.</li>
+    <li><strong>Těžnice</strong> vede z vrcholu do středu protější strany. Těžiště ji dělí v poměru $2 : 1$, větší díl je u vrcholu.</li>
+    <li><strong>Kružnice opsaná:</strong> střed je průsečík os stran. <strong>Kružnice vepsaná:</strong> střed je průsečík os úhlů.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si obrázek a označ, co znáš a co hledáš.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Špejle"
+  uloha="Tomáš má tři špejle dlouhé 4 cm, 7 cm a 12 cm. Složí z nich trojúhelník, když je nesmí lámat?"
+  uvaha="Strany trojúhelníku budou délky špejlí. Ověříme trojúhelníkovou nerovnost."
+  trojuhelnik={{ typ: 'nerovnost', a: '4', b: '7', c: '12' }}
+  odpoved="Trojúhelník nesloží: $4 + 7 = 11$ a to je méně než $12$. Nejdelší špejle je moc dlouhá."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Úhly v poměru"
+  uloha="Vnitřní úhly trojúhelníku jsou v poměru $2 : 3 : 4$. Jak velké jsou?"
+  uvaha="Úhly mají dohromady $180^\circ$ a dělí se na $2 + 3 + 4 = 9$ dílů. Jeden díl je $180^\circ : 9 = 20^\circ$. Úhel $\alpha$ má 2 díly: $2 \cdot 20^\circ = 40^\circ$, úhel $\beta$ 3 díly: $3 \cdot 20^\circ = 60^\circ$. Třetí úhel dopočítáme ze součtu:"
+  trojuhelnik={{ typ: 'tretiUhel', alfa: '40°', beta: '60°' }}
+  odpoved="Úhly měří $40^\circ$, $60^\circ$ a $80^\circ$. Kontrola: $4 \cdot 20^\circ = 80^\circ$, poměr sedí."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Štít chaty"
+  uloha="Štít chaty má tvar rovnoramenného trojúhelníku. Obě šikmé strany střechy svírají s vodorovným stropem úhel $35^\circ$. Jaký úhel svírají střešní desky nahoře u hřebene?"
+  uvaha="Strop je základna, šikmé strany střechy jsou ramena. Úhly při základně jsou shodné a hledáme úhel při hlavním vrcholu."
+  trojuhelnik={{ typ: 'rovnoramenny', x: '35°', dano: 'zakladna' }}
+  odpoved="Střešní desky svírají u hřebene úhel $110^\circ$. Trojúhelník štítu je tupoúhlý."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Žebřík"
+  uloha="Žebřík opřený o svislou zeď svírá se zemí úhel $68^\circ$. Zeď stojí na zemi kolmo. Jaký úhel svírá žebřík se zdí?"
+  uvaha="Zeď, země a žebřík tvoří pravoúhlý trojúhelník. Pravý úhel je u paty zdi, úhel $68^\circ$ u paty žebříku. Hledáme třetí úhel nahoře u zdi:"
+  trojuhelnik={{ typ: 'tretiUhel', alfa: '90°', beta: '68°' }}
+  obrazekTrojuhelnik={{ druh: 'trojuhelnik', body: bodyZUhlu(90, 68, 2), uhly: ['', '68°', '?'] }}
+  odpoved="Žebřík svírá se zdí úhel $22^\circ$. V pravoúhlém trojúhelníku mají oba ostré úhly dohromady $90^\circ$: $68^\circ + 22^\circ = 90^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Cyklista kolem parku"
+  uloha="Park má tvar trojúhelníku s úhly $\alpha = 50^\circ$ a $\beta = 60^\circ$. Cyklista jede po cestě podél strany $AC$, v rohu $C$ zahne a pokračuje podél strany $CB$. O jaký úhel změní na rohu $C$ směr jízdy?"
+  uvaha="Kdyby cyklista nezahnul, jel by dál po prodloužení strany $AC$. Mezi tímto směrem a stranou $CB$ je vnější úhel u vrcholu $C$."
+  trojuhelnik={{ typ: 'vnejsi', alfa: '50°', beta: '60°' }}
+  odpoved="Cyklista změní směr o $110^\circ$. Kontrola: vnitřní úhel v rohu je $180^\circ - 110^\circ = 70^\circ$ a $50^\circ + 60^\circ + 70^\circ = 180^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Vyvážený karton"
+  uloha="Trojúhelník z kartonu chceme vyvážit na špičce tužky. Těžnice z vrcholu $A$ měří 15 cm. Jak daleko od vrcholu $A$ musíme tužku podložit?"
+  uvaha="Karton se vyváží v těžišti. Těžiště leží na těžnici a dělí ji v poměru $2 : 1$."
+  trojuhelnik={{ typ: 'teziste', x: '15', dano: 'teznice', hledam: 'kVrcholu' }}
+  odpoved="Tužku podložíme 10 cm od vrcholu $A$. Od středu protější strany je to 5 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Trojúhelník z kruhové desky"
+  uloha="Truhlář vyřízne z kruhové desky pravoúhlý trojúhelník tak, aby všechny jeho vrcholy ležely na okraji desky. Přepona trojúhelníku měří 80 cm. Jaký poloměr má deska?"
+  uvaha="Okraj desky je kružnice opsaná pravoúhlému trojúhelníku, tedy Thaletova kružnice."
+  trojuhelnik={{ typ: 'thalet', c: '80' }}
+  odpoved="Deska má poloměr 40 cm, její průměr se rovná přeponě, 80 cm."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Tři vnitřní úhly musí dát dohromady přesně $180^\circ$. Trojúhelník má nejvýš jeden tupý nebo pravý úhel. Nejdelší strana leží naproti největšímu úhlu. Těžiště je blíž ke středu strany než k vrcholu. Ortocentrum a střed kružnice opsané mohou ležet i vně trojúhelníku, těžiště a střed kružnice vepsané nikdy.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Rovnost stačí.** &nbsp; Strany 2 cm, 3 cm a 5 cm: $2 + 3 = 5$, tak trojúhelník existuje ✗<br />
+Součet musí být **větší** než nejdelší strana. Při rovnosti vznikne jen úsečka ✓
+
+**2. Špatná dvojice stran.** &nbsp; Strany 3 cm, 10 cm a 5 cm: $3 + 10 > 5$, tak trojúhelník existuje ✗<br />
+Sčítej dvě **kratší** strany a porovnej je s nejdelší: $3 + 5 = 8 < 10$. Trojúhelník neexistuje ✓
+
+**3. Součet úhlů 360°.** &nbsp; $\gamma = 360^\circ - 50^\circ - 60^\circ = 250^\circ$, jako by šlo o čtyřúhelník ✗<br />
+$360^\circ$ mají úhly čtyřúhelníku. V trojúhelníku: $\gamma = 180^\circ - 50^\circ - 60^\circ = 70^\circ$ ✓
+
+**4. Jen jeden úhel při základně.** &nbsp; Úhel při základně je $50^\circ$, hlavní vrchol: $180^\circ - 50^\circ = 130^\circ$, druhý úhel při základně chybí ✗<br />
+Úhly při základně jsou dva: $180^\circ - 2 \cdot 50^\circ = 80^\circ$ ✓
+
+**5. Vnější úhel = vnitřní úhel.** &nbsp; K vnitřnímu úhlu $\gamma = 70^\circ$ patří vnější úhel $70^\circ$, jako by byly shodné ✗<br />
+Vnější a vnitřní úhel jsou vedlejší: $\gamma' = 180^\circ - 70^\circ = 110^\circ$ ✓
+
+**6. Šikmá strana místo výšky.** &nbsp; Výška je strana, která vede z vrcholu dolů ✗<br />
+Výška je **kolmá** k protější straně. Se stranou splývá jen v pravoúhlém trojúhelníku, tam jsou výškami odvěsny ✓
+
+**7. Těžiště v půlce těžnice.** &nbsp; Těžnice měří 9 cm, těžiště je 4,5 cm od vrcholu ✗<br />
+Těžiště dělí těžnici v poměru $2 : 1$: $9 : 3 = 3$, od vrcholu $2 \cdot 3 = 6$ cm ✓
+
+**8. Prohozené kružnice.** &nbsp; Střed kružnice opsané je průsečík os úhlů ✗<br />
+Kružnice **opsaná** prochází vrcholy, střed je průsečík **os stran**. Kružnice **vepsaná** se dotýká stran, střed je průsečík **os úhlů** ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní trojúhelník. Kalkulačka ověří trojúhelníkovou nerovnost, určí druh podle stran i podle úhlů, dopočítá třetí úhel, úhly rovnoramenného trojúhelníku a vnější úhel, části těžnice a poloměry kružnic. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaTrojuhelnik client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Úhel piš ve stupních a minutách, třeba `63° 35'` nebo jen `63 35`. Délky piš v centimetrech, jednotku psát nemusíš.
+
+<Procvicovani client:visible sada="trojuhelnik" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od trojúhelníkové nerovnosti po těžiště a slovní úlohu.
+
+<KontrolniTest client:visible sada="trojuhelnik" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/uhly/`}>Úhly</a> (téma 2.27): druhy úhlů, počítání se stupni a minutami, vedlejší a střídavé úhly.
+- **Potom:** osová souměrnost (téma 2.29), čtyřúhelníky (téma 2.31), shodnost trojúhelníků a věty sss, sus, usu (téma 2.32) a konstrukce trojúhelníků (téma 2.33).
+- **Souvisí:** <a href={`${base}temata/obsah-trojuhelniku/`}>obsah trojúhelníku</a> (téma 2.19), kde využiješ výšky, a <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24) pro pravoúhlý trojúhelník.

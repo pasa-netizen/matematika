@@ -49,7 +49,7 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
       {sVysledkem && zaver && (
         <div class="vysledek-radek">
           <strong>Výsledek: </strong>
-          {/^\\text\{[^{}$\\]{25,}\}$/.test(zaver) ? <span class="vysledek-text">{zaver.slice(6, -1)}</span> : <Tex t={zaver} />}
+          {/^\\text\{[^{}$\\]{16,}\}$/.test(zaver) ? <span class="vysledek-text">{zaver.slice(6, -1)}</span> : <Tex t={zaver} />}
         </div>
       )}
     </div>
