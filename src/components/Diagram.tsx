@@ -38,6 +38,10 @@ export function popisDiagramu(d: DiagramZadani): string {
     const j = d.popisky === 'procenta' ? ' %' : d.popisky === 'uhly' ? '°' : '';
     return `Kruhový diagram: ${d.kategorie.map((k, i) => `${k}${d.popisky === 'nazvy' ? '' : ` ${d.skryt?.includes(i) ? 'neznámý údaj' : `${cislo(d.hodnoty[i])}${j}`}`}`).join(', ')}.`;
   }
+  if (d.druh === 'teckovy') {
+    const znacky = [d.prumer !== undefined ? `průměr ${cislo(d.prumer)}` : '', d.median !== undefined ? `medián ${cislo(d.median)}` : ''].filter(Boolean).join(', ');
+    return `Tečkový diagram${d.popis ? ` (${d.popis})` : ''}, každá tečka je jedna hodnota: ${[...d.hodnoty].sort((a, b) => a - b).map(cislo).join('; ')}.${znacky ? ` Vyznačeno: ${znacky}.` : ''}`;
+  }
   if (d.druh === 'bodovy') return `Bodový graf, vodorovná osa: ${d.popisX}, svislá osa: ${d.popisY}. Body: ${d.body.map(([x, y]) => `[${cislo(x)}; ${cislo(y)}]`).join(', ')}.`;
   if (d.druh === 'venn') {
     const n = oblastiVenn(d.mnoziny);
@@ -50,7 +54,7 @@ export default function Diagram({ d }: { d: DiagramZadani }) {
   if (d.druh === 'tabulka') return <Tabulka d={d} />;
   return (
     <figure class={`diagram diagram-${d.druh}`}>
-      {d.druh === 'sloupcovy' || d.druh === 'spojnicovy' ? <Kategorie d={d} /> : d.druh === 'kruhovy' ? <Kruh d={d} /> : d.druh === 'bodovy' ? <Body d={d} /> : <Venn d={d} />}
+      {d.druh === 'sloupcovy' || d.druh === 'spojnicovy' ? <Kategorie d={d} /> : d.druh === 'kruhovy' ? <Kruh d={d} /> : d.druh === 'bodovy' ? <Body d={d} /> : d.druh === 'teckovy' ? <Tecky d={d} /> : <Venn d={d} />}
     </figure>
   );
 }
@@ -200,6 +204,14 @@ function Kategorie({ d }: { d: Extract<DiagramZadani, { druh: 'sloupcovy' | 'spo
             })}
         <line x1={ML} x2={W - MR} y1={sy(Math.max(od, 0))} y2={sy(Math.max(od, 0))} stroke="var(--ink)" stroke-width={1.5} />
         <line x1={ML} x2={ML} y1={MT + vyska} y2={MT - 4} stroke="var(--ink)" stroke-width={1.5} />
+        {d.druh === 'sloupcovy' && d.cara && (
+          <g>
+            <line x1={ML} x2={W - MR} y1={sy(d.cara.hodnota)} y2={sy(d.cara.hodnota)} stroke="var(--g2)" stroke-width={2.5} stroke-dasharray="7 4" />
+            <text x={W - MR - 2} y={sy(d.cara.hodnota) - 6} text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)" style={HALO}>
+              {d.cara.popis}
+            </text>
+          </g>
+        )}
         {d.kategorie.map((c, i) =>
           otocit ? (
             <text key={i} x={sx(i) + 3} y={MT + vyska + 12} text-anchor="end" font-size="11" fill="var(--ink)" transform={`rotate(-40 ${sx(i) + 3} ${MT + vyska + 12})`}>
@@ -317,6 +329,76 @@ function Body({ d }: { d: Extract<DiagramZadani, { druh: 'bodovy' }> }) {
       {d.body.map(([x, y], i) => (
         <circle key={i} cx={sx(x)} cy={sy(y)} r={zv.has(i) ? 5.5 : 4.5} fill={zv.size > 0 && !zv.has(i) ? 'var(--ink-3)' : 'var(--g1)'} stroke="var(--bg-elev)" stroke-width={2} />
       ))}
+    </svg>
+  );
+}
+
+/** Tečkový diagram: číselná osa, každá hodnota je tečka, stejné hodnoty nad sebou; pod osou značky průměru a mediánu. */
+function Tecky({ d }: { d: Extract<DiagramZadani, { druh: 'teckovy' }> }) {
+  const [od, doo] = d.osa;
+  const t = ticks(d.osa);
+  const ML = 16;
+  const MR = 16;
+  const sx = (v: number) => ML + ((v - od) / (doo - od)) * (W - ML - MR);
+  const r = Math.min(6, Math.max(3.5, ((W - ML - MR) / Math.max(1, (doo - od) / d.osa[2])) * 0.3));
+  // tečky nad sebou: stejné nebo blízké hodnoty (tečky by se překrývaly) jdou do další vrstvy
+  const serazene = d.hodnoty.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v);
+  const vrstvy: number[][] = [];
+  const body = serazene.map(({ v, i }) => {
+    const x = sx(v);
+    let k = 0;
+    while (vrstvy[k]?.some((x2) => Math.abs(x2 - x) < 2 * r + 1)) k++;
+    (vrstvy[k] ??= []).push(x);
+    return { v, i, k };
+  });
+  const maxK = Math.max(1, vrstvy.length);
+  const krokK = r * 2 + 2;
+  const MT = 14;
+  const yOsa = MT + maxK * krokK + 6;
+  const znacky = [
+    d.prumer !== undefined ? { v: d.prumer, text: `průměr ${cislo(d.prumer)}`, barva: 'var(--g2)', tvar: 'troj' as const } : null,
+    d.median !== undefined ? { v: d.median, text: `medián ${cislo(d.median)}`, barva: 'var(--g3)', tvar: 'kosoctverec' as const } : null,
+  ].filter((z): z is NonNullable<typeof z> => !!z);
+  // popisky značek pod sebou, když by se překrývaly
+  const radky = znacky.map((z, i) => (i > 0 && Math.abs(sx(z.v) - sx(znacky[0].v)) < sirka(znacky[0].text) / 2 + sirka(z.text) / 2 + 6 ? 1 : 0));
+  const H = yOsa + 22 + (znacky.length ? 30 + Math.max(0, ...radky) * 16 : 0) + (d.popis ? 16 : 0);
+  const krokPopisu = Math.max(1, Math.ceil(t.length / 11));
+  const zv = new Set(d.zvyraznit ?? []);
+  const kotva = (x: number, text: string) => (x - sirka(text) / 2 < 2 ? 'start' : x + sirka(text) / 2 > W - 2 ? 'end' : 'middle');
+  return (
+    <svg viewBox={`0 0 ${W} ${H.toFixed(1)}`} role="img" aria-label={popisDiagramu(d)}>
+      <line x1={ML - 6} x2={W - MR + 6} y1={yOsa} y2={yOsa} stroke="var(--ink)" stroke-width={1.5} />
+      {t.map((v, i) => (
+        <g key={v}>
+          <line x1={sx(v)} x2={sx(v)} y1={yOsa - 4} y2={yOsa + 4} stroke="var(--ink)" stroke-width={1} />
+          {i % krokPopisu === 0 && (
+            <text x={sx(v)} y={yOsa + 17} text-anchor="middle" font-size="11" fill="var(--ink-2)">
+              {cislo(v)}
+            </text>
+          )}
+        </g>
+      ))}
+      {body.map(({ v, i, k }) => (
+        <circle key={i} cx={sx(v)} cy={yOsa - r - 3 - k * krokK} r={r} fill={zv.size && !zv.has(i) ? 'var(--ink-3)' : zv.has(i) ? 'var(--g4)' : 'var(--g1)'} stroke="var(--bg-elev)" stroke-width={1.5} />
+      ))}
+      {znacky.map((z, i) => {
+        const x = sx(z.v);
+        const y = yOsa + 28 + radky[i] * 16;
+        return (
+          <g key={i}>
+            <line x1={x} x2={x} y1={MT - 4} y2={yOsa} stroke={z.barva} stroke-width={2} stroke-dasharray="4 3" />
+            {z.tvar === 'troj' ? <path d={`M ${x} ${yOsa + 1} l 6 10 h -12 Z`} fill={z.barva} /> : <path d={`M ${x} ${yOsa + 1} l 5 5.5 l -5 5.5 l -5 -5.5 Z`} fill={z.barva} />}
+            <text x={x} y={y + 8} text-anchor={kotva(x, z.text)} font-size="11.5" font-weight="700" fill="var(--ink)" style={HALO}>
+              {z.text}
+            </text>
+          </g>
+        );
+      })}
+      {d.popis && (
+        <text x={W / 2} y={H - 4} text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">
+          {d.popis}
+        </text>
+      )}
     </svg>
   );
 }
