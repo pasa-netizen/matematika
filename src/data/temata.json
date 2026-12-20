@@ -506,11 +506,13 @@
       6
     ],
     "ovu": [
-      "MAT-MAT-003-ZV9-007"
+      "MAT-MAT-003-ZV9-007",
+      "MAT-MAT-002-ZV9-004"
     ],
     "nastroje": [
-      "I",
-      "G"
+      "K",
+      "G",
+      "I"
     ],
     "novy": false,
     "rozsireni": false

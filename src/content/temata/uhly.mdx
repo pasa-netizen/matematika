@@ -1,0 +1,314 @@
+---
+tema: "2.27"
+nazev: Úhly
+popis: Změříš úhel úhloměrem a naučíš se vybrat správnou ze dvou stupnic. Poznáš ostrý, pravý, tupý, přímý i nekonvexní úhel, sečteš a odečteš úhly ve stupních a minutách a spočítáš vedlejší, vrcholové, souhlasné a střídavé úhly. Zjistíš, jaký úhel svírají ručičky hodin.
+---
+import ModelUhly from '../../components/ModelUhly';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaUhly from '../../components/KalkulackaUhly';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>co je <strong>úhel</strong>, jeho <strong>vrchol</strong> a <strong>ramena</strong> a jak se úhel zapisuje,</li>
+    <li><strong>změřit úhel úhloměrem</strong> a vybrat správnou ze dvou stupnic,</li>
+    <li>poznat úhel <strong>nulový, ostrý, pravý, tupý, přímý, nekonvexní a plný</strong>,</li>
+    <li>převádět <strong>stupně, minuty a vteřiny</strong> ($1^\circ = 60'$, $1' = 60''$) a <strong>počítat s úhly</strong>: sčítat, odčítat, násobit a dělit,</li>
+    <li>využít <strong>vedlejší a vrcholové úhly</strong> u dvou různoběžek a <strong>souhlasné a střídavé úhly</strong> u rovnoběžek s příčkou,</li>
+    <li>vyřešit <strong>úlohy z praxe</strong>: ručičky hodin, osa úhlu, otáčení lodi, křižovatka, dílky pizzy.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/prevody-jednotek/`}>číst stupnici měřidla</a> (téma 2.16) a <a href={`${base}temata/cas/`}>převádět hodiny a minuty</a> (téma 2.17). Se stupni a minutami se počítá stejně jako s hodinami a minutami.</p>
+</div>
+
+## Co je úhel
+
+Otevři nůžky, pootevři dveře nebo se podívej na ručičky hodin. Všude vidíš dvě čáry, které vycházejí z jednoho bodu. Mezi nimi je **úhel**.
+
+Úhel je část roviny ohraničená dvěma polopřímkami se společným počátkem. Polopřímky jsou **ramena** úhlu, jejich společný počátek je **vrchol** úhlu. Úhel s vrcholem $V$ a body $A$, $B$ na ramenech zapíšeme $\angle AVB$. **Prostřední písmeno je vždy vrchol.** Úhly často označujeme řeckými písmeny: $\alpha$ (alfa), $\beta$ (beta), $\gamma$ (gama), $\delta$ (delta).
+
+## Velikost úhlu: stupně, minuty a vteřiny
+
+Přímý úhel, kdy ramena tvoří přímku, rozdělíme na 180 stejných dílků. Jeden dílek je **jeden stupeň**, $1^\circ$. Přímý úhel má tedy $180^\circ$, pravý úhel polovinu, $90^\circ$, a celá otočka (plný úhel) $360^\circ$.
+
+Menší jednotkou je **úhlová minuta** a ještě menší **úhlová vteřina**. Jsou stejné jako u času: hodina má 60 minut a stupeň také.
+
+<div class="box box-postup">
+  <div class="box-title">Jednotky úhlu</div>
+  <p>$$1^\circ = 60' \qquad 1' = 60'' \qquad 1^\circ = 3600''$$</p>
+  <p>Úhel $37^\circ\,25'$ čteme „37 stupňů 25 minut“. <strong>Minut i vteřin je vždy méně než 60.</strong> Šedesát minut převedeš na jeden stupeň.</p>
+</div>
+
+## Měření úhloměrem
+
+Úhloměr má dvě stupnice proti sobě. Jedna začíná nulou vpravo, druhá nulou vlevo. Měříš takhle:
+
+1. **Střed úhloměru** (křížek nebo bod na rovné hraně) přilož do **vrcholu** úhlu.
+2. Rovnou hranu přilož k jednomu **rameni**, aby rameno vedlo k **nule**.
+3. Čti na té stupnici, která na tomhle rameni **začíná nulou**. Druhé rameno ukazuje velikost úhlu. Když je rameno krátké, prodluž ho.
+
+V modelu přepni, na které straně leží rameno na nule, a sleduj, která stupnice platí.
+
+<ModelUhly client:visible vychozi="uhlomer" />
+
+<ResenyPriklad uhly={{ typ: 'uhlomer', velikost: 54 }} />
+
+<ResenyPriklad uhly={{ typ: 'uhlomer', velikost: 130, odLeva: true }} />
+
+Než výsledek zapíšeš, zkontroluj ho okem. Je úhel **menší, nebo větší než pravý**? Ostrý úhel nemůže mít $130^\circ$. Úhel větší než $180^\circ$ obyčejným úhloměrem nezměříš. Změř úhel, který ho doplňuje do plného úhlu, a odečti ho od $360^\circ$.
+
+## Druhy úhlů
+
+Úhly pojmenujeme podle velikosti. Hranice jsou pravý úhel $90^\circ$, přímý úhel $180^\circ$ a plný úhel $360^\circ$. Posouvej v modelu velikost úhlu a sleduj, kdy se název změní.
+
+<ModelUhly client:visible vychozi="druhy" />
+
+<div class="tabulka-obal">
+
+| Úhel | Velikost | Příklad |
+|---|---|---|
+| nulový | $\alpha = 0^\circ$ | ramena splývají |
+| ostrý | $0^\circ < \alpha < 90^\circ$ | rozevřené nůžky |
+| pravý | $\alpha = 90^\circ$ | roh sešitu |
+| tupý | $90^\circ < \alpha < 180^\circ$ | otevřený notebook |
+| přímý | $\alpha = 180^\circ$ | ručičky v 6.00 |
+| nekonvexní | $180^\circ < \alpha < 360^\circ$ | zbytek pizzy po jednom dílku |
+| plný | $\alpha = 360^\circ$ | celá otočka |
+
+</div>
+
+Úhly do $180^\circ$ jsou **konvexní**, větší jsou **nekonvexní**. Pravý úhel se v obrázku značí obloučkem s tečkou.
+
+<ResenyPriklad uhly={{ typ: 'druh', x: '137°' }} />
+
+## Převody stupňů a minut
+
+Stupně na minuty převedeš násobením šedesáti. Minuty na stupně převedeš dělením šedesáti: podíl jsou stupně, zbytek minuty.
+
+<ResenyPriklad uhly={{ typ: 'prevod', x: "37° 25'", na: 'minuty' }} />
+
+<ResenyPriklad uhly={{ typ: 'prevod', x: "130'", na: 'stupne' }} />
+
+Úhel může být zapsaný i **desetinným číslem**, třeba na kalkulačce. Pozor, $23{,}5^\circ$ není 23 stupňů 50 minut. Pět desetin stupně je polovina stupně, a to je 30 minut:
+
+<ResenyPriklad uhly={{ typ: 'prevod', x: '23,5°', na: 'stupne' }} />
+
+<ResenyPriklad uhly={{ typ: 'prevod', x: "12° 45'", na: 'desetinne' }} />
+
+## Sčítání a odčítání úhlů
+
+Sčítej **zvlášť stupně a zvlášť minuty**. Když vyjde 60 minut a víc, převeď 60 minut na 1 stupeň a přičti ho ke stupňům. Je to jako sčítat hodiny a minuty.
+
+<ResenyPriklad uhly={{ typ: 'vypocet', a: "64° 29'", op: '+', b: "110° 14'" }} />
+
+<ResenyPriklad uhly={{ typ: 'vypocet', a: "72° 53'", op: '+', b: "29° 34'" }} />
+
+Při odčítání odečítej také zvlášť stupně a zvlášť minuty. Když je v prvním úhlu (menšenci) **méně minut**, **půjč si** jeden stupeň a přidej ho k minutám jako 60 minut:
+
+<ResenyPriklad uhly={{ typ: 'vypocet', a: "45° 25'", op: '-', b: "10° 50'" }} />
+
+<ResenyPriklad uhly={{ typ: 'vypocet', a: '115°', op: '-', b: "20° 15'" }} />
+
+## Násobení a dělení úhlu
+
+Úhel násobíš přirozeným číslem tak, že vynásobíš **zvlášť stupně a zvlášť minuty**. Minuty nad 60 pak převedeš na stupně:
+
+<ResenyPriklad uhly={{ typ: 'vypocet', a: "115° 47'", op: '·', b: '3' }} />
+
+Při dělení vyděl nejdřív stupně. Když zbudou, převeď je na minuty a přičti k minutám. Teprve pak vyděl minuty:
+
+<ResenyPriklad uhly={{ typ: 'vypocet', a: "129° 24'", op: ':', b: '4' }} />
+
+Dělení dvěma potřebuješ u **osy úhlu**. Osa je přímka, která dělí úhel na dva shodné úhly. Každý z nich je polovina původního úhlu.
+
+## Vedlejší a vrcholové úhly
+
+Když se protnou dvě přímky (různoběžky), vzniknou u průsečíku čtyři úhly. Úhly, které leží **vedle sebe**, mají společné jedno rameno a zbylá ramena tvoří přímku. Jsou to **vedlejší úhly** a dohromady dají přímý úhel. Úhly, které leží **naproti sobě**, jsou **vrcholové úhly**. Jejich ramena jsou opačné polopřímky a úhly jsou shodné.
+
+<ModelUhly client:visible vychozi="primky" />
+
+<div class="box box-postup">
+  <div class="box-title">Vedlejší a vrcholové úhly</div>
+  <p><strong>Vedlejší úhly</strong> mají součet $180^\circ$: $\alpha + \beta = 180^\circ$, tedy $\beta = 180^\circ - \alpha$.</p>
+  <p><strong>Vrcholové úhly</strong> jsou shodné: $\gamma = \alpha$.</p>
+</div>
+
+<ResenyPriklad uhly={{ typ: 'dvojice', x: '135°', vztah: 'vedlejsi' }} />
+
+<ResenyPriklad uhly={{ typ: 'dvojice', x: "137° 23'", vztah: 'vedlejsi' }} />
+
+Stačí znát jeden ze čtyř úhlů u průsečíku. Ostatní dopočítáš:
+
+<ResenyPriklad uhly={{ typ: 'primky', x: '50°', dano: 0, hledam: 1 }} />
+
+<ResenyPriklad uhly={{ typ: 'primky', x: '50°', dano: 0, hledam: 2 }} />
+
+## Souhlasné a střídavé úhly
+
+Dvě rovnoběžné koleje nebo ulice protíná silnice. Silnici, která protíná dvě rovnoběžky, říkáme **příčka**. U každého průsečíku vzniknou čtyři úhly, celkem osm. Protože jsou přímky rovnoběžné, vypadají obě křižovatky stejně.
+
+**Souhlasné úhly** leží u obou rovnoběžek **na stejném místě**: na stejné straně příčky i na stejné straně své rovnoběžky. **Střídavé úhly** leží na **opačných stranách** příčky i svých rovnoběžek. V modelu vyber druh dvojice a měň sklon příčky.
+
+<ModelUhly client:visible vychozi="rovnobezky" />
+
+<div class="box box-postup">
+  <div class="box-title">Úhly u rovnoběžek s příčkou</div>
+  <p>Když příčka protíná dvě <strong>rovnoběžky</strong>, jsou <strong>souhlasné úhly shodné</strong> a <strong>střídavé úhly shodné</strong>.</p>
+  <p>Všech osm úhlů má jen dvě velikosti: $\alpha$ a $180^\circ - \alpha$.</p>
+</div>
+
+<ResenyPriklad uhly={{ typ: 'rovnobezky', x: '110°', dano: 1, hledam: 5 }} />
+
+Když hledaný úhel netvoří s daným úhlem žádnou dvojici, najdi mezikrok. Nejdřív souhlasný úhel u druhé přímky, pak k němu vedlejší nebo vrcholový:
+
+<ResenyPriklad uhly={{ typ: 'rovnobezky', x: '110°', dano: 1, hledam: 4 }} />
+
+Pozor: souhlasné a střídavé úhly jsou shodné **jen u rovnoběžek**. Když přímky rovnoběžné nejsou, úhly se liší.
+
+## Úhel hodinových ručiček
+
+Ciferník je plný úhel $360^\circ$ rozdělený na 12 hodin. Mezi dvěma čísly je proto $360^\circ : 12 = 30^\circ$. Minutová ručička oběhne ciferník za 60 minut, za minutu se otočí o $6^\circ$. Hodinová ručička se mezitím také posouvá: za hodinu o $30^\circ$, za minutu o $0{,}5^\circ$. Přesně na čísle stojí jen v celou hodinu.
+
+<ModelUhly client:visible vychozi="hodiny" />
+
+<ResenyPriklad uhly={{ typ: 'hodiny', cas: '17.30' }} />
+
+<ResenyPriklad uhly={{ typ: 'hodiny', cas: '19.01' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Počítání s úhly</div>
+  <ol>
+    <li><strong>Měření:</strong> střed úhloměru do vrcholu, rameno na nulu, čti na stupnici, která na rameni začíná nulou. Zkontroluj, jestli je úhel menší, nebo větší než $90^\circ$.</li>
+    <li><strong>Převody:</strong> $1^\circ = 60'$, $1' = 60''$. Minut i vteřin musí být méně než 60.</li>
+    <li><strong>Sčítání a násobení:</strong> zvlášť stupně a zvlášť minuty, pak $60'$ převeď na $1^\circ$.</li>
+    <li><strong>Odčítání:</strong> když je v menšenci málo minut, půjč si $1^\circ = 60'$ a nezapomeň ho ubrat ze stupňů.</li>
+    <li><strong>Dělení:</strong> nejdřív stupně, zbylé stupně převeď na minuty, pak vyděl minuty.</li>
+    <li><strong>Dvojice úhlů:</strong> vedlejší úhly mají součet $180^\circ$, vrcholové úhly jsou shodné. U rovnoběžek s příčkou jsou shodné i souhlasné a střídavé úhly.</li>
+    <li><strong>Hodiny:</strong> minutová ručička $6^\circ$ za minutu, hodinová $30^\circ$ za hodinu a $0{,}5^\circ$ za minutu.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si obrázek a rozmysli si, jestli jsou úhly shodné, nebo dají dohromady $180^\circ$.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Pravý úhel na hodinách"
+  uloha="Ve 3:00 svírají hodinové ručičky pravý úhel. Ve který jiný čas svírají ručičky také pravý úhel? A) 3:15 B) 3:45 C) 9:00 D) 9:45"
+  uvaha="Ve 3:15 a 3:45 se hodinová ručička posunula od trojky, ručičky svírají $7^\circ\,30'$ a $157^\circ\,30'$. V 9:45 svírají $22^\circ\,30'$. Spočítáme úhel v 9:00:"
+  uhly={{ typ: 'hodiny', cas: '9:00' }}
+  odpoved="Pravý úhel svírají ručičky v 9:00 (možnost C). Tuto úlohu uvádí nový RVP jako ukázku úrovně Na cestě."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Osa úhlu"
+  uloha="Úhel $AVB$ měří $125^\circ\,30'$. Osa ho rozdělí na dva shodné úhly. Jak velký je každý z nich?"
+  uvaha="Osa dělí úhel na dvě poloviny. Úhel vydělíme dvěma."
+  uhly={{ typ: 'vypocet', a: "125° 30'", op: ':', b: '2' }}
+  obrazekUhel={{ druh: 'uhel', velikost: 125.5, body: ['A', 'V', 'B'] }}
+  odpoved="Každý z obou úhlů měří $62^\circ\,45'$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Loď mění směr"
+  uloha="Loď se otočila doprava o $84^\circ\,55'$ a pak ještě doprava o $39^\circ\,17'$. O kolik stupňů se musí otočit doprava, aby plula přesně opačným směrem než na začátku?"
+  uvaha="Opačný směr znamená otočit se celkem o přímý úhel $180^\circ$. Loď se už otočila o $84^\circ\,55' + 39^\circ\,17' = 123^\circ\,72' = 124^\circ\,12'$. Zbývá rozdíl:"
+  uhly={{ typ: 'vypocet', a: '180°', op: '-', b: "124° 12'" }}
+  odpoved="Loď se musí otočit ještě o $55^\circ\,48'$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Vedlejší úhly"
+  uloha="Jeden ze dvou vedlejších úhlů je o $40^\circ$ větší než druhý. Jak velké jsou oba úhly?"
+  uvaha="Vedlejší úhly mají dohromady $180^\circ$. Kdybychom od součtu odečetli rozdíl, zbydou dva stejné menší úhly: $180^\circ - 40^\circ = 140^\circ$. Ty vydělíme dvěma:"
+  uhly={{ typ: 'vypocet', a: '140°', op: ':', b: '2' }}
+  obrazekUhel={{ druh: 'primky', phi: 110, popisky: ['β', 'α', null, null], zvyraznit: [1, 0], vedlejsi: true }}
+  odpoved="Menší úhel měří $70^\circ$, větší $70^\circ + 40^\circ = 110^\circ$. Zkouška: $70^\circ + 110^\circ = 180^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Křižovatka"
+  uloha="Dvě rovnoběžné ulice protíná třetí ulice. Na první křižovatce svírá s ulicí ostrý úhel $58^\circ$. Jak velký je tupý úhel na druhé křižovatce?"
+  uvaha="Ulice jsou rovnoběžky a třetí ulice je příčka. Tupý úhel na druhé křižovatce najdeme přes souhlasný úhel."
+  uhly={{ typ: 'rovnobezky', x: '58°', dano: 0, hledam: 5 }}
+  odpoved="Tupý úhel na druhé křižovatce měří $122^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Večerní hodiny"
+  uloha="Jaký úhel svírají hodinové ručičky v 18.15?"
+  uhly={{ typ: 'hodiny', cas: '18.15' }}
+  odpoved="Ručičky svírají $97^\circ\,30'$. Je to tupý úhel."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Pizza"
+  uloha="Pizzu rozkrojíme ze středu na 8 stejných dílků. Jak velký úhel má každý dílek u středu? Jaký úhel zůstane, když jeden dílek sníš?"
+  uvaha="Kolem středu je plný úhel $360^\circ$. Rozdělíme ho na 8 stejných dílů."
+  uhly={{ typ: 'vypocet', a: '360°', op: ':', b: '8' }}
+  obrazekUhel={{ druh: 'uhel', velikost: 45, jmeno: 'α' }}
+  odpoved="Každý dílek má u středu $45^\circ$. Po jednom dílku zůstane $360^\circ - 45^\circ = 315^\circ$, nekonvexní úhel."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Výsledek ve stupních a minutách má mít <strong>méně než 60 minut</strong>. Vedlejší úhly musí dát dohromady přesně $180^\circ$: $70^\circ + 110^\circ = 180^\circ$. U rovnoběžek s příčkou jsou ostré úhly všechny stejné a tupé taky. Když vyjde ostrý úhel tam, kde je na obrázku tupý, počítal/a jsi s vedlejším úhlem místo shodného. U ručiček hodin nikdy nevyjde víc než $180^\circ$.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Desetinná čárka místo minut.** &nbsp; $23{,}5^\circ = 23^\circ\,50'$ ✗<br />
+Pět desetin stupně je polovina stupně: $0{,}5 \cdot 60' = 30'$, tedy $23{,}5^\circ = 23^\circ\,30'$ ✓
+
+**2. Zapomenutý stupeň.** &nbsp; $72^\circ\,53' + 29^\circ\,34' = 101^\circ\,27'$ ✗<br />
+Z minut vyšlo $87' = 1^\circ\,27'$. Ten jeden stupeň přičti ke stupňům: $101^\circ + 1^\circ\,27' = 102^\circ\,27'$ ✓
+
+**3. Prohozené minuty.** &nbsp; $45^\circ\,25' - 10^\circ\,50' = 35^\circ\,25'$ ✗ (od 50 minut odečteno 25)<br />
+Půjč si stupeň: $45^\circ\,25' = 44^\circ\,85'$, pak $44^\circ\,85' - 10^\circ\,50' = 34^\circ\,35'$ ✓
+
+**4. Půjčka bez ubrání stupně.** &nbsp; $180^\circ - 37^\circ\,25' = 143^\circ\,35'$ ✗<br />
+Když si půjčíš $60'$, ubyde jeden stupeň: $179^\circ\,60' - 37^\circ\,25' = 142^\circ\,35'$ ✓
+
+**5. Špatná stupnice úhloměru.** &nbsp; Ostrý úhel nemůže měřit $130^\circ$, to by byl tupý úhel ✗<br />
+Čti na stupnici, která na rameni začíná nulou. Úhel měří $180^\circ - 130^\circ = 50^\circ$ ✓
+
+**6. Vedlejší místo vrcholového.** &nbsp; Vrcholový úhel k úhlu $50^\circ$ není $180^\circ - 50^\circ = 130^\circ$, to je vedlejší úhel ✗<br />
+Vrcholové úhly jsou shodné, měří také $50^\circ$. Součet $180^\circ$ mají vedlejší úhly ✓
+
+**7. Souhlasné úhly bez rovnoběžek.** &nbsp; Když přímky nejsou rovnoběžné, souhlasné úhly shodné nebývají ✗<br />
+Souhlasné a střídavé úhly jsou shodné, jen když příčka protíná dvě rovnoběžky ✓
+
+**8. Hodinová ručička stojí.** &nbsp; Ve 3:15 nesvírají ručičky úhel $0^\circ$, i když minutová ručička ukazuje na trojku ✗<br />
+Hodinová ručička se za 15 minut posune o $15 \cdot 0{,}5^\circ = 7{,}5^\circ$. Ručičky svírají $7^\circ\,30'$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad. Kalkulačka sčítá, odčítá, násobí a dělí úhly ve stupních, minutách i vteřinách, převádí jednotky, určí druh úhlu, spočítá vedlejší, vrcholový, souhlasný a střídavý úhel a úhel hodinových ručiček. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaUhly client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Úhel piš ve stupních a minutách, třeba `37° 25'`. Značky psát nemusíš: `37 25` znamená 37 stupňů 25 minut.
+
+<Procvicovani client:visible sada="uhly" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od měření úhloměrem po úhly u rovnoběžek a slovní úlohu.
+
+<KontrolniTest client:visible sada="uhly" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/prevody-jednotek/`}>Převody jednotek a čtení stupnic</a> (téma 2.16), kde jsi poprvé četl/a úhloměr, a <a href={`${base}temata/cas/`}>čas</a> (téma 2.17), kde jsi počítal/a s hodinami a minutami stejně jako tady se stupni a minutami.
+- **Potom:** trojúhelník a součet jeho úhlů (téma 2.28), osová souměrnost (téma 2.29), čtyřúhelníky (téma 2.31), konstrukce osy úhlu a úhlu $60^\circ$ (téma 2.33), <a href={`${base}temata/kruh-a-kruznice/`}>kruh a kružnice</a> (téma 2.23) a <a href={`${base}temata/grafy-a-diagramy/`}>kruhový diagram</a> (téma 2.40), kde spočítáš úhel výseče.

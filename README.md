@@ -34,6 +34,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.24 Pythagorova věta | hotovo |
 | 2.25 Válec: povrch a objem | hotovo |
 | 2.26 Jehlan, kužel a koule | hotovo |
+| 2.27 Úhel: druhy, měření, úhloměr, výpočty s úhly; vedlejší, vrcholové, souhlasné, střídavé úhly | hotovo |
 | 2.40 Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | hotovo |
 | 2.41 Aritmetický průměr | hotovo |
 | 2.42 Medián, modus, odlehlé hodnoty, výběr vzorku | hotovo |

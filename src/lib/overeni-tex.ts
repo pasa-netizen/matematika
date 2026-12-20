@@ -441,7 +441,7 @@ function platiZaokrouhleni(h: Hodnota, prava: string): boolean | null {
 
 /** Úprava zápisu: odstraní formátování, které nemění hodnotu. */
 function normalizuj(s: string): string {
-  return s
+  return prepisUhly(s)
     .replace(/\\begin\{[a-z]+\}(\{[^}]*\})?|\\end\{[a-z]+\}/g, ' ')
     // stupně (téma 2.40): 90^\circ je číslo 90, úhly se porovnávají jako čísla (°C zůstává jednotkou)
     .replace(/\^\s*\{?\s*\\circ\s*\}?(?!\s*\\?\s*\\text\{\s*C)|°(?!\s*C)/g, ' ')
@@ -470,6 +470,24 @@ function normalizuj(s: string): string {
     .replace(/(\d+(?:\.\d+)?)\s*\\%/g, '($1 / 100)')
     .replace(/(\d+(?:\.\d+)?)\s*(?:\\text\{\s*‰\s*\}|‰)/g, '($1 / 1000)')
     .replace(/−/g, '-');
+}
+
+/**
+ * Úhly ve stupních, minutách a vteřinách (téma 2.27): 1° = 60′, 1′ = 60″. Údaj 37^\circ\,25'
+ * přepíše na (37 + 25/60), samotné minuty 87' na (87/60), vteřiny 30'' na (30/3600). Úhly se pak
+ * porovnávají jako čísla ve stupních, takže platí i nenormované zápisy 101^\circ\,87' = 102^\circ\,27'.
+ */
+function prepisUhly(s: string): string {
+  const MEZ = String.raw`(?:\\[,;:!]|\\ |\s)*`;
+  const STUPNE = String.raw`(\d+)\s*\^\s*\{?\s*\\circ\s*\}?`;
+  const MIN = String.raw`(\d+)\s*'(?!')`;
+  const VT = String.raw`(\d+)\s*''`;
+  return s
+    .replace(new RegExp(`${STUPNE}(?:${MEZ}${MIN})?(?:${MEZ}${VT})?`, 'g'), (cele, d: string, m?: string, v?: string) =>
+      m === undefined && v === undefined ? cele : `(${d}${m !== undefined ? ` + ${m}/60` : ''}${v !== undefined ? ` + ${v}/3600` : ''})`,
+    )
+    .replace(new RegExp(`${MIN}(?:${MEZ}${VT})?`, 'g'), (_c, m: string, v?: string) => `(${m}/60${v !== undefined ? ` + ${v}/3600` : ''})`)
+    .replace(new RegExp(VT, 'g'), (_c, v: string) => `(${v}/3600)`);
 }
 
 /**
