@@ -1343,6 +1343,33 @@ p {
   font-weight: 700;
   border-top: 2px solid var(--ink-3);
 }
+/* kontingenční tabulka a tabulka výsledků dvou kostek (téma 2.44) */
+.diagram-tabulka td.souhrn-sloupec {
+  font-weight: 700;
+  border-left: 2px solid var(--ink-3);
+}
+.diagram-tabulka .zv {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.diagram-strom {
+  max-width: 420px;
+}
+/* tabulka všech výsledků dvou kostek: stejně široké sloupce */
+.diagram-tabulka-mrizka table {
+  table-layout: fixed;
+  width: min(100%, 340px);
+}
+.diagram-tabulka-mrizka th,
+.diagram-tabulka-mrizka td {
+  padding: 4px 2px;
+}
+.diagram-stupnice {
+  max-width: 460px;
+}
 @media (max-width: 480px) {
   .postup li .diagram {
     margin-left: -34px;

@@ -26,6 +26,7 @@ import { zkontrolujBod, zkontrolujPredpis, type GrafFunkceZadani } from './linea
 import { zkontrolujPredpisNK } from './neprima-kvadraticka.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
 import type { DiagramZadani } from './grafy.ts';
+import { zkontrolujPst } from './pravdepodobnost.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
@@ -111,7 +112,9 @@ export type Odpoved =
   /** bod [x; y], např. průsečík s osou; osa radí u prohozených souřadnic; tex je „[5;\\ 0]“ (téma 2.58) */
   | { typ: 'bod'; x: Zlomek; y: Zlomek; osa?: 'x' | 'y'; tex: string }
   /** předpis nepřímé úměrnosti y = k/x (a = k), nebo kvadratické funkce y = ax² + c, např. „y = 12/x“, „2x^2 - 3“; správně je každý zápis stejné funkce; text je správná odpověď tak, jak ji žák napíše; tex je „y = \frac{12}{x}“ (téma 2.59) */
-  | { typ: 'predpisNK'; druh: 'neprima' | 'kvadraticka'; a: Zlomek; c: Zlomek; x: string; y: string; text: string; tex: string };
+  | { typ: 'predpisNK'; druh: 'neprima' | 'kvadraticka'; a: Zlomek; c: Zlomek; x: string; y: string; text: string; tex: string }
+  /** pravděpodobnost: zlomek v základním tvaru, přesné desetinné číslo, nebo procenta, např. „3/8“, „0,375“, „37,5 %“; tex je zápis, kterým končí postup (téma 2.44) */
+  | { typ: 'pst'; hodnota: Zlomek; tex: string };
 
 /**
  * Typická chybná odpověď s radou (téma 2.23): odpověď v jednotce úlohy, která se od hodnoty
@@ -226,6 +229,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'predpis') return zkontrolujPredpis(o, s);
   if (o.typ === 'bod') return zkontrolujBod(o, s);
   if (o.typ === 'predpisNK') return zkontrolujPredpisNK(o, s);
+  if (o.typ === 'pst') return zkontrolujPst(o.hodnota, s);
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
@@ -514,7 +518,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'volba') return `\\text{${o.moznosti[o.spravne]}}`;
-  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod' || o.typ === 'predpisNK') return o.tex;
+  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod' || o.typ === 'predpisNK' || o.typ === 'pst') return o.tex;
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
@@ -545,6 +549,7 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
   if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'predpisNK') return r.zaverTex === o.tex;
   if (o.typ === 'bod') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
+  if (o.typ === 'pst') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.tex}`);
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);

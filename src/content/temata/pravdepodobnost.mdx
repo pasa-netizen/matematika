@@ -1,0 +1,258 @@
+---
+tema: "2.44"
+nazev: "Pravděpodobnost"
+popis: Poznáš jev jistý, nemožný a náhodný a zařadíš ho na stupnici od 0 do 1. Spočítáš pravděpodobnost zlomkem, desetinným číslem i v procentech, využiješ opačný jev a relativní četnost z pokusu. Naučíš se tabulku výsledků dvou kostek, stromový diagram pro tahy s vracením i bez vracení a kontingenční tabulku.
+---
+import ModelPravdepodobnost from '../../components/ModelPravdepodobnost';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaPravdepodobnost from '../../components/KalkulackaPravdepodobnost';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+import Diagram from '../../components/Diagram';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat, jestli je jev <strong>jistý, nemožný</strong>, nebo může i nemusí nastat,</li>
+    <li>spočítat <strong>pravděpodobnost</strong> jako počet příznivých výsledků dělený počtem všech a zapsat ji zlomkem, desetinným číslem i v procentech,</li>
+    <li>zařadit pravděpodobnost na <strong>stupnici od 0 do 1</strong> a porovnat dva jevy,</li>
+    <li>využít <strong>opačný jev</strong> a odhadnout pravděpodobnost z <strong>relativní četnosti</strong>,</li>
+    <li>vypsat výsledky dvou pokusů do <strong>tabulky</strong> a nakreslit <strong>stromový diagram</strong>, i pro tahy s vracením a bez vracení,</li>
+    <li>přečíst pravděpodobnost z <strong>kontingenční tabulky</strong>.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/rozsirovani-a-kraceni-zlomku/`}>krátit a porovnávat zlomky</a> (téma 2.05), <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>násobit zlomky</a> (téma 2.07) a převádět na <a href={`${base}temata/procenta/`}>procenta</a> (téma 2.47).</p>
+</div>
+
+## Jistý, nemožný, nebo náhodný jev
+
+Když hodíš hrací kostkou, nevíš předem, co padne. Takové činnosti se říká **náhodný pokus**: dá se opakovat a výsledek závisí na náhodě. **Jev** je něco, co při pokusu nastane, nebo nenastane, třeba „padne šestka“.
+
+- **Jistý jev** nastane vždy. Na kostce padne vždy sudé nebo liché číslo.
+- **Nemožný jev** nenastane nikdy. Na kostce nikdy nepadne nula.
+- Většina jevů **může, ale nemusí nastat**: šestka padne někdy ano, někdy ne. U nich nás zajímá, **jak moc** jsou pravděpodobné.
+
+Příklady s nulou a se sudým nebo lichým číslem uvádí Wikipedie v hesle Náhodný jev.
+
+## Stupnice od 0 do 1
+
+Pravděpodobnost je číslo **od 0 do 1**. Nemožný jev má pravděpodobnost 0, jistý jev 1. Čím blíž je jev jedničce, tím spíš nastane. Jev s pravděpodobností $\frac{1}{2}$ má stejnou šanci nastat jako nenastat, „půl na půl“. Pravděpodobnost se dá zapsat i v procentech: od 0 % do 100 %.
+
+<Diagram d={{ druh: 'stupnicePst', body: [{ p: [0, 1], popis: 'padne 0' }, { p: [1, 6], popis: 'padne 6' }, { p: [1, 2], popis: 'padne sudé' }, { p: [5, 6], popis: 'nepadne 6' }, { p: [1, 1], popis: 'padne 1 až 6' }] }} />
+
+Na stupnici jsou jevy při hodu jednou kostkou. Jak se jejich pravděpodobnosti spočítají, ukazuje další část.
+
+## Jak pravděpodobnost spočítat
+
+Jaká je pravděpodobnost, že na hrací kostce padne šestka? Tuhle úlohu uvádí revidovaný RVP. Kostka má šest stěn a každá má stejnou šanci, že bude nahoře. Šestka je jedna z nich:
+
+<ResenyPriklad pst={{ typ: 'zaklad', m: 1, n: 6, jev: 'padne 6', vsechny: 'čísla 1, 2, 3, 4, 5 a 6', priznive: 'jen číslo 6', des: true, stupnice: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Pravděpodobnost jevu</div>
+  <p><strong>pravděpodobnost = počet příznivých výsledků : počet všech možných výsledků</strong></p>
+  <p>Zapisuje se $P(A) = \frac{m}{n}$, kde $n$ je počet všech výsledků pokusu a $m$ počet výsledků, při kterých jev $A$ nastane (příznivých).</p>
+  <ul>
+    <li>Platí to jen tehdy, když jsou všechny výsledky <strong>stejně možné</strong> (kostka, mince, los, kulička vytažená naslepo).</li>
+    <li>Příznivých výsledků nemůže být víc než všech, a tak pravděpodobnost vyjde vždy od 0 do 1.</li>
+    <li>Zlomek zkrať. Desetinné číslo nebo procenta dostaneš dělením: $\frac{4}{5} = 0{,}8 = 80\,\%$.</li>
+  </ul>
+</div>
+
+Když jsou v sáčku kuličky, každá kulička je jeden výsledek. Math is Fun uvádí sáček se 4 modrými a 1 červenou kuličkou:
+
+<ResenyPriklad pst={{ typ: 'zaklad', m: 4, n: 5, jev: 'vytáhneš modrou', vsechny: '4 + 1 = 5 kuliček', priznive: '4 modré kuličky', des: true, stupnice: true }} />
+
+Pravděpodobnosti dvou jevů porovnáš jako zlomky. V sáčku A jsou 3 červené kuličky z 8, v sáčku B 4 červené z 10. V sáčku B je červených víc, ale rozhoduje, jaká **část** kuliček je červená:
+
+<ResenyPriklad pst={{ typ: 'porovnani', a: { nazev: 'Sáček A', m: 3, n: 8 }, b: { nazev: 'Sáček B', m: 4, n: 10 }, jev: 'vytáhneš červenou' }} />
+
+## Opačný jev
+
+**Opačný jev** k jevu $A$ nastane přesně tehdy, když $A$ nenastane. Opačný jev k „padne šestka“ je „nepadne šestka“. Jeden z nich nastane vždy, a tak jejich pravděpodobnosti dají dohromady 1:
+
+$$P(\text{opačný jev}) = 1 - P(A)$$
+
+Math is Fun ukazuje jev „padne 5 nebo 6“. Ten má pravděpodobnost $\frac{2}{6} = \frac{1}{3}$. Opačný jev je „padne 1, 2, 3, nebo 4“:
+
+<ResenyPriklad pst={{ typ: 'opacny', p: [1, 3], jev: 'padne 5 nebo 6', opak: 'padne 1, 2, 3, nebo 4' }} />
+
+Opačný jev se hodí, když je příznivých výsledků hodně a nepříznivých málo. Pak je rychlejší spočítat ty nepříznivé a odečíst od jedničky.
+
+## Pokus a relativní četnost
+
+Pravděpodobnost $\frac{1}{2}$, že mince padne lícem, neznamená, že ze dvou hodů padne líc přesně jednou. Říká, co čekáme při **hodně** pokusech. Ze 100 hodů mincí čekáme asi 50 líců, ale klidně jich může padnout 48 nebo 55 (Math is Fun).
+
+<ResenyPriklad pst={{ typ: 'ocekavany', p: [1, 2], N: 100, jev: 'padne líc' }} />
+
+Když pokus opravdu provedeš, spočítáš **relativní četnost**: kolikrát jev nastal, děleno počtem pokusů. Dejme tomu, že z těch 100 hodů padl líc 48krát:
+
+<ResenyPriklad pst={{ typ: 'relativni', k: 48, n: 100, jev: 'padne líc', teorie: [1, 2] }} />
+
+S rostoucím počtem pokusů se relativní četnost obvykle blíží pravděpodobnosti (Wikipedie, heslo Pravděpodobnost). U jevů, které se spočítat nedají, je relativní četnost z mnoha pokusů nejlepší odhad pravděpodobnosti. Tak se třeba odhaduje, s jakou pravděpodobností fotbalista promění penaltu.
+
+Vyzkoušej si to v modelu. V první záložce plníš sáček kuličkami a sleduješ, kde je jev na stupnici. Ve druhé házíš kostkou a díváš se, jak se relativní četnosti blíží $\frac{1}{6}$. Třetí záložka patří ke stromovému diagramu níž. Pod každou záložkou jsou úkoly.
+
+<ModelPravdepodobnost client:visible />
+
+## Dva pokusy: tabulka všech výsledků
+
+RVP uvádí úlohu: jaká je pravděpodobnost, že při hodu dvěma kostkami padne součet 7? Součet může být 2 až 12, ale těch 11 součtů **není stejně možných**. Součet 2 padne jen jedním způsobem (1 a 1), součet 7 šesti způsoby. Proto si všechny výsledky vypiš do tabulky. Kostky si představ barevné, aby bylo jasné, která je první:
+
+<ResenyPriklad pst={{ typ: 'dveKostky', jev: { typ: 'soucet', k: 7 } }} />
+
+Druhá úloha z RVP: jaká je pravděpodobnost, že padne aspoň jedna šestka? V tabulce je to celý šestý řádek a šestý sloupec, políčko 6;6 počítáš jen jednou:
+
+<ResenyPriklad pst={{ typ: 'dveKostky', jev: { typ: 'aspon', k: 6 } }} />
+
+## Stromový diagram
+
+Když má pokus víc kroků, nakresli **stromový diagram**. Z každého místa vychází tolik větví, kolik má další krok výsledků, a na každou větev napíšeš jejich pravděpodobnost. Každá cesta od začátku až na konec je jeden výsledek celého pokusu. Dva hody mincí podle Math is Fun:
+
+<ResenyPriklad pst={{ typ: 'mince', n: 2, jev: { typ: 'aspon', k: 1 }, desetinne: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Pravidla stromového diagramu</div>
+  <ul>
+    <li>Větve, které vycházejí z jednoho místa, dají dohromady $1$.</li>
+    <li><strong>Po cestě násob:</strong> pravděpodobnost cesty je součin pravděpodobností na jejích větvích.</li>
+    <li><strong>Cesty sečti:</strong> když jev nastane na několika cestách, jejich pravděpodobnosti sečti.</li>
+    <li>Pravděpodobnosti všech cest dají dohromady $1$. Tím si strom zkontroluješ.</li>
+  </ul>
+</div>
+
+### Tahy s vracením a bez vracení
+
+V sáčku jsou 2 modré a 3 červené kuličky a postupně vytáhneš dvě. Záleží na tom, jestli první kuličku **vrátíš**. Když ji nevrátíš, při druhém tahu je v sáčku o kuličku méně. Jaká je pravděpodobnost, že obě budou modré? Výsledek bez vracení uvádí Math is Fun:
+
+<ResenyPriklad pst={{ typ: 'tahy', barvy: [{ nazev: 'modrá', mn: 'modrých', pismeno: 'M', pocet: 2 }, { nazev: 'červená', mn: 'červených', pismeno: 'Č', pocet: 3 }], vraceni: false, jev: { typ: 'obe', b: 0 } }} />
+
+S vracením je při druhém tahu v sáčku zase 5 kuliček a z nich 2 modré. Pravděpodobnost vyjde větší:
+
+<ResenyPriklad pst={{ typ: 'tahy', barvy: [{ nazev: 'modrá', mn: 'modrých', pismeno: 'M', pocet: 2 }, { nazev: 'červená', mn: 'červených', pismeno: 'Č', pocet: 3 }], vraceni: true, jev: { typ: 'obe', b: 0 } }} />
+
+### Strom s desetinnými čísly
+
+Pravděpodobnosti na větvích nemusí být ze stejně možných výsledků. Mohou to být odhady z relativních četností. Tom hraje fotbal. Trenér Šimon vede 6 zápasů z 10 a postaví Toma do brány s pravděpodobností 0,5. Zbylé zápasy vede trenérka Alena a u ní chytá Tom s pravděpodobností 0,3. Jaká je pravděpodobnost, že Tom příští zápas bude chytat? Stejný výpočet uvádí Math is Fun.
+
+<ResenyPriklad pst={{ typ: 'dvoustupnovy', urovne: ['trenér', 'Tom'], prvni: [{ nazev: 'Šimon', p: 0.6 }, { nazev: 'Alena', p: 0.4 }], druhy: [[{ nazev: 'v bráně', p: 0.5 }, { nazev: 'v poli', p: 0.5 }], [{ nazev: 'v bráně', p: 0.3 }, { nazev: 'v poli', p: 0.7 }]], jev: [[0, 0], [1, 0]], jevText: 'Tom bude v bráně' }} />
+
+## Kontingenční tabulka
+
+Když se u každého člověka zjišťují **dva znaky** najednou, zapisují se výsledky do **kontingenční tabulky**. Řádky jsou hodnoty prvního znaku, sloupce hodnoty druhého. V buňce je počet těch, kdo mají obojí. Na okraj patří součty řádků a sloupců a vpravo dole počet všech. Wikipedie (heslo Kontingenční tabulka) uvádí smyšlený průzkum mezi 100 lidmi: kdo je pravák a kdo levák.
+
+<ResenyPriklad pst={{ typ: 'kontingencni', tabulka: { radky: ['muži', 'ženy'], sloupce: ['praváci', 'leváci'], h: [[43, 9], [44, 4]] }, dotaz: { typ: 'bunka', r: 0, s: 1 } }} />
+
+Důležité je, **ze koho vybíráš**. Když vybereš jednoho člověka jen z leváků, nevybíráš ze 100 lidí, ale jen ze 13. Pravděpodobnost, že je to muž, je pak úplně jiná:
+
+<ResenyPriklad pst={{ typ: 'kontingencni', tabulka: { radky: ['muži', 'ženy'], sloupce: ['praváci', 'leváci'], h: [[43, 9], [44, 4]] }, dotaz: { typ: 'zeSloupce', r: 0, s: 1 } }} />
+
+Mezi všemi 100 lidmi je mužů 52, tedy asi polovina. Mezi leváky jsou muži $\frac{9}{13} \doteq 69{,}2\,\%$. Mezi leváky je tedy mužů výrazně větší část než mezi všemi lidmi v průzkumu.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Pravděpodobnost krok za krokem</div>
+  <ol>
+    <li><strong>Jistý, nebo nemožný?</strong> Jistý jev má pravděpodobnost 1, nemožný 0. Ostatní jsou mezi nimi.</li>
+    <li><strong>Jeden pokus:</strong> spočítej všechny stejně možné výsledky a příznivé výsledky. Pravděpodobnost je příznivé : všechny. Zlomek zkrať.</li>
+    <li><strong>Zápis:</strong> zlomkem, desetinným číslem, nebo v procentech. Pod $\frac{1}{2}$ málo pravděpodobný jev, nad $\frac{1}{2}$ pravděpodobný.</li>
+    <li><strong>Opačný jev:</strong> $1 - P(A)$. Hodí se u „aspoň jeden“.</li>
+    <li><strong>Pokus:</strong> relativní četnost = kolikrát jev nastal : počet pokusů. Očekávaný počet = pravděpodobnost · počet pokusů.</li>
+    <li><strong>Dva pokusy:</strong> tabulka všech výsledků (dvě kostky: 36), nebo stromový diagram. Po cestě násob, cesty sečti. Bez vracení se při druhém tahu mění počty.</li>
+    <li><strong>Kontingenční tabulka:</strong> doplň součty. Nahoře příznivé, dole všichni, ze kterých vybíráš: všichni, nebo jen jeden řádek či sloupec.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si projdi postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Školní tombola"
+  uloha="Ve školní tombole je 200 losů a 30 z nich vyhrává. Koupíš si jeden los. Jaká je pravděpodobnost, že vyhraješ? Napiš ji zlomkem i v procentech."
+  uvaha="Každý los má stejnou šanci. Všech výsledků je 200, příznivých 30."
+  pst={{ typ: 'zaklad', m: 30, n: 200, jev: 'vyhraješ', vsechny: '200 losů', priznive: '30 výherních losů', des: true, stupnice: true }}
+  odpoved="Pravděpodobnost výhry je $\frac{3}{20} = 15\,\%$. Výhra je málo pravděpodobná."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Kolo štěstí na pouti"
+  uloha="Kolo štěstí má 12 stejných polí a 3 z nich vyhrávají. Za večer kolo roztočí 60 lidí. Kolikrát přibližně kolo padne na výherní pole?"
+  uvaha="Pravděpodobnost výhry je $\frac{3}{12} = \frac{1}{4}$. Při mnoha pokusech nastane jev přibližně v této části pokusů."
+  pst={{ typ: 'ocekavany', p: [1, 4], N: 60, jev: 'kolo padne na výherní pole' }}
+  odpoved="Přibližně 15krát."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Dvě stejné barvy"
+  uloha="V sáčku jsou 4 černé a 6 bílých kuliček. Naslepo vytáhneš dvě kuličky po sobě a první nevracíš. Vyhraješ, když budou mít obě stejnou barvu. Jaká je pravděpodobnost výhry?"
+  uvaha="Stejná barva znamená dvě cesty stromem: obě černé, nebo obě bílé. Bez vracení se při druhém tahu mění počty."
+  pst={{ typ: 'tahy', barvy: [{ nazev: 'černá', mn: 'černých', pismeno: 'Č', pocet: 4 }, { nazev: 'bílá', mn: 'bílých', pismeno: 'B', pocet: 6 }], vraceni: false, jev: { typ: 'stejne' } }}
+  odpoved="Pravděpodobnost výhry je $\frac{7}{15}$, tedy asi 47 %. Kdybys první kuličku vracel/a, byla by $\frac{4}{10} \cdot \frac{4}{10} + \frac{6}{10} \cdot \frac{6}{10} = \frac{13}{25} = 52\,\%$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Basketbal"
+  uloha="Jana trefí trestný hod s pravděpodobností 0,7. Hází dvakrát a hody na sobě nezávisí. Jaká je pravděpodobnost, že trefí právě jednou?"
+  uvaha="Právě jednou jsou dvě cesty: první hod trefí a druhý ne, nebo naopak."
+  pst={{ typ: 'dvoustupnovy', urovne: ['1. hod', '2. hod'], prvni: [{ nazev: 'koš', p: 0.7 }, { nazev: 'mimo', p: 0.3 }], druhy: [[{ nazev: 'koš', p: 0.7 }, { nazev: 'mimo', p: 0.3 }], [{ nazev: 'koš', p: 0.7 }, { nazev: 'mimo', p: 0.3 }]], jev: [[0, 1], [1, 0]], jevText: 'Jana trefí právě jednou' }}
+  odpoved="Pravděpodobnost je 0,42, tedy 42 %."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Kdo jezdí na kole"
+  uloha="V 9. A je 12 chlapců a 16 dívek. Na kole do školy jezdí 7 chlapců a 5 dívek. Učitel náhodně vybere jednoho žáka z těch, kdo jezdí na kole. Jaká je pravděpodobnost, že to bude dívka?"
+  uvaha="Zapiš údaje do kontingenční tabulky. Chlapců, kteří nejezdí, je $12 - 7 = 5$, dívek $16 - 5 = 11$. Vybíráš jen z těch, kdo jezdí na kole."
+  pst={{ typ: 'kontingencni', tabulka: { radky: ['chlapci', 'dívky'], sloupce: ['jezdí na kole', 'nejezdí'], h: [[7, 5], [5, 11]] }, dotaz: { typ: 'zeSloupce', r: 1, s: 0 } }}
+  odpoved="Pravděpodobnost je $\frac{5}{12}$. Dívek je ve třídě víc, ale na kole jich jezdí méně než chlapců."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+U každé chyby je, jak ji poznáš a jak to má být správně.
+
+**1. Výsledky, které nejsou stejně možné.** &nbsp; Součet dvou kostek je 2 až 12, ale pravděpodobnost součtu 7 není $\frac{1}{11}$. Stejně možných je 36 dvojic čísel a součet 7 dává 6 z nich: $\frac{6}{36} = \frac{1}{6}$ ✓.
+
+**2. Zlomek obráceně.** &nbsp; Šestka na kostce nemá pravděpodobnost $\frac{6}{1}$. Pravděpodobnost je vždy od 0 do 1: nahoře příznivé, dole všechny, $\frac{1}{6}$ ✓.
+
+**3. Dva hody mincí jako tři výsledky.** &nbsp; Výsledky nejsou „dva líce, dva ruby, jeden od každého“. Jsou čtyři: LL, LR, RL, RR. Jeden líc a jeden rub padne s pravděpodobností $\frac{2}{4} = \frac{1}{2}$, ne $\frac{1}{3}$ ✓.
+
+**4. Bez vracení počítáno jako s vracením.** &nbsp; Ze 2 modrých a 3 červených vytáhneš bez vracení dvě modré s pravděpodobností $\frac{2}{5} \cdot \frac{1}{4} = \frac{1}{10}$ ✓, ne $\frac{2}{5} \cdot \frac{2}{5}$. Při druhém tahu zbývá jedna modrá ze čtyř.
+
+**5. Na cestě sčítáno.** &nbsp; Po větvích stromu se **násobí**, sčítají se až celé cesty. Dvakrát líc je $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$ ✓, ne $\frac{1}{2} + \frac{1}{2} = 1$.
+
+**6. Dělíš všemi, i když vybíráš jen z části.** &nbsp; Muž mezi leváky z tabulky má pravděpodobnost $\frac{9}{13}$ ✓, ne $\frac{9}{100}$. Dole je počet těch, ze kterých opravdu vybíráš.
+
+**7. „Teď už musí padnout líc.“** &nbsp; Když padl pětkrát po sobě rub, líc při dalším hodu není pravděpodobnější. Mince si nic nepamatuje, pravděpodobnost lícu je zase $\frac{1}{2}$ ✓.
+
+**8. Relativní četnost je totéž co pravděpodobnost.** &nbsp; Když ze 30 hodů padla šestka 6krát, relativní četnost je $\frac{6}{30} = \frac{1}{5}$. Pravděpodobnost šestky je pořád $\frac{1}{6}$ ✓. Relativní četnost je jen odhad a s víc pokusy se k pravděpodobnosti obvykle přiblíží.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní pokus: jeden tah nebo hod, dvě kostky, dva tahy ze sáčku nebo kontingenční tabulku. Kalkulačka ukáže postup, tabulku výsledků nebo stromový diagram. Nejvíc se naučíš, když úlohu nejdřív vyřešíš sám/sama a kalkulačkou si ji jen zkontroluješ.
+
+<KalkulackaPravdepodobnost client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku* (jev jistý, nemožný, nebo náhodný, slovo na stupnici, kostka a kolo štěstí), *Na cestě* (kuličky, losy a kartičky, porovnání dvou sáčků, opačný jev, relativní četnost, kolikrát jev přibližně nastane) a *Splněno* (dvě kostky, mince, tahy s vracením i bez vracení, stromový diagram, kontingenční tabulka). Pravděpodobnost piš zlomkem (3/8), desetinným číslem (0,375) nebo v procentech (37,5 %).
+
+<Procvicovani client:visible sada="pravdepodobnost" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh: jistý a nemožný jev, kostka, kuličky v sáčku, porovnání dvou sáčků, opačný jev, dvě kostky, tahy bez vracení a kontingenční tabulka.
+
+<KontrolniTest client:visible sada="pravdepodobnost" />
+
+## Kam dál
+
+- **Předtím:** kombinatorika (téma 2.43, připravujeme). Kdo umí systematicky vypsat všechny možnosti, umí i spočítat všechny výsledky pokusu.
+- **Souvisí:** <a href={`${base}temata/median-modus-a-vyber-vzorku/`}>Medián, modus a výběr vzorku</a> (téma 2.42). Náhodný výběr vzorku je náhodný pokus a relativní četnost ve vzorku je odhad pravděpodobnosti. Tabulky a diagramy znáš z tématu <a href={`${base}temata/grafy-a-diagramy/`}>grafy a diagramy</a> (téma 2.40).
+- **Potom:** na střední škole navážeš podmíněnou pravděpodobností. Výběr jen z jednoho řádku kontingenční tabulky je její první krok.

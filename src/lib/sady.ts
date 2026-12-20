@@ -41,6 +41,7 @@ import { generuj as genNeprimaKvadraticka } from './generator-neprima-kvadratick
 import { generuj as genGrafy } from './generator-grafy.ts';
 import { generuj as genPrumer } from './generator-prumer.ts';
 import { generuj as genMedian } from './generator-median.ts';
+import { generuj as genPst } from './generator-pravdepodobnost.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -959,6 +960,27 @@ export const SADY = {
       { u: 3, typ: 'vzorek' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinnou čárku piš čárkou (třeba 12,5). U mediánu vždy nejdřív seřaď hodnoty.',
+  },
+  pravdepodobnost: {
+    generuj: genPst,
+    popisUrovni: {
+      1: 'Jev jistý, možný, nebo nemožný, slovo na stupnici, pravděpodobnost na kostce a na kole štěstí.',
+      2: 'Kuličky v sáčku, losování, tombola a kartičky (zlomkem, desetinným číslem i v procentech), ze kterého sáčku je větší šance, opačný jev, relativní četnost, kolikrát jev přibližně nastane.',
+      3: 'Dvě kostky (tabulka 36 výsledků), mince, dva tahy s vracením i bez vracení, aspoň jedna, stromový diagram s desetinnými čísly, kontingenční tabulka.',
+    },
+    klic: 'procvicovani-pravdepodobnost',
+    dovednost: 'Pravděpodobnost ovládáš: poznáš jev jistý a nemožný, spočítáš pravděpodobnost zlomkem, desetinným číslem i v procentech, zařadíš ji na stupnici, využiješ opačný jev a spočítáš pravděpodobnost složeného jevu ze stromového diagramu i z kontingenční tabulky.',
+    test: [
+      { u: 1, typ: 'jev' },
+      { u: 1, typ: 'kostka' },
+      { u: 2, typ: 'zaklad' },
+      { u: 2, typ: 'porovnani' },
+      { u: 2, typ: 'opacny' },
+      { u: 3, typ: 'dveKostky' },
+      { u: 3, typ: 'bezVraceni' },
+      { u: 3, typ: 'kontingencni' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Pravděpodobnost piš zlomkem v základním tvaru (3/8), přesným desetinným číslem (0,375) nebo v procentech (37,5 %). Když nevyjde konečné desetinné číslo, piš zlomek.',
   },
 } satisfies Record<string, Sada>;
 
