@@ -77,18 +77,30 @@ export type DiagramZadani =
   | { druh: 'venn'; mnoziny: string[]; oblasti: (number | null)[]; univerzum: string; zvyraznit?: number[] }
   /** tečkový diagram (témata 2.41 a 2.42): hodnoty na číselné ose, stejné hodnoty nad sebou; značky průměru a mediánu */
   | { druh: 'teckovy'; hodnoty: number[]; osa: Osa; popis?: string; prumer?: number; median?: number; zvyraznit?: number[] }
-  /** tabulka: hlavička a řádky (text, matematika mezi $…$); zvyraznit: buňky [řádek, sloupec] (sloupec 0 je záhlaví řádku), souhrnnySloupec: poslední sloupec je součet */
-  | { druh: 'tabulka'; hlavicka: string[]; radky: string[][]; zvyraznitRadek?: number; zvyraznit?: [number, number][]; souhrnnySloupec?: boolean; mrizka?: boolean }
+  /** tabulka: hlavička a řádky (text, matematika mezi $…$); zvyraznitBunky: [řádek, sloupec] se zvýrazní, ztlumitBunky se ztlumí (sloupec 0 je záhlaví řádku); souhrnnySloupec: poslední sloupec je součet (téma 2.44); mrizka: stejně široké sloupce (tabulka dvou kostek) */
+  | { druh: 'tabulka'; hlavicka: string[]; radky: string[][]; zvyraznitRadek?: number; zvyraznitBunky?: [number, number][]; ztlumitBunky?: [number, number][]; souhrnnySloupec?: boolean; mrizka?: boolean }
+  /** stromový diagram (téma 2.43): větve zleva doprava, každá cesta od kořene k listu je jeden výsledek; urovne: popisky sloupců (1. tah, 2. tah) */
+  | { druh: 'strom'; deti: UzelStromu[]; urovne?: string[] }
   /** stupnice pravděpodobnosti od 0 (nemožný) do 1 (jistý) s vyznačenými jevy (téma 2.44); p je zlomek [čitatel, jmenovatel] */
   | { druh: 'stupnicePst'; body: { p: [number, number]; popis: string }[] }
-  /** stromový diagram (téma 2.44): větve s pravděpodobnostmi, na konci každé cesty výsledek a součin; nadpisy sloupců (1. tah, 2. tah) */
-  | { druh: 'strom'; uzly: UzelStromu[]; urovne?: string[]; desetinne?: boolean };
+  /** stromový diagram s pravděpodobnostmi (téma 2.44): na větvích pravděpodobnosti, na konci každé cesty součin; nadpisy sloupců (1. tah, 2. tah) */
+  | { druh: 'stromPst'; uzly: UzelStromuPst[]; urovne?: string[]; desetinne?: boolean };
 
-/** Uzel stromového diagramu: název výsledku, pravděpodobnost větve, která do něj vede, a pokračování. */
+/** Uzel stromového diagramu: popisek větve, další větve, u listu výsledek (celá cesta). */
 export interface UzelStromu {
+  popis: string;
+  deti?: UzelStromu[];
+  /** text výsledku u listu, např. „AB“ */
+  vysledek?: string;
+  /** list (cesta), který splňuje podmínku úlohy */
+  zvyraznit?: boolean;
+}
+
+/** Uzel stromu s pravděpodobnostmi (téma 2.44): název výsledku, pravděpodobnost větve, která do něj vede, a pokračování. */
+export interface UzelStromuPst {
   nazev: string;
   p: [number, number];
-  deti?: UzelStromu[];
+  deti?: UzelStromuPst[];
   /** u listu: zápis celé cesty (ČČ) a pravděpodobnost cesty */
   konec?: string;
   soucin?: [number, number];

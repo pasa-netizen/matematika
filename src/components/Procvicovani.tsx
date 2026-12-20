@@ -181,6 +181,21 @@ export function PoleOdpovedi({
       />
     );
   }
+  if (o.typ === 'vypis') {
+    const k = [...o.vysledky[0]].length;
+    return (
+      <VstupOdpovedi
+        hodnota={hodnota}
+        onZmena={onZmena}
+        onOdeslat={onOdeslat}
+        zakazano={zakazano}
+        stitek={stitek}
+        cteni="vypis"
+        vypis={{ symboly: o.symboly, k }}
+        placeholder={`např. ${o.symboly.slice(0, k).join('')}, ${[...o.symboly.slice(0, k - 1), o.symboly[o.symboly.length - 1]].join('')}, …`}
+      />
+    );
+  }
   if (o.typ === 'mnohoclen') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="mnohoclen" placeholder="např. 3x^2 - x + 2" />;
   }

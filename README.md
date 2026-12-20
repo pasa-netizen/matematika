@@ -37,6 +37,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.40 Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | hotovo |
 | 2.41 Aritmetický průměr | hotovo |
 | 2.42 Medián, modus, odlehlé hodnoty, výběr vzorku | hotovo |
+| 2.43 Kombinatorika: všechny možnosti, stromový diagram, s vracením / bez vracení | hotovo |
 | 2.44 Pravděpodobnost: stupnice 0–1, výpočet, stromové diagramy, kontingenční tabulky | hotovo |
 | 2.45 Poměr, rozdělení v poměru, měřítko plánu a mapy | hotovo |
 | 2.46 Přímá a nepřímá úměrnost, trojčlenka | hotovo |

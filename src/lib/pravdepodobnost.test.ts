@@ -160,7 +160,7 @@ test('stromový diagram: Math is Fun (mince, trenéři, kuličky bez vracení)',
   je(kontingencniPostup({ radky: ['chlapci', 'dívky'], sloupce: ['kolo', 'ne'], h: [[7, 5], [5, 11]] }, { typ: 'zeSloupce', r: 1, s: 0 }).p, 5, 12);
   // součet všech cest je 1
   const d = jedna.diagram;
-  assert.equal(d.druh, 'strom');
+  assert.equal(d.druh, 'stromPst');
 });
 
 test('kontingenční tabulka: Wikipedie (leváci a praváci, 100 lidí)', () => {

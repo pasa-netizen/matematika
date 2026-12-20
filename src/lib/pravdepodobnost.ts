@@ -31,7 +31,7 @@
 import { nsd, rovnaSe, tex, zkrat, zl, type Hodnoceni, type Krok, type Zlomek, precti } from './zlomky.ts';
 import { texD, textD, type Des } from './desetinna.ts';
 import type { ReseniZobrazeni } from './priklad.ts';
-import type { DiagramZadani, UzelStromu } from './grafy.ts';
+import type { DiagramZadani, UzelStromuPst } from './grafy.ts';
 
 export class ChybaP extends Error {}
 
@@ -348,7 +348,7 @@ export function dveKostkyPostup(j: JevDvou): ReseniP & { p: Zlomek; m: number } 
     })],
   );
   const m = zv.length;
-  const tab: DiagramZadani = { druh: 'tabulka', hlavicka: ['1. \\ 2.', ...S.map((b) => `$${b}$`)], radky, zvyraznit: zv, mrizka: true };
+  const tab: DiagramZadani = { druh: 'tabulka', hlavicka: ['1. \\ 2.', ...S.map((b) => `$${b}$`)], radky, zvyraznitBunky: zv, mrizka: true };
   const kroky: Krok[] = [
     {
       popis: `Všechny výsledky zapiš do tabulky: řádek je číslo na 1. kostce, sloupec číslo na 2. kostce${souctove ? ', v políčku je součet' : ''}. Kostky rozlišuj: 1 a 6 je jiný výsledek než 6 a 1. Všech výsledků je ${$('6 \\cdot 6 = 36')} a všechny jsou stejně možné.`,
@@ -397,7 +397,7 @@ interface List {
 export function stromPostup(z: StromZadani): ReseniP & { p: Zlomek; diagram: DiagramZadani } {
   const D = z.urovne.length;
   const listy: List[] = [];
-  const stav = (cesta: number[], nazvy: string[], ps: Zlomek[], zvyr: boolean): UzelStromu[] => {
+  const stav = (cesta: number[], nazvy: string[], ps: Zlomek[], zvyr: boolean): UzelStromuPst[] => {
     const vv = z.vetve(cesta).map((v, i) => ({ ...v, i })).filter((v) => v.p.c !== 0);
     const soucet = vv.reduce((s, v) => plusQ(s, v.p), q(0));
     if (!rovnaSe(soucet, q(1))) throw new ChybaP('Pravděpodobnosti větví z jednoho místa musí dát dohromady 1.');
@@ -406,7 +406,7 @@ export function stromPostup(z: StromZadani): ReseniP & { p: Zlomek; diagram: Dia
       const n = [...nazvy, v.zkratka ?? v.nazev];
       // na větvi zůstane nekrácený zlomek (2/4: zbyly 2 ze 4 kuliček), zkrátí se až součin
       const pp = [...ps, v.p];
-      const u: UzelStromu = { nazev: v.nazev, p: [v.p.c, v.p.j] };
+      const u: UzelStromuPst = { nazev: v.nazev, p: [v.p.c, v.p.j] };
       if (c.length < D) u.deti = stav(c, n, pp, zvyr);
       else {
         const p = pp.reduce((a, b) => kratQ(a, b), q(1));
@@ -425,10 +425,10 @@ export function stromPostup(z: StromZadani): ReseniP & { p: Zlomek; diagram: Dia
   const fmt = (x: Zlomek) => texP(x, d);
   const priznive = listy.filter((l) => z.jev(l.cesta));
   const p = priznive.reduce((s, l) => plusQ(s, l.p), q(0));
-  const diagram: DiagramZadani = { druh: 'strom', uzly, urovne: z.urovne, desetinne: d };
+  const diagram: DiagramZadani = { druh: 'stromPst', uzly, urovne: z.urovne, desetinne: d };
   const radek = (l: List) => `${tx(`${l.nazvy.join('')}:`)}\\ ${l.ps.map(fmt).join(' \\cdot ')} = ${fmt(l.p)}`;
   const kroky: Krok[] = [
-    { popis: `${z.uvod ? `${z.uvod} ` : ''}Nakresli stromový diagram. Na každou větev napiš pravděpodobnost výsledku. Větve, které vycházejí z jednoho místa, dají dohromady ${$('1')}.`, diagram: { druh: 'strom', uzly: holy, urovne: z.urovne, desetinne: d } },
+    { popis: `${z.uvod ? `${z.uvod} ` : ''}Nakresli stromový diagram. Na každou větev napiš pravděpodobnost výsledku. Větve, které vycházejí z jednoho místa, dají dohromady ${$('1')}.`, diagram: { druh: 'stromPst', uzly: holy, urovne: z.urovne, desetinne: d } },
   ];
   if (!priznive.length) {
     kroky.push({ popis: `Žádná cesta stromem nevede k jevu „${z.jevText}“. Jev je nemožný.` });
@@ -572,7 +572,7 @@ export function kontingencniTabulka(t: KontTabulka, zvyraznit: [number, number][
     radky: [...t.radky.map((nazev, i) => [nazev, ...t.h[i].map(String), String(R[i])]), ['celkem', ...S.map(String), String(N)]],
     zvyraznitRadek: t.radky.length,
     souhrnnySloupec: true,
-    zvyraznit,
+    zvyraznitBunky: zvyraznit,
   };
 }
 
