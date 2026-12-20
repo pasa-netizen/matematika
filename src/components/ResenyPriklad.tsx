@@ -77,6 +77,8 @@ import ObrazekTrojuhelnik from './ObrazekTrojuhelnik';
 import { resT as resTroj, type ObrazekTr, type ZadaniT as ZadaniTroj } from '../lib/trojuhelnik';
 import ObrazekZobrazeni from './ObrazekZobrazeni';
 import { resZ, type ObrazekZ, type ZadaniZ } from '../lib/zobrazeni';
+import ObrazekCtyruhelnik from './ObrazekCtyruhelnik';
+import { resC as resCtyr, type ObrazekC, type ZadaniC as ZadaniCtyr } from '../lib/ctyruhelniky';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -255,6 +257,10 @@ interface Props {
   zobrazeni?: ZadaniZ;
   /** u shodných zobrazení: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekZobrazeni?: ObrazekZ | false;
+  /** čtyřúhelníky (téma 2.31), např. {{ typ: 'ctvrtyUhel', alfa: '80°', beta: '100°', gama: '70°' }}, {{ typ: 'lichobeznik', druh: 'obecny', x: '70°', y: '55°', hledam: 'gama' }} */
+  ctyruhelnik?: ZadaniCtyr;
+  /** u čtyřúhelníku: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazekCtyruhelnik?: ObrazekC | false;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -298,7 +304,13 @@ export default function ResenyPriklad(props: Props) {
   let obrazekU: ObrazekU | undefined;
   let obrazekTr: ObrazekTr | undefined;
   let obrazekZ: ObrazekZ | undefined;
-  if (props.zobrazeni) {
+  let obrazekC: ObrazekC | undefined;
+  if (props.ctyruhelnik) {
+    const x = resCtyr(props.ctyruhelnik);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekC = props.obrazekCtyruhelnik === false ? undefined : props.obrazekCtyruhelnik ?? x.obrazek;
+  } else if (props.zobrazeni) {
     const x = resZ(props.zobrazeni);
     r = x.r;
     titulek = x.titulek;
@@ -671,6 +683,7 @@ export default function ResenyPriklad(props: Props) {
       {obrazekU && <ObrazekUhel o={obrazekU} />}
       {obrazekTr && <ObrazekTrojuhelnik o={obrazekTr} />}
       {obrazekZ && <ObrazekZobrazeni o={obrazekZ} />}
+      {obrazekC && <ObrazekCtyruhelnik o={obrazekC} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}

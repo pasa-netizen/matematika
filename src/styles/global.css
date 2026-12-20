@@ -1304,6 +1304,50 @@ p {
   stroke-width: 3;
   fill-opacity: 0.3;
 }
+.ctyr-galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 4px 12px;
+  margin: 12px 0;
+}
+.ctyr-galerie figure {
+  margin: 0;
+  text-align: center;
+}
+.ctyr-galerie .obrazek-trojuhelnik {
+  margin: 0 auto;
+}
+.ctyr-galerie figcaption {
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-top: -4px;
+}
+/* čtyřúhelníky: síť, úhlopříčky, šipky rovnoběžných stran, dva trojúhelníky (ObrazekCtyruhelnik.tsx, téma 2.31) */
+.oct-sit {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.oct-uhlopricka {
+  stroke: var(--frac-b);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 4;
+}
+.oct-sipka {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.oct-troj-a {
+  fill: var(--frac-a-soft);
+  fill-opacity: 0.55;
+  stroke: none;
+}
+.oct-troj-b {
+  fill: var(--frac-c-soft);
+  fill-opacity: 0.55;
+  stroke: none;
+}
 /* shodná zobrazení: síť, osy, středy, vzor a obraz (ObrazekZobrazeni.tsx, témata 2.29 a 2.30) */
 .obrazek-zobrazeni {
   margin: 8px auto 12px;
