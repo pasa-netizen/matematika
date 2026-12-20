@@ -17,6 +17,7 @@ import { nahledNer } from '../lib/nerovnice';
 import { nahledDvojice } from '../lib/soustavy';
 import { nahledBod, nahledPredpis } from '../lib/linearni-funkce';
 import { nahledNK } from '../lib/neprima-kvadraticka';
+import { nahledVypisu } from '../lib/kombinatorika';
 
 interface Props {
   hodnota: string;
@@ -28,11 +29,13 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'koren' | 'vzorec' | 'nerovnice' | 'dvojice' | 'dvojiceS' | 'predpis' | 'bod' | 'predpisNK';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'koren' | 'vzorec' | 'nerovnice' | 'dvojice' | 'dvojiceS' | 'predpis' | 'bod' | 'predpisNK' | 'vypis';
+  /** u výpisu výsledků (téma 2.43): povolené znaky a počet znaků jednoho výsledku */
+  vypis?: { symboly: string[]; k: number };
 }
 
 /** Pole pro zápis zlomku s živým náhledem, jak ho web chápe. */
-export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'Tvoje odpověď', zakazano, jednotka, autoFocus, placeholder = 'např. 5/6 nebo 1 2/3', cteni = 'zlomek' }: Props) {
+export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'Tvoje odpověď', zakazano, jednotka, autoFocus, placeholder = 'např. 5/6 nebo 1 2/3', cteni = 'zlomek', vypis }: Props) {
   const id = useId();
   const p = hodnota.trim() && cteni === 'zlomek' ? precti(hodnota) : null;
   let nahled = null;
@@ -45,6 +48,9 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
     ) : (
       <span>{cteni === 'pomer' ? 'Zatím nerozumím zápisu… Členy poměru odděl dvojtečkou, třeba 3 : 4.' : 'Zatím nerozumím zápisu… Čísla odděl středníkem, třeba 21; 35.'}</span>
     );
+  } else if (hodnota.trim() && cteni === 'vypis' && vypis) {
+    const t = nahledVypisu(hodnota, vypis.symboly, vypis.k);
+    nahled = t ? <span>Čtu: {t}</span> : <span>Zatím nerozumím zápisu… Piš výsledky oddělené čárkou, třeba {vypis.symboly.slice(0, 2).join('')}, {[vypis.symboly[0], vypis.symboly[vypis.symboly.length - 1]].join('')}. Použij jen znaky {vypis.symboly.join(', ')}.</span>;
   } else if (hodnota.trim() && cteni === 'hodnoty') {
     const h = prectiHodnoty(hodnota);
     nahled = h ? (

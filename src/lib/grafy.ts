@@ -77,8 +77,20 @@ export type DiagramZadani =
   | { druh: 'venn'; mnoziny: string[]; oblasti: (number | null)[]; univerzum: string; zvyraznit?: number[] }
   /** tečkový diagram (témata 2.41 a 2.42): hodnoty na číselné ose, stejné hodnoty nad sebou; značky průměru a mediánu */
   | { druh: 'teckovy'; hodnoty: number[]; osa: Osa; popis?: string; prumer?: number; median?: number; zvyraznit?: number[] }
-  /** tabulka: hlavička a řádky (text, matematika mezi $…$) */
-  | { druh: 'tabulka'; hlavicka: string[]; radky: string[][]; zvyraznitRadek?: number };
+  /** tabulka: hlavička a řádky (text, matematika mezi $…$); zvyraznitBunky: [řádek, sloupec] se zvýrazní, ztlumitBunky se ztlumí */
+  | { druh: 'tabulka'; hlavicka: string[]; radky: string[][]; zvyraznitRadek?: number; zvyraznitBunky?: [number, number][]; ztlumitBunky?: [number, number][] }
+  /** stromový diagram (téma 2.43): větve zleva doprava, každá cesta od kořene k listu je jeden výsledek; urovne: popisky sloupců (1. tah, 2. tah) */
+  | { druh: 'strom'; deti: UzelStromu[]; urovne?: string[] };
+
+/** Uzel stromového diagramu: popisek větve, další větve, u listu výsledek (celá cesta). */
+export interface UzelStromu {
+  popis: string;
+  deti?: UzelStromu[];
+  /** text výsledku u listu, např. „AB“ */
+  vysledek?: string;
+  /** list (cesta), který splňuje podmínku úlohy */
+  zvyraznit?: boolean;
+}
 
 /** Názvy oblastí Vennova diagramu v pořadí, v jakém je čte diagram. */
 export function oblastiVenn(m: string[]): string[] {

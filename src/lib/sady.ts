@@ -41,6 +41,7 @@ import { generuj as genNeprimaKvadraticka } from './generator-neprima-kvadratick
 import { generuj as genGrafy } from './generator-grafy.ts';
 import { generuj as genPrumer } from './generator-prumer.ts';
 import { generuj as genMedian } from './generator-median.ts';
+import { generuj as genKombinatorika } from './generator-kombinatorika.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -959,6 +960,27 @@ export const SADY = {
       { u: 3, typ: 'vzorek' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Desetinnou čárku piš čárkou (třeba 12,5). U mediánu vždy nejdřív seřaď hodnoty.',
+  },
+  kombinatorika: {
+    generuj: genKombinatorika,
+    popisUrovni: {
+      1: 'Čísla, která splňují dvě podmínky (i negaci), dvě skupiny s překryvem (Vennův diagram), počet možností ze dvou voleb, výpis všech možností.',
+      2: 'Tři volby za sebou, turnaj každý s každým, kódy s opakováním, pořadí bez opakování, který výpočet se hodí, čtení ze stromového diagramu.',
+      3: 'Systematický výpis tahů s vracením i bez vracení, výběr dvojice bez ohledu na pořadí, tah ze sáčku, čísla z číslic s podmínkou, negace „aspoň jeden“.',
+    },
+    klic: 'procvicovani-kombinatorika',
+    dovednost: 'Základy kombinatoriky ovládáš: systematicky vypíšeš všechny možnosti, nakreslíš stromový diagram, použiješ pravidlo součinu, rozlišíš výběr s vracením a bez vracení i situace, kdy na pořadí záleží a kdy ne, a umíš počítat přes negaci.',
+    test: [
+      { u: 1, typ: 'venn' },
+      { u: 1, typ: 'soucinDva' },
+      { u: 2, typ: 'turnaj' },
+      { u: 2, typ: 'kod' },
+      { u: 3, typ: 'vypisBezVraceni' },
+      { u: 3, typ: 'vypisDvojice' },
+      { u: 3, typ: 'cislaZCifer' },
+      { u: 3, typ: 'aspon' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Počty piš jako celé číslo. Výsledky vypisuj oddělené čárkou, každý výsledek jako písmena nebo čísla bez mezery (třeba AB, AC).',
   },
 } satisfies Record<string, Sada>;
 

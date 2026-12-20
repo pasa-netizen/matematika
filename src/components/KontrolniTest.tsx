@@ -86,7 +86,7 @@ export default function KontrolniTest({ sada = 'scitani' }: { sada?: NazevSady }
                         {h.stav === 'zkratit' ? <TextSMat text={'! ' + h.zprava} /> : !odpovedi[i].trim() ? '✗ Bez odpovědi' : '✗ Špatně'}
                       </span>
                       <span class="test-spravne">
-                        Správně: <Tex t={texSpravne(p)} />
+                        Správně: {/^\\text\{[^{}$\\]{25,}\}$/.test(texSpravne(p)) ? <span>{texSpravne(p).slice(6, -1)}</span> : <Tex t={texSpravne(p)} />}
                       </span>
                       <button
                         type="button"
