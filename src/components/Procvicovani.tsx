@@ -11,6 +11,7 @@ import ObrazekPyth from './ObrazekPyth';
 import ObrazekObsah from './ObrazekObsah';
 import ObrazekTeleso from './ObrazekTeleso';
 import ObrazekKruh from './ObrazekKruh';
+import ObrazekUhel from './ObrazekUhel';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
 import VolbaMoznosti from './VolbaMoznosti';
@@ -100,6 +101,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.obrazekObsah && <ObrazekObsah o={p.obrazekObsah} />}
         {p.obrazekTeleso && <ObrazekTeleso o={p.obrazekTeleso} />}
         {p.obrazekKruh && <ObrazekKruh o={p.obrazekKruh} />}
+        {p.obrazekUhel && <ObrazekUhel o={p.obrazekUhel} />}
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
         {p.dilky && <Dilky d={p.dilky} />}
         {p.graf && <GrafUmernosti g={p.graf} />}
@@ -129,6 +131,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.obrazekObsah && <ObrazekObsah o={p.obrazekObsah} />}
         {p.obrazekTeleso && <ObrazekTeleso o={p.obrazekTeleso} />}
         {p.obrazekKruh && <ObrazekKruh o={p.obrazekKruh} />}
+        {p.obrazekUhel && <ObrazekUhel o={p.obrazekUhel} />}
       {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
       {p.dilky && <Dilky d={p.dilky} />}
       {p.graf && <GrafUmernosti g={p.graf} />}
@@ -258,6 +261,19 @@ export function PoleOdpovedi({
         jednotka={o.typ === 'casti' ? p.jednotka : undefined}
         cteni={o.typ}
         placeholder={o.typ === 'casti' ? (o.hodnoty.length === 3 ? 'např. 8; 48; 24' : 'např. 21; 35') : o.meritko ? 'např. 1 : 50 000' : o.hodnoty.length === 3 ? 'např. 2 : 3 : 5' : 'např. 3 : 4'}
+      />
+    );
+  }
+  if (o.typ === 'uhel') {
+    return (
+      <VstupOdpovedi
+        hodnota={hodnota}
+        onZmena={onZmena}
+        onOdeslat={onOdeslat}
+        zakazano={zakazano}
+        stitek={stitek}
+        cteni={o.tvar === 'minuty' ? 'uhelMin' : 'uhel'}
+        placeholder={o.tvar === 'minuty' ? "např. 420'" : o.tvar === 'desetinne' ? 'např. 12,75' : "např. 37° 25' nebo 37 25"}
       />
     );
   }

@@ -1014,6 +1014,128 @@ p {
   stroke-dasharray: 2 3;
 }
 
+/* úhly (ObrazekUhel.tsx, téma 2.27) */
+.obrazek-uhel {
+  margin: 8px auto 12px;
+  text-align: center;
+}
+.obrazek-uhel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.obrazek-uhel text {
+  font-family: var(--font);
+  paint-order: stroke;
+  stroke: var(--bg-elev);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.ou-rameno,
+.ou-primka {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.ou-pricka {
+  stroke: var(--ink-2);
+}
+.ou-rameno-b {
+  stroke: var(--frac-b);
+  stroke-width: 2.5;
+}
+.ou-bod,
+.ou-tecka {
+  fill: var(--ink);
+}
+.ou-oblouk {
+  stroke-width: 2;
+}
+.ou-a {
+  stroke: var(--frac-a);
+}
+.ou-b {
+  stroke: var(--frac-b);
+}
+.ou-sedy {
+  stroke: var(--ink-3);
+}
+.ou-a-vypln {
+  fill: var(--frac-a-soft);
+  stroke: none;
+}
+.ou-b-vypln {
+  fill: var(--frac-b-soft);
+  stroke: none;
+}
+.ou-popisek {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ou-nezname {
+  fill: var(--accent);
+  font-weight: 700;
+}
+.ou-jmeno {
+  fill: var(--ink);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 700;
+}
+.ou-jmeno-primky {
+  fill: var(--ink-2);
+  font-size: 15px;
+  font-style: italic;
+}
+.ou-vrchol {
+  fill: var(--ink-2);
+  font-size: 14px;
+}
+.ou-uhlomer {
+  fill: var(--bg-sunk);
+  fill-opacity: 0.7;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.ou-carka {
+  stroke: var(--ink-2);
+  stroke-width: 0.8;
+}
+.ou-carka-d {
+  stroke-width: 1.4;
+}
+.obrazek-uhel .ou-stupnice-v {
+  fill: var(--ink);
+  font-size: 11px;
+  stroke-width: 2px;
+}
+.obrazek-uhel .ou-stupnice-n {
+  fill: var(--ink-2);
+  font-size: 10.5px;
+  stroke-width: 2px;
+}
+.ou-cifernik {
+  fill: var(--bg-elev);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.obrazek-uhel .ou-cislo {
+  fill: var(--ink-2);
+  font-size: 15px;
+}
+.ou-rucicka-h {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ou-rucicka-m {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
 /* tělesa: kvádr, krychle a jejich sítě (ObrazekTeleso.tsx, téma 2.21) */
 .ot-predni {
   fill: var(--frac-a-soft);

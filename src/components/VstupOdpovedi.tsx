@@ -19,6 +19,7 @@ import { nahledBod, nahledPredpis } from '../lib/linearni-funkce';
 import { nahledNK } from '../lib/neprima-kvadraticka';
 import { nahledPst } from '../lib/pravdepodobnost';
 import { nahledVypisu } from '../lib/kombinatorika';
+import { nahledUhlu } from '../lib/uhly';
 
 interface Props {
   hodnota: string;
@@ -30,7 +31,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'koren' | 'vzorec' | 'nerovnice' | 'dvojice' | 'dvojiceS' | 'predpis' | 'bod' | 'predpisNK' | 'vypis' | 'pst';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'koren' | 'vzorec' | 'nerovnice' | 'dvojice' | 'dvojiceS' | 'predpis' | 'bod' | 'predpisNK' | 'vypis' | 'pst' | 'uhel' | 'uhelMin';
   /** u výpisu výsledků (téma 2.43): povolené znaky a počet znaků jednoho výsledku */
   vypis?: { symboly: string[]; k: number };
 }
@@ -48,6 +49,15 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
       </span>
     ) : (
       <span>{cteni === 'pomer' ? 'Zatím nerozumím zápisu… Členy poměru odděl dvojtečkou, třeba 3 : 4.' : 'Zatím nerozumím zápisu… Čísla odděl středníkem, třeba 21; 35.'}</span>
+    );
+  } else if (hodnota.trim() && (cteni === 'uhel' || cteni === 'uhelMin')) {
+    const t = nahledUhlu(hodnota, cteni === 'uhelMin' ? 'minuty' : 'stupne');
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={t} />
+      </span>
+    ) : (
+      <span>{cteni === 'uhelMin' ? "Zatím nerozumím zápisu… Napiš počet minut, třeba 420." : "Zatím nerozumím zápisu… Piš třeba 37° 25' nebo 37 25 (stupně, mezera, minuty)."}</span>
     );
   } else if (hodnota.trim() && cteni === 'pst') {
     const t = nahledPst(hodnota);

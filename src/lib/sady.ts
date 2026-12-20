@@ -43,6 +43,7 @@ import { generuj as genPrumer } from './generator-prumer.ts';
 import { generuj as genMedian } from './generator-median.ts';
 import { generuj as genPst } from './generator-pravdepodobnost.ts';
 import { generuj as genKombinatorika } from './generator-kombinatorika.ts';
+import { generuj as genUhly } from './generator-uhly.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1003,6 +1004,27 @@ export const SADY = {
       { u: 3, typ: 'aspon' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Počty piš jako celé číslo. Výsledky vypisuj oddělené čárkou, každý výsledek jako písmena nebo čísla bez mezery (třeba AB, AC).',
+  },
+  uhly: {
+    generuj: genUhly,
+    popisUrovni: {
+      1: 'Čtení úhloměru na vnitřní i vnější stupnici, druhy úhlů, úhel ručiček v celou hodinu, stupně na minuty a zpět, sčítání a odčítání bez převodu.',
+      2: 'Sčítání a odčítání s převodem minut (1° = 60′), násobení a dělení úhlu, převody minut a desetinných stupňů, vedlejší a vrcholové úhly, ručičky hodin.',
+      3: 'Úhly u dvou rovnoběžek protnutých příčkou, název dvojice úhlů, slovní úlohy: hodiny, vedlejší úhly, osa úhlu, dílky pizzy, otáčení ručiček a robota, ulice.',
+    },
+    klic: 'procvicovani-uhly',
+    dovednost: 'Úhly ovládáš: změříš je úhloměrem, pojmenuješ druh úhlu, počítáš se stupni a minutami a využiješ vedlejší, vrcholové, souhlasné a střídavé úhly.',
+    test: [
+      { u: 1, typ: 'uhlomer' },
+      { u: 1, typ: 'druh' },
+      { u: 2, typ: 'scitani' },
+      { u: 2, typ: 'odcitani' },
+      { u: 2, typ: 'dvojice' },
+      { u: 3, typ: 'rovnobezky' },
+      { u: 3, typ: 'nazev' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: "Vyřeš všechny příklady, pak klikni na Vyhodnotit. Úhel piš ve stupních a minutách, třeba 37° 25' nebo jen 37 25 (stupně, mezera, minuty). Minut musí být méně než 60.",
   },
 } satisfies Record<string, Sada>;
 

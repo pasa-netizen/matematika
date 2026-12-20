@@ -71,6 +71,8 @@ import { resG, type DiagramZadani, type ZadaniG } from '../lib/grafy';
 import { resS, type ZadaniS } from '../lib/statistika';
 import { resPst, type ZadaniPst } from '../lib/pravdepodobnost';
 import { resKomb, type ZadaniKomb } from '../lib/kombinatorika';
+import ObrazekUhel from './ObrazekUhel';
+import { resU, type ObrazekU, type ZadaniU } from '../lib/uhly';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -237,6 +239,10 @@ interface Props {
   pst?: ZadaniPst;
   /** kombinatorika (téma 2.43), např. {{ typ: 'soucin', skupiny: [{ nazev: 'pečivo', moznosti: ['rohlík', 'bageta'] }, …] }} nebo {{ typ: 'vyber', prvky: ['A', 'B', 'C'], k: 2, vraceni: false, poradi: false }} */
   kombinatorika?: ZadaniKomb;
+  /** úhly (téma 2.27), např. {{ typ: 'vypocet', a: "72° 53'", op: '+', b: "29° 34'" }}, {{ typ: 'prevod', x: "130'", na: 'stupne' }}, {{ typ: 'rovnobezky', x: '110°', dano: 1, hledam: 4 }}, {{ typ: 'hodiny', cas: '17.30' }} */
+  uhly?: ZadaniU;
+  /** u úhlů: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazekUhel?: ObrazekU | false;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -277,7 +283,13 @@ export default function ResenyPriklad(props: Props) {
   let sl: ReseniSl | undefined;
   let grafF: GrafFunkceZadani | undefined;
   let diagram: DiagramZadani | undefined;
-  if (props.pst) {
+  let obrazekU: ObrazekU | undefined;
+  if (props.uhly) {
+    const x = resU(props.uhly);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekU = props.obrazekUhel === false ? undefined : props.obrazekUhel ?? x.obrazek;
+  } else if (props.pst) {
     const x = resPst(props.pst);
     r = x.r;
     titulek = x.titulek;
@@ -632,6 +644,7 @@ export default function ResenyPriklad(props: Props) {
       {obrazekO && <ObrazekObsah o={obrazekO} />}
       {obrazekT && <ObrazekTeleso o={obrazekT} />}
       {obrazekK && <ObrazekKruh o={obrazekK} />}
+      {obrazekU && <ObrazekUhel o={obrazekU} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}
