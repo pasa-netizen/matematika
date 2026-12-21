@@ -32,8 +32,9 @@ import { zkontrolujUhel, type ObrazekU, type RadaUhlu, type TvarUhlu } from './u
 import type { ObrazekTr } from './trojuhelnik.ts';
 import type { ObrazekC } from './ctyruhelniky.ts';
 import type { ObrazekS } from './shodnost.ts';
+import type { ObrazekKon } from './konstrukce.ts';
 import { zkontrolujBodSite, type ObrazekSit, type ObrazekZ, type RadaBodu } from './zobrazeni.ts';
-import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
+import { jeNormovany, minusR, mocR, plusR, porovnejR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, textR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
 
 export type Uroven = 1 | 2 | 3;
 
@@ -85,8 +86,8 @@ export type Odpoved =
   | { typ: 'hodnota'; hodnota: Zlomek; tex: string }
   /** doplnění závorek do zadání tak, aby vyšel cíl; tex je jedno správné řešení (téma 2.15) */
   | { typ: 'zavorky'; zadani: string; cil: Zlomek; tex: string }
-  /** údaj v dané jednotce, např. „3500“ (cm); jednotka je id z jednotky.ts, nebo jen text (°C, g); tex je výsledek s jednotkou, jak ho ukáže postup (téma 2.16) */
-  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string; rady?: RadaOdpovedi[] }
+  /** údaj v dané jednotce, např. „3500“ (cm); jednotka je id z jednotky.ts, nebo jen text (°C, g); tex je výsledek s jednotkou, jak ho ukáže postup (téma 2.16); tolerance: žák měří na vlastním narýsovaném obrázku, uzná se odchylka do této hodnoty (téma 2.33) */
+  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string; rady?: RadaOdpovedi[]; tolerance?: string }
   /** denní doba v minutách od půlnoci, např. 17.25 (téma 2.17) */
   | { typ: 'cas'; min: number; tex: string }
   /** doba v daných jednotkách času; hodnota je v sekundách (u roků a měsíců v měsících), např. 2 h 35 min (téma 2.17) */
@@ -146,6 +147,12 @@ export interface ReseniZobrazeni {
   vysledek?: Zlomek;
   /** hotový poslední řádek, má přednost před vysledek */
   zaverTex?: string;
+  /** odstavce před očíslovanými kroky, u konstrukcí rozbor (téma 2.33) */
+  uvod?: { nadpis: string; text: string }[];
+  /** obrázek konstrukce za kroky (téma 2.33) */
+  konstrukce?: ObrazekKon;
+  /** odstavce za kroky, u konstrukcí diskuse a zkouška (téma 2.33) */
+  dodatky?: { nadpis: string; text: string }[];
 }
 
 export interface Priklad {
@@ -214,6 +221,10 @@ export interface Priklad {
   obrazekCtyruhelnik?: ObrazekC;
   /** dva trojúhelníky (vedle sebe, nebo jako části útvaru) se značkami shodných stran a úhlů (téma 2.32) */
   obrazekShodnost?: ObrazekS;
+  /** konstrukce kružítkem a pravítkem u zadání (téma 2.33) */
+  obrazekKonstrukce?: ObrazekKon;
+  /** zápis konstrukce u zadání: očíslované kroky v LaTeXu, null = chybějící krok (téma 2.33) */
+  zapisKonstrukce?: (string | null)[];
   napoveda: string;
 }
 
@@ -267,7 +278,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'mocnina') return zkontrolujMocninu(o.zaklad, o.n, s);
   if (o.typ === 'hodnota') return zkontrolujHodnotu(o.hodnota, s);
   if (o.typ === 'zavorky') return zkontrolujZavorky(o.zadani, o.cil, s);
-  if (o.typ === 'velicina') return zkontrolujVelicinu(o.hodnota, o.jednotka, s, o.rady);
+  if (o.typ === 'velicina') return zkontrolujVelicinu(o.hodnota, o.jednotka, s, o.rady, o.tolerance);
   if (o.typ === 'cas') return zkontrolujCas(o.min, s);
   if (o.typ === 'doba') return zkontrolujDobu(o.hodnota, o.jednotky, s);
   if (o.typ === 'pomer') return zkontrolujPomer(o.hodnoty, s, o.meritko);
@@ -504,11 +515,16 @@ function radaK(x: R, rady: RadaOdpovedi[]): Hodnoceni | null {
   return null;
 }
 
-function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string, rady: RadaOdpovedi[] = []): Hodnoceni {
+function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string, rady: RadaOdpovedi[] = [], tolerance?: string): Hodnoceni {
   const h = prectiCislo(spravne)!;
   const j = prectiJednotku(jednotka);
   const nazev = j ? j.text : jednotka;
   const x = prectiCislo(vstup) ?? (vstup.endsWith(jednotka) ? prectiCislo(vstup.slice(0, -jednotka.length)) : null);
+  // měření na vlastním obrázku (téma 2.33): malá nepřesnost rýsování nevadí
+  const t = tolerance ? prectiCislo(tolerance) : null;
+  if (t && x && porovnejR(x, minusR(h, t)) >= 0 && porovnejR(x, plusR(h, t)) <= 0) {
+    return { stav: 'spravne', zprava: rovnaR(x, h) ? 'Správně!' : `Správně! Přesně vychází asi ${textR(h)} ${jednotka}, taková odchylka při rýsování nevadí.` };
+  }
   if (x) {
     if (rovnaR(x, h)) return SPRAVNE;
     const rada = radaK(x, rady);
@@ -536,6 +552,15 @@ function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
   const slozene = p.find((x) => !jePrvocislo(x));
   if (slozene) return { stav: 'zkratit', zprava: `Součin sedí, ale ${slozene} není prvočíslo. Rozlož ho dál.` };
   return { stav: 'spravne', zprava: 'Správně!' };
+}
+
+/**
+ * Obsah „\text{…}“, když je lepší ho vypsat jako obyčejný text: je dlouhý (KaTeX řádky neláme),
+ * nebo v něm jsou geometrické značky, které KaTeX v textu neumí („C ∈ k ∩ l“, téma 2.33).
+ */
+export function prostyText(t: string, delka: number): string | null {
+  const m = /^\\text\{([^{}$\\]+)\}$/.exec(t);
+  return m && (m[1].length >= delka || /[∈∩∥⊥∢↦↔△₀-₉≠]/.test(m[1])) ? m[1] : null;
 }
 
 /** Správná odpověď v LaTeXu (pro vyhodnocení testu). */

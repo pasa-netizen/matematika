@@ -9,7 +9,8 @@ import ObrazekKruh from './ObrazekKruh';
 import Diagram from './Diagram';
 import { popisOsy } from '../lib/nerovnice';
 import { tex } from '../lib/zlomky';
-import type { ReseniZobrazeni } from '../lib/priklad';
+import ObrazekKonstrukce from './ObrazekKonstrukce';
+import { prostyText, type ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
   reseni: ReseniZobrazeni;
@@ -17,6 +18,15 @@ interface Props {
   sVysledkem?: boolean;
   /** výsledek zobrazit i jako smíšené číslo */
   smisene?: boolean;
+}
+
+function Odstavec({ nadpis, text }: { nadpis: string; text: string }) {
+  return (
+    <p>
+      <strong>{nadpis}: </strong>
+      <TextSMat text={text} />
+    </p>
+  );
 }
 
 /** Očíslovaný postup řešení krok za krokem. */
@@ -29,6 +39,7 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
   }
   return (
     <div class="postup-obal">
+      {reseni.uvod?.map((x, i) => <Odstavec key={i} {...x} />)}
       <ol class="postup">
         {reseni.kroky.map((k, i) => (
           <li key={i}>
@@ -46,10 +57,12 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
           </li>
         ))}
       </ol>
+      {reseni.konstrukce && <ObrazekKonstrukce o={reseni.konstrukce} />}
+      {reseni.dodatky?.map((x, i) => <Odstavec key={i} {...x} />)}
       {sVysledkem && zaver && (
         <div class="vysledek-radek">
           <strong>Výsledek: </strong>
-          {/^\\text\{[^{}$\\]{16,}\}$/.test(zaver) ? <span class="vysledek-text">{zaver.slice(6, -1)}</span> : <Tex t={zaver} />}
+          {prostyText(zaver, 16) ? <span class="vysledek-text">{prostyText(zaver, 16)}</span> : <Tex t={zaver} />}
         </div>
       )}
     </div>

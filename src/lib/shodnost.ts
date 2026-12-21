@@ -136,14 +136,14 @@ export interface UdajeZ {
   u?: Record<string, string | undefined>;
 }
 
-function delka(x: string, co: string): R {
+export function delka(x: string, co: string): R {
   const d = prectiCislo(x.replace(/\s*(mm|cm|dm|km|m)\s*$/, ''));
   if (!d) throw new ChybaS(`${co}: tomuhle zápisu nerozumím („${x}“). Piš číslo, třeba 4,5.`);
   if (d.c <= 0n) throw new ChybaS(`${co} musí být kladné číslo.`);
   return d;
 }
 
-function vnitrni(x: string, co: string): number {
+export function vnitrni(x: string, co: string): number {
   let s: number;
   try {
     s = uhel(x);
