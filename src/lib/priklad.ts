@@ -31,6 +31,7 @@ import { zkontrolujVypis } from './kombinatorika.ts';
 import { zkontrolujUhel, type ObrazekU, type RadaUhlu, type TvarUhlu } from './uhly.ts';
 import type { ObrazekTr } from './trojuhelnik.ts';
 import type { ObrazekC } from './ctyruhelniky.ts';
+import type { ObrazekS } from './shodnost.ts';
 import { zkontrolujBodSite, type ObrazekSit, type ObrazekZ, type RadaBodu } from './zobrazeni.ts';
 import { jeNormovany, mocR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
 
@@ -211,6 +212,8 @@ export interface Priklad {
   obrazekReseni?: ObrazekZ;
   /** čtyřúhelník s popisky úhlů a stran, značkami rovnoběžných a shodných stran, úhlopříčkami a osami (téma 2.31) */
   obrazekCtyruhelnik?: ObrazekC;
+  /** dva trojúhelníky (vedle sebe, nebo jako části útvaru) se značkami shodných stran a úhlů (téma 2.32) */
+  obrazekShodnost?: ObrazekS;
   napoveda: string;
 }
 

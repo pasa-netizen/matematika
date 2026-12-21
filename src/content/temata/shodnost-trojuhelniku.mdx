@@ -1,0 +1,264 @@
+---
+tema: "2.32"
+nazev: Shodnost trojúhelníků
+popis: Poznáš shodné trojúhelníky a správně zapíšeš, které vrcholy si odpovídají. Naučíš se věty sss, sus, usu a Ssu, zjistíš, proč tři úhly ke shodnosti nestačí, a použiješ shodnost v úlohách, třeba ke změření šířky řeky.
+---
+import ModelShodnost from '../../components/ModelShodnost';
+import ObrazekShodnost from '../../components/ObrazekShodnost';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaShodnost from '../../components/KalkulackaShodnost';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+import { SITUACE } from '../../lib/generator-shodnost';
+import { ZNENI } from '../../lib/shodnost';
+
+export const base = import.meta.env.BASE_URL;
+export const situace = (kus) => SITUACE.find((s) => s.text.includes(kus));
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>shodné trojúhelníky</strong> a najít jejich <strong>odpovídající si vrcholy, strany a úhly</strong>,</li>
+    <li>správně zapsat shodnost: $\triangle ABC \cong \triangle KLM$, kde záleží na <strong>pořadí vrcholů</strong>,</li>
+    <li>rozhodnout o shodnosti podle vět <strong>sss, sus, usu</strong> a <strong>Ssu</strong>,</li>
+    <li>poznat, kdy údaje ke shodnosti <strong>nestačí</strong> (tři úhly, úhel proti kratší straně),</li>
+    <li>dopočítat stranu, úhel nebo obvod ze shodnosti a použít shodnost v rovnoběžníku, obdélníku, rovnoramenném trojúhelníku i v terénu.</li>
+  </ul>
+  <p>Měl/a bys znát <a href={`${base}temata/trojuhelnik/`}>trojúhelník a součet jeho úhlů</a> (téma 2.28) a <a href={`${base}temata/osova-soumernost/`}>osovou souměrnost</a>, <a href={`${base}temata/stredova-soumernost-posunuti-otoceni/`}>posunutí a otočení</a> (témata 2.29 a 2.30).</p>
+</div>
+
+## Co jsou shodné trojúhelníky
+
+Chata má dva štíty, přední a zadní. Tesař je vyřízne podle jedné šablony, a když jeden štít přiloží na druhý, přesně se kryjí. Takové trojúhelníky jsou **shodné**.
+
+Dva trojúhelníky jsou shodné, když jeden můžeš **přemístit** tak, aby přesně zakryl druhý. Smíš ho posunout, otočit i překlopit (to jsou shodná zobrazení z témat 2.29 a 2.30), ale nesmíš ho zvětšit, zmenšit ani natáhnout.
+
+Trojúhelník má **šest prvků**: tři strany a tři úhly. U shodných trojúhelníků jsou **odpovídající si strany stejně dlouhé** a **odpovídající si úhly stejně velké**.
+
+### Zápis shodnosti
+
+Shodnost zapisujeme znakem $\cong$: $\triangle ABC \cong \triangle KLM$ čteme „trojúhelník $ABC$ je shodný s trojúhelníkem $KLM$“. **Pořadí vrcholů v zápisu není náhodné.** Říká, který vrchol padne na který: $A$ na $K$, $B$ na $L$ a $C$ na $M$. Proto pak platí třeba $|AB| = |KL|$ nebo $\beta = \lambda$.
+
+V modelu vyber stranu nebo úhel trojúhelníku $ABC$ a sleduj, co mu odpovídá v přemístěném trojúhelníku $KLM$. Zkus i jiné pojmenování: zápis shodnosti se změní.
+
+<ModelShodnost client:visible vychozi="prirazeni" />
+
+<ResenyPriklad shodnost={{ typ: 'odpovidajici', zapis: ['ABC', 'LMK'], prvek: 'BC' }} />
+
+<ResenyPriklad shodnost={{ typ: 'dopocitej', zapis: ['ABC', 'MKL'], t1: { v: 'ABC', s: { AB: '5', BC: '7', AC: '6,5' } }, hledam: 'KL', otoceni: 140 }} />
+
+## Stačí tři údaje?
+
+Kdybys musel/a k ověření shodnosti porovnat všech šest prvků, bylo by to zdlouhavé. Stačí ale **tři vhodné údaje**. Když je trojúhelník třemi údaji určený jednoznačně (dá se z nich sestrojit jen jeden), musí být dva trojúhelníky se stejnými údaji shodné.
+
+Vyzkoušej v modelu, ze kterých tří údajů vznikne **právě jeden** trojúhelník. Začni dvěma stranami a úhlem proti jedné z nich a posouvej stranu $a$: někdy vzniknou dva různé trojúhelníky.
+
+<ModelShodnost client:visible vychozi="kolik" />
+
+Tak vzniknou **věty o shodnosti trojúhelníků**. Písmeno **s** v názvu znamená stranu, **u** úhel.
+
+## Věta sss
+
+<div class="box box-postup">
+  <div class="box-title">Věta sss</div>
+  <p>{ZNENI.sss}</p>
+</div>
+
+Ze tří stran vznikne trojúhelník jen tehdy, když platí trojúhelníková nerovnost (téma 2.28), třeba pro strany $3$, $4$ a $5$ cm je $3 + 4 > 5$. Strany se musí shodovat **v délkách**. Které strany si odpovídají, poznáš podle délek, ne podle písmen. Vrchol pak odpovídá vrcholu, ve kterém se potkávají stejně dlouhé strany:
+
+<ResenyPriklad shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '30', BC: '40', AC: '50' } }, t2: { v: 'KLM', s: { KL: '40', KM: '50', LM: '30' } }, jednotka: 'mm', otoceni: 180 }} />
+
+## Věta sus
+
+<div class="box box-postup">
+  <div class="box-title">Věta sus</div>
+  <p>{ZNENI.sus}</p>
+  <p>Úhel musí ležet <strong>mezi</strong> oběma stranami, u vrcholu, kde se obě strany potkávají.</p>
+</div>
+
+<ResenyPriklad shodnost={{ typ: 'rozhodni', t1: { v: 'UVZ', s: { UV: '40', UZ: '50' }, u: { U: '60' } }, t2: { v: 'OPR', s: { OP: '40', PR: '50' }, u: { P: '60' } }, jednotka: 'mm', otoceni: 100, zrcadlo: true }} />
+
+## Věta usu
+
+<div class="box box-postup">
+  <div class="box-title">Věta usu</div>
+  <p>{ZNENI.usu}</p>
+  <p>Přilehlé úhly leží u obou konců strany. Jejich součet musí být menší než $180^\circ$, jinak se ramena nepotkají. Třeba $40^\circ + 75^\circ = 115^\circ < 180^\circ$ je v pořádku.</p>
+</div>
+
+<ResenyPriklad shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '6' }, u: { A: '40', B: '75' } }, t2: { v: 'KLM', s: { LM: '6' }, u: { L: '40', M: '75' } }, otoceni: 210 }} />
+
+Co když znáš stranu a dva úhly, ale jeden z nich k ní nepřiléhá? Pak **dopočítej třetí úhel** ze součtu $180^\circ$. Tím znáš všechny úhly, i oba přilehlé, a můžeš použít větu usu:
+
+<ResenyPriklad shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '6' }, u: { A: '40', C: '65' } }, t2: { v: 'KLM', s: { LM: '6' }, u: { L: '40', M: '75' } }, otoceni: 210 }} />
+
+## Věta Ssu
+
+<div class="box box-postup">
+  <div class="box-title">Věta Ssu</div>
+  <p>{ZNENI.Ssu}</p>
+  <p>Velké <strong>S</strong> v názvu připomíná, že úhel leží proti <strong>větší</strong> ze dvou stran. Pro strany $7$ cm a $5$ cm musí úhel ležet proti straně $7$ cm, protože $7 > 5$.</p>
+</div>
+
+<ResenyPriklad shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { BC: '7', AB: '5' }, u: { A: '70' } }, t2: { v: 'KLM', s: { LM: '7', KL: '5' }, u: { K: '70' } }, otoceni: 30, zrcadlo: true }} />
+
+## Kdy údaje nestačí
+
+**Úhel proti kratší straně.** Když úhel leží proti **kratší** ze dvou stran, mohou se stejnými údaji vzniknout **dva různé trojúhelníky**. Kružnice ze vzdálenějšího vrcholu protne rameno úhlu dvakrát. Takové trojúhelníky se shodují ve dvou stranách i v úhlu, a přesto shodné nejsou:
+
+<ResenyPriklad shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { BC: '4', AB: '6' }, u: { A: '35' } }, t2: { v: 'KLM', s: { LM: '4', KL: '6' }, u: { K: '35' } } }} />
+
+**Tři úhly.** Trojúhelníky se stejnými úhly mají stejný tvar, ale mohou být různě velké, jako fotka a její zvětšenina. Trojúhelník se stranami 3, 4 a 5 cm má stejné úhly jako jeho dvojnásobné zvětšení se stranami $2 \cdot 3 = 6$, $2 \cdot 4 = 8$ a $2 \cdot 5 = 10$ cm. Jsou **podobné** (téma 2.38), shodné být nemusí. Ke shodnosti potřebuješ vždy aspoň jednu stranu.
+
+<ResenyPriklad shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', u: { A: '50', B: '60', C: '70' } }, t2: { v: 'KLM', u: { K: '50', L: '60' } } }} />
+
+## Kdy trojúhelníky shodné nejsou
+
+Když se odpovídající prvky v něčem liší, trojúhelníky shodné nejsou. Pozor ale na to, které prvky si opravdu odpovídají: stejně dlouhé strany musí svírat stejný úhel.
+
+<ResenyPriklad shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { BC: '5', AC: '6' }, u: { C: '50' } }, t2: { v: 'KLM', s: { LM: '5', KM: '6' }, u: { M: '60' } } }} />
+
+## Shodné trojúhelníky v útvarech
+
+Věty o shodnosti umí **vysvětlit**, proč platí vlastnosti, které už znáš. Hledej tři dvojice shodných prvků: **společnou stranu**, prvky, které jsou shodné **podle vlastností útvaru** (protější strany, ramena, střed úsečky, pravé úhly), a shodné úhly (**vrcholové**, **střídavé**).
+
+<div class="ctyr-galerie">
+  <figure><ObrazekShodnost o={{ troj: situace('rovnoběžník $ABCD$ na').obrazek, spolecne: true }} /><figcaption>rovnoběžník: sss</figcaption></figure>
+  <figure><ObrazekShodnost o={{ troj: situace('základny. Podle').obrazek, spolecne: true }} /><figcaption>rovnoramenný trojúhelník: sss</figcaption></figure>
+  <figure><ObrazekShodnost o={{ troj: situace('obdélníku').obrazek, spolecne: true }} /><figcaption>obdélník: sus</figcaption></figure>
+</div>
+
+- **Rovnoběžník** $ABCD$: úhlopříčka $AC$ ho rozdělí na trojúhelníky $ABC$ a $CDA$. Protější strany jsou shodné a $AC$ je společná, proto $\triangle ABC \cong \triangle CDA$ podle věty sss.
+- **Rovnoramenný trojúhelník** $ABC$ se základnou $AB$ a jejím středem $S$: $|AC| = |BC|$, $|AS| = |BS|$ a $SC$ je společná, proto $\triangle ASC \cong \triangle BSC$ podle věty sss. Úhly u $S$ jsou tedy shodné a dohromady mají $180^\circ$, každý má $180^\circ : 2 = 90^\circ$: **těžnice na základnu je zároveň výškou**.
+- **Obdélník** $ABCD$: trojúhelníky $ABC$ a $BAD$ mají společnou stranu $AB$, shodné strany $BC$ a $AD$ a pravé úhly u $B$ a $A$. Podle věty sus jsou shodné, a proto $|AC| = |BD|$: **úhlopříčky obdélníku jsou stejně dlouhé**.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jsou trojúhelníky shodné?</div>
+  <ol>
+    <li><strong>Dopočítej, co jde:</strong> ze dvou úhlů třetí úhel ($180^\circ$), v rovnoramenném trojúhelníku úhly při základně.</li>
+    <li><strong>Najdi trojici shodných údajů</strong> a urči větu: <strong>sss</strong> všechny tři strany, <strong>sus</strong> dvě strany a úhel, který svírají, <strong>usu</strong> strana a oba úhly k ní přilehlé, <strong>Ssu</strong> dvě strany a úhel proti větší z nich.</li>
+    <li><strong>Nestačí:</strong> tři úhly (podobné trojúhelníky), dvě strany a úhel proti kratší z nich.</li>
+    <li><strong>Liší se</strong> některý odpovídající prvek: trojúhelníky shodné nejsou.</li>
+    <li><strong>Zápis:</strong> odpovídající vrcholy piš ve stejném pořadí. Odpovídají si vrcholy u shodných úhlů a na koncích stejně dlouhých stran.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si oba trojúhelníky a vyznač, co se shoduje.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Šířka řeky"
+  uloha="Stojíš v bodě $A$ na břehu řeky, přesně naproti stromu $S$. Ujdeš po břehu 20 m k bodu $P$, zapíchneš kolík a ujdeš dalších 20 m do bodu $B$. Tam se otočíš kolmo od řeky a jdeš, až v bodě $C$ vidíš kolík a strom v zákrytu. Pásmem změříš $|BC| = 27\ \text{m}$. Jak široká je řeka?"
+  uvaha="Trojúhelníky $BPC$ a $APS$ jsou shodné podle věty usu: $|BP| = |AP|$, u $B$ i u $A$ je pravý úhel a úhly u $P$ jsou vrcholové."
+  shodnost={{ typ: 'dopocitej', zapis: ['BPC', 'APS'], t1: { v: 'BPC', s: { BC: '27' } }, hledam: 'AS', jednotka: 'm' }}
+  obrazekShodnost={{ troj: situace('řeky').obrazek, spolecne: true }}
+  odpoved="Řeka je široká 27 m. Šířku jsi změřil/a na svém břehu."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Délka rybníka"
+  uloha="Body $A$ a $B$ leží na opačných koncích rybníka. Z bodu $S$ na louce dojdeš k bodu $A$ a pak stejně daleko na opačnou stranu od $S$ do bodu $K$. Stejně tak od $B$ přes $S$ do bodu $L$, $|BS| = |LS|$. Změříš $|KL| = 52\ \text{m}$. Jak dlouhý je rybník mezi body $A$ a $B$?"
+  uvaha="Trojúhelníky $KLS$ a $ABS$ mají $|KS| = |AS|$, $|LS| = |BS|$ a úhly u $S$ jsou vrcholové. Podle věty sus jsou shodné."
+  shodnost={{ typ: 'dopocitej', zapis: ['KLS', 'ABS'], t1: { v: 'KLS', s: { KL: '52' } }, hledam: 'AB', jednotka: 'm' }}
+  obrazekShodnost={{ troj: [{ body: [[0, 0], [1.2, 3.4], [3, 1.8]], v: ['A', 'B', 'S'], carky: [2, 1, 0], oblouky: [0, 0, 1], uhly: [null, null, ''], barva: 'a' }, { body: [[6, 3.6], [4.8, 0.2], [3, 1.8]], v: ['K', 'L', 'S'], carky: [2, 1, 0], oblouky: [0, 0, 1], uhly: [null, null, ''], barva: 'b' }], spolecne: true }}
+  odpoved="Rybník je mezi body $A$ a $B$ dlouhý 52 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Papírový drak"
+  uloha="Drak má tvar deltoidu $ABCD$. Horní hrany měří $|AB| = |AD| = 40\ \text{cm}$, dolní hrany $|CB| = |CD| = 70\ \text{cm}$ a svislá lišta $AC$ je dlouhá 95 cm. Jsou levá a pravá polovina draka shodné? Podle které věty?"
+  uvaha="Lišta $AC$ patří oběma polovinám, trojúhelníkům $ABC$ a $ADC$."
+  shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '40', BC: '70', AC: '95' } }, t2: { v: 'ADC', s: { AD: '40', DC: '70', AC: '95' } }, zrcadlo: true }}
+  odpoved="Poloviny draka jsou shodné podle věty sss. Drak je souměrný podle lišty $AC$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Vzpěry"
+  uloha="Tesař vyřezal dvě trojúhelníkové vzpěry. První má trám $AB$ dlouhý 1,2 m a u jeho konců úhly $50^\circ$ a $70^\circ$. Druhá má trám $KL$ dlouhý 1,2 m, u $K$ úhel $50^\circ$ a naproti trámu, u $M$, úhel $60^\circ$. Jsou vzpěry shodné?"
+  uvaha="U druhé vzpěry neznáš úhel u $L$, dopočítej ho."
+  shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '1,2' }, u: { A: '50', B: '70' } }, t2: { v: 'KLM', s: { KL: '1,2' }, u: { K: '50', M: '60' } }, jednotka: 'm', otoceni: 180, zrcadlo: true }}
+  odpoved="Vzpěry jsou shodné podle věty usu."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Plot kolem pozemku"
+  uloha="Dva sousední pozemky mají tvar shodných trojúhelníků, $\triangle ABC \cong \triangle KLM$. Pozemek $ABC$ má strany 32 m, 25 m a 41 m. Kolik metrů pletiva je potřeba na plot kolem pozemku $KLM$?"
+  uvaha="Shodné trojúhelníky mají stejný obvod."
+  shodnost={{ typ: 'dopocitej', zapis: ['ABC', 'KLM'], t1: { v: 'ABC', s: { AB: '32', BC: '25', AC: '41' } }, hledam: 'obvod', jednotka: 'm', otoceni: 180 }}
+  odpoved="Na plot je potřeba 98 m pletiva."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Štíty chaty"
+  uloha="Přední a zadní štít chaty jsou shodné trojúhelníky, $\triangle ABC \cong \triangle DEF$. Na předním štítu změřil tesař úhly $\alpha = 48^\circ$ a $\beta = 67^\circ$. Jak velký je úhel $\varphi$ u vrcholu $F$ zadního štítu?"
+  uvaha="Vrchol $F$ je v zápisu na třetím místě, odpovídá mu vrchol $C$."
+  shodnost={{ typ: 'dopocitej', zapis: ['ABC', 'DEF'], t1: { v: 'ABC', u: { A: '48', B: '67' } }, hledam: 'F' }}
+  odpoved="Úhel $\varphi$ měří $65^\circ$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Stejné zadání, jiný trojúhelník?"
+  uloha="Klára i Ondra rýsují trojúhelník podle stejného zadání: $|AB| = 6\ \text{cm}$, $|BC| = 4\ \text{cm}$, $\alpha = 35^\circ$. Ondra pojmenuje svůj trojúhelník $KLM$. Musí jim vyjít shodné trojúhelníky?"
+  uvaha="Úhel $\alpha$ leží proti straně $BC$. Je to větší, nebo menší ze dvou stran?"
+  shodnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '6', BC: '4' }, u: { A: '35' } }, t2: { v: 'KLM', s: { KL: '6', LM: '4' }, u: { K: '35' } } }}
+  odpoved="Nemusí. Úhel leží proti kratší straně, a tak můžou vzniknout dva různé trojúhelníky. Klára a Ondra mohou narýsovat každý jiný."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Odpovídající si strany shodných trojúhelníků jsou stejně dlouhé a odpovídající si úhly stejně velké. Nejdelší strana leží vždy proti největšímu úhlu, v obou trojúhelnících. Když ti vyjde, že nejdelší strana jednoho odpovídá kratší straně druhého, přiřadil/a jsi vrcholy špatně.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Vrcholy v zápisu podle abecedy.** &nbsp; Vrchol $A$ odpovídá $L$, $B$ odpovídá $M$ a $C$ odpovídá $K$, ale zápis je $\triangle ABC \cong \triangle KLM$, vrcholy jdou podle abecedy ✗<br />
+Odpovídající vrcholy piš ve stejném pořadí: $\triangle ABC \cong \triangle LMK$ ✓
+
+**2. Odpovídající strana podle místa v názvu.** &nbsp; $\triangle ABC \cong \triangle MKL$, tak $|AB| = |KL|$, strany na stejném místě v názvu ✗<br />
+$A$ odpovídá $M$ a $B$ odpovídá $K$, takže $|AB| = |MK|$ ✓
+
+**3. Tři úhly stačí.** &nbsp; Oba trojúhelníky mají úhly $50^\circ$, $60^\circ$ a $70^\circ$, tak jsou shodné ✗<br />
+Úhly $50^\circ + 60^\circ + 70^\circ = 180^\circ$ může mít malý i velký trojúhelník. Ke shodnosti potřebuješ aspoň jednu stranu ✓
+
+**4. Úhel, který neleží mezi stranami.** &nbsp; Shodují se strany $AB$, $BC$ a úhel $\alpha$, tak jsou shodné podle věty sus ✗<br />
+Strany $AB$ a $BC$ svírají úhel $\beta$. Úhel $\alpha$ leží proti straně $BC$: platí věta Ssu jen tehdy, když je $BC$ větší než $AB$ ✓
+
+**5. Usu jen s přilehlými úhly, jinak nic.** &nbsp; Znám $|AB|$, $\alpha = 40^\circ$ a $\gamma = 65^\circ$, úhel $\gamma$ k $AB$ nepřiléhá, tak nelze rozhodnout ✗<br />
+Dopočítej třetí úhel: $\beta = 180^\circ - 40^\circ - 65^\circ = 75^\circ$. Pak znáš oba přilehlé úhly a použiješ větu usu ✓
+
+**6. Stejný obvod znamená shodnost.** &nbsp; Oba trojúhelníky mají obvod $12\ \text{cm}$, tak jsou shodné ✗<br />
+Strany $3$, $4$, $5$ cm i $4$, $4$, $4$ cm dají stejný obvod: $3 + 4 + 5 = 12$ a $4 + 4 + 4 = 12$. Trojúhelníky shodné nejsou ✓
+
+**7. Shodné trojúhelníky musí být stejně natočené.** &nbsp; Trojúhelník je převrácený, tak není shodný ✗<br />
+Shodný trojúhelník smíš posunout, otočit i překlopit. Záleží jen na délkách stran a velikostech úhlů ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej údaje dvou trojúhelníků. Kalkulačka dopočítá třetí úhel, najde větu, podle které jsou shodné, a zapíše shodnost. Pozná i to, kdy shodné nejsou a kdy údaje nestačí. Umí také dopočítat stranu, úhel nebo obvod ze zápisu shodnosti. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaShodnost client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Délky piš bez jednotky, úhly ve stupních (třeba `65`).
+
+<Procvicovani client:visible sada="shodnost-trojuhelniku" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od zápisu shodnosti po shodné trojúhelníky v útvarech.
+
+<KontrolniTest client:visible sada="shodnost-trojuhelniku" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/trojuhelnik/`}>trojúhelník</a> (téma 2.28), <a href={`${base}temata/osova-soumernost/`}>osová souměrnost</a> a <a href={`${base}temata/stredova-soumernost-posunuti-otoceni/`}>středová souměrnost, posunutí a otočení</a> (témata 2.29 a 2.30), tedy shodná zobrazení.
+- **Potom:** konstrukce trojúhelníků podle vět sss, sus a usu (téma 2.33) a podobnost trojúhelníků (téma 2.38), kde stačí stejné úhly.
+- **Souvisí:** <a href={`${base}temata/ctyruhelniky/`}>čtyřúhelníky</a> (téma 2.31), jejichž vlastnosti se shodností dají dokázat, a <a href={`${base}temata/uhly/`}>vrcholové a střídavé úhly</a> (téma 2.27), které v důkazech často potřebuješ.

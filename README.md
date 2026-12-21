@@ -39,6 +39,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.29 Osová souměrnost | hotovo |
 | 2.30 Středová souměrnost, posunutí, otočení | hotovo |
 | 2.31 Čtyřúhelníky: rovnoběžníky, lichoběžníky, vlastnosti a třídění | hotovo |
+| 2.32 Shodnost trojúhelníků, věty sss, sus, usu | hotovo |
 | 2.40 Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | hotovo |
 | 2.41 Aritmetický průměr | hotovo |
 | 2.42 Medián, modus, odlehlé hodnoty, výběr vzorku | hotovo |

@@ -1348,6 +1348,64 @@ p {
   fill-opacity: 0.55;
   stroke: none;
 }
+/* shodnost trojúhelníků: dva trojúhelníky, čárky a oblouky shodných prvků (ObrazekShodnost.tsx, téma 2.32) */
+.obrazek-shodnost-rada {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px 20px;
+  margin: 8px auto 12px;
+}
+.obrazek-shodnost-rada .obrazek-trojuhelnik {
+  flex: 1 1 140px;
+  margin: 0;
+}
+.obrazek-shodnost figcaption {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.osh-vypln-a {
+  fill: var(--frac-a-soft);
+  fill-opacity: 0.45;
+  stroke: none;
+}
+.osh-vypln-b {
+  fill: var(--frac-b-soft);
+  fill-opacity: 0.45;
+  stroke: none;
+}
+.osh-vypln-c {
+  fill: var(--frac-c-soft);
+  fill-opacity: 0.45;
+  stroke: none;
+}
+.osh-oblouk {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.osh-zvyr {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+.osh-zvyr-oblouk {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+.osh-zvyr-vypln {
+  fill: var(--accent-soft);
+  stroke: none;
+}
+.osh-kruznice {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+.osh-paprsek {
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+}
 /* shodná zobrazení: síť, osy, středy, vzor a obraz (ObrazekZobrazeni.tsx, témata 2.29 a 2.30) */
 .obrazek-zobrazeni {
   margin: 8px auto 12px;

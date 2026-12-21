@@ -79,6 +79,8 @@ import ObrazekZobrazeni from './ObrazekZobrazeni';
 import { resZ, type ObrazekZ, type ZadaniZ } from '../lib/zobrazeni';
 import ObrazekCtyruhelnik from './ObrazekCtyruhelnik';
 import { resC as resCtyr, type ObrazekC, type ZadaniC as ZadaniCtyr } from '../lib/ctyruhelniky';
+import ObrazekShodnost from './ObrazekShodnost';
+import { resS as resShod, type ObrazekS, type ZadaniS as ZadaniShod } from '../lib/shodnost';
 import type { ReseniZobrazeni } from '../lib/priklad';
 
 interface Props {
@@ -261,6 +263,10 @@ interface Props {
   ctyruhelnik?: ZadaniCtyr;
   /** u čtyřúhelníku: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekCtyruhelnik?: ObrazekC | false;
+  /** shodnost trojúhelníků (téma 2.32), např. {{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '5' }, u: { A: '40', B: '75' } }, t2: { … } }}, {{ typ: 'dopocitej', zapis: ['ABC', 'MKL'], t1: { … }, hledam: 'KL' }} */
+  shodnost?: ZadaniShod;
+  /** u shodnosti: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazekShodnost?: ObrazekS | false;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -305,7 +311,13 @@ export default function ResenyPriklad(props: Props) {
   let obrazekTr: ObrazekTr | undefined;
   let obrazekZ: ObrazekZ | undefined;
   let obrazekC: ObrazekC | undefined;
-  if (props.ctyruhelnik) {
+  let obrazekS: ObrazekS | undefined;
+  if (props.shodnost) {
+    const x = resShod(props.shodnost);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekS = props.obrazekShodnost === false ? undefined : props.obrazekShodnost ?? x.obrazek;
+  } else if (props.ctyruhelnik) {
     const x = resCtyr(props.ctyruhelnik);
     r = x.r;
     titulek = x.titulek;
@@ -684,6 +696,7 @@ export default function ResenyPriklad(props: Props) {
       {obrazekTr && <ObrazekTrojuhelnik o={obrazekTr} />}
       {obrazekZ && <ObrazekZobrazeni o={obrazekZ} />}
       {obrazekC && <ObrazekCtyruhelnik o={obrazekC} />}
+      {obrazekS && <ObrazekShodnost o={obrazekS} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}
