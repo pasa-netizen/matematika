@@ -48,6 +48,7 @@ import { generuj as genTrojuhelnik } from './generator-trojuhelnik.ts';
 import { generuj as genOsova } from './generator-osova.ts';
 import { generuj as genShodnosti } from './generator-shodnosti.ts';
 import { generuj as genCtyruhelniky } from './generator-ctyruhelniky.ts';
+import { generuj as genShodnost } from './generator-shodnost.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1113,6 +1114,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: "Vyřeš všechny příklady, pak klikni na Vyhodnotit. Úhel piš ve stupních a minutách, třeba 63° 35' nebo jen 63 35 (stupně, mezera, minuty). Délky piš bez jednotky.",
+  },
+  'shodnost-trojuhelniku': {
+    generuj: genShodnost,
+    popisUrovni: {
+      1: 'Zápis shodnosti: odpovídající strana a vrchol, délka strany ze zápisu, věta podle značek na obrázku.',
+      2: 'Jsou trojúhelníky shodné a podle které věty (sss, sus, usu)?, zápis s přeházenými vrcholy, úhel a obvod ze shodnosti.',
+      3: 'Věta Ssu a kdy shodnost nejde rozhodnout, chybějící údaj, shodné trojúhelníky v rovnoběžníku, obdélníku a rovnoramenném trojúhelníku, tvrzení, slovní úlohy: řeka, rybník, drak.',
+    },
+    klic: 'procvicovani-shodnost-trojuhelniku',
+    dovednost: 'Shodnost trojúhelníků ovládáš: správně zapíšeš odpovídající si vrcholy, rozhodneš podle vět sss, sus, usu a Ssu a víš, kdy údaje ke shodnosti nestačí.',
+    test: [
+      { u: 1, typ: 'odpovidajici' },
+      { u: 1, typ: 'znacky' },
+      { u: 1, typ: 'delka' },
+      { u: 2, typ: 'rozhodni' },
+      { u: 2, typ: 'zapis' },
+      { u: 2, typ: 'uhel' },
+      { u: 3, typ: 'rozhodni' },
+      { u: 3, typ: 'dukaz' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky piš bez jednotky, úhly ve stupních (třeba 65).',
   },
 } satisfies Record<string, Sada>;
 
