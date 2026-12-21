@@ -79,6 +79,7 @@ import ObrazekZobrazeni from './ObrazekZobrazeni';
 import { resZ, type ObrazekZ, type ZadaniZ } from '../lib/zobrazeni';
 import ObrazekCtyruhelnik from './ObrazekCtyruhelnik';
 import { resC as resCtyr, type ObrazekC, type ZadaniC as ZadaniCtyr } from '../lib/ctyruhelniky';
+import { resKon, type ZadaniKon } from '../lib/konstrukce';
 import ObrazekShodnost from './ObrazekShodnost';
 import { resS as resShod, type ObrazekS, type ZadaniS as ZadaniShod } from '../lib/shodnost';
 import type { ReseniZobrazeni } from '../lib/priklad';
@@ -267,6 +268,8 @@ interface Props {
   shodnost?: ZadaniShod;
   /** u shodnosti: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekShodnost?: ObrazekS | false;
+  /** konstrukce (téma 2.33), např. {{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '6', AC: '4' }, u: { A: '50' } }}, {{ typ: 'osaUsecky', delka: '6' }} */
+  konstrukce?: ZadaniKon;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -312,7 +315,11 @@ export default function ResenyPriklad(props: Props) {
   let obrazekZ: ObrazekZ | undefined;
   let obrazekC: ObrazekC | undefined;
   let obrazekS: ObrazekS | undefined;
-  if (props.shodnost) {
+  if (props.konstrukce) {
+    const x = resKon(props.konstrukce);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.shodnost) {
     const x = resShod(props.shodnost);
     r = x.r;
     titulek = x.titulek;

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import Tex from './Tex';
 import TextSMat from './TextSMat';
 import { PoleOdpovedi, ZadaniPrikladu, ZobrazReseni } from './Procvicovani';
-import { texSpravne, zkontrolujOdpoved, type Priklad } from '../lib/priklad';
+import { prostyText, texSpravne, zkontrolujOdpoved, type Priklad } from '../lib/priklad';
 import { SADY, type NazevSady, type Sada } from '../lib/sady';
 import type { Hodnoceni } from '../lib/zlomky';
 
@@ -86,7 +86,7 @@ export default function KontrolniTest({ sada = 'scitani' }: { sada?: NazevSady }
                         {h.stav === 'zkratit' ? <TextSMat text={'! ' + h.zprava} /> : !odpovedi[i].trim() ? '✗ Bez odpovědi' : '✗ Špatně'}
                       </span>
                       <span class="test-spravne">
-                        Správně: {/^\\text\{[^{}$\\]{25,}\}$/.test(texSpravne(p)) ? <span>{texSpravne(p).slice(6, -1)}</span> : <Tex t={texSpravne(p)} />}
+                        Správně: {prostyText(texSpravne(p), 25) ? <span>{prostyText(texSpravne(p), 25)}</span> : <Tex t={texSpravne(p)} />}
                       </span>
                       <button
                         type="button"

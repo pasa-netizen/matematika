@@ -1,0 +1,284 @@
+---
+tema: "2.33"
+nazev: Konstrukce trojúhelníků a čtyřúhelníků
+popis: Naučíš se základní konstrukce kružítkem a pravítkem (osa úsečky, osa úhlu, úhly 60°, 30°, 90° a 45°), sestrojíš trojúhelník i čtyřúhelník, zapíšeš postup značkami i slovy a zjistíš, kolik má úloha řešení.
+---
+import ModelKonstrukce from '../../components/ModelKonstrukce';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaKonstrukce from '../../components/KalkulackaKonstrukce';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>sestrojit <strong>osu úsečky</strong>, <strong>osu úhlu</strong>, kolmici a rovnoběžku,</li>
+    <li>sestrojit <strong>bez úhloměru</strong> úhly $60^\circ$, $120^\circ$, $30^\circ$, $90^\circ$ a $45^\circ$,</li>
+    <li>sestrojit <strong>trojúhelník</strong> podle vět sss, sus, usu a Ssu i z výšky a těžnice,</li>
+    <li>sestrojit <strong>rovnoběžník, kosočtverec, čtverec a lichoběžník</strong>,</li>
+    <li><strong>zapsat postup</strong> značkami i slovy a rozhodnout, <strong>kolik řešení</strong> úloha má.</li>
+  </ul>
+  <p>Budeš potřebovat ostrou tužku, kružítko, pravítko, trojúhelník s ryskou a úhloměr. Měl/a bys znát <a href={`${base}temata/trojuhelnik/`}>trojúhelník, jeho výšky a těžnice</a> (téma 2.28), <a href={`${base}temata/ctyruhelniky/`}>vlastnosti čtyřúhelníků</a> (téma 2.31) a <a href={`${base}temata/shodnost-trojuhelniku/`}>věty sss, sus, usu</a> (téma 2.32).</p>
+</div>
+
+## Proč stačí kružítko
+
+Dva kamarádi bydlí každý na jiném konci dlouhé rovné ulice a chtějí se scházet přesně v půlce. Na plánku by mohli ulici změřit a vydělit dvěma. S kružítkem to jde **bez měření**, a ještě přesněji.
+
+Kružítko umí jednu důležitou věc: všechny body kružnice $k(S;\ r)$ mají od středu $S$ **stejnou vzdálenost** $r$. Když tedy hledáš bod, který je od $A$ vzdálený 4 cm, leží někde na kružnici $k(A;\ 4\ \text{cm})$. Když má být zároveň 3 cm od $B$, leží i na kružnici $l(B;\ 3\ \text{cm})$. Hledaný bod je **průsečík** obou kružnic.
+
+Na tom stojí skoro všechny konstrukce: **najdi dvě čáry, na kterých hledaný bod leží, a vezmi jejich průsečík.**
+
+## Základní konstrukce
+
+V modelu vyber konstrukci a procházej ji po krocích. Nový krok je vždy zvýrazněný. U osy úsečky zkus zmenšovat poloměr kružítka: kdy osa přestane vycházet?
+
+<ModelKonstrukce client:visible vychozi="zakladni" />
+
+### Osa úsečky
+
+**Osa úsečky** je přímka, která prochází středem úsečky a je k ní kolmá. Každý její bod je od obou krajních bodů stejně daleko.
+
+<ResenyPriklad konstrukce={{ typ: 'osaUsecky', delka: '6', polomer: '4' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">Poloměr musí být větší než polovina úsečky</div>
+  <p>U úsečky dlouhé 6 cm je polovina $6 : 2 = 3$, poloměr tedy musí být větší než 3 cm. S menším poloměrem na sebe oblouky nedosáhnou. A hlavně: z bodu $A$ i z bodu $B$ rýsuj <strong>stejným poloměrem</strong>.</p>
+</div>
+
+### Osa úhlu
+
+**Osa úhlu** rozdělí úhel na dva shodné úhly. Každý její bod je od obou ramen stejně daleko.
+
+<ResenyPriklad konstrukce={{ typ: 'osaUhlu', uhel: '70' }} />
+
+### Úhel 60° a další úhly bez úhloměru
+
+Všechny úhly rovnostranného trojúhelníku měří $180^\circ : 3 = 60^\circ$. Stačí tedy sestrojit rovnostranný trojúhelník.
+
+<ResenyPriklad konstrukce={{ typ: 'uhel', uhel: 60 }} />
+
+Z úhlu $60^\circ$ a z pravého úhlu vyrobíš půlením a přidáváním další úhly:
+
+- $120^\circ = 60^\circ + 60^\circ$: přidej vedle úhlu $60^\circ$ ještě jeden,
+- $30^\circ = 60^\circ : 2$: sestroj osu úhlu $60^\circ$,
+- $90^\circ = 180^\circ : 2$: sestroj osu přímého úhlu,
+- $45^\circ = 90^\circ : 2$: sestroj osu pravého úhlu,
+- $135^\circ = 180^\circ - 45^\circ$: vedlejší úhel k úhlu $45^\circ$.
+
+Kroky všech těchto konstrukcí najdeš v modelu nahoře.
+
+## Jak se zapisuje postup
+
+Zápis konstrukce má umožnit, aby někdo jiný podle něj narýsoval přesně totéž. Můžeš psát **slovy**, nebo kratšími **značkami**. V každém kroku nejdřív napíšeš, co rýsuješ, a za středník, co o tom platí.
+
+| Značka | Čti |
+|---|---|
+| $AB;\ \lvert AB\rvert = 6\ \text{cm}$ | úsečka $AB$ dlouhá 6 cm |
+| $k;\ k(A;\ 4\ \text{cm})$ | kružnice $k$ se středem $A$ a poloměrem 4 cm |
+| $\sphericalangle BAX;\ \lvert\sphericalangle BAX\rvert = 50^\circ$ | úhel s vrcholem $A$ (prostřední písmeno) velikosti 50° |
+| $\mapsto AX$ | polopřímka s počátkem $A$, která prochází bodem $X$ |
+| $\leftrightarrow AB$ | přímka $AB$ |
+| $C;\ C \in k \cap l$ | bod $C$ leží na $k$ i na $l$, je to jejich průsečík |
+| $p;\ p \parallel AB$ | přímka $p$ rovnoběžná s $AB$ |
+| $q;\ q \perp AB$ | přímka $q$ kolmá k $AB$ |
+
+Celé řešení konstrukční úlohy má čtyři části:
+
+1. **Rozbor:** náčrtek od ruky, do kterého vyznačíš, co znáš. Hledáš čáry, na kterých leží neznámý bod.
+2. **Konstrukce a zápis postupu:** rýsuješ a zapisuješ kroky.
+3. **Zkouška:** změříš, jestli hotový útvar odpovídá zadání.
+4. **Diskuse:** určíš, kolik řešení úloha má.
+
+## Konstrukce trojúhelníku
+
+Trojúhelník určí **tři vhodné údaje**. Nejčastěji narýsuješ jednu stranu, máš tím dva vrcholy a hledáš třetí. V modelu měň zadání a sleduj, jak se mění počet řešení.
+
+<ModelKonstrukce client:visible vychozi="trojuhelnik" />
+
+### Tři strany (sss)
+
+Nejdřív ověř **trojúhelníkovou nerovnost**: dvě kratší strany musí být dohromady delší než třetí. Jinak se kružnice neprotnou.
+
+<ResenyPriklad konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '7,6', BC: '4,2', AC: '5,6' } }} />
+
+### Dvě strany a úhel mezi nimi (sus)
+
+<ResenyPriklad konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '6', AC: '4' }, u: { A: '50' } }} />
+
+### Strana a dva úhly (usu)
+
+Úhly u obou konců strany narýsuješ rovnou. Když znáš úhel **proti** straně, dopočítej nejdřív ten, který u ní chybí. Součet úhlů v trojúhelníku je $180^\circ$.
+
+<ResenyPriklad konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '5' }, u: { A: '40', C: '75' } }} />
+
+### Dvě strany a úhel proti jedné z nich
+
+Tady dávej pozor. Když úhel leží proti **větší** straně (věta Ssu), vyjde jedno řešení. Když leží proti **menší** straně, může kružnice protnout rameno úhlu dvakrát, jednou (dotkne se ho), nebo vůbec.
+
+<ResenyPriklad konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '6,8', BC: '5,4' }, u: { A: '49' } }} />
+
+### Výška a těžnice
+
+- Znáš **výšku** z vrcholu $C$: bod $C$ má od přímky $AB$ danou vzdálenost, leží na **rovnoběžce** s $AB$.
+- Znáš **těžnici** z vrcholu $C$: bod $C$ má danou vzdálenost od středu $S$ strany $AB$, leží na **kružnici** se středem $S$.
+
+<ResenyPriklad konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '6' }, vyska: { C: '3' }, teznice: { C: '5' } }} />
+
+## Kolik má úloha řešení
+
+Počet řešení je počet bodů, ve kterých se obě čáry protnou. Domluvili jsme se, že rýsujeme **v jedné polorovině**. Souměrný obrázek na druhé straně strany $AB$ je shodný, a proto ho jako další řešení nepočítáme.
+
+| Zadání | Počet řešení v polorovině |
+|---|---|
+| tři strany (sss) | 1, když platí trojúhelníková nerovnost, jinak 0 |
+| dvě strany a úhel mezi nimi (sus) | 1 |
+| strana a dva úhly (usu) | 1, když je součet úhlů menší než 180°, jinak 0 |
+| dvě strany a úhel proti větší z nich (Ssu) | 1 |
+| dvě strany a úhel proti menší z nich | 0, 1 nebo 2 |
+| strana, výška a těžnice z téhož vrcholu | 2 (těžnice delší než výška), 1 (stejně dlouhé), 0 (těžnice kratší) |
+
+## Konstrukce čtyřúhelníku
+
+Čtyřúhelník rozděl v náčrtku úhlopříčkou na **dva trojúhelníky**. První sestrojíš ze zadaných údajů, čtvrtý vrchol najdeš podle **vlastností útvaru**, třeba podle rovnoběžných stran.
+
+<ModelKonstrukce client:visible vychozi="ctyruhelnik" />
+
+### Rovnoběžník
+
+<ResenyPriklad konstrukce={{ typ: 'ctyruhelnik', druh: 'rovnobeznik', a: '60', b: '45', f: '70', jednotka: 'mm' }} />
+
+Čtvrtý vrchol najdeš i kružítkem: protější strany jsou stejně dlouhé, takže bod $C$ leží na kružnicích $m(D;\ 60\ \text{mm})$ a $n(B;\ 45\ \text{mm})$, na opačné straně úhlopříčky $BD$ než bod $A$. Oba postupy jsou správně.
+
+### Čtverec z úhlopříčky
+
+<ResenyPriklad konstrukce={{ typ: 'ctyruhelnik', druh: 'ctverec', e: '7' }} />
+
+### Lichoběžník
+
+<ResenyPriklad konstrukce={{ typ: 'ctyruhelnik', druh: 'lichobeznik', a: '6', c: '3', d: '2,4', f: '4' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak řešit konstrukční úlohu</div>
+  <ol>
+    <li><strong>Náčrtek:</strong> načrtni hotový útvar od ruky a barevně vyznač, co znáš.</li>
+    <li><strong>Jde to vůbec?</strong> U tří stran ověř trojúhelníkovou nerovnost, u dvou úhlů součet menší než $180^\circ$.</li>
+    <li><strong>Začni úsečkou</strong>, kterou znáš. Získáš dva vrcholy.</li>
+    <li><strong>Pro další vrchol najdi dvě čáry</strong>, na kterých leží: známá vzdálenost od bodu je kružnice, známý úhel je polopřímka, známá výška je rovnoběžka.</li>
+    <li><strong>Průsečík</strong> je hledaný vrchol. U čtyřúhelníku pokračuj čtvrtým vrcholem.</li>
+    <li><strong>Zapiš</strong> každý krok a útvar vytáhni silněji. Pomocné čáry negumuj.</li>
+    <li><strong>Změř</strong> hotový útvar a napiš <strong>počet řešení</strong>.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu narýsovat sám/sama. V úlohách s metry si nejdřív zvol měřítko plánku.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Jak daleko je strom za řekou"
+  uloha="Geodeti stojí na břehu řeky v bodech $A$ a $B$, které jsou od sebe 60 m. Na druhém břehu vidí strom $C$. Změřili úhly $|\sphericalangle BAC| = 65^\circ$ a $|\sphericalangle ABC| = 50^\circ$. Kolik metrů je z bodu $A$ ke stromu?"
+  uvaha="Narýsuj plánek, kde 1 cm znamená 10 m. Úsečka $AB$ bude dlouhá 6 cm, úhly se nemění. Je to konstrukce usu."
+  konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '6' }, u: { A: '65', B: '50' } }}
+  odpoved="Na plánku měří $AC$ asi 5,1 cm. Ke stromu je tedy asi 51 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Délka rybníka"
+  uloha="Body $A$ a $B$ leží na opačných koncích rybníka. Z místa $C$ je to k bodu $A$ 70 m a k bodu $B$ 50 m, úhel $ACB$ měří $75^\circ$. Jak dlouhý je rybník?"
+  uvaha="V plánku, kde 1 cm znamená 10 m, bude $|AC| = 7\ \text{cm}$ a $|BC| = 5\ \text{cm}$. Znáš dvě strany a úhel mezi nimi."
+  konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AC: '7', BC: '5' }, u: { C: '75' } }}
+  odpoved="Na plánku měří $AB$ asi 7,5 cm. Rybník je dlouhý asi 75 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Poklad"
+  uloha="Na staré mapě stojí: „Poklad $P$ je 60 m od dubu $D$ a 40 m od studny $S$.“ Dub a studna jsou od sebe 80 m. Kde poklad hledat? Je to jediné místo?"
+  uvaha="V plánku, kde 1 cm znamená 10 m, je $|DS| = 8\ \text{cm}$, $|DP| = 6\ \text{cm}$ a $|SP| = 4\ \text{cm}$. Bod $P$ leží na dvou kružnicích."
+  konstrukce={{ typ: 'trojuhelnik', v: 'DSP', s: { DS: '8', DP: '6', SP: '4' } }}
+  odpoved="Místa jsou dvě, jedno na každé straně spojnice dubu a studny. V terénu totiž nehledáš jen v jedné polorovině, musíš zkontrolovat obě."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Štít střechy"
+  uloha="Štít domu je rovnoramenný trojúhelník se základnou 8 m a výškou 3 m. Jak dlouhé jsou krokve (ramena štítu)?"
+  uvaha="V plánku, kde 1 cm znamená 1 m, je základna $|AB| = 8\ \text{cm}$. V rovnoramenném trojúhelníku vede výška na základnu do jejího středu, je tedy zároveň těžnicí: $v_c = t_c = 3\ \text{cm}$."
+  konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '8' }, vyska: { C: '3' }, teznice: { C: '3' } }}
+  odpoved="Krokve jsou dlouhé 5 m. Ověříš to i Pythagorovou větou: $4^2 + 3^2 = 5^2$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Pěšina přes park"
+  uloha="Park má tvar rovnoběžníku $ABCD$ se stranami 70 m a 40 m, úhel u vrcholu $A$ měří $60^\circ$. Jak dlouhá je rovná pěšina z rohu $A$ do protějšího rohu $C$?"
+  uvaha="V plánku, kde 1 cm znamená 10 m, je $a = 7\ \text{cm}$ a $b = 4\ \text{cm}$. Hledáš úhlopříčku $AC$."
+  konstrukce={{ typ: 'ctyruhelnik', druh: 'rovnobeznik', a: '7', b: '4', alfa: '60' }}
+  odpoved="Na plánku měří $AC$ asi 9,6 cm. Pěšina je dlouhá asi 96 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Záhon ze tří prken"
+  uloha="Tomáš chce ohraničit trojúhelníkový záhon prkny dlouhými 6 m, 3 m a 2,5 m. Podaří se mu to?"
+  uvaha="V plánku, kde 1 cm znamená 1 m, mají strany 6 cm, 3 cm a 2,5 cm. Ověř trojúhelníkovou nerovnost."
+  konstrukce={{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '6', BC: '3', AC: '2,5' } }}
+  odpoved="Nepodaří. Dvě kratší prkna měří dohromady jen 5,5 m, a to je méně než 6 m."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Porovnej hotový obrázek s náčrtkem. Nejdelší strana leží proti největšímu úhlu. Rýsováním nikdy nedostaneš úplně přesné číslo, rozdíl do 2 mm je v pořádku. Když je větší, zkontroluj, jestli je tužka v kružítku ostrá a jestli jsi přiložil/a střed úhloměru přesně na vrchol.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Změněný poloměr u osy úsečky.** &nbsp; Z bodu $A$ rýsuji poloměrem 4 cm a z bodu $B$ poloměrem 5 cm ✗<br />
+Oba poloměry musí být stejné a větší než polovina úsečky. Kružítko mezi kroky nepřestavuj ✓
+
+**2. Prohozené strany.** &nbsp; Mám $b = |AC| = 5\ \text{cm}$ a rýsuji kružnici $k(B;\ 5\ \text{cm})$ se středem v bodě B ✗<br />
+Strana $AC$ vychází z bodu $A$, proto $k(A;\ 5\ \text{cm})$. Strana $a$ leží proti vrcholu $A$, tedy $a = |BC|$ ✓
+
+**3. Vrchol úhlu na špatném místě v zápisu.** &nbsp; Úhel $\alpha = 50^\circ$ u vrcholu $A$ zapíšu $|\sphericalangle ABX| = 50^\circ$, začínám písmenem A ✗<br />
+Vrchol je vždy prostřední písmeno: $|\sphericalangle BAX| = 50^\circ$ ✓
+
+**4. Úhel $45^\circ$ půlením úhlu $60^\circ$.** &nbsp; Rozpůlím úhel $60^\circ$ a mám $60^\circ : 2 = 45^\circ$ ✗<br />
+$60^\circ : 2 = 30^\circ$. Úhel $45^\circ$ dostaneš z pravého úhlu: $90^\circ : 2 = 45^\circ$ ✓
+
+**5. Zapomenuté druhé řešení.** &nbsp; Kružnice protne rameno úhlu dvakrát, ale vyznačím jen jeden trojúhelník ✗<br />
+Oba průsečíky dávají řešení. Označ je $C_1$ a $C_2$ a napiš, že řešení jsou dvě ✓
+
+**6. Úhlopříčka místo strany.** &nbsp; Čtverec má úhlopříčku 7 cm, tak narýsuji stranu 7 cm ✗<br />
+Začni úhlopříčkou $AC$ a její osou. Vrcholy $B$ a $D$ leží na ose, od středu $S$ jsou daleko $7 : 2 = 3{,}5$, tedy 3,5 cm ✓
+
+**7. Vygumované pomocné čáry.** &nbsp; Nechám jen hotový trojúhelník, aby byl obrázek hezčí ✗<br />
+Oblouky a pomocné čáry nech tenké, ale viditelné. Je z nich poznat, jak jsi postupoval/a ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej údaje a kalkulačka ukáže rozbor, konstrukci po krocích, zápis, počet řešení i míry, které máš na hotovém obrázku naměřit. Pozná také, když útvar sestrojit nejde. Nejdřív rýsuj sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaKonstrukce client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Připrav si papír a rýsovací potřeby: v některých úlohách útvar narýsuješ, změříš ho a napíšeš, co ti vyšlo.
+
+<Procvicovani client:visible sada="konstrukce" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od čtení značek po zápis konstrukce čtyřúhelníku.
+
+<KontrolniTest client:visible sada="konstrukce" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/shodnost-trojuhelniku/`}>shodnost trojúhelníků a věty sss, sus, usu</a> (téma 2.32), <a href={`${base}temata/trojuhelnik/`}>trojúhelník</a> (téma 2.28) a <a href={`${base}temata/ctyruhelniky/`}>čtyřúhelníky</a> (téma 2.31).
+- **Potom:** množiny bodů dané vlastnosti a Thaletova kružnice (téma 2.34), kde osy, kružnice a rovnoběžky využiješ znovu, a vzájemná poloha kružnice a přímky (téma 2.35).
+- **Souvisí:** <a href={`${base}temata/uhly/`}>úhly a práce s úhloměrem</a> (téma 2.27) a <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), kterou některé naměřené délky ověříš výpočtem.

@@ -49,6 +49,7 @@ import { generuj as genOsova } from './generator-osova.ts';
 import { generuj as genShodnosti } from './generator-shodnosti.ts';
 import { generuj as genCtyruhelniky } from './generator-ctyruhelniky.ts';
 import { generuj as genShodnost } from './generator-shodnost.ts';
+import { generuj as genKonstrukce } from './generator-konstrukce.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1135,6 +1136,27 @@ export const SADY = {
       { u: 3, typ: 'dukaz' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky piš bez jednotky, úhly ve stupních (třeba 65).',
+  },
+  konstrukce: {
+    generuj: genKonstrukce,
+    popisUrovni: {
+      1: 'Základní konstrukce podle obrázku, vhodný poloměr pro osu úsečky, půlení a skládání úhlů, čtení značek v zápisu.',
+      2: 'Chybějící krok v zápisu konstrukce trojúhelníku, kde leží hledaný bod, věty sss, sus, usu a Ssu, jde trojúhelník sestrojit?, rýsování s měřením.',
+      3: 'Počet řešení, hledání chyby v zápisu, zápis a rýsování čtyřúhelníků, výška a těžnice, tvrzení, slovní úlohy s plánkem: řeka, rybník, poklad, park.',
+    },
+    klic: 'procvicovani-konstrukce',
+    dovednost: 'Konstrukce ovládáš: zvládneš základní konstrukce kružítkem, sestrojíš trojúhelník i čtyřúhelník, zapíšeš postup a určíš počet řešení.',
+    test: [
+      { u: 1, typ: 'symbol' },
+      { u: 1, typ: 'polomer' },
+      { u: 1, typ: 'puleni' },
+      { u: 2, typ: 'zapis' },
+      { u: 2, typ: 'kdeLezi' },
+      { u: 2, typ: 'zmer' },
+      { u: 3, typ: 'pocet' },
+      { u: 3, typ: 'zapisC' },
+    ],
+    pokynTestu: 'Připrav si papír, kružítko, pravítko a úhloměr. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky piš bez jednotky, úhly ve stupních (třeba 65).',
   },
 } satisfies Record<string, Sada>;
 

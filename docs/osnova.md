@@ -67,7 +67,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.30 | Středová souměrnost, posunutí, otočení | **7.** | 7. | 7. | 7. | ZV9-007 | K, G, I |
 | 2.31 | Čtyřúhelníky: rovnoběžníky, lichoběžníky, vlastnosti a třídění | **7.** | 6. (klasifikace útvarů) | 7. | 7. | ZV9-007 | K, G, I |
 | 2.32 | Shodnost trojúhelníků, věty sss, sus, usu | **7.** | – | 7. | 7. | ZV9-007 | K, G, I |
-| 2.33 | Základní konstrukce (osa úsečky, osa úhlu, úhel 60°…), konstrukce trojúhelníků a čtyřúhelníků, zápis postupu | **7.–8.** | 8. | 6.–8. | 7.–8. | ZV9-009 | I |
+| 2.33 | Základní konstrukce (osa úsečky, osa úhlu, úhel 60°…), konstrukce trojúhelníků a čtyřúhelníků, zápis postupu | **7.–8.** | 8. | 6.–8. | 7.–8. | ZV9-009 | K, G, I |
 | 2.34 | Množiny bodů dané vlastnosti, Thaletova kružnice | **8.** | 8. | 8. | 8. | ZV9-009 | I |
 | 2.35 | Kružnice: vzájemná poloha kružnice a přímky a dvou kružnic, tečna | **8.** | – | 8. | 8. | ZV9-007 | I |
 | 2.36 | Tělesa: sítě, nárys/půdorys/bokorys, volné rovnoběžné promítání, ★ řezy těles | **6.–7.** | 7. | 6.–7. | 6.–7. | ZV9-008 | I (3D) |
