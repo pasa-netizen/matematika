@@ -28,6 +28,7 @@ import { generuj as genCas } from './generator-cas.ts';
 import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
 import { generuj as genProcenta } from './generator-procenta.ts';
+import { generuj as genFinance } from './generator-finance.ts';
 import { generuj as genVyrazy } from './generator-vyrazy.ts';
 import { generuj as genMnohocleny } from './generator-mnohocleny.ts';
 import { generuj as genRozklad } from './generator-rozklad.ts';
@@ -690,6 +691,27 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Když je u políčka jednotka (%, Kč, g), stačí napsat číslo. Desetinnou čárku piš normálně (2,5). Zlomek piš takto: 3/4.',
+  },
+  finance: {
+    generuj: genFinance,
+    popisUrovni: {
+      1: 'Pojmy, úrok za celý rok, daň z úroku, zdražení při inflaci a jednoduchá směna peněz.',
+      2: 'Úrok za měsíce a dny, počet dní, úroková sazba, přeplatek úvěru a směna podle kurzovního lístku.',
+      3: 'Jistina a doba, porovnání úvěrů, složené úročení, víc let inflace, poplatky ve směnárně a slovní úlohy.',
+    },
+    klic: 'procvicovani-finance',
+    dovednost: 'Ve světě peněz se neztratíš.',
+    test: [
+      { u: 1, typ: 'pojmy' },
+      { u: 1, typ: 'rok' },
+      { u: 1, typ: 'inflace' },
+      { u: 2, typ: 'urok' },
+      { u: 2, typ: 'uver' },
+      { u: 2, typ: 'listek' },
+      { u: 3, typ: 'jistina' },
+      { u: 3, typ: 'slozene' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Klidně používej kalkulačku. Jednotku (Kč, %) psát nemusíš, stačí číslo. Desetinnou čárku piš normálně (2,5).',
   },
   vyrazy: {
     generuj: genVyrazy,

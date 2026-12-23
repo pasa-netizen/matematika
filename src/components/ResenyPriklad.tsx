@@ -66,6 +66,7 @@ import { resLF, type GrafFunkceZadani, type ZadaniLF } from '../lib/linearni-fun
 import { resF, type ZadaniF } from '../lib/funkce';
 import { resNK, type ZadaniNK } from '../lib/neprima-kvadraticka';
 import GrafFunkce from './GrafFunkce';
+import { resFin, type ZadaniFin } from '../lib/finance';
 import Diagram from './Diagram';
 import { resG, type DiagramZadani, type ZadaniG } from '../lib/grafy';
 import { resS, type ZadaniS } from '../lib/statistika';
@@ -280,6 +281,8 @@ interface Props {
   podobnost?: ZadaniPodob;
   /** u podobnosti: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekPodobnost?: ObrazekPd | false;
+  /** finanční matematika (téma 2.48), např. {{ typ: 'urok', j: '12 000 Kč', p: '13', doba: '6 měsíců' }}, {{ typ: 'smena', smer: 'kupuji', castka: '200 EUR', kurz: '25,96' }}; u porovnání nabídek se tabulka ukáže nad postupem */
+  finance?: ZadaniFin;
   /** goniometrické funkce (téma 2.39), např. {{ typ: 'strana', uhel: '35', znam: 'prep', x: '8', hledam: 'prot', jednotka: 'cm' }}, {{ typ: 'uhel', strany: { prot: '3', pril: '4' } }}, {{ typ: 'stoupani', procenta: '12' }} */
   goniometrie?: ZadaniGon;
   /** u goniometrických funkcí: obrázek místo výchozího, nebo false (bez obrázku) */
@@ -398,6 +401,11 @@ export default function ResenyPriklad(props: Props) {
     r = x.r;
     titulek = x.titulek;
     obrazekU = props.obrazekUhel === false ? undefined : props.obrazekUhel ?? x.obrazek;
+  } else if (props.finance) {
+    const x = resFin(props.finance);
+    r = x.r;
+    titulek = x.titulek;
+    diagram = x.diagram;
   } else if (props.pst) {
     const x = resPst(props.pst);
     r = x.r;

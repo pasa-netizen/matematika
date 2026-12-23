@@ -2128,6 +2128,12 @@ p {
     margin-right: -6px;
     max-width: none;
   }
+  /* svislá čára mezi kroky nesmí procházet přes čísla v tabulce */
+  .postup li .diagram-tabulka table {
+    position: relative;
+    z-index: 1;
+    background: var(--bg-elev);
+  }
   /* v rámečku řešeného příkladu je seznam kroků ještě odsazený */
   .box-postup .postup li .diagram-tabulka {
     margin-left: -64px;
