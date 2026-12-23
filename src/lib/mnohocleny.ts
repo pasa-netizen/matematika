@@ -47,7 +47,7 @@
 // Výsledky testy porovnávají s příklady ze zdrojů (mnohocleny.test.ts).
 
 import { zkrat, zl, type Hodnoceni, type Krok, type Zlomek } from './zlomky.ts';
-import { ChybaV, hodnotaPostup, prectiVyraz, promenne, retezV, texV, type UzelV } from './vyrazy.ts';
+import { ChybaV, hodnotaPostup, prectiVyraz, promenne, retezV, rovnajiSe, texV, type UzelV } from './vyrazy.ts';
 import type { Q } from './racionalni.ts';
 import type { ReseniZobrazeni } from './priklad.ts';
 
@@ -1016,13 +1016,19 @@ function mocnitelSPocty(s: string): string {
   });
 }
 
-/** Mnohočlen z jedné strany vztahu v LaTeXu, nebo null, když to mnohočlen není. */
-export function texNaMn(t: string): { m: Mn; pr: string[] } | null {
+/** Jedna strana vztahu v LaTeXu přepsaná na zápis, který umí číst prectiVyraz; null, když to výraz s proměnnou není. */
+function texNaZapis(t: string): string | null {
   let s = mocnitelSPocty(t);
   const sk = '((?:[^{}]|\\{[^{}]*\\})*)';
   for (let i = 0; i < 6; i++) s = s.replace(new RegExp(`\\\\frac\\{${sk}\\}\\{${sk}\\}`, 'g'), '(($1)/($2))');
   s = s.replace(/\\cdot/g, '*').replace(/\\left|\\right/g, '').replace(/\\\{/g, '(').replace(/\\\}/g, ')');
-  if (/\\[a-zA-Z]/.test(s) || !/[a-z]/.test(s)) return null;
+  return /\\[a-zA-Z]/.test(s) || !/[a-z]/.test(s) ? null : s;
+}
+
+/** Mnohočlen z jedné strany vztahu v LaTeXu, nebo null, když to mnohočlen není. */
+export function texNaMn(t: string): { m: Mn; pr: string[] } | null {
+  const s = texNaZapis(t);
+  if (s === null) return null;
   try {
     const u = prectiMn(s);
     return { m: mnZUzlu(u), pr: promenne(u) };
@@ -1031,11 +1037,34 @@ export function texNaMn(t: string): { m: Mn; pr: string[] } | null {
   }
 }
 
-/** Platí rovnost dvou výrazů s proměnnými? null, když to nejde rozhodnout (nejsou to mnohočleny se stejnými proměnnými). */
+/** Platí rovnost lomených výrazů (téma 2.56)? Ověří se přesným dosazením mnoha čísel, pro která mají obě strany smysl. */
+function porovnejLomene(a: string, b: string): boolean | null {
+  const A = texNaZapis(a);
+  const B = texNaZapis(b);
+  // jedna strana může být číslo: (3 - x)/(x - 3) = -1
+  const cislo = (t: string) => (/^-?(\d+|\\frac\{\d+\}\{\d+\})$/.test(t.trim()) ? t.trim().replace(/\\frac\{(\d+)\}\{(\d+)\}/, '($1/$2)') : null);
+  const za = A ?? cislo(a);
+  const zb = B ?? cislo(b);
+  if (za === null || zb === null || (A === null && B === null)) return null;
+  if (!`${A ?? ''}${B ?? ''}`.includes('/')) return null;
+  try {
+    const u = prectiVyraz(za, { maxMocnitel: 12, delitelJednoclen: true });
+    const v = prectiVyraz(zb, { maxMocnitel: 12, delitelJednoclen: true });
+    return rovnajiSe(u, v);
+  } catch {
+    return null;
+  }
+}
+
+/** Platí rovnost dvou výrazů s proměnnými? null, když to nejde rozhodnout (nejsou to výrazy se stejnými proměnnými). */
 export function porovnejTex(a: string, b: string): boolean | null {
   const A = texNaMn(a);
   const B = texNaMn(b);
-  if (!A || !B || !A.pr.length || A.pr.join() !== B.pr.join()) return null;
+  if (!A || !B) return porovnejLomene(a, b);
+  if (!A.pr.length || !B.pr.length) return null;
+  // po zkrácení může proměnná zmizet: 10xy/(6y) = 5x/3
+  const vic = A.pr.length > B.pr.length ? A.pr : B.pr;
+  if (A.pr.join() !== B.pr.join()) return vic.includes(A.pr[0]) && [...A.pr, ...B.pr].every((x) => vic.includes(x)) ? porovnejLomene(a, b) : null;
   return rovnaMn(A.m, B.m);
 }
 

@@ -119,7 +119,7 @@ export function odmocnina(c: Clen): Clen | null {
 }
 
 /** Největší společný činitel členů: NSD koeficientů a proměnné, které jsou ve všech členech, s nejnižším mocnitelem. */
-function nejvetsiSpolecny(cl: Clen[]): { g: number; e: Record<string, number> } | null {
+export function nejvetsiSpolecny(cl: Clen[]): { g: number; e: Record<string, number> } | null {
   if (cl.some((c) => c.k.j !== 1)) return null;
   const g = cl.reduce((s, c) => nsd(s, c.k.c), 0);
   const e: Record<string, number> = {};
@@ -242,7 +242,7 @@ interface RozdilCtvercu {
 }
 
 /** Dvojčlen a² − b² (v jakémkoli pořadí). */
-function rozdilCtvercu(cl: Clen[]): RozdilCtvercu | null {
+export function rozdilCtvercu(cl: Clen[]): RozdilCtvercu | null {
   if (cl.length !== 2) return null;
   const [p, q] = cl;
   if (Math.sign(p.k.c) === Math.sign(q.k.c)) return null;
@@ -264,7 +264,7 @@ interface CtverecDvojclenu {
 }
 
 /** Trojčlen a² ± 2ab + b² s kladnými druhými mocninami; nesoulad: druhé mocniny tam jsou, prostřední člen nesedí. */
-function ctverecDvojclenu(cl: Clen[]): { ok: CtverecDvojclenu } | { nesedi: { A: Clen; B: Clen; m: number; ocek: Clen } } | null {
+export function ctverecDvojclenu(cl: Clen[]): { ok: CtverecDvojclenu } | { nesedi: { A: Clen; B: Clen; m: number; ocek: Clen } } | null {
   if (cl.length !== 3) return null;
   let nesedi: { A: Clen; B: Clen; m: number; ocek: Clen } | null = null;
   for (const m of [1, 0, 2]) {
@@ -287,7 +287,7 @@ interface Postupne {
 }
 
 /** Postupné vytýkání čtyřčlenu: dvě dvojice se stejnou závorkou. */
-function postupne(cl: Clen[]): Postupne | null {
+export function postupne(cl: Clen[]): Postupne | null {
   if (cl.length !== 4) return null;
   for (const poradi of [
     [0, 1, 2, 3],
