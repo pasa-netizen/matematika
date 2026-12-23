@@ -73,22 +73,26 @@ function jeDes(a: Zlomek): boolean {
 }
 /** Číslo v LaTeXu: celé, desetinné (52{,}5), jinak zlomek. */
 export const texQ = (a: Zlomek) => texCislo(a, jeDes(a));
-/** Číslo do věty: 52,5; 1 080; zlomek jako 7/3. */
+/** Desetinné číslo bez LaTeXu: texCislo píše od 10 000 mezi tisíce „\,“ a desetinnou čárku jako „{,}“. */
+const bezTex = (a: Zlomek) => texCislo(a, true).replaceAll('\\,', '').replace('{,}', ',');
+/** Číslo do věty: 52,5; 12 350; zlomek jako 7/3. */
 export function textQ(a: Zlomek): string {
   if (jeDes(a)) {
-    const s = texCislo(a, true).replace('{,}', ',');
+    const s = bezTex(a);
     const [c, d] = s.split(',');
     const cele = Math.abs(Number(c)) >= 10000 ? c.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : c;
     return d ? `${cele},${d}` : cele;
   }
   return `${a.c}/${a.j}`;
 }
+/** Číslo do popisu kroku: 0,2 jako text, zlomek vysázený mezi $…$. */
+const vetaQ = (a: Zlomek) => (jeDes(a) ? textQ(a) : `$${texQ(a)}$`);
 const tn = (n: number) => textQ(z(n));
 const xn = (n: number) => texQ(z(n));
 /** Číslo do zápisu rovnice, který čte prectiRovnici: 0,68; 7/3; (2/135). */
 function zapisQ(a: Zlomek): string {
   if (jeCele(a)) return String(a.c);
-  if (jeDes(a)) return texCislo(a, true).replace('{,}', ',');
+  if (jeDes(a)) return bezTex(a);
   return `${a.c}/${a.j}`;
 }
 /** Hodnota ve větě s jednotkou: 45 min, 2 h 24 min, 52,5 km. */
@@ -575,7 +579,7 @@ function tamZpet(p: Extract<ZadaniSl, { typ: 'tamZpet' }>): ReseniSl {
         ],
       ),
     },
-    { popis: `Doba tam a doba zpátky dají dohromady celou dobu ${texQ(T)} h:`, latex: r.zadaniTex },
+    { popis: `Doba tam a doba zpátky dají dohromady celou dobu ${vetaQ(T)} h:`, latex: r.zadaniTex },
     ...r.kroky,
     {
       popis: 'Zkouška v textu úlohy: spočítej dobu tam a zpátky a sečti je.',
@@ -689,7 +693,7 @@ function prace(p: Extract<ZadaniSl, { typ: 'prace' }>): ReseniSl {
   const casy = d.map((_, i) => (i === 0 && pred ? `x + ${texQ(pred)}` : 'x'));
   const kroky: Krok[] = [
     {
-      popis: `Celou práci (${celek}) ber jako $1$. Kdo by ji sám udělal za ${texQ(d[0])} ${j === 'dny' ? 'dní' : J.zk}, udělá ${J.za1} $\\frac{1}{${texQ(d[0])}}$ práce. ${uvaha} Zapiš do tabulky, jakou část práce kdo udělá.`,
+      popis: `Celou práci (${celek}) ber jako $1$. Kdo by ji sám udělal za ${vetaQ(d[0])} ${j === 'dny' ? 'dní' : J.zk}, udělá ${J.za1} $\\frac{1}{${texQ(d[0])}}$ práce. ${uvaha} Zapiš do tabulky, jakou část práce kdo udělá.`,
       latex: tabulka(
         ['', tx(`sám (${J.zk})`), tx(J.za1), tx('doba práce'), tx('udělá část')],
         d.map((di, i) => {
@@ -795,7 +799,7 @@ function dobaJednoho(p: Extract<ZadaniSl, { typ: 'dobaJednoho' }>): ReseniSl {
   const h = texHodiny(d2);
   const kroky: Krok[] = [
     {
-      popis: `Celou práci ber jako $1$. ${uvaha} Za ${textJ(t, 'h')} udělá ${texQ(t)}krát víc.`,
+      popis: `Celou práci ber jako $1$. ${uvaha} Za ${textJ(t, 'h')} udělá ${vetaQ(t)}krát víc.`,
       latex: tabulka(
         ['', tx('za 1 hodinu'), tx(`za ${textJ(t, 'h')}`)],
         [
@@ -806,7 +810,7 @@ function dobaJednoho(p: Extract<ZadaniSl, { typ: 'dobaJednoho' }>): ReseniSl {
     },
     { popis: 'Obě části dají dohromady celou práci:', latex: r.zadaniTex },
     ...r.kroky,
-    { popis: `${cap(druhy)} udělá za hodinu ${texQ(x).startsWith('\\frac') ? `$${texQ(x)}$` : texQ(x)} práce. Celou práci (tedy $1$) udělá za tolik hodin, kolikrát se tato část vejde do jedničky:`, latex: `1 : ${texQ(x)} = ${texQ(d2)} \\qquad ${h.tex.includes('=') ? h.tex : `${texQ(d2)}\\ \\text{h}`}` },
+    { popis: `${cap(druhy)} udělá za hodinu ${vetaQ(x)} práce. Celou práci (tedy $1$) udělá za tolik hodin, kolikrát se tato část vejde do jedničky:`, latex: `1 : ${texQ(x)} = ${texQ(d2)} \\qquad ${h.tex.includes('=') ? h.tex : `${texQ(d2)}\\ \\text{h}`}` },
     {
       popis: 'Zkouška v textu úlohy: spočítej, jakou část udělá každý za společnou dobu.',
       latex: `\\begin{gathered} ${texQ(t)} : ${texQ(a)} = ${texQ(castA)} \\qquad ${texQ(t)} : ${texQ(d2)} = ${texQ(deleno(t, d2))} \\\\ ${texQ(castA)} + ${texQ(deleno(t, d2))} = 1 \\end{gathered}`,

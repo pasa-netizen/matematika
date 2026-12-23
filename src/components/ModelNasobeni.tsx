@@ -3,6 +3,7 @@ import Tex from './Tex';
 import Stepper from './Stepper';
 import TextSMat from './TextSMat';
 import { nsd, tex, zkrat, zl } from '../lib/zlomky';
+import { textBezTex } from '../lib/priklad';
 import { vydel } from '../lib/zlomky-nasobeni';
 
 type Rezim = 'nasobeni' | 'deleni';
@@ -208,7 +209,7 @@ function Deleni() {
         <VolbaZlomku nazev="Dělenec" barva="var(--frac-a)" c={a} j={b} cMax={3 * b} jMin={1} jMax={6} setC={setA} setJ={(v) => (setB(v), a > 3 * v && setA(3 * v))} />
         <VolbaZlomku nazev="Dělitel" barva="var(--frac-b)" c={c} j={d} cMax={2 * d} jMin={1} jMax={8} setC={setC} setJ={(v) => (setD(v), c > 2 * v && setC(2 * v))} />
       </div>
-      <svg class="mn-osa" viewBox={`0 0 ${W} 136`} role="img" aria-label={`Úsek dlouhý ${a}/${b} a dílky dlouhé ${c}/${d}. Vejde se jich ${tex(vysledek)}.`}>
+      <svg class="mn-osa" viewBox={`0 0 ${W} 136`} role="img" aria-label={`Úsek dlouhý ${a}/${b} a dílky dlouhé ${c}/${d}. Vejde se jich ${textBezTex(tex(vysledek))}.`}>
         <rect x={x(0)} y={12} width={x(p) - x(0)} height={22} fill="var(--frac-a)" opacity="0.9" rx="2" />
         {ticky}
         <line x1={OK - 8} x2={W - OK + 10} y1={56} y2={56} stroke="var(--ink)" stroke-width="2" />
