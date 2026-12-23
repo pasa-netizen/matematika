@@ -46,15 +46,16 @@ export type { Bod };
 // Prvky obrázku
 
 export type PrvekK =
-  | { t: 'bod'; p: Bod; jm: string; smer?: Bod }
-  /** strana útvaru, nebo tenká pomocná úsečka */
-  | { t: 'usecka'; a: Bod; b: Bod; pomocna?: boolean }
-  /** přímka nakreslená od a do b, jméno u konce b; osa se kreslí čerchovaně */
-  | { t: 'primka'; a: Bod; b: Bod; jm?: string; osa?: boolean }
+  /** prazdny = kroužek: bod, který do množiny nepatří (Thaletova kružnice, téma 2.34) */
+  | { t: 'bod'; p: Bod; jm: string; smer?: Bod; prazdny?: boolean }
+  /** strana útvaru, nebo tenká pomocná úsečka; popis (délka) se napíše nad její střed, s dolu pod její první polovinu */
+  | { t: 'usecka'; a: Bod; b: Bod; pomocna?: boolean; popis?: string; dolu?: boolean }
+  /** přímka nakreslená od a do b, jméno u konce b; osa se kreslí čerchovaně, hledaná množina bodů (téma 2.34) silně */
+  | { t: 'primka'; a: Bod; b: Bod; jm?: string; osa?: boolean; mnozina?: boolean }
   /** polopřímka z bodu z, nakreslená po bod k; jméno pomocného bodu u konce */
   | { t: 'poloprimka'; z: Bod; k: Bod; jm?: string }
   /** kružnice; kolem = jen oblouky kolem těchto bodů (od tří bodů jeden souvislý oblouk), bez nich celá */
-  | { t: 'kruznice'; s: Bod; r: number; jm?: string; kolem?: Bod[] }
+  | { t: 'kruznice'; s: Bod; r: number; jm?: string; kolem?: Bod[]; mnozina?: boolean }
   | { t: 'uhel'; v: Bod; p: Bod; q: Bod; popis?: string }
   | { t: 'utvar'; body: Bod[] };
 
@@ -103,8 +104,8 @@ export const krat = (p: Bod, k: number): Bod => [p[0] * k, p[1] * k];
 export const vzdal = (p: Bod, q: Bod) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 const jedn = (p: Bod): Bod => krat(p, 1 / (Math.hypot(p[0], p[1]) || 1));
 /** bod ve vzdálenosti d od p směrem ke q */
-const smerem = (p: Bod, q: Bod, d: number): Bod => plus(p, krat(jedn(minus(q, p)), d));
-const otoc = (v: Bod, uhel: number): Bod => {
+export const smerem = (p: Bod, q: Bod, d: number): Bod => plus(p, krat(jedn(minus(q, p)), d));
+export const otoc = (v: Bod, uhel: number): Bod => {
   const f = rad(uhel);
   return [v[0] * Math.cos(f) - v[1] * Math.sin(f), v[0] * Math.sin(f) + v[1] * Math.cos(f)];
 };
@@ -159,9 +160,9 @@ export function prunikPP(a: Bod, u: Bod, b: Bod, v: Bod): { s: number; t: number
 // ---------------------------------------------------------------------------
 // Zápis
 
-const num = (x: R) => Number(x.c) / Number(x.j);
-const tD = (x: R, j: string) => `${texR(x)}\\ \\text{${j}}`;
-const txD = (x: R, j: string) => `${textR(x)} ${j}`;
+export const num = (x: R) => Number(x.c) / Number(x.j);
+export const tD = (x: R, j: string) => `${texR(x)}\\ \\text{${j}}`;
+export const txD = (x: R, j: string) => `${textR(x)} ${j}`;
 const st = (s: number) => s / STUPEN;
 
 const DOLNI = '₀₁₂₃₄₅₆₇₈₉';
@@ -183,23 +184,25 @@ export function zapisText(t: string): string {
     .replace(/\^\\circ/g, '°')
     .replace(/_(\d)/g, (_m, d) => DOLNI[Number(d)])
     .replace(/\\neq\b/g, '≠')
+    .replace(/\\cup\b/g, '∪')
+    .replace(/\\dots\b/g, '…')
     .replace(/\\(alpha|beta|gamma|quad)\b/g, (_m, x) => ({ alpha: 'α', beta: 'β', gamma: 'γ' })[x as string] ?? ' ')
     .replace(/\\[ ,;]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-const zUsecka = (jm: string, d: R, j: string) => `${jm};\\ |${jm}| = ${tD(d, j)}`;
-const zKruz = (k: string, s: string, d: R, j: string) => `${k};\\ ${k}(${s};\\ ${tD(d, j)})`;
-const zUhel = (jm: string, s: number) => `\\sphericalangle ${jm};\\ |\\sphericalangle ${jm}| = ${texU(s)}`;
-const zBod = (c: string, a: string, b: string) => `${c};\\ ${c} \\in ${a} \\cap ${b}`;
+export const zUsecka = (jm: string, d: R, j: string) => `${jm};\\ |${jm}| = ${tD(d, j)}`;
+export const zKruz = (k: string, s: string, d: R, j: string) => `${k};\\ ${k}(${s};\\ ${tD(d, j)})`;
+export const zUhel = (jm: string, s: number) => `\\sphericalangle ${jm};\\ |\\sphericalangle ${jm}| = ${texU(s)}`;
+export const zBod = (c: string, a: string, b: string) => `${c};\\ ${c} \\in ${a} \\cap ${b}`;
 
 /** „1 řešení“, „2 řešení“, „žádné řešení“ */
 export const textPocet = (n: number) => (n === 0 ? 'žádné řešení' : `${n} řešení`);
 
 /** Jména bodů, když jich je víc: C → C₁, C₂. */
-const jmenaVariant = (c: string, n: number) => (n > 1 ? Array.from({ length: n }, (_x, i) => `${c}_${i + 1}`) : [c]);
-const zBody = (c: string, n: number, a: string, b: string) => {
+export const jmenaVariant = (c: string, n: number) => (n > 1 ? Array.from({ length: n }, (_x, i) => `${c}_${i + 1}`) : [c]);
+export const zBody = (c: string, n: number, a: string, b: string) => {
   const J = jmenaVariant(c, n).join(', ');
   return `${J};\\ ${J} \\in ${a} \\cap ${b}`;
 };
@@ -452,7 +455,7 @@ interface Zaklad {
 
 /** Zaokrouhlené číslo s desetinnou čárkou (na celé: 40 zůstane 40). */
 const zaokrNa = (x: number, mist: number) => String(Number(x.toFixed(mist))).replace('.', ',');
-const zaokr = (x: number, j: string) => zaokrNa(x, j === 'mm' ? 0 : 1);
+export const zaokr = (x: number, j: string) => zaokrNa(x, j === 'mm' ? 0 : 1);
 
 function kontrolaTroj(t: Troj, utvary: Bod[][], j: string, w: number): string | undefined {
   if (!utvary.length) return undefined;
