@@ -12,7 +12,7 @@ const ULOHY: [Uloha, string][] = [
   ['dopocitej', 'dopočítej stranu, úhel nebo obvod ze zápisu shodnosti'],
 ];
 
-interface Udaje {
+export interface Udaje {
   s1: string;
   s2: string;
   s3: string;
@@ -30,10 +30,10 @@ const POLE = (v: string[], recke: string[]): [keyof Udaje, string, string][] => 
   ['u2', `${recke[1]} (u ${v[1]})`, v[1]],
   ['u3', `${recke[2]} (u ${v[2]})`, v[2]],
 ];
-const P1 = POLE(['A', 'B', 'C'], ['α', 'β', 'γ']);
-const P2 = POLE(['K', 'L', 'M'], ['κ', 'λ', 'μ']);
+export const P1 = POLE(['A', 'B', 'C'], ['α', 'β', 'γ']);
+export const P2 = POLE(['K', 'L', 'M'], ['κ', 'λ', 'μ']);
 
-function naZadani(d: Udaje, pole: [keyof Udaje, string, string][], v: string) {
+export function naZadani(d: Udaje, pole: [keyof Udaje, string, string][], v: string) {
   const s: Record<string, string> = {};
   const u: Record<string, string> = {};
   for (const [k, , jm] of pole) {
@@ -44,7 +44,7 @@ function naZadani(d: Udaje, pole: [keyof Udaje, string, string][], v: string) {
   return { v, s, u };
 }
 
-function Udaje({ nadpis, pole, d, setD, id }: { nadpis: string; pole: [keyof Udaje, string, string][]; d: Udaje; setD: (x: Udaje) => void; id: string }) {
+export function Udaje({ nadpis, pole, d, setD, id }: { nadpis: string; pole: [keyof Udaje, string, string][]; d: Udaje; setD: (x: Udaje) => void; id: string }) {
   return (
     <fieldset class="ksh-sada">
       <legend>{nadpis}</legend>
@@ -58,7 +58,24 @@ function Udaje({ nadpis, pole, d, setD, id }: { nadpis: string; pole: [keyof Uda
   );
 }
 
-const PRAZDNE: Udaje = { s1: '', s2: '', s3: '', u1: '', u2: '', u3: '' };
+export const PRAZDNE: Udaje = { s1: '', s2: '', s3: '', u1: '', u2: '', u3: '' };
+
+/** Styly formuláře, sdílí je i kalkulačka k podobnosti (téma 2.38). */
+export const STYLY = `
+  .kp-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  .kp-pole { flex: 1 1 120px; min-width: 0; }
+  .kp-pole select { width: 100%; }
+  .kt-siroke { flex: 1 1 100%; }
+  .kp-pole label { display: block; font-weight: 600; font-size: .9rem; color: var(--ink-2); margin-bottom: 4px; }
+  .ksh-sada { flex: 1 1 260px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 10px; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ksh-sada legend { font-weight: 700; padding: 0 4px; }
+  .ksh-sada .input { width: 100%; }
+  .kp-btn { margin-top: 0; flex-basis: 100%; }
+  .kalk-vysledek { margin-top: 16px; }
+  @media (max-width: 640px) {
+    .kp-pole:not(.kt-siroke) { flex-basis: 40%; }
+  }
+`;
 
 /** Kalkulačka s postupem k tématu 2.32: rozhodnutí o shodnosti podle vět, dopočítání ze zápisu. */
 export default function KalkulackaShodnost() {
@@ -179,21 +196,7 @@ export default function KalkulackaShodnost() {
           <Postup reseni={vysl.r} />
         </div>
       )}
-      <style>{`
-        .kp-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
-        .kp-pole { flex: 1 1 120px; min-width: 0; }
-        .kp-pole select { width: 100%; }
-        .kt-siroke { flex: 1 1 100%; }
-        .kp-pole label { display: block; font-weight: 600; font-size: .9rem; color: var(--ink-2); margin-bottom: 4px; }
-        .ksh-sada { flex: 1 1 260px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 10px; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-        .ksh-sada legend { font-weight: 700; padding: 0 4px; }
-        .ksh-sada .input { width: 100%; }
-        .kp-btn { margin-top: 0; flex-basis: 100%; }
-        .kalk-vysledek { margin-top: 16px; }
-        @media (max-width: 640px) {
-          .kp-pole { flex-basis: 40%; }
-        }
-      `}</style>
+      <style>{STYLY}</style>
     </div>
   );
 }

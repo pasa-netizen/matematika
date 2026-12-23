@@ -173,7 +173,7 @@ export function nactiTroj(z: UdajeZ): Troj {
   return t;
 }
 
-function prectiVrcholySeznam(t: string): string[] {
+export function prectiVrcholySeznam(t: string): string[] {
   return t.replace(/[′’´]/g, "'").replace(/\s+/g, '').match(/[A-Z]'*/g) ?? [];
 }
 
@@ -324,7 +324,7 @@ export function shodneNum(a: NumT, b: NumT): boolean {
 }
 
 /** Údaje si neodporují s jednoznačně určeným trojúhelníkem? */
-function kontrolaUdaju(t: Troj, n: NumT) {
+export function kontrolaUdaju(t: Troj, n: NumT) {
   for (let i = 0; i < 3; i++) {
     const s = t.s[i];
     if (s && Math.abs(num(s) - n.s[i]) > 1e-6 * Math.max(1, n.s[i])) throw new ChybaS(`Údaje o trojúhelníku ${textTroj(t.v)} si odporují: z ostatních údajů vychází strana ${jmS(t, i)} přibližně ${cz(n.s[i])}, ne ${textR(s)}. Stačí zadat tři údaje.`);
@@ -567,7 +567,7 @@ export function rozhodniPostup(z1: UdajeZ, z2: UdajeZ, j = 'cm'): ReseniS {
 }
 
 /** Ukázkový trojúhelník se stejnými úhly a nejdelší stranou délky d (pro „tři úhly nestačí“). */
-function uhlyNum(t: Troj, d: number): NumT {
+export function uhlyNum(t: Troj, d: number): NumT {
   const u = t.u.map((x) => x! / STUPEN) as Trojice<number>;
   const m = Math.max(...u.map((x) => Math.sin(rad(x))));
   return { u, s: u.map((x) => (d * Math.sin(rad(x))) / m) as Trojice<number> };
@@ -600,7 +600,7 @@ function susRozdil(t1: Troj, t2: Troj): string | null {
 // Zápis shodnosti: odpovídající si vrcholy, strany a úhly
 
 /** Přiřazení z obou zápisů: △ABC ≅ △KLM → vrchol i ↔ vrchol i. */
-function zapisTroj(zapis: [string, string]): [Trojice<string>, Trojice<string>] {
+export function zapisTroj(zapis: [string, string]): [Trojice<string>, Trojice<string>] {
   const a = prectiVrcholy(zapis[0]);
   const b = prectiVrcholy(zapis[1]);
   // společný vrchol (třeba S v △ABS ≅ △KLS) smí být, ale jen na stejném místě zápisu
@@ -730,6 +730,10 @@ export interface ObrazekS {
   troj: TrojObr[];
   /** všechny trojúhelníky v jedné soustavě souřadnic (útvar rozdělený na trojúhelníky); jinak každý zvlášť vedle sebe ve stejném měřítku */
   spolecne?: boolean;
+  /** trojúhelníky vedle sebe se na úzkém displeji nezmenšují, ale zalomí pod sebe, aby seděl jejich poměr (téma 2.38) */
+  stejneMeritko?: boolean;
+  /** poznámka pod obrázkem, třeba že jde o náčrtek */
+  poznamka?: string;
   popis?: string;
 }
 

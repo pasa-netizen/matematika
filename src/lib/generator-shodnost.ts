@@ -43,7 +43,7 @@ type Gen = (rr: Rng, id: string, u: Uroven) => Priklad;
 // ---------------------------------------------------------------------------
 // Pomocné
 
-function vyberTyp<T extends string>(rr: Rng, vahy: [T, number][], typ?: string): T {
+export function vyberTyp<T extends string>(rr: Rng, vahy: [T, number][], typ?: string): T {
   if (typ && vahy.some(([k]) => k === typ)) return typ as T;
   const t = rr.dalsi();
   let s = 0;
@@ -54,7 +54,7 @@ function vyberTyp<T extends string>(rr: Rng, vahy: [T, number][], typ?: string):
   return vahy[vahy.length - 1][0];
 }
 
-function zamichej<T>(rr: Rng, x: readonly T[]): T[] {
+export function zamichej<T>(rr: Rng, x: readonly T[]): T[] {
   const a = [...x];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rr.dalsi() * (i + 1));
@@ -63,25 +63,25 @@ function zamichej<T>(rr: Rng, x: readonly T[]): T[] {
   return a;
 }
 
-function volba(moznosti: readonly string[], spravne: string): Odpoved {
+export function volba(moznosti: readonly string[], spravne: string): Odpoved {
   const i = moznosti.indexOf(spravne);
   if (i < 0) throw new Error(`volba: ${spravne} není mezi ${moznosti.join(', ')}`);
   return { typ: 'volba', moznosti: [...moznosti], spravne: i };
 }
 
-function odpDelka(x: R, jednotka: string, rady: [R, string][] = []): Odpoved {
+export function odpDelka(x: R, jednotka: string, rady: [R, string][] = []): Odpoved {
   const rd: RadaOdpovedi[] = rady.filter(([h]) => !(h.c === x.c && h.j === x.j)).map(([h, zprava]) => ({ hodnota: strR(h), zprava }));
   const unik = rd.filter((a, i) => rd.findIndex((b) => b.hodnota === a.hodnota) === i);
   return { typ: 'velicina', hodnota: strR(x), jednotka, tex: `${texR(x)}\\ \\text{${jednotka}}`, rady: unik.length ? unik : undefined };
 }
 
-function odpU(s: number, rady: RadaUhlu[] = []): Odpoved {
+export function odpU(s: number, rady: RadaUhlu[] = []): Odpoved {
   const ok = rady.filter((x) => x.s !== s && x.s > 0);
   const unik = ok.filter((x, i) => ok.findIndex((y) => y.s === x.s) === i);
   return { typ: 'uhel', s, tvar: 'stupne', tex: texU(s), rady: unik.length ? unik : undefined };
 }
 
-const vlastni = (kroky: Krok[], zaverTex: string, zadaniTex = ''): ReseniS => ({ kroky, zadaniTex, zaverTex });
+export const vlastni = (kroky: Krok[], zaverTex: string, zadaniTex = ''): ReseniS => ({ kroky, zadaniTex, zaverTex });
 
 function priklad(id: string, u: Uroven, res: ReseniS, pokyn: string, odpoved: Odpoved, napoveda: string, obrazek?: ObrazekS): Priklad {
   return { id, uroven: u, pokyn, zadaniTex: res.zadaniTex, zobrazeniTex: '', odpoved, reseni: [{ reseni: res }], obrazekShodnost: obrazek, napoveda };
@@ -91,7 +91,7 @@ function slovniP(id: string, u: Uroven, text: string, res: ReseniS, odpoved: Odp
   return { id, uroven: u, slovni: text, zadaniTex: res.zadaniTex, odpoved, reseni: [{ reseni: res }], obrazekShodnost: obrazek, napoveda, jednotka };
 }
 
-const DRUHE: Trojice<string>[] = [
+export const DRUHE: Trojice<string>[] = [
   ['K', 'L', 'M'],
   ["A'", "B'", "C'"],
 ];
@@ -99,7 +99,7 @@ const DRUHE: Trojice<string>[] = [
 /** Délka s krokem 0,5 jako přesné číslo. */
 const pul = (x: number): R => r(Math.round(x * 2), 2);
 /** Strana mezi vrcholy (jména) v pořadí trojúhelníku. */
-const jmenoStrany = (v: Trojice<string>, i: number) => (i === 0 ? v[1] + v[2] : i === 1 ? v[0] + v[2] : v[0] + v[1]);
+export const jmenoStrany = (v: Trojice<string>, i: number) => (i === 0 ? v[1] + v[2] : i === 1 ? v[0] + v[2] : v[0] + v[1]);
 /** Strana jménem s abecedně seřazenými vrcholy (jak ji píše postup odpovidajiciPostup). */
 const serazene = (a: string, b: string, v: readonly string[]) => (v.indexOf(a) < v.indexOf(b) ? a + b : b + a);
 
@@ -107,7 +107,7 @@ const serazene = (a: string, b: string, v: readonly string[]) => (v.indexOf(a) <
 // Náhodné trojúhelníky (různostranné, aby bylo přiřazení vrcholů jednoznačné)
 
 /** Tři různé strany (celé, nebo s půlkou), které splňují trojúhelníkovou nerovnost s rezervou. */
-function nahodneStrany(rr: Rng, pulky = false): Trojice<number> {
+export function nahodneStrany(rr: Rng, pulky = false): Trojice<number> {
   for (;;) {
     const s = [0, 0, 0].map(() => rr.cislo(3, 9) + (pulky && rr.dalsi() < 0.4 ? 0.5 : 0)) as Trojice<number>;
     const m = Math.max(...s);
@@ -116,7 +116,7 @@ function nahodneStrany(rr: Rng, pulky = false): Trojice<number> {
 }
 
 /** Úhly ve stupních (celé, různé, žádný pravý), součet 180. */
-function nahodneUhly(rr: Rng): Trojice<number> {
+export function nahodneUhly(rr: Rng): Trojice<number> {
   for (;;) {
     const a = rr.cislo(6, 16) * 5;
     const b = rr.cislo(6, 16) * 5;
@@ -126,7 +126,7 @@ function nahodneUhly(rr: Rng): Trojice<number> {
 }
 
 /** Data druhého trojúhelníku přes přiřazení p: strana i ↔ strana p[i], úhel i ↔ úhel p[i]. */
-function prenes(z: { s: (string | null)[]; u: (string | null)[] }, v2: Trojice<string>, p: Trojice<number>): UdajeZ {
+export function prenes(z: { s: (string | null)[]; u: (string | null)[] }, v2: Trojice<string>, p: Trojice<number>): UdajeZ {
   const s: Record<string, string> = {};
   const u: Record<string, string> = {};
   for (let i = 0; i < 3; i++) {
@@ -136,7 +136,7 @@ function prenes(z: { s: (string | null)[]; u: (string | null)[] }, v2: Trojice<s
   return { v: v2.join(''), s, u };
 }
 
-function zData(v: Trojice<string>, z: { s: (string | null)[]; u: (string | null)[] }): UdajeZ {
+export function zData(v: Trojice<string>, z: { s: (string | null)[]; u: (string | null)[] }): UdajeZ {
   const s: Record<string, string> = {};
   const u: Record<string, string> = {};
   for (let i = 0; i < 3; i++) {
@@ -146,13 +146,13 @@ function zData(v: Trojice<string>, z: { s: (string | null)[]; u: (string | null)
   return { v: v.join(''), s, u };
 }
 
-const zapisDelky = (x: number) => String(x).replace('.', ',');
-const vrcholy = (t: string) => t.match(/[A-Z]'?/g) ?? [];
+export const zapisDelky = (x: number) => String(x).replace('.', ',');
+export const vrcholy = (t: string) => t.match(/[A-Z]'?/g) ?? [];
 
 // ---------------------------------------------------------------------------
 // Úroveň 1: zápis shodnosti
 
-const ABC: Trojice<string> = ['A', 'B', 'C'];
+export const ABC: Trojice<string> = ['A', 'B', 'C'];
 
 const odpovidajici: Gen = (rr, id, u) => {
   const v2 = rr.vyber(DRUHE);
@@ -414,7 +414,7 @@ function vetaUdaju(z: UdajeZ, j: string): string {
   for (const [k, x] of Object.entries(z.u ?? {}).sort(([a], [b]) => v.indexOf(a) - v.indexOf(b))) casti.push(`$${texUh({ v }, v.indexOf(k))} = ${x}^\\circ$`);
   return casti.join(', ');
 }
-const poradiStrany = (k: string, v: Trojice<string>) => {
+export const poradiStrany = (k: string, v: Trojice<string>) => {
   const [a, b] = k.match(/[A-Z]'?/g)!.map((x) => v.indexOf(x));
   return [2, 0, 1].indexOf(3 - a - b);
 };

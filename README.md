@@ -45,6 +45,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.35 Kružnice: vzájemná poloha kružnice a přímky a dvou kružnic, tečna | hotovo |
 | 2.36 Tělesa: sítě, nárys/půdorys/bokorys, volné rovnoběžné promítání, řezy těles | hotovo |
 | 2.37 Kartézská soustava souřadnic, zobrazení útvarů v soustavě souřadnic | hotovo |
+| 2.38 Podobnost, věty o podobnosti trojúhelníků, měřítko | hotovo |
 | 2.40 Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | hotovo |
 | 2.41 Aritmetický průměr | hotovo |
 | 2.42 Medián, modus, odlehlé hodnoty, výběr vzorku | hotovo |

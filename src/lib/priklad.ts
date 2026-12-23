@@ -33,6 +33,7 @@ import { zkontrolujUhel, type ObrazekU, type RadaUhlu, type TvarUhlu } from './u
 import type { ObrazekTr } from './trojuhelnik.ts';
 import type { ObrazekC } from './ctyruhelniky.ts';
 import type { ObrazekS } from './shodnost.ts';
+import type { ObrazekPd } from './podobnost.ts';
 import type { ObrazekKon } from './konstrukce.ts';
 import { zkontrolujBodSite, type ObrazekSit, type ObrazekZ, type RadaBodu } from './zobrazeni.ts';
 import { jeNormovany, minusR, mocR, plusR, porovnejR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, textR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
@@ -224,6 +225,8 @@ export interface Priklad {
   obrazekCtyruhelnik?: ObrazekC;
   /** dva trojúhelníky (vedle sebe, nebo jako části útvaru) se značkami shodných stran a úhlů (téma 2.32) */
   obrazekShodnost?: ObrazekS;
+  /** podobné trojúhelníky, obdélníky, stín nebo zrcadlo, útvary ve čtvercové síti (téma 2.38) */
+  obrazekPodobnost?: ObrazekPd;
   /** konstrukce kružítkem a pravítkem u zadání (téma 2.33) */
   obrazekKonstrukce?: ObrazekKon;
   /** zápis konstrukce u zadání: očíslované kroky v LaTeXu, null = chybějící krok (téma 2.33) */

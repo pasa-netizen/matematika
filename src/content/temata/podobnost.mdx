@@ -1,0 +1,357 @@
+---
+tema: "2.38"
+nazev: Podobnost
+popis: Poznáš podobné útvary a vypočítáš poměr podobnosti. Naučíš se věty uu, sus, sss a Ssu o podobnosti trojúhelníků, dopočítáš délky, obvody i obsahy, budeš počítat s měřítkem plánu a modelu a změříš výšku stromu podle jeho stínu.
+---
+import ModelPodobnost from '../../components/ModelPodobnost';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaPodobnost from '../../components/KalkulackaPodobnost';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+import { ZNENI_P } from '../../lib/podobnost';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>podobné útvary</strong> a vypočítat <strong>poměr podobnosti</strong> $k$,</li>
+    <li>zapsat podobnost: $\triangle ABC \sim \triangle KLM$, a najít odpovídající si vrcholy, strany a úhly,</li>
+    <li>rozhodnout o podobnosti trojúhelníků podle vět <strong>uu, sus, sss</strong> a <strong>Ssu</strong>,</li>
+    <li>dopočítat z podobnosti délku, úhel, <strong>obvod</strong> i <strong>obsah</strong>,</li>
+    <li>počítat s <strong>měřítkem</strong> plánu, mapy a modelu,</li>
+    <li>změřit výšku, na kterou nedosáhneš, a rozdělit úsečku na stejné díly.</li>
+  </ul>
+  <p>Měl/a bys znát <a href={`${base}temata/pomer-a-meritko/`}>poměr a měřítko</a> (téma 2.45), <a href={`${base}temata/shodnost-trojuhelniku/`}>shodnost trojúhelníků</a> (téma 2.32) a <a href={`${base}temata/uhly/`}>souhlasné a střídavé úhly</a> (téma 2.27).</p>
+</div>
+
+## Co jsou podobné útvary
+
+Fotka z mobilu a stejná fotka vytištěná na plakát ukazují totéž. Plakát je mnohem větší, ale **tvar** je stejný: nikdo není roztažený ani zploštělý. Takové útvary jsou **podobné**.
+
+Dva útvary jsou podobné, když mají **stejný tvar**. Liší se nejvýš velikostí a polohou. Platí u nich dvě věci zároveň:
+
+- **odpovídající si úhly jsou stejně velké**,
+- **odpovídající si délky jsou ve stejném poměru**: každá se vynásobí stejným číslem.
+
+Pozor na slovo „podobný“. V běžné řeči znamená „skoro stejný“. V matematice znamená **přesně stejný tvar**.
+
+### Poměr podobnosti
+
+Číslo, kterým se násobí všechny délky, je **poměr podobnosti** $k$. Vypočítáš ho z kterékoli dvojice odpovídajících si délek. První útvar je vzor, druhý jeho obraz:
+
+$$
+k = \frac{\text{délka v obrazu}}{\text{odpovídající délka ve vzoru}}
+$$
+
+- $k > 1$: obraz je **větší** (zvětšení),
+- $k < 1$: obraz je **menší** (zmenšení),
+- $k = 1$: útvary jsou **shodné**. Shodnost je zvláštní případ podobnosti.
+
+<ResenyPriklad podobnost={{ typ: 'pomer', a: '6', b: '15' }} />
+
+<ResenyPriklad podobnost={{ typ: 'pomer', a: '8', b: '4' }} />
+
+Když si vzor a obraz vyměníš, dostaneš převrácené číslo. Zvětšení s $k = 2$ se vrátí zmenšením s $k = \frac{1}{2} = 0{,}5$.
+
+V modelu měň poměr $k$. Sleduj, že se všechny strany mění stejně a úhly vůbec. Obsahu si zatím jen všimni, vrátíme se k němu.
+
+<ModelPodobnost client:visible vychozi="zvetseni" />
+
+### Podobné obdélníky
+
+U obdélníků jsou všechny úhly pravé, takže zbývá porovnat strany. Poměr kratších stran musí být stejný jako poměr delších:
+
+<ResenyPriklad podobnost={{ typ: 'obdelniky', o1: ['10', '15'], o2: ['30', '45'] }} />
+
+Nestačí obě strany stejně **prodloužit**. Když ke každé přičteš 3 cm, tvar se změní:
+
+<ResenyPriklad podobnost={{ typ: 'obdelniky', o1: ['10', '15'], o2: ['13', '18'] }} />
+
+Některé útvary jsou podobné **vždycky**, protože mají jediný tvar: všechny čtverce, všechny kruhy, všechny rovnostranné trojúhelníky. Obdélníky, kosočtverce nebo rovnoramenné trojúhelníky podobné být nemusí.
+
+## Podobné trojúhelníky
+
+Podobnost trojúhelníků zapisujeme znakem $\sim$: $\triangle ABC \sim \triangle KLM$ čteme „trojúhelník $ABC$ je podobný trojúhelníku $KLM$“. Stejně jako u shodnosti záleží na **pořadí vrcholů**: $A$ odpovídá $K$, $B$ odpovídá $L$ a $C$ odpovídá $M$. Proto platí
+
+$$
+\frac{|KL|}{|AB|} = \frac{|LM|}{|BC|} = \frac{|KM|}{|AC|} = k
+$$
+
+a také $\alpha = \kappa$, $\beta = \lambda$, $\gamma = \mu$.
+
+<ResenyPriklad podobnost={{ typ: 'odpovidajici', zapis: ['ABC', 'LMK'], prvek: 'BC' }} />
+
+K ověření podobnosti nemusíš porovnat všechny tři úhly a všechny tři poměry. Stačí méně, říkají to **věty o podobnosti**. Jejich názvy znáš ze shodnosti, jen místo „stejně dlouhé strany“ teď stačí „strany ve stejném poměru“.
+
+## Věta uu
+
+<div class="box box-postup">
+  <div class="box-title">Věta uu</div>
+  <p>{ZNENI_P.uu}</p>
+  <p>Třetí úhel pak musí být také stejný, protože součet úhlů v trojúhelníku je vždy $180^\circ$. Věta uu se používá nejčastěji: nepotřebuješ znát žádnou délku.</p>
+</div>
+
+Stejné úhly nemusíš mít zadané rovnou. Někdy je potřeba třetí úhel dopočítat:
+
+<ResenyPriklad podobnost={{ typ: 'rozhodni', t1: { v: 'ABC', u: { A: '60', B: '70' } }, t2: { v: 'KLM', u: { K: '60', L: '50' } }, otoceni: 180 }} />
+
+## Věta sss
+
+<div class="box box-postup">
+  <div class="box-title">Věta sss</div>
+  <p>{ZNENI_P.sss}</p>
+</div>
+
+Které strany si odpovídají, zjistíš tak, že je **seřadíš podle velikosti**: nejkratší odpovídá nejkratší, nejdelší nejdelší.
+
+<ResenyPriklad podobnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '4', BC: '6', AC: '8' } }, t2: { v: 'KLM', s: { KL: '9', LM: '12', KM: '6' } }, otoceni: 120 }} />
+
+Stačí, aby se lišil jediný poměr, a trojúhelníky podobné nejsou:
+
+<ResenyPriklad podobnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '6', BC: '8', AC: '10' } }, t2: { v: 'KLM', s: { KL: '9', LM: '12', KM: '16' } } }} />
+
+## Věta sus
+
+<div class="box box-postup">
+  <div class="box-title">Věta sus</div>
+  <p>{ZNENI_P.sus}</p>
+  <p>Úhel musí ležet <strong>mezi</strong> těmi stranami, jejichž poměry porovnáváš.</p>
+</div>
+
+<ResenyPriklad podobnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { AB: '6', AC: '8' }, u: { A: '70' } }, t2: { v: 'KLM', s: { KL: '9', KM: '12' }, u: { K: '70' } }, otoceni: 150, zrcadlo: true }} />
+
+## Věta Ssu a kdy údaje nestačí
+
+<div class="box box-postup">
+  <div class="box-title">Věta Ssu</div>
+  <p>{ZNENI_P.Ssu}</p>
+</div>
+
+<ResenyPriklad podobnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { BC: '6', AB: '4' }, u: { A: '70' } }, t2: { v: 'KLM', s: { LM: '9', KL: '6' }, u: { K: '70' } }, otoceni: 30, zrcadlo: true }} />
+
+Když úhel leží proti **kratší** straně, podobnost rozhodnout nejde. Ze stejných údajů mohou vzniknout trojúhelníky dvou různých tvarů, stejně jako u shodnosti:
+
+<ResenyPriklad podobnost={{ typ: 'rozhodni', t1: { v: 'ABC', s: { BC: '4', AB: '6' }, u: { A: '35' } }, t2: { v: 'KLM', s: { LM: '8', KL: '12' }, u: { K: '35' } } }} />
+
+Nestačí ani jediná dvojice stejných úhlů nebo jen dvě dvojice stran bez úhlu.
+
+## Dopočítání stran a úhlů
+
+Když víš, že jsou trojúhelníky podobné, stačí ti **jedna dvojice odpovídajících si stran**, u které znáš obě délky. Z ní vypočítáš $k$. Od prvního trojúhelníku ke druhému pak poměrem **násobíš**, zpátky **dělíš**.
+
+<ResenyPriklad podobnost={{ typ: 'dopocitej', zapis: ['ABC', 'MKL'], t1: { v: 'ABC', s: { AB: '4', BC: '7' } }, t2: { v: 'KLM', s: { KM: '6' } }, hledam: 'KL' }} />
+
+<ResenyPriklad podobnost={{ typ: 'dopocitej', zapis: ['ABC', 'KLM'], t1: { v: 'ABC', s: { AB: '4' } }, t2: { v: 'KLM', s: { KL: '6', LM: '9' } }, hledam: 'BC' }} />
+
+Úhly se poměrem **nenásobí**, zůstávají stejné:
+
+<ResenyPriklad podobnost={{ typ: 'dopocitej', zapis: ['ABC', 'MKL'], t1: { v: 'ABC', u: { A: '48', B: '67' } }, t2: { v: 'KLM' }, k: '2', hledam: 'L', otoceni: 90 }} />
+
+### Rovnoběžka v trojúhelníku
+
+Podobné trojúhelníky vzniknou pokaždé, když trojúhelník protneš **rovnoběžkou s jednou jeho stranou**. Malý i velký trojúhelník mají společný úhel u vrcholu $S$ a u rovnoběžek jsou stejné souhlasné úhly. Platí tedy věta uu.
+
+<ResenyPriklad podobnost={{ typ: 'rovnobezka', tvar: 'v', sc: '4', ca: '6', cd: '3' }} />
+
+Totéž funguje, když se dvě úsečky protínají mezi rovnoběžkami. Stejné jsou pak vrcholové a střídavé úhly:
+
+<ResenyPriklad podobnost={{ typ: 'rovnobezka', tvar: 'x', sc: '4', sa: '6', cd: '5' }} />
+
+## Obvod a obsah podobných útvarů
+
+**Obvod** je součet délek. Když se každá délka vynásobí číslem $k$, vynásobí se číslem $k$ i obvod.
+
+<ResenyPriklad podobnost={{ typ: 'zmena', co: 'obvod', k: '1,5', x1: '12' }} />
+
+S **obsahem** je to jinak. Čtverec se stranou 1 cm má obsah 1 cm². Když stranu zvětšíš třikrát, vejde se do nového čtverce $3 \cdot 3 = 9$ původních. Zvětšila se totiž délka i šířka, a tak se obsah násobí číslem $k$ dvakrát:
+
+$$
+S' = k^2 \cdot S
+$$
+
+<ResenyPriklad podobnost={{ typ: 'zmena', co: 'obsah', k: '3', x1: '5' }} />
+
+Obráceně z podílu obsahů získáš $k$ **druhou odmocninou**:
+
+<ResenyPriklad podobnost={{ typ: 'zmena', co: 'obsah', x1: '8', x2: '18' }} />
+
+U objemu těles se násobí i výška, tedy třikrát: krychle s dvojnásobnou hranou má $2^3 = 8$krát větší objem.
+
+## Měřítko
+
+Plán bytu, mapa nebo model auta jsou **podobné** skutečnosti. **Měřítko** je jiný zápis poměru podobnosti: měřítko $1 : 50$ znamená, že 1 cm na plánu je 50 cm ve skutečnosti. Od skutečnosti k plánu je tedy $k = \frac{1}{50} = 0{,}02$.
+
+- **z plánu do skutečnosti:** délku **vynásob** druhým číslem měřítka,
+- **ze skutečnosti na plán:** délku tímto číslem **vyděl**,
+- nakonec převeď jednotky.
+
+<ResenyPriklad pomer={{ typ: 'skutecnost', meritko: '1 : 50', mapa: '7 cm', na: 'm', kde: 'na plánu' }} />
+
+<ResenyPriklad pomer={{ typ: 'mapa', meritko: '1 : 24', skutecnost: '4,8 m', kde: 'na modelu' }} />
+
+**Obsah** se podle měřítka přepočítává dvakrát, stejně jako u ostatních podobných útvarů. Na plánu $1 : 200$ je čtvereček 1 cm × 1 cm ve skutečnosti čtverec 2 m × 2 m, a ten má obsah $2 \cdot 2 = 4$ metry čtvereční.
+
+<ResenyPriklad podobnost={{ typ: 'planObsah', meritko: '1 : 200', S: '3' }} />
+
+Víc příkladů s mapami najdeš v tématu <a href={`${base}temata/pomer-a-meritko/`}>Poměr a měřítko</a>.
+
+## Jak změřit, na co nedosáhneš
+
+Podle pověsti změřil řecký učenec **Thalés** výšku egyptské pyramidy, aniž by na ni lezl. Stačil mu její **stín**. Slunce je tak daleko, že jeho paprsky jsou prakticky rovnoběžné. Svislá tyč a její stín proto tvoří trojúhelník podobný tomu, který tvoří strom a jeho stín: oba mají pravý úhel a stejný úhel paprsků se zemí (věta uu).
+
+Obě délky stínu musíš změřit **ve stejnou chvíli**, protože se slunce po obloze pohybuje. Vyzkoušej si to:
+
+<ModelPodobnost client:visible vychozi="stin" />
+
+<ResenyPriklad podobnost={{ typ: 'vyska', druh: 'stin', vA: '2', sA: '1,5', sB: '12' }} />
+
+Když slunce nesvítí, pomůže **zrcátko** na zemi. Postav se tak, abys v něm viděl/a špičku stromu. Paprsek se od zrcátka odráží pod stejným úhlem, pod jakým dopadá, a tak vzniknou zase dva podobné trojúhelníky:
+
+<ResenyPriklad podobnost={{ typ: 'vyska', druh: 'zrcadlo', vA: '1,6', sA: '2', sB: '10' }} />
+
+## Dělení úsečky na stejné díly
+
+Rozdělit úsečku na 5 stejných dílů by šlo s pravítkem, ale třeba 7,3 cm se na pět dílů odměřuje těžko. S podobností to zvládneš přesně, jen kružítkem, pravítkem a rovnoběžkami. Projdi si postup po krocích:
+
+<ModelPodobnost client:visible vychozi="deleni" />
+
+Proč to funguje? Trojúhelníky se společným vrcholem $A$ mají díky rovnoběžkám stejné úhly, jsou tedy podobné. Dílky na polopřímce jsou stejně dlouhé, a proto musí být stejné i díly na úsečce $AB$. Stejně rozdělíš úsečku i v poměru, třeba $2 : 3$: naneseš $2 + 3 = 5$ dílků a rovnoběžku vedeš jen druhým bodem.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jsou trojúhelníky podobné?</div>
+  <ol>
+    <li><strong>Znáš úhly?</strong> Dopočítej třetí do $180^\circ$ a hledej dva stejné: <strong>uu</strong>.</li>
+    <li><strong>Znáš strany?</strong> Seřaď je podle velikosti a vypočítej poměry odpovídajících si stran, vždy druhý trojúhelník děleno první.</li>
+    <li><strong>Tři stejné poměry:</strong> <strong>sss</strong>. <strong>Dva stejné poměry</strong> a stejný úhel mezi stranami: <strong>sus</strong>, proti delší straně: <strong>Ssu</strong>.</li>
+    <li><strong>Zapiš podobnost</strong> tak, aby odpovídající si vrcholy byly na stejných místech.</li>
+  </ol>
+</div>
+
+<div class="box box-postup">
+  <div class="box-title">Výpočet z podobnosti</div>
+  <ol>
+    <li>Najdi dvojici odpovídajících si délek a vypočítej $k$ = obraz : vzor.</li>
+    <li><strong>Délky a obvod</strong> násob číslem $k$, <strong>obsah</strong> číslem $k^2$, <strong>úhly</strong> nech stejné.</li>
+    <li>Zpátky od obrazu ke vzoru stejným číslem <strong>děl</strong>.</li>
+    <li>Zkontroluj: u zvětšení musí být výsledek větší, u zmenšení menší.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Nakresli si oba útvary a vyznač, co si odpovídá.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Stín lampy"
+  uloha="Tomáš měří 1,5 m a jeho stín je dlouhý 2 m. Stín pouliční lampy je ve stejnou chvíli dlouhý 12 m. Jak vysoká je lampa?"
+  uvaha="Tomáš i lampa stojí svisle a slunce na ně svítí pod stejným úhlem."
+  podobnost={{ typ: 'vyska', druh: 'stin', vA: '1,5', sA: '2', sB: '12', jmena: [['Tomáš', 'Tomáše'], ['lampa', 'lampy']] }}
+  odpoved="Lampa je vysoká 9 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Plakát do rámu"
+  uloha="Fotka má rozměry 10 cm a 15 cm. Chceš ji zvětšit a dát do rámu s vnitřními rozměry 40 cm a 50 cm. Vyplní fotka rám přesně, aniž by se zdeformovala nebo ořízla?"
+  uvaha="Fotka by musela být podobná vnitřku rámu."
+  podobnost={{ typ: 'obdelniky', o1: ['10', '15'], o2: ['40', '50'] }}
+  odpoved="Nevyplní. Při čtyřnásobném zvětšení by fotka měla 40 cm a 60 cm, takže by se do rámu nevešla."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Přes rybník"
+  uloha="Body $A$ a $B$ leží na opačných březích rybníka. Z bodu $S$ na louce je k bodu $A$ 60 m. Úsečku $AS$ prodloužíš za $S$ o 20 m do bodu $C$ a pak najdeš na prodloužené úsečce $BS$ bod $D$ tak, aby $CD$ byla rovnoběžná s $AB$. Naměříš $|CD| = 25\ \text{m}$. Jak daleko je z $A$ do $B$?"
+  uvaha="Úsečky $AC$ a $BD$ se protínají v bodě $S$ a $CD \parallel AB$. Vzniknou dva podobné trojúhelníky."
+  podobnost={{ typ: 'rovnobezka', tvar: 'x', sc: '20', sa: '60', cd: '25', jednotka: 'm' }}
+  odpoved="Z bodu $A$ do bodu $B$ je 75 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Podlaha podle plánu"
+  uloha="Na plánu bytu v měřítku $1 : 50$ má obývací pokoj obsah 96 cm². Kolik metrů čtverečních koberce je potřeba na celou podlahu?"
+  uvaha="Délky jsou ve skutečnosti 50krát větší, obsah se násobí číslem 50 dvakrát."
+  podobnost={{ typ: 'planObsah', meritko: '1 : 50', S: '96' }}
+  odpoved="Je potřeba 24 m² koberce."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Větší pizza"
+  uloha="Malá pizza má průměr 20 cm a obsah asi 314 cm². Velká má průměr 40 cm. Kolikrát víc pizzy dostaneš a jaký obsah má velká pizza?"
+  uvaha="Dva kruhy jsou vždy podobné. Poměr průměrů je $k = 40 : 20 = 2$."
+  podobnost={{ typ: 'zmena', co: 'obsah', k: '2', x1: '314' }}
+  odpoved="Velká pizza má obsah asi 1256 cm², je tedy čtyřikrát větší, i když je její průměr jen dvakrát delší."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Model lodi"
+  uloha="Loď je dlouhá 30 m. Jak dlouhý bude její model v měřítku $1 : 75$?"
+  uvaha="Model je 75krát menší než skutečná loď."
+  pomer={{ typ: 'mapa', meritko: '1 : 75', skutecnost: '30 m', kde: 'na modelu' }}
+  odpoved="Model bude dlouhý 40 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Střešní vazník"
+  uloha="Tesař má výkres trojúhelníkového vazníku se stranami 5 cm, 5 cm a 8 cm. Hotový vazník má nejdelší stranu 4 m, tedy 400 cm. Kolik centimetrů latí potřebuje na celý obvod vazníku?"
+  uvaha="Vazník je podobný výkresu, poměr vypočítáš z nejdelších stran $AB$ a $KL$."
+  podobnost={{ typ: 'dopocitej', zapis: ['ABC', 'KLM'], t1: { v: 'ABC', s: { AB: '8', BC: '5', AC: '5' } }, t2: { v: 'KLM', s: { KL: '400' } }, hledam: 'obvod' }}
+  odpoved="Na obvod vazníku je potřeba 900 cm latí, tedy 9 m."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Podívej se, který útvar je větší. Když je obraz větší než vzor, musí být <strong>každá</strong> jeho délka větší. U výšky podle stínu porovnej tvary: když je Tomášův stín delší než Tomáš, musí být i stín lampy delší než lampa. Pokud ti vyjde opak, máš poměr obráceně.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Přičítání místo násobení.** &nbsp; Strana 4 cm se zvětšila na 6 cm, tedy o 2 cm, a tak se strana 10 cm zvětší na $10 + 2 = 12\ \text{cm}$. To je postup pro stejný rozdíl, ne pro stejný tvar ✗<br />
+Poměr je $k = \frac{6}{4} = 1{,}5$, strana bude mít $1{,}5 \cdot 10 = 15\ \text{cm}$ ✓
+
+**2. Násobení úhlů.** &nbsp; Trojúhelník zvětším dvakrát, a tak se úhel $40^\circ$ zvětší také dvakrát ✗<br />
+Úhly se u podobnosti nemění. Násobí se jen délky ✓
+
+**3. Obsah krát $k$ místo krát $k^2$.** &nbsp; Strany jsou třikrát delší, obsah 5 cm² bude tedy také třikrát větší ✗<br />
+Obsah se násobí číslem $3^2 = 9$, vyjde $9 \cdot 5 = 45$ cm² ✓
+
+**4. Úsek místo celé strany.** &nbsp; Na straně $SA$ je $|SC| = 4\ \text{cm}$ a $|CA| = 6\ \text{cm}$, proto počítám poměr z délek 6 a 4 ✗<br />
+Straně $SC$ odpovídá celá strana $SA$: $4 + 6 = 10$, a tak je $k = \frac{10}{4} = 2{,}5$ ✓
+
+**5. Obrácený poměr.** &nbsp; První trojúhelník má stranu 6 cm, druhý odpovídající 9 cm, a tak od prvního ke druhému násobím číslem menším než 1 ✗<br />
+Poměr je obraz děleno vzor: $k = \frac{9}{6} = 1{,}5$. Druhý trojúhelník je větší, a tak musí být $k$ větší než 1 ✓
+
+**6. Strany přiřazené podle abecedy.** &nbsp; Porovnám $AB$ s $KL$, $BC$ s $LM$ a $AC$ s $KM$, i když v zadání žádný zápis podobnosti není ✗<br />
+Strany nejdřív seřaď podle velikosti a porovnávej nejkratší s nejkratší, prostřední s prostřední a nejdelší s nejdelší ✓
+
+**7. Stejné úhly stačí i u čtyřúhelníků.** &nbsp; Dva obdélníky mají všechny úhly pravé, a tak jsou podobné ✗<br />
+Stejné úhly stačí jen u trojúhelníků. U ostatních mnohoúhelníků musí být stejný i poměr všech stran ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Kalkulačka rozhodne o podobnosti trojúhelníků i obdélníků, dopočítá strany, úhly, obvod a obsah, změří výšku podle stínu nebo zrcadla a přepočítá obsah podle měřítka plánu. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaPodobnost client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Délky a obsahy piš bez jednotky, poměr jako číslo (třeba `1,5` nebo `2/3`).
+
+<Procvicovani client:visible sada="podobnost" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od podobných útvarů v síti po obsah a slovní úlohu.
+
+<KontrolniTest client:visible sada="podobnost" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/shodnost-trojuhelniku/`}>shodnost trojúhelníků</a> (téma 2.32), <a href={`${base}temata/pomer-a-meritko/`}>poměr a měřítko</a> (téma 2.45) a <a href={`${base}temata/uhly/`}>úhly u rovnoběžek</a> (téma 2.27).
+- **Potom:** goniometrické funkce (téma 2.39). Vycházejí z toho, že všechny pravoúhlé trojúhelníky se stejným ostrým úhlem jsou podobné.
+- **Souvisí:** <a href={`${base}temata/prima-a-neprima-umernost/`}>přímá úměrnost</a> (téma 2.46): délky ve vzoru a v obrazu jsou přímo úměrné, a <a href={`${base}temata/mocniny-a-odmocniny/`}>druhá mocnina a odmocnina</a>, které potřebuješ u obsahu.
