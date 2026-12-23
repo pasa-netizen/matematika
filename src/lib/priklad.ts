@@ -11,6 +11,7 @@ import { prectiJednotku, prectiUdaj, type StupniceZadani } from './jednotky.ts';
 import type { ObrazekP } from './pythagoras.ts';
 import type { ObrazekO } from './obsahy.ts';
 import type { ObrazekT } from './telesa.ts';
+import { zkontrolujMriz, type RadaMrize, type Smer } from './pohledy.ts';
 import type { ObrazekKruhu } from './kruh.ts';
 import { textCas, zkontrolujCas, zkontrolujDobu, type JizdniRadZadani } from './cas.ts';
 import { zkontrolujCasti, zkontrolujPomer, type DilkyZadani } from './pomer.ts';
@@ -127,7 +128,9 @@ export type Odpoved =
   /** velikost úhlu ve vteřinách; tvar: stupně a minuty (normované), jen minuty, nebo desetinné stupně; rady k typickým chybám; tex je výsledek, jak ho ukáže postup (téma 2.27) */
   | { typ: 'uhel'; s: number; tvar: TvarUhlu; tex: string; rady?: RadaUhlu[] }
   /** bod čtvercové sítě, na který žák klikne v obrázku (x; y); rady k typickým chybným bodům; tex je poloha výsledku slovy (témata 2.29, 2.30) */
-  | { typ: 'bodSite'; x: number; y: number; obrazek: ObrazekSit; jmeno: string; tex: string; rady?: RadaBodu[] };
+  | { typ: 'bodSite'; x: number; y: number; obrazek: ObrazekSit; jmeno: string; tex: string; rady?: RadaBodu[] }
+  /** pohled ve čtvercové síti, který žák vybarví; vzor jsou řádky shora („01/11“), na umístění v síti nezáleží; rady k typickým chybám; tex je popis výsledku slovy (téma 2.36) */
+  | { typ: 'mrizka'; vzor: string; sirka: number; vyska: number; smer: Smer; tex: string; rady?: RadaMrize[] };
 
 /**
  * Typická chybná odpověď s radou (téma 2.23): odpověď v jednotce úlohy, která se od hodnoty
@@ -268,6 +271,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'vypis') return zkontrolujVypis(o.vysledky, o.symboly, o.poradi, s);
   if (o.typ === 'uhel') return zkontrolujUhel(o.s, o.tvar, s, o.rady);
   if (o.typ === 'bodSite') return zkontrolujBodSite([o.x, o.y], s, o.rady);
+  if (o.typ === 'mrizka') return zkontrolujMriz(o.vzor, s, o.rady);
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
   if (o.typ === 'celaSeznam') return zkontrolujCelaSeznam(o.hodnoty, s);
   if (o.typ === 'poradi') return zkontrolujPoradi(o.hodnoty, s);
@@ -560,7 +564,7 @@ function zkontrolujRozklad(n: number, vstup: string): Hodnoceni {
  */
 export function prostyText(t: string, delka: number): string | null {
   const m = /^\\text\{([^{}$\\]+)\}$/.exec(t);
-  return m && (m[1].length >= delka || /[∈∩∥⊥∢↦↔△₀-₉≠]/.test(m[1])) ? m[1] : null;
+  return m && (m[1].length >= delka || /[∈∩∥⊥∢↦↔△₀-₉≠■□]/.test(m[1])) ? m[1] : null;
 }
 
 /** Správná odpověď v LaTeXu (pro vyhodnocení testu). */
@@ -570,7 +574,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'volba') return `\\text{${o.moznosti[o.spravne]}}`;
-  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod' || o.typ === 'predpisNK' || o.typ === 'vypis' || o.typ === 'pst' || o.typ === 'uhel' || o.typ === 'bodSite') return o.tex;
+  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod' || o.typ === 'predpisNK' || o.typ === 'vypis' || o.typ === 'pst' || o.typ === 'uhel' || o.typ === 'mrizka' || o.typ === 'bodSite') return o.tex;
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
@@ -602,7 +606,7 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'predpisNK') return r.zaverTex === o.tex;
   if (o.typ === 'bod' || o.typ === 'vypis') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
   if (o.typ === 'pst' || o.typ === 'uhel') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.tex}`);
-  if (o.typ === 'bodSite') return r.zaverTex === o.tex;
+  if (o.typ === 'bodSite' || o.typ === 'mrizka') return r.zaverTex === o.tex;
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);
   if (o.typ === 'rozklad') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.cinitele.join(' \\cdot ')}`);
   if (o.typ === 'desetinne') return !!r.zaverTex && new RegExp(`(=|\\\\doteq) ${texD(o.hodnota).replace(/[\\{}]/g, '\\$&')}(\\\\text\\{[^}]*\\})?$`).test(r.zaverTex);

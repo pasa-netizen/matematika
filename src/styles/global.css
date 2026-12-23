@@ -2317,3 +2317,233 @@ text.okn-novy {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* sítě, pohledy, volné rovnoběžné promítání a řezy (ObrazekPromitani.tsx, ModelPromitani.tsx, téma 2.36) */
+.opr-podlozka {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.opr-prazdne {
+  fill: var(--bg-elev);
+}
+.opr-tenka {
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+}
+.opr-tenka-e {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+.opr-rez {
+  fill: var(--accent);
+  fill-opacity: 0.35;
+  stroke: none;
+}
+.opr-rez-hrana {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.opr-rez-skryta {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.opr-spoj,
+.opr-spoj-narys {
+  stroke: var(--frac-a-soft);
+  stroke-width: 0.8;
+}
+.opr-spoj-bokorys {
+  stroke: var(--frac-b-soft);
+  stroke-width: 0.8;
+}
+.opr-spoj-pudorys {
+  stroke: var(--frac-c-soft);
+  stroke-width: 0.8;
+}
+.opr-rada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  justify-content: center;
+  align-items: center;
+}
+.obrazek-teleso .opr-rada svg + svg {
+  margin-top: 0;
+}
+.opr-pohled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.opr-pohled span {
+  color: var(--ink-2);
+  font-size: 0.86rem;
+}
+.opr-nabidka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+  flex: 1 1 260px;
+  width: 100%;
+}
+.opr-nabidka > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+}
+.volba-mrizky-sit {
+  display: grid;
+  justify-content: center;
+}
+.volba-mrizky-sit button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg-elev);
+  cursor: pointer;
+}
+.volba-mrizky-sit button.plny {
+  border: 2px solid var(--ink);
+}
+.volba-mrizky-sit button.ot-predni {
+  background: var(--frac-a-soft);
+}
+.volba-mrizky-sit button.ot-bocni {
+  background: var(--frac-b-soft);
+}
+.volba-mrizky-sit button.ot-horni {
+  background: var(--frac-c-soft);
+}
+.volba-mrizky-sit button:disabled {
+  cursor: default;
+}
+.mpr-scena {
+  touch-action: none;
+  cursor: grab;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunk);
+  padding: 8px;
+  user-select: none;
+}
+.mpr-scena:active {
+  cursor: grabbing;
+}
+.mpr-scena svg,
+.mpr-tvar svg,
+.mpr-pohledy svg {
+  display: block;
+  margin: 0 auto;
+}
+.mpr-stena {
+  fill-opacity: 0.88;
+}
+.mpr-dva {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  align-items: start;
+  margin-top: 10px;
+}
+.mpr-plan {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  justify-content: center;
+}
+.mpr-plan button {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mpr-plan button.plny {
+  background: var(--frac-c-soft);
+  border-color: var(--ink);
+}
+.mpr-popis {
+  margin: 8px 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.mpr-stred {
+  text-align: center;
+}
+.mpr-odkud {
+  margin-top: 8px;
+}
+.mpr-verdikt {
+  margin: 10px 0 6px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--accent);
+}
+.mpr-volby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+.mpr-volby > div {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.mpr-volby select {
+  max-width: 100%;
+}
+.mpr-volby label,
+.mpr-stitek {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.mpr-posuvniky {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 6px 16px;
+  margin: 8px 0;
+}
+.mpr-posuvniky label {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+.mpr-posuvniky input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.mpr-cil {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 2px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+.mpr-nalezen {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 600;
+}
+.mpr-krok .obrazek-teleso {
+  min-height: 210px;
+}
