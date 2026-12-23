@@ -504,6 +504,10 @@ export interface ObrazekSit {
   /** počet čtverečků vodorovně a svisle (body sítě 0 … sirka, 0 … vyska) */
   sirka: number;
   vyska: number;
+  /** levý dolní roh sítě, výchozí [0; 0] (téma 2.37: body jsou skutečné souřadnice, i záporné) */
+  od?: Bod;
+  /** nakreslit osy souřadnic x, y s čísly (téma 2.37) */
+  souradnice?: boolean;
   osy?: { osa: Osa; jmeno?: string }[];
   stredy?: { S: Bod; jmeno?: string }[];
   /** šipka posunutí */

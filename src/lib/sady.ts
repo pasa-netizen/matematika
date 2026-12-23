@@ -53,6 +53,7 @@ import { generuj as genKonstrukce } from './generator-konstrukce.ts';
 import { generuj as genMnoziny } from './generator-mnoziny.ts';
 import { generuj as genPolohaKruznic } from './generator-poloha-kruznic.ts';
 import { generuj as genPromitani } from './generator-promitani.ts';
+import { generuj as genSouradnice } from './generator-souradnice.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1223,6 +1224,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vezmi si papír na náčrtky a kalkulačku. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky a obsahy piš bez jednotky.',
+  },
+  souradnice: {
+    generuj: genSouradnice,
+    popisUrovni: {
+      1: 'Čtení souřadnic, zakreslení bodu, který bod má dané souřadnice, kvadranty a body na osách.',
+      2: 'Čtvrtý vrchol rovnoběžníku a obdélníku, délka strany, střed úsečky, obsah a obvod, jaký útvar tvoří vrcholy.',
+      3: 'Obraz bodu a trojúhelníku ze souřadnic, které zobrazení to bylo, body zjištěné konstrukcí, tvrzení, slovní úlohy.',
+    },
+    klic: 'procvicovani-souradnice',
+    dovednost: 'Soustavu souřadnic ovládáš: najdeš a zakreslíš body, pracuješ s útvary a umíš je zobrazit jen pomocí souřadnic.',
+    test: [
+      { u: 1, typ: 'cti' },
+      { u: 1, typ: 'zakresli' },
+      { u: 1, typ: 'kvadrant' },
+      { u: 2, typ: 'vrchol' },
+      { u: 2, typ: 'obsah' },
+      { u: 3, typ: 'obraz' },
+      { u: 3, typ: 'konstrukce' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vezmi si čtverečkovaný papír a kresli si. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Souřadnice piš v hranaté závorce, třeba [2; -3].',
   },
 } satisfies Record<string, Sada>;
 

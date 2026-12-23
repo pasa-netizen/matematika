@@ -1,12 +1,13 @@
 // Obrázky ke shodným zobrazením (témata 2.29 a 2.30): čtvercová síť s osami, středy, šipkou
 // posunutí, směrem otočení, vzorem a obrazem útvaru a pomocnými čarami konstrukce; nebo samostatný
 // útvar s osami souměrnosti a středem souměrnosti (osy počítá knihovna zobrazeni.ts).
+// S osami souřadnic (téma 2.37) jsou body skutečné souřadnice, i záporné; od je levý dolní roh sítě.
 // V síti jde klikat na body (odpověď v procvičování, kalkulačka) a posouvat úchopy (model).
 
 import { useRef } from 'preact/hooks';
 import type { JSX } from 'preact';
 import { Oblouk } from './ObrazekTrojuhelnik';
-import { jeStredove, osyUtvaru, stredUtvaru, utvar, type Bod, type DruhUtvaru, type ObrazekSit, type ObrazekUtvaru, type ObrazekZ, type Osa } from '../lib/zobrazeni';
+import { cesta, jeStredove, osyUtvaru, stredUtvaru, utvar, type Bod, type DruhUtvaru, type ObrazekSit, type ObrazekUtvaru, type ObrazekZ, type Osa } from '../lib/zobrazeni';
 
 const f = (x: number) => (Math.round(x * 10) / 10).toString();
 const plus = (p: Bod, q: Bod): Bod => [p[0] + q[0], p[1] + q[1]];
@@ -53,8 +54,13 @@ function Jmeno({ p, t, cls, smer = [0.7, -0.7], w, h }: { p: Bod; t: string; cls
 
 const TRIDY: Record<DruhUtvaru, string> = { vzor: 'oz-vzor', obraz: 'oz-obraz', obraz2: 'oz-obraz2', navrh: 'oz-navrh' };
 
-/** Úsečka osy oříznutá na obdélník sítě [0; w] × [0; h]. */
-export function osaVSiti(o: Osa, w: number, h: number): [Bod, Bod] | null {
+/** Úsečka osy oříznutá na obdélník sítě s levým dolním rohem od. */
+export function osaVSiti(o: Osa, w: number, h: number, od: Bod = [0, 0]): [Bod, Bod] | null {
+  if (od[0] || od[1]) {
+    const k = o.smer === 'svisla' ? o.k - od[0] : o.smer === 'vodorovna' ? o.k - od[1] : o.smer === 'rostouci' ? o.k + od[0] - od[1] : o.k - od[0] - od[1];
+    const u = osaVSiti({ smer: o.smer, k }, w, h);
+    return u && [plus(u[0], od), plus(u[1], od)];
+  }
   switch (o.smer) {
     case 'svisla':
       return o.k >= 0 && o.k <= w ? [[o.k, 0], [o.k, h]] : null;
@@ -100,16 +106,52 @@ export default function ObrazekZobrazeni(props: Props) {
 function Sit({ o, popis, klik, uchopy, m: mm }: Props & { o: ObrazekSit }) {
   const svg = useRef<SVGSVGElement>(null);
   const m = mm ?? (o.sirka > 14 ? 22 : 26);
-  const okraj = 16;
+  const [x0, y0] = o.od ?? [0, 0];
+  const [x1, y1] = [x0 + o.sirka, y0 + o.vyska];
+  // u os je potřeba místo na šipku a jméno osy
+  const okraj = o.souradnice ? 22 : 16;
   const w = o.sirka * m + 2 * okraj;
   const h = o.vyska * m + 2 * okraj;
-  const S = (p: Bod): Bod => [okraj + p[0] * m, h - okraj - p[1] * m];
+  const S = (p: Bod): Bod => [okraj + (p[0] - x0) * m, h - okraj - (p[1] - y0) * m];
   const prvky: JSX.Element[] = [];
   const nad: JSX.Element[] = [];
+  // čísla os jsou nad útvary, aby zůstala čitelná
+  const cisla: JSX.Element[] = [];
 
   // síť
-  for (let x = 0; x <= o.sirka; x++) prvky.push(<line key={`gx${x}`} x1={f(S([x, 0])[0])} y1={f(S([x, 0])[1])} x2={f(S([x, o.vyska])[0])} y2={f(S([x, o.vyska])[1])} class="oz-sit" />);
-  for (let y = 0; y <= o.vyska; y++) prvky.push(<line key={`gy${y}`} x1={f(S([0, y])[0])} y1={f(S([0, y])[1])} x2={f(S([o.sirka, y])[0])} y2={f(S([o.sirka, y])[1])} class="oz-sit" />);
+  const cara = (key: string, a: Bod, b: Bod, cls: string) => prvky.push(<line key={key} x1={f(S(a)[0])} y1={f(S(a)[1])} x2={f(S(b)[0])} y2={f(S(b)[1])} class={cls} />);
+  for (let x = x0; x <= x1; x++) cara(`gx${x}`, [x, y0], [x, y1], 'oz-sit');
+  for (let y = y0; y <= y1; y++) cara(`gy${y}`, [x0, y], [x1, y], 'oz-sit');
+
+  // osy souřadnic s čísly
+  if (o.souradnice) {
+    const [px, py] = S([0, 0]);
+    const vx = S([x1, 0])[0] + 14;
+    const vy = S([0, y1])[1] - 14;
+    prvky.push(<line key="ox" x1={f(S([x0, 0])[0] - 8)} y1={f(py)} x2={f(vx)} y2={f(py)} class="oz-sour" />);
+    prvky.push(<line key="oy" x1={f(px)} y1={f(S([0, y0])[1] + 8)} x2={f(px)} y2={f(vy)} class="oz-sour" />);
+    prvky.push(<Hrot key="oxh" P={[px, py]} Q={[vx, py]} cls="oz-sour-hrot" v={8} />);
+    prvky.push(<Hrot key="oyh" P={[px, py]} Q={[px, vy]} cls="oz-sour-hrot" v={8} />);
+    const cislo = (key: string, x: number, y: number, t: string, a: 'middle' | 'end', cls = 'oz-cislo') =>
+      cisla.push(
+        <text key={key} x={f(x)} y={f(y)} text-anchor={a} class={cls}>
+          {t}
+        </text>,
+      );
+    for (let x = x0; x <= x1; x++) {
+      if (!x) continue;
+      cara(`cx${x}`, [x, 3 / m], [x, -3 / m], 'oz-sour');
+      cislo(`tx${x}`, S([x, 0])[0] - (x < 0 ? 2 : 0), py + 14, String(x).replace('-', '−'), 'middle');
+    }
+    for (let y = y0; y <= y1; y++) {
+      if (!y) continue;
+      cara(`cy${y}`, [-3 / m, y], [3 / m, y], 'oz-sour');
+      cislo(`ty${y}`, px - 5, S([0, y])[1] + 4, String(y).replace('-', '−'), 'end');
+    }
+    cislo('t0', px - 4, py + 13, '0', 'end');
+    cislo('jx', vx + 3, py - 7, 'x', 'end', 'oz-sour-jmeno');
+    cislo('jy', px + 14, vy + 9, 'y', 'middle', 'oz-sour-jmeno');
+  }
 
   // útvary (výplň pod vším ostatním)
   for (const [i, u] of (o.utvary ?? []).entries()) {
@@ -122,10 +164,10 @@ function Sit({ o, popis, klik, uchopy, m: mm }: Props & { o: ObrazekSit }) {
 
   // osy
   for (const [i, x] of (o.osy ?? []).entries()) {
-    const usek = osaVSiti(x.osa, o.sirka, o.vyska);
+    const usek = osaVSiti(x.osa, o.sirka, o.vyska, [x0, y0]);
     if (!usek) continue;
     const [a, b] = usek.map(S);
-    prvky.push(<line key={`o${i}`} x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} class="oz-osa" />);
+    prvky.push(<line key={`o${i}`} x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} class={o.souradnice ? 'oz-osa oz-osa-s' : 'oz-osa'} />);
     if (x.jmeno) {
       // jméno u horního (nebo pravého) konce osy
       const konec = a[1] < b[1] || (a[1] === b[1] && a[0] > b[0]) ? a : b;
@@ -226,9 +268,9 @@ function Sit({ o, popis, klik, uchopy, m: mm }: Props & { o: ObrazekSit }) {
     pt.x = e.clientX;
     pt.y = e.clientY;
     const q = pt.matrixTransform(ctm.inverse());
-    const x = Math.round((q.x - okraj) / m);
-    const y = Math.round((h - okraj - q.y) / m);
-    return [Math.min(o.sirka, Math.max(0, x)), Math.min(o.vyska, Math.max(0, y))];
+    const x = x0 + Math.round((q.x - okraj) / m);
+    const y = y0 + Math.round((h - okraj - q.y) / m);
+    return [Math.min(x1, Math.max(x0, x)), Math.min(y1, Math.max(y0, y))];
   };
 
   if (klik?.vybrany) {
@@ -277,7 +319,7 @@ function Sit({ o, popis, klik, uchopy, m: mm }: Props & { o: ObrazekSit }) {
         if (!v) return;
         e.preventDefault();
         const q = plus(u.P, v);
-        if (q[0] >= 0 && q[1] >= 0 && q[0] <= o.sirka && q[1] <= o.vyska) u.tah(q);
+        if (q[0] >= x0 && q[1] >= y0 && q[0] <= x1 && q[1] <= y1) u.tah(q);
       },
     };
     nad.push(u.ctverec ? <rect key={`h${i}`} x={f(p[0] - 11)} y={f(p[1] - 11)} width="22" height="22" rx="4" {...spol} /> : <circle key={`h${i}`} cx={f(p[0])} cy={f(p[1])} r="14" {...spol} />);
@@ -288,6 +330,7 @@ function Sit({ o, popis, klik, uchopy, m: mm }: Props & { o: ObrazekSit }) {
     <div class={`obrazek-zobrazeni${klik && !klik.zakazano ? ' oz-klikaci' : ''}${uchopy ? ' oz-tahni' : ''}`} style={{ maxWidth: `${Math.round(w)}px` }}>
       <svg ref={svg} viewBox={`0 0 ${f(w)} ${f(h)}`} role="img" aria-label={aria}>
         {prvky}
+        {cisla}
         {nad}
       </svg>
     </div>
@@ -296,13 +339,17 @@ function Sit({ o, popis, klik, uchopy, m: mm }: Props & { o: ObrazekSit }) {
 
 /** Popis obrázku pro čtečky obrazovky. */
 function popisSite(o: ObrazekSit): string {
-  const casti = [`Čtvercová síť ${o.sirka} × ${o.vyska} čtverečků`];
+  const [x0, y0] = o.od ?? [0, 0];
+  const cislo = (x: number) => String(x).replace('-', 'minus ').replace('.', ',');
+  // v soustavě souřadnic polohu bodu popíše cesta od počátku
+  const kde = (P: Bod | undefined) => (o.souradnice && P ? (P[0] || P[1] ? ` (od počátku ${cesta(P).replace('.', ',')})` : ' (v počátku)') : '');
+  const casti = [o.souradnice ? `Soustava souřadnic, osa x od ${cislo(x0)} do ${cislo(x0 + o.sirka)}, osa y od ${cislo(y0)} do ${cislo(y0 + o.vyska)}` : `Čtvercová síť ${o.sirka} × ${o.vyska} čtverečků`];
   for (const x of o.osy ?? []) casti.push(`osa ${x.jmeno ?? ''} ${x.osa.smer === 'svisla' ? 'svislá' : x.osa.smer === 'vodorovna' ? 'vodorovná' : 'šikmá'}`);
-  for (const x of o.stredy ?? []) casti.push(`bod ${x.jmeno ?? 'S'}`);
+  for (const x of o.stredy ?? []) casti.push(`bod ${x.jmeno ?? 'S'}${kde(x.S)}`);
   for (const x of o.sipky ?? []) casti.push(`šipka posunutí${x.jmena ? ` ${x.jmena.join('')}` : ''} o ${Math.abs(x.do[0] - x.od[0])} čtverečků ${x.do[0] >= x.od[0] ? 'doprava' : 'doleva'} a ${Math.abs(x.do[1] - x.od[1])} ${x.do[1] >= x.od[1] ? 'nahoru' : 'dolů'}`);
   for (const x of o.otoceni ?? []) casti.push(`otočení o ${Math.abs(x.uhel)}° ${x.uhel === 180 ? '' : x.uhel > 0 ? 'proti směru hodinových ručiček' : 'po směru hodinových ručiček'}`);
-  for (const u of o.utvary ?? []) if (u.jmena) casti.push(`${u.druh === 'vzor' ? 'útvar' : 'obraz'} ${u.jmena.filter(Boolean).join('')}`);
-  for (const b of o.body ?? []) casti.push(`bod ${b.jmeno}`);
+  for (const u of o.utvary ?? []) if (u.jmena) casti.push(`${u.druh === 'vzor' ? 'útvar' : 'obraz'} ${o.souradnice ? u.body.map((P, i) => `${u.jmena![i] ?? 'vrchol'}${kde(P)}`).join(', ') : u.jmena.filter(Boolean).join('')}`);
+  for (const b of o.body ?? []) casti.push(`bod ${b.jmeno}${kde(b.P)}`);
   return `${casti.join(', ')}.`;
 }
 

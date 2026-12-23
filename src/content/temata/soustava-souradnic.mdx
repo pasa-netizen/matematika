@@ -1,0 +1,303 @@
+---
+tema: "2.37"
+nazev: Kartézská soustava souřadnic
+popis: Najdeš a zakreslíš body podle souřadnic, i záporných. Pracuješ s útvary, určíš délky stran, střed úsečky nebo čtvrtý vrchol a zobrazíš útvar v souměrnosti, posunutí, otočení a zvětšení jen pomocí souřadnic.
+---
+import ModelSouradnice from '../../components/ModelSouradnice';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaSouradnice from '../../components/KalkulackaSouradnice';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li><strong>přečíst souřadnice</strong> bodu a <strong>zakreslit bod</strong> podle souřadnic, i záporných,</li>
+    <li>poznat <strong>kvadrant</strong> nebo osu, kde bod leží,</li>
+    <li>narýsovat <strong>útvar</strong> zadaný souřadnicemi a určit délky stran, obsah, střed úsečky nebo chybějící vrchol,</li>
+    <li><strong>zobrazit útvar</strong> v souměrnosti, posunutí, otočení a zvětšení a určit souřadnice obrazu.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/cela-cisla/`}>záporná čísla na číselné ose</a> (téma 2.10) a <a href={`${base}temata/pocitani-s-celymi-cisly/`}>počítat s nimi</a> (téma 2.11). Pro poslední část se hodí <a href={`${base}temata/osova-soumernost/`}>osová</a> a <a href={`${base}temata/stredova-soumernost-posunuti-otoceni/`}>středová souměrnost, posunutí a otočení</a> (témata 2.29 a 2.30).</p>
+</div>
+
+## Adresa bodu
+
+V kině hledáš místo podle dvou údajů: řada a sedadlo. Na šachovnici stačí napsat e4 a oba hráči vědí, které políčko to je. Jeden údaj nestačí, dva ano. Stejně funguje adresa bodu v rovině: tvoří ji **dvě čísla**.
+
+Vezmi dvě číselné osy, které se kolmo protínají v nule:
+
+- **osa $x$** je vodorovná a roste **doprava**,
+- **osa $y$** je svislá a roste **nahoru**,
+- průsečík os je **počátek** $O$, má souřadnice $[0;\ 0]$,
+- na obou osách je stejně dlouhý dílek.
+
+Tomu se říká **kartézská soustava souřadnic**, podle francouzského filozofa a matematika René Descarta (latinsky Cartesius).
+
+<div class="box box-postup">
+  <div class="box-title">Souřadnice bodu</div>
+  <p>Zápis $A[3;\ 2]$ znamená: bod $A$ má <strong>první souřadnici</strong> (na ose $x$) $3$ a <strong>druhou souřadnici</strong> (na ose $y$) $2$.</p>
+  <p>Z počátku jdeš o 3 dílky doprava a odtud o 2 nahoru. <strong>Kladné číslo</strong> znamená doprava nebo nahoru, <strong>záporné</strong> doleva nebo dolů.</p>
+  <p>Na pořadí záleží: <strong>nejdřív vodorovně, pak svisle</strong>.</p>
+</div>
+
+Posouvej bod v modelu a sleduj, jak se mění jeho souřadnice. Zkus bod dostat do všech čtyř částí roviny a pak přesně na osu:
+
+<ModelSouradnice client:visible rezimy={['bod']} />
+
+## Čtení a zakreslení bodu
+
+<ResenyPriklad souradnice={{ typ: 'cti', A: [-3, 2] }} />
+
+<ResenyPriklad souradnice={{ typ: 'zakresli', A: [4, -1], jm: 'B' }} />
+
+Body $[4;\ -1]$ a $[-1;\ 4]$ mají stejná čísla, ale leží jinde. První je 4 vpravo a 1 dole, druhý 1 vlevo a 4 nahoře.
+
+### Body na osách
+
+Když je jedna souřadnice nula, bod leží na ose:
+
+- bod $[5;\ 0]$ není nahoře ani dole, leží na **ose $x$**,
+- bod $[0;\ -4]$ není vpravo ani vlevo, leží na **ose $y$**.
+
+<ResenyPriklad souradnice={{ typ: 'cti', A: [0, -4], jm: 'C' }} />
+
+## Kvadranty
+
+Osy dělí rovinu na čtyři části, **kvadranty**. Značí se římskými číslicemi od pravého horního **proti směru hodinových ručiček**. Kvadrant poznáš jen podle znamének souřadnic:
+
+<div class="tabulka-obal">
+
+| Kvadrant | Kde leží | První souřadnice | Druhá souřadnice | Příklad |
+|---|---|---|---|---|
+| I. | vpravo nahoře | kladná | kladná | $[3;\ 2]$ |
+| II. | vlevo nahoře | záporná | kladná | $[-3;\ 2]$ |
+| III. | vlevo dole | záporná | záporná | $[-3;\ -2]$ |
+| IV. | vpravo dole | kladná | záporná | $[3;\ -2]$ |
+
+</div>
+
+Body na osách do žádného kvadrantu nepatří.
+
+<ResenyPriklad souradnice={{ typ: 'poloha', A: [-2, -5] }} />
+
+## Útvary v soustavě souřadnic
+
+Útvar zadáš souřadnicemi vrcholů. Vrcholy zakreslíš a spojíš v pořadí, jak jdou po sobě. Posouvej vrcholy čtyřúhelníku a sleduj délky stran, obsah a druh útvaru:
+
+<ModelSouradnice client:visible rezimy={['utvar']} />
+
+### Délka vodorovné a svislé strany
+
+Dva body se stejnou druhou souřadnicí leží na vodorovné přímce, dva body se stejnou první souřadnicí na svislé. Délku pak zjistíš bez měření:
+
+<ResenyPriklad souradnice={{ typ: 'delka', A: [-3, 2], B: [4, 2] }} />
+
+Zkontroluj si to podle obrázku: od $-3$ k nule jsou 3 dílky, od nuly ke $4$ další 4, dohromady $3 + 4 = 7$.
+
+Délky počítáme v **dílcích** osy. Když je dílek 1 cm, je úsečka dlouhá 7 cm.
+
+<ResenyPriklad souradnice={{ typ: 'trojuhelnik', body: [[-3, -2], [4, -2], [2, 3]] }} />
+
+### Střed úsečky
+
+Střed leží přesně uprostřed vodorovně i svisle. Jeho souřadnice jsou **průměry** souřadnic krajních bodů:
+
+<ResenyPriklad souradnice={{ typ: 'stred', A: [-3, 2], B: [5, -4] }} />
+
+Zkouška: vodorovně je to z $A$ do $S$ $1 - (-3) = 4$ dílky a ze $S$ do $B$ $5 - 1 = 4$ dílky. Střed je opravdu uprostřed.
+
+### Chybějící vrchol
+
+V rovnoběžníku $ABCD$ jsou strany $BC$ a $AD$ rovnoběžné a stejně dlouhé. Cesta z $B$ do $C$ je proto stejná jako cesta z $A$ do $D$. Platí to i pro obdélník, čtverec a kosočtverec.
+
+<ResenyPriklad souradnice={{ typ: 'vrchol', A: [-2, -1], B: [3, 0], C: [4, 3] }} />
+
+## Body zjištěné konstrukcí
+
+Někdy souřadnice bodu nedostaneš, bod musíš nejdřív sestrojit. Narýsuj útvar na čtverečkovaný papír, proveď konstrukci a souřadnice výsledku přečti. Výpočtem ověříš, že jsi rýsoval/a přesně.
+
+<ResenyPriklad souradnice={{ typ: 'pata', body: [[-3, -2], [5, -2], [1, 4]] }} />
+
+<ResenyPriklad souradnice={{ typ: 'uhlopricky', body: [[-3, -2], [3, -1], [5, 4], [-1, 3]] }} />
+
+<ResenyPriklad souradnice={{ typ: 'opsana', body: [[5, -1], [-1, 3], [-1, -1]] }} />
+
+## Zobrazení útvarů
+
+<a href={`${base}temata/osova-soumernost/`}>Osovou souměrnost</a>, <a href={`${base}temata/stredova-soumernost-posunuti-otoceni/`}>středovou souměrnost, posunutí a otočení</a> umíš rýsovat. V soustavě souřadnic obraz i **spočítáš**: stačí zobrazit vrcholy. Vyzkoušej to v modelu a hledej, co se se souřadnicemi děje:
+
+<ModelSouradnice client:visible rezimy={['zobrazeni']} />
+
+<div class="tabulka-obal">
+
+| Zobrazení | Co se stane se souřadnicemi | Obraz bodu $[3;\ 2]$ |
+|---|---|---|
+| osová souměrnost podle osy $x$ | druhá změní znaménko | $[3;\ -2]$ |
+| osová souměrnost podle osy $y$ | první změní znaménko | $[-3;\ 2]$ |
+| středová souměrnost podle počátku | obě změní znaménko | $[-3;\ -2]$ |
+| posunutí o 4 doprava a 5 dolů | k první přičteš $4$, od druhé odečteš $5$ | $[7;\ -3]$ |
+| otočení o $90^\circ$ kolem počátku, proti směru hodinových ručiček | vymění si místo, nová první změní znaménko | $[-2;\ 3]$ |
+| otočení o $90^\circ$ kolem počátku, po směru hodinových ručiček | vymění si místo, nová druhá změní znaménko | $[2;\ -3]$ |
+| zvětšení $2$krát od počátku | obě vynásobíš dvěma | $[6;\ 4]$ |
+
+</div>
+
+Pravidla se nemusíš učit nazpaměť. Když si nejsi jistý/á, nakresli si bod $[3;\ 2]$ a jeho obraz a pravidlo z obrázku vyčteš.
+
+### Osová souměrnost
+
+<ResenyPriklad souradnice={{ typ: 'zobrazeni', z: { typ: 'osova', osa: { smer: 'vodorovna', k: 0 } }, body: [[-4, 1], [2, 2], [-1, 4]] }} />
+
+Když osa souměrnosti neprochází počátkem, změnit znaménko nestačí. Zjisti, jak daleko je bod od osy, a stejnou vzdálenost odměř na druhou stranu:
+
+<ResenyPriklad souradnice={{ typ: 'zobrazeni', z: { typ: 'osova', osa: { smer: 'svisla', k: 1 } }, body: [[4, 3]] }} />
+
+### Středová souměrnost
+
+<ResenyPriklad souradnice={{ typ: 'zobrazeni', z: { typ: 'stredova', S: [0, 0] }, body: [[1, 1], [5, 2], [2, 4]] }} />
+
+<ResenyPriklad souradnice={{ typ: 'zobrazeni', z: { typ: 'stredova', S: [1, 1] }, body: [[4, 3]] }} />
+
+### Posunutí
+
+<ResenyPriklad souradnice={{ typ: 'zobrazeni', z: { typ: 'posunuti', v: [5, -3] }, body: [[-4, 1], [-1, 2], [-3, 4]] }} />
+
+### Otočení
+
+<ResenyPriklad souradnice={{ typ: 'zobrazeni', z: { typ: 'otoceni', S: [0, 0], uhel: 90 }, body: [[1, 1], [5, 2], [3, 4]] }} />
+
+Kolem jiného bodu než počátku otáčíš cestu od středu, stejně jako ve čtvercové síti:
+
+<ResenyPriklad souradnice={{ typ: 'zobrazeni', z: { typ: 'otoceni', S: [-1, 2], uhel: 90 }, body: [[2, 3]] }} />
+
+### Zvětšení
+
+Osová a středová souměrnost, posunutí a otočení jsou shodná zobrazení, útvar má pořád stejnou velikost. Když ale všechny souřadnice vynásobíš stejným kladným číslem, útvar se **zvětší nebo zmenší** a tvar mu zůstane. Vzor a obraz jsou si **podobné**: úhly mají stejné a všechny strany se změní ve stejném poměru.
+
+<ResenyPriklad souradnice={{ typ: 'zobrazeni', z: { typ: 'zvetseni', k: 2 }, body: [[1, 1], [3, 1], [1, 2]] }} />
+
+Strany jsou dvakrát delší, obsah je ale $2 \cdot 2 = 4$krát větší. Pravoúhlý trojúhelník $ABC$ má obsah $\frac{2 \cdot 1}{2} = 1$, trojúhelník $A'B'C'$ má obsah $\frac{4 \cdot 2}{2} = 4$.
+
+## Vzdálenost dvou bodů
+
+<div class="box box-tip">
+  <div class="box-title">Pro starší: s Pythagorovou větou</div>
+  <p>Tahle část navazuje na <a href={`${base}temata/pythagorova-veta/`}>Pythagorovu větu</a> (téma 2.24). Pokud ji ještě neznáš, přeskoč ji a vrať se sem později. V procvičování ani v testu není.</p>
+</div>
+
+Šikmou úsečku z rozdílu souřadnic přímo nespočítáš. Doplníš ji ale na pravoúhlý trojúhelník s odvěsnami rovnoběžnými s osami:
+
+<ResenyPriklad souradnice={{ typ: 'vzdalenost', A: [-1, 1], B: [3, 4] }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Práce v soustavě souřadnic</div>
+  <ol>
+    <li><strong>Osy:</strong> vodorovná $x$ roste doprava, svislá $y$ roste nahoru, na obou je stejný dílek.</li>
+    <li><strong>Bod:</strong> první souřadnice říká kolik doprava (+) nebo doleva (−), druhá kolik nahoru (+) nebo dolů (−). Zápis $A[3;\ -2]$.</li>
+    <li><strong>Nula</strong> v souřadnicích znamená, že bod leží na ose. Jinak kvadrant určí znaménka.</li>
+    <li><strong>Útvar:</strong> zakresli vrcholy a spoj je po řadě. Délka vodorovné nebo svislé strany je rozdíl souřadnic.</li>
+    <li><strong>Střed úsečky:</strong> průměr prvních a průměr druhých souřadnic.</li>
+    <li><strong>Zobrazení:</strong> zobraz každý vrchol, obrazy spoj ve stejném pořadí.</li>
+    <li><strong>Kontrola:</strong> obrázek a výpočet musí dát totéž.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Kresli si.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Robot"
+  uloha="Robot stojí v bodě $A[-2;\ 1]$. Dostane povely: 5 čtverečků doprava, 4 dolů, 2 doleva. Na jakých souřadnicích skončí?"
+  uvaha="Povely doprava a doleva mění první souřadnici, nahoru a dolů druhou."
+  souradnice={{ typ: 'cesta', A: [-2, 1], kroky: [[5, 0], [0, -4], [-2, 0]] }}
+  odpoved="Robot skončí v bodě $[1;\ -3]$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Čtvrtý roh pozemku"
+  uloha="Na plánu má obdélníkový pozemek rohy $A[-4;\ -1]$, $B[2;\ -1]$ a $C[2;\ 3]$. Kde je čtvrtý roh $D$?"
+  uvaha="Obdélník je rovnoběžník: z $A$ do $D$ vede stejná cesta jako z $B$ do $C$."
+  souradnice={{ typ: 'vrchol', A: [-4, -1], B: [2, -1], C: [2, 3], nazev: 'obdélníku' }}
+  odpoved="Čtvrtý roh má souřadnice $[-4;\ 3]$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Plot kolem pozemku"
+  uloha="Pozemek z úlohy 2 má rohy $A[-4;\ -1]$, $B[2;\ -1]$, $C[2;\ 3]$, $D[-4;\ 3]$. Jeden dílek plánu je 5 m. Kolik metrů plotu je potřeba?"
+  uvaha="Nejdřív spočítej obvod v dílcích, pak ho převeď na metry."
+  souradnice={{ typ: 'obdelnik', body: [[-4, -1], [2, -1], [2, 3], [-4, 3]], co: 'obvod' }}
+  odpoved="Obvod je 20 dílků, plotu je potřeba $20 \cdot 5 = 100$ m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Místo setkání"
+  uloha="Eva bydlí na mapě v bodě $A[-5;\ 4]$, Ota v bodě $B[3;\ -2]$. Chtějí se sejít přesně uprostřed úsečky $AB$. Kde to je?"
+  uvaha="Hledáš střed úsečky $AB$."
+  souradnice={{ typ: 'stred', A: [-5, 4], B: [3, -2] }}
+  odpoved="Sejdou se v bodě $[-1;\ 1]$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Loď v počítačové hře"
+  uloha="Loď ve hře je trojúhelník s vrcholy $A[1;\ 1]$, $B[3;\ 1]$, $C[2;\ 5]$. Hráč stiskne klávesu a loď se otočí o $90^\circ$ kolem počátku po směru hodinových ručiček. Kde budou její vrcholy?"
+  uvaha="Při otočení po směru hodinových ručiček si souřadnice vymění místo a nová druhá změní znaménko."
+  souradnice={{ typ: 'zobrazeni', z: { typ: 'otoceni', S: [0, 0], uhel: -90 }, body: [[1, 1], [3, 1], [2, 5]] }}
+  odpoved="Vrcholy budou v bodech $[1;\ -1]$, $[1;\ -3]$ a $[5;\ -2]$. Špička lodi teď míří doprava."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Podívej se na znaménka: bod vlevo od osy $y$ musí mít první souřadnici zápornou, bod pod osou $x$ druhou. Délka úsečky je vždy kladná. Obraz v souměrnosti, posunutí a otočení musí být stejně velký jako vzor. Střed úsečky musí ležet mezi krajními body.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Prohozené souřadnice.** &nbsp; Bod $[2;\ 5]$ zakreslíš 5 doprava a 2 nahoru ✗<br />
+První souřadnice je vždy vodorovná: 2 doprava a 5 nahoru ✓
+
+**2. Bod $[0;\ 3]$ na ose $x$.** &nbsp; Nula je u $x$, a tak bod musí ležet na vodorovné ose ✗<br />
+Nula u $x$ znamená, že se vodorovně nepohneš. Bod je 3 nahoru od počátku, na **ose $y$** ✓
+
+**3. Délka se záporným číslem.** &nbsp; Od $-3$ do $4$ je $4 - 3 = 1$ dílek ✗<br />
+Odečítáš záporné číslo: $4 - (-3) = 7$ dílků ✓
+
+**4. Špatná osa.** &nbsp; V souměrnosti podle osy $x$ změníš znaménko u první souřadnice ✗<br />
+Podle osy $x$ se bod překlopí nahoru nebo dolů, změní se **druhá** souřadnice: $[3;\ 2] \to [3;\ -2]$ ✓
+
+**5. Střed odečítáním.** &nbsp; Střed úsečky s krajními body $[2;\ 1]$ a $[6;\ 5]$ počítáš jako $[2;\ 2]$, polovinu rozdílu ✗<br />
+Souřadnice se sčítají a dělí dvěma: $\frac{2 + 6}{2} = 4$ a $\frac{1 + 5}{2} = 3$, střed je $[4;\ 3]$ ✓
+
+**6. Různé dílky na osách.** &nbsp; Na ose $x$ je dílek 1 cm, na ose $y$ půl centimetru ✗<br />
+Čtverec by vypadal jako obdélník. Na obou osách zvol **stejný dílek** ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní úlohu ze sešitu. Kalkulačka zobrazí bod i celý útvar, najde střed, vzdálenost nebo čtvrtý vrchol a vypíše postup. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaSouradnice client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Souřadnice piš v hranaté závorce, třeba [2; -3]. Některé body vybereš kliknutím do obrázku (nebo šipkami pod ním).
+
+<Procvicovani client:visible sada="souradnice" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od čtení bodu po slovní úlohu.
+
+<KontrolniTest client:visible sada="souradnice" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/cela-cisla/`}>Celá čísla na číselné ose</a> (téma 2.10) a <a href={`${base}temata/stredova-soumernost-posunuti-otoceni/`}>středová souměrnost, posunutí a otočení</a> (téma 2.30).
+- **Potom:** <a href={`${base}temata/prima-a-neprima-umernost/`}>přímá a nepřímá úměrnost</a> (téma 2.46) a <a href={`${base}temata/funkce/`}>funkce a jejich grafy</a> (téma 2.57), které se kreslí do soustavy souřadnic, podobnost trojúhelníků (téma 2.38) a <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), kterou spočítáš vzdálenost dvou bodů.

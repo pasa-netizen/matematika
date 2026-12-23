@@ -920,6 +920,8 @@ export interface OdpovedBod {
   y: Zlomek;
   /** průsečík s osou x nebo y (rada u prohozených souřadnic) */
   osa?: 'x' | 'y';
+  /** rady k typickým chybným bodům (téma 2.37) */
+  rady?: { x: number; y: number; zprava: string }[];
 }
 
 /** Kontrola bodu: „[2; 0]“, „2; 0“, „x = 2, y = 0“. */
@@ -931,6 +933,8 @@ export function zkontrolujBod(o: OdpovedBod, vstup: string): Hodnoceni {
   const okx = rovno(r.x, o.x);
   const oky = rovno(r.y, o.y);
   if (okx && oky) return { stav: 'spravne', zprava: 'Správně!' };
+  const rada = o.rady?.find((b) => num(r.x) === b.x && num(r.y) === b.y);
+  if (rada) return { stav: 'spatne', zprava: rada.zprava };
   if (rovno(r.x, o.y) && rovno(r.y, o.x)) return { stav: 'spatne', zprava: `Souřadnice máš v opačném pořadí: nejdřív x, pak y.${o.osa === 'x' ? ' Bod na ose x má y = 0.' : o.osa === 'y' ? ' Bod na ose y má x = 0.' : ''}` };
   if (o.osa === 'x' && !nula(r.y)) return { stav: 'spatne', zprava: 'Bod na ose x má y = 0. Dosaď y = 0 do předpisu a vyřeš rovnici.' };
   if (o.osa === 'y' && !nula(r.x)) return { stav: 'spatne', zprava: 'Bod na ose y má x = 0. Dosaď x = 0 do předpisu.' };
