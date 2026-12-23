@@ -1,0 +1,299 @@
+---
+tema: "2.36"
+nazev: "Tělesa: sítě, nárys, půdorys a bokorys, volné rovnoběžné promítání a řezy těles"
+popis: Přiřadíš tělesu jeho síť, nakreslíš nárys, půdorys a bokorys, načrtneš těleso ve volném rovnoběžném promítání a určíš, jaký tvar má jeho řez rovinou.
+---
+import ModelPohledy from '../../components/ModelPohledy';
+import ObrazekTeleso from '../../components/ObrazekTeleso';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaPohledy from '../../components/KalkulackaPohledy';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+import { trojice } from '../../lib/pohledy';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat těleso podle <strong>sítě</strong> a síť hranolu, jehlanu, válce i kužele načrtnout,</li>
+    <li>nakreslit <strong>nárys, půdorys a bokorys</strong> tělesa nebo stavby z krychliček,</li>
+    <li>poznat těleso, když znáš jen jeho pohledy,</li>
+    <li>načrtnout těleso ve <strong>volném rovnoběžném promítání</strong>,</li>
+    <li>určit, jaký tvar má <strong>řez</strong> tělesa rovinou.</li>
+  </ul>
+  <p>Měl/a bys poznat základní tělesa a vědět, co je stěna, hrana a vrchol. Pomůže ti <a href={`${base}temata/povrch-a-objem-krychle-a-kvadru/`}>krychle a kvádr</a> (téma 2.21) a na výpočet pláště válce <a href={`${base}temata/kruh-a-kruznice/`}>obvod kruhu</a> (téma 2.23).</p>
+</div>
+
+## Jak dostat krabici na papír
+
+Koupíš si skládací skříňku. V krabici najdeš návod, v něm obrázek hotové skříňky a pohledy zepředu a z boku s rozměry. Prázdnou krabici pak rozložíš naplocho. Skříňka má tři rozměry, papír jen dva. Těleso proto na papíře zachytíš různými způsoby a každý ukáže něco jiného:
+
+<div class="tabulka-obal">
+
+| Obrázek | Co z něj poznáš |
+|---|---|
+| **síť** | všechny stěny ve skutečném tvaru, dá se vystřihnout a složit |
+| **pohledy** (nárys, půdorys, bokorys) | přesné rozměry ze tří směrů |
+| **náčrt** ve volném rovnoběžném promítání | jak těleso vypadá v prostoru |
+| **řez** | co uvidíš, když těleso rozřízneš |
+
+</div>
+
+## Síť tělesa
+
+Rozstřihni krabici podél některých hran a rozlož ji na stůl tak, aby držela pohromadě. Dostaneš **síť**. V modelu můžeš síť složit a zase rozložit. Zkus i jiná tělesa než krychli.
+
+<ModelPohledy client:visible vychozi="sit" />
+
+<div class="tabulka-obal">
+
+| Těleso | Síť tvoří |
+|---|---|
+| krychle | 6 stejných čtverců |
+| kvádr | 6 obdélníků, protější jsou stejné |
+| hranol s *n*‑úhelníkovou podstavou | 2 stejné *n*‑úhelníky a *n* obdélníků |
+| jehlan s *n*‑úhelníkovou podstavou | 1 *n*‑úhelník a *n* trojúhelníků |
+| válec | 2 stejné kruhy a obdélník |
+| kužel | 1 kruh a kruhová výseč |
+
+</div>
+
+Jak síť přečíst? Najdi **podstavy**. Dvě stejné podstavy znamenají hranol nebo válec, jedna podstava jehlan nebo kužel. Podle toho spočítáš i stěny: šestiboký hranol jich má $6 + 2 = 8$, šestiboký jehlan $6 + 1 = 7$. Koule síť nemá. Její povrch se do roviny narovnat nedá, proto je i každá mapa světa trochu zkreslená.
+
+<ResenyPriklad pohledy={{ typ: 'pocty', druh: 'hranol', n: 3 }} />
+
+### Které stěny budou proti sobě
+
+Ne každá skupina šesti čtverců je síť krychle. Ze 35 možných tvarů jich krychli složí jen 11, víc o nich je v <a href={`${base}temata/povrch-a-objem-krychle-a-kvadru/`}>tématu 2.21</a>. Když síť skládáš v duchu, jeden čtverec nech ležet a ostatní přiklápěj.
+
+<ResenyPriklad pohledy={{ typ: 'protejsi', bunky: [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]] }} />
+
+### Plášť válce
+
+Sundej etiketu z plechovky a narovnej ji. Máš obdélník. Jedna strana je výška plechovky, druhá se obtočila kolem dna, takže měří stejně jako jeho **obvod**.
+
+<ResenyPriklad pohledy={{ typ: 'sitValce', r: '2', v: '5' }} />
+
+## Nárys, půdorys a bokorys
+
+Podívej se na hrnek přesně shora. Vidíš kruh. Z boku vidíš obdélník (a ucho). Jeden pohled nestačí, a proto se kreslí tři:
+
+<div class="box box-postup">
+  <div class="box-title">Tři pohledy na těleso</div>
+  <ul>
+    <li><strong>Nárys</strong> je pohled <strong>zepředu</strong>. Vidíš šířku a výšku.</li>
+    <li><strong>Půdorys</strong> je pohled <strong>shora</strong>. Vidíš šířku a hloubku. Takhle vypadá plán bytu.</li>
+    <li><strong>Bokorys</strong> je pohled <strong>z boku</strong>. Vidíš hloubku a výšku.</li>
+  </ul>
+</div>
+
+<ResenyPriklad pohledy={{ typ: 'pohledy', z: { druh: 'jehlan', n: 4, r: 2, v: 3.2 } }} />
+
+<div class="box box-pozor">
+  <div class="box-title">Pozor: bokorys zprava, nebo zleva?</div>
+  <p>Na téhle stránce je bokorys vždy pohled <strong>zprava</strong>, jak je to obvyklé ve školních úlohách. V technickém kreslení se častěji používá pohled zleva a obrázek pak vyjde zrcadlově převrácený. Vždycky si proto v zadání nebo v učebnici ověř, ze které strany se díváš.</p>
+</div>
+
+### Stavby z krychliček
+
+Stavbu z krychliček popíše **plán**: pohled shora, ve kterém číslo říká, kolik krychliček na políčku stojí. Klikáním si postav vlastní stavbu a sleduj, jak se mění pohledy.
+
+<ModelPohledy client:visible vychozi="stavba" />
+
+Zepředu i z boku se věže stojící za sebou **zakryjí**. V každém sloupci (nebo řadě) proto vidíš jen tu nejvyšší.
+
+<ResenyPriklad pohledy={{ typ: 'stavba', plan: [[3, 1, 0], [2, 1, 0], [0, 0, 1]] }} />
+
+### Které těleso to je
+
+Zkus to teď obráceně. Znáš jen tři pohledy:
+
+<figure class="obrazek-telesa">
+  <ObrazekTeleso o={{ pohledy: trojice({ druh: 'hranol', n: 3, r: 1.8, v: 3.4, osa: 'y' }) }} />
+</figure>
+
+Zepředu trojúhelník, shora i z boku obdélník. Je to **trojboký hranol**, který leží na boční stěně, třeba stan nebo střecha domu. Samotný půdorys a bokorys by nestačily, stejné obdélníky má i kvádr.
+
+<ResenyPriklad pohledy={{ typ: 'pohledy', z: { druh: 'hranol', n: 3, r: 1.8, v: 3.4, osa: 'y' } }} />
+
+## Volné rovnoběžné promítání
+
+Když kreslíš krychli „od ruky“, nejspíš tenhle způsob už znáš. Díváš se na těleso zepředu, trochu shora a zprava. Aby obrázky vypadaly u všech stejně, má promítání čtyři pravidla:
+
+<div class="box box-postup">
+  <div class="box-title">Pravidla volného rovnoběžného promítání</div>
+  <ol>
+    <li><strong>Přední stěna</strong> a všechno, co je s ní rovnoběžné, se kreslí ve skutečném tvaru a velikosti.</li>
+    <li><strong>Hrany dozadu</strong> (kolmé k přední stěně) se kreslí šikmo pod úhlem $45^\circ$ a <strong>zkrátí se na polovinu</strong>.</li>
+    <li>Hrany, které jsou ve skutečnosti rovnoběžné, jsou <strong>rovnoběžné</strong> i na obrázku.</li>
+    <li>Hrany, které nejsou vidět, se kreslí <strong>čárkovaně</strong>.</li>
+  </ol>
+</div>
+
+<ModelPohledy client:visible vychozi="nacrt" />
+
+<ResenyPriklad pohledy={{ typ: 'nacrt', z: { druh: 'kvadr', a: 5, b: 4, c: 3 } }} />
+
+Které hrany nejsou vidět? Najdi vrchol, který je schovaný **vzadu vlevo dole**. U krychle $ABCDEFGH$ je to $D$ a čárkovaně kreslíš tři hrany, které z něj vycházejí: $AD$, $CD$ a $DH$.
+
+<figure class="obrazek-telesa">
+  <ObrazekTeleso o={{ mesh: { z: { druh: 'krychle', a: 4 }, vrcholy: true } }} />
+</figure>
+
+## Řezy těles ★
+
+Rozkroj jablko, okurku nebo kus sýra. Plocha, která se ukáže, je **řez**. Tvar řezu závisí na tělese a na tom, kudy nůž vedeš. V modelu nakláněj rovinu a sleduj, jak se tvar mění.
+
+<ModelPohledy client:visible vychozi="rez" />
+
+<div class="box box-postup">
+  <div class="box-title">Jak tvar řezu určit</div>
+  <p>V každé <strong>rovné stěně</strong>, kterou rovina protne, vznikne jedna <strong>úsečka</strong>. Kolik stěn rovina protne, tolik stran řez má. V <strong>oblém plášti</strong> vznikne křivka nebo úsečka.</p>
+</div>
+
+<div class="tabulka-obal">
+
+| Těleso | Rovnoběžně s podstavou | Svisle osou |
+|---|---|---|
+| hranol | stejný útvar jako podstava | obdélník |
+| válec | stejný kruh jako podstava | obdélník |
+| jehlan | zmenšená podstava | trojúhelník |
+| kužel | menší kruh | rovnoramenný trojúhelník |
+| koule | kruh | kruh |
+
+</div>
+
+Krychle má šest stěn, řez proto může mít nejvýš šest stran. Podívej se na model, tlačítko *středem* ukáže pravidelný šestiúhelník.
+
+<ResenyPriklad pohledy={{ typ: 'rez', z: { druh: 'kuzel', r: 1.5, v: 3.4 }, jak: 'osovy' }} />
+
+<ResenyPriklad pohledy={{ typ: 'rez', z: { druh: 'valec', r: 1.3, v: 3.4 }, jak: 'sikmy' }} />
+
+### Řez krychle třemi body
+
+Tohle už je navíc, pro ty, které řezy baví. Rovinu určují tři body, které neleží na jedné přímce. Při rýsování ti stačí dvě pravidla:
+
+- dva body řezu, které leží **ve stejné stěně**, spoj úsečkou,
+- **rovnoběžné stěny** protne rovina v **rovnoběžných** úsečkách.
+
+<ResenyPriklad pohledy={{ typ: 'rezKrychle', a: 4, k: 1, l: 2, m: 3.5 }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak na tělesa v rovině</div>
+  <ol>
+    <li><strong>Síť:</strong> najdi podstavy. Dvě znamenají hranol nebo válec, jedna jehlan nebo kužel. Pak spočítej boční stěny.</li>
+    <li><strong>Pohledy:</strong> nárys zepředu, půdorys shora, bokorys z boku. Ověř si, ze které strany.</li>
+    <li><strong>Stavba z krychliček:</strong> do nárysu a bokorysu patří jen nejvyšší věž z každého sloupce nebo řady.</li>
+    <li><strong>Náčrt:</strong> přední stěna skutečná, hrany dozadu pod úhlem 45° a poloviční, neviditelné čárkovaně.</li>
+    <li><strong>Řez:</strong> urči, které stěny rovina protne. Každá rovná stěna přidá jednu stranu.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+U každé úlohy si nejdřív ujasni, jaké těleso popisuje. Pak si ho načrtni.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Etiketa na plechovku"
+  uloha="Plechovka má poloměr 3,5 cm a výšku 11 cm. Jaké rozměry má papírová etiketa, která ji celou obtočí a konce se přesně dotknou?"
+  uvaha="Etiketa je plášť válce, rozvinutá má tvar obdélníku."
+  pohledy={{ typ: 'sitValce', r: '3,5', v: '11' }}
+  odpoved="Etiketa je dlouhá asi 22 cm a vysoká 11 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Hrací kostka"
+  uloha="Na hrací kostce mají protější stěny dohromady vždy 7 ok. Dá se ze sítě na obrázku složit správná kostka?"
+  uvaha="Najdi dvojice protějších stěn a zkontroluj součty."
+  pohledy={{ typ: 'protejsi', bunky: [[0, 2], [1, 2], [1, 1], [2, 1], [2, 0], [3, 0]], popisky: ['1', '2', '3', '6', '5', '4'] }}
+  odpoved="Ano. Součty na protějších stěnách jsou $1 + 6 = 7$, $2 + 5 = 7$ a $3 + 4 = 7$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Stavba z kostek"
+  uloha="Ema postavila stavbu z krychliček a zapsala ji do plánu. Kamarádovi chce poslat nárys, půdorys a bokorys zprava. Co má nakreslit?"
+  uvaha="V plánu je spodní řada vpředu."
+  pohledy={{ typ: 'stavba', plan: [[1, 3, 2], [1, 0, 2]] }}
+  odpoved="Nárys má výšky 1, 3, 2, bokorys zprava 2, 3 a v půdorysu chybí jedno políčko vpředu uprostřed. Stavba má 9 krychliček."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Kolik krychliček se vejde"
+  uloha="Znáš jen nárys a bokorys (zprava) stavby z krychliček. Kolik nejvíc krychliček může mít?"
+  pohledy={{ typ: 'nejvic', narys: [2, 1, 3], bokorys: [1, 3] }}
+  odpoved="Stavba může mít nejvíc 9 krychliček. Stejné pohledy ale může mít i stavba, která jich má méně."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Náčrt bedny"
+  uloha="Bedna je zepředu široká 60 cm, hluboká 40 cm a vysoká 30 cm. Načrtni ji ve volném rovnoběžném promítání v měřítku 1 : 10."
+  uvaha="Rozměry zmenši podle měřítka: šířka $60 : 10 = 6$, hloubka $40 : 10 = 4$ a výška $30 : 10 = 3$, vše v centimetrech. Dozadu vede hloubka."
+  pohledy={{ typ: 'nacrt', z: { druh: 'kvadr', a: 6, b: 4, c: 3 } }}
+  odpoved="Přední stěna bude obdélník 6 cm × 3 cm a hrany dozadu budou na papíře měřit $4 : 2 = 2$, tedy 2 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Tužka"
+  uloha="Neořezaná tužka má tvar šestibokého hranolu. Přeřízneš ji kolmo na její délku. Jaký tvar má plocha řezu?"
+  uvaha="Rovina kolmá na délku tužky je rovnoběžná s podstavou."
+  pohledy={{ typ: 'rez', z: { druh: 'hranol', n: 6, r: 1.6, v: 3.4 }, jak: 'rovnobezny' }}
+  odpoved="Řez je šestiúhelník, stejný jako konec tužky."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Nárys a bokorys musí být stejně vysoké, nárys a půdorys stejně široké. A když si nejsi jistý/jistá, vezmi do ruky krabičku, plechovku nebo pár kostek a podívej se na ně ze správné strany.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Šest čtverců je vždycky krychle.** &nbsp; Síť má šest čtverců, takže krychli určitě složím ✗<br />
+Záleží, jak jsou čtverce poskládané. Šest čtverců v jedné řadě krychli nesloží, dva by se překryly a dvě stěny by chyběly ✓
+
+**2. Sousední místo protějších.** &nbsp; Čtverce, které v síti leží těsně vedle sebe, budou na krychli proti sobě ✗<br />
+Vedle sebe zůstanou i na krychli. Proti sobě skončí ty, mezi kterými je v řadě právě jeden další ✓
+
+**3. Nárys a půdorys naopak.** &nbsp; Nárys válce je kruh ✗<br />
+Nárys je pohled zepředu, u stojícího válce tedy obdélník. Kruh je půdorys ✓
+
+**4. Sčítání věží za sebou.** &nbsp; Ve sloupci stojí věže vysoké 3 a 2, sečtu je a v nárysu nakreslím výšku 5 ✗<br />
+Věže se nesčítají, vyšší z nich určuje obrys. V nárysu je výška 3 ✓
+
+**5. Hrany dozadu ve skutečné délce.** &nbsp; Hrana krychle měří 4 cm, šikmou úsečku nakreslím také 4 cm dlouhou ✗<br />
+Hrany dozadu se zkracují na polovinu, tady na $4 : 2 = 2$, tedy 2 cm ✓
+
+**6. Plášť válce podle průměru.** &nbsp; Podstava má průměr 4 cm, plášť v síti bude široký 4 cm ✗<br />
+Plášť se musí obtočit kolem celé podstavy. Potřebuješ obvod, $3{,}14 \cdot 4 = 12{,}56$, tedy asi 12,6 cm ✓
+
+**7. Řez podle obrázku.** &nbsp; Na obrázku vypadá řez krychle rovnoběžný s podstavou jako kosodélník, je to tedy kosodélník ✗<br />
+Náčrt vodorovné plochy zkresluje. Ve skutečnosti je řez čtverec stejný jako podstava ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Vyber, co potřebuješ, a zadej údaje. Kalkulačka nakreslí pohledy, síť, náčrt i řez a ukáže každý krok. Nejdřív to zkus sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaPohledy client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Bokorys je i tady vždy pohled zprava.
+
+<Procvicovani client:visible sada="pohledy" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od sítě tělesa po slovní úlohu.
+
+<KontrolniTest client:visible sada="pohledy" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/povrch-a-objem-krychle-a-kvadru/`}>povrch a objem krychle a kvádru</a> (téma 2.21) a <a href={`${base}temata/kruh-a-kruznice/`}>kruh a kružnice</a> (téma 2.23).
+- **Souvisí:** <a href={`${base}temata/povrch-a-objem-hranolu/`}>hranol</a> (téma 2.22), <a href={`${base}temata/povrch-a-objem-valce/`}>válec</a> (téma 2.25) a <a href={`${base}temata/jehlan-kuzel-koule/`}>jehlan, kužel a koule</a> (téma 2.26). Tam se naučíš jejich povrch a objem počítat.

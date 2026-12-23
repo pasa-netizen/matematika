@@ -32,6 +32,7 @@
 //     a jeho síť.“, „Vytvoří síť krychle a kvádru.“
 // Výsledky testy porovnávají s příklady ze zdrojů (telesa.test.ts).
 
+import type { ObrazekMesh, ObrazekPohledu, ObrazekStavby, TelesoNacrt, TelesoZ } from './pohledy.ts';
 import type { Krok } from './zlomky.ts';
 import { delR, kratR, P10, plusR, porovnejR, prectiCislo, r, rozvoj, texR, zalom, type R } from './mocniny-deseti.ts';
 import { jednotka, prectiUdaj, zaokrouhli, type Jednotka } from './jednotky.ts';
@@ -586,6 +587,16 @@ export interface ObrazekT {
   sitKuzele?: ObrazekSiteKuzele;
   /** koule nebo polokoule (téma 2.26) */
   koule?: ObrazekKoule;
+  /** těleso počítané v souřadnicích, i s řezem a pojmenovanými body (téma 2.36) */
+  mesh?: ObrazekMesh;
+  /** stavba z krychliček a její plán (téma 2.36) */
+  stavba?: ObrazekStavby;
+  /** pohledy nebo obrázky vedle sebe s popisky (téma 2.36) */
+  pohledy?: ObrazekPohledu;
+  /** síť tělesa rozložená do roviny (téma 2.36) */
+  sitTelesa?: { z: TelesoZ };
+  /** náčrt ve volném rovnoběžném promítání po daný krok (téma 2.36) */
+  nacrt?: { z: TelesoNacrt; krok: number };
 }
 
 const fmt = (x: R, j: Jednotka | null) => textL(x, j);

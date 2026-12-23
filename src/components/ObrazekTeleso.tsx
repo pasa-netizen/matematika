@@ -12,6 +12,7 @@ import type { ObrazekHranolu, ObrazekSiteHranolu } from '../lib/hranoly';
 import type { ObrazekSiteValce, ObrazekValce } from '../lib/valec';
 import type { ObrazekJehlanu, ObrazekKoule, ObrazekKuzele, ObrazekSiteJehlanu, ObrazekSiteKuzele } from '../lib/jehlan-kuzel-koule';
 import { Popisek } from './ObrazekObsah';
+import { NacrtSvg, ObrStavby, PohledySvg, SitTelesaSvg, TelesoSvg } from './ObrazekPohledy';
 
 const f = (x: number) => x.toFixed(1);
 const body = (b: Bod[]) => b.map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
@@ -897,6 +898,11 @@ export default function ObrazekTeleso({ o }: { o: ObrazekT }) {
       {o.kuzel && <Kuzel o={o.kuzel} />}
       {o.sitKuzele && <SitKuzele o={o.sitKuzele} />}
       {o.koule && <Koule o={o.koule} />}
+      {o.mesh && <TelesoSvg o={o.mesh} />}
+      {o.stavba && <ObrStavby o={o.stavba} />}
+      {o.sitTelesa && <SitTelesaSvg z={o.sitTelesa.z} />}
+      {o.nacrt && <NacrtSvg z={o.nacrt.z} krok={o.nacrt.krok} />}
+      {o.pohledy && <PohledySvg o={o.pohledy} />}
     </figure>
   );
 }

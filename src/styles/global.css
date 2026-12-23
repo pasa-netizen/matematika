@@ -1698,6 +1698,81 @@ p {
   stroke-dasharray: 5 4;
 }
 
+/* sítě, pohledy a řezy těles (ObrazekPohledy.tsx, téma 2.36) */
+.ot-rezplocha {
+  fill: var(--accent);
+  fill-opacity: 0.38;
+  stroke: none;
+}
+.ot-rezcara {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.ot-rezskryta {
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.ot-bod {
+  fill: var(--accent);
+}
+.ot-tecka {
+  fill: var(--ink);
+}
+.ot-smer path {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.8;
+}
+.obrazek-teleso .ot-smer text {
+  font-size: 12.5px;
+}
+.ot-pomocna {
+  stroke: var(--ink-3);
+  stroke-width: 1.3;
+}
+.ot-nova {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+.ot-svetlysev {
+  stroke: var(--frac-a-soft);
+  stroke-width: 0.8;
+}
+.ot-pruhl {
+  fill-opacity: 0.92;
+}
+.ot-stavba,
+.ot-pohledy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px 22px;
+}
+.ot-stavba svg {
+  flex: 0 1 auto;
+}
+.obrazek-teleso .ot-stavba svg + svg {
+  margin-top: 0;
+}
+.ot-stavba svg,
+.ot-pohled svg {
+  margin: 0;
+}
+.ot-pohled {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.obrazek-teleso * + .ot-pohledy,
+.obrazek-teleso .ot-stavba + * {
+  margin-top: 12px;
+}
+
 /* jízdní řád (JizdniRad.tsx, téma 2.17) */
 .jizdni-rad {
   margin: 12px 0;

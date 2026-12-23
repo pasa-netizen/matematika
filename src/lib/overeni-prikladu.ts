@@ -1,4 +1,4 @@
-// Společná kontrola vygenerovaných příkladů pro testy generátorů (témata 2.34 a 2.35).
+// Společná kontrola vygenerovaných příkladů pro testy generátorů (témata 2.34 až 2.36).
 
 import assert from 'node:assert/strict';
 import { postupSediSOdpovedi, prostyText, texSpravne, zkontrolujOdpoved, type Priklad } from './priklad.ts';
@@ -11,6 +11,7 @@ export function napisOdpoved(p: Priklad): string {
   const o = p.odpoved;
   if (o.typ === 'volba') return String(o.spravne);
   if (o.typ === 'anoNe') return o.ano ? 'ano' : 'ne';
+  if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'velicina') return o.hodnota.replace('.', ',');
   if (o.typ === 'uhel') return `${rozloz(o.s).d}°`;
   throw new Error(`neočekávaný typ odpovědi ${o.typ}`);
@@ -43,6 +44,7 @@ export function overPriklad(p: Priklad) {
       if (/[∈∩∪∥⊥∢↦↔△₀-₉]/.test(m)) assert.equal(prostyText(`\\text{${m}}`, 99), m, p.id);
     }
   }
+  if (o.typ === 'cislo') assert.ok(p.reseni.at(-1)!.reseni.zaverTex === String(o.hodnota), `${p.id}: závěr není ${o.hodnota}`);
   if (o.typ === 'uhel') {
     assert.ok(o.s > 0 && o.s < 180 * STUPEN, p.id);
     for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, `${rozloz(rd.s).d}°`).zprava, rd.zprava, p.id);

@@ -52,6 +52,7 @@ import { generuj as genShodnost } from './generator-shodnost.ts';
 import { generuj as genKonstrukce } from './generator-konstrukce.ts';
 import { generuj as genMnoziny } from './generator-mnoziny.ts';
 import { generuj as genPolohaKruznic } from './generator-poloha-kruznic.ts';
+import { generuj as genPohledy } from './generator-pohledy.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1201,6 +1202,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vezmi si papír na náčrtky a kalkulačku na odmocniny. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky piš bez jednotky, úhly ve stupních (třeba 65).',
+  },
+  pohledy: {
+    generuj: genPohledy,
+    popisUrovni: {
+      1: 'Těleso podle sítě, je to síť krychle?, tvar nárysu, půdorysu a bokorysu základních těles, názvy pohledů, počet krychliček.',
+      2: 'Pohledy na stavby z krychliček, těleso podle tří pohledů, protější stěny v síti, délky a skryté hrany v náčrtu, počet stěn, hran a vrcholů.',
+      3: 'Síť hranolu, jehlanu, válce a kužele, rozměry pláště, tvar a obsah řezu, nejvíc krychliček podle dvou pohledů, tvrzení, slovní úlohy.',
+    },
+    klic: 'procvicovani-pohledy',
+    dovednost: 'Tělesa v prostoru ovládáš: poznáš síť, určíš nárys, půdorys a bokorys, víš, jak těleso načrtnout, a určíš tvar řezu.',
+    test: [
+      { u: 1, typ: 'sitTelesa' },
+      { u: 1, typ: 'pohledTelesa' },
+      { u: 2, typ: 'pohledStavby' },
+      { u: 2, typ: 'protejsi' },
+      { u: 2, typ: 'nacrt' },
+      { u: 3, typ: 'sit' },
+      { u: 3, typ: 'rez' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vezmi si papír na náčrtky. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Bokorys je tu vždy pohled zprava. Délky piš bez jednotky, desetinné číslo s čárkou (2,5).',
   },
 } satisfies Record<string, Sada>;
 
