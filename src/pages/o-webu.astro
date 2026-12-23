@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
 ---
 <Base title="O webu" description="Jak web vznikl, z čeho vychází a jak ho používat.">
-  <div class="wrap o-webu">
+  <div class="wrap textova">
     <h1>O webu</h1>
     <p class="perex">
       Web pomáhá žákům 2. stupně ZŠ naučit se matematiku samostatně, třeba doma. U každého tématu je výklad krok
@@ -42,22 +43,21 @@ import Base from '../layouts/Base.astro';
     </ul>
     <p>Pod políčkem pro odpověď se hned ukazuje, jak web tvůj zápis přečetl.</p>
 
-    <h2>Soukromí</h2>
+    <h2 id="ai">Jak web vzniká</h2>
     <p>
-      Web nesbírá žádné osobní údaje a nepoužívá sledovací nástroje. Tvoje skóre v procvičování a nastavení
-      (ročník, světlý/tmavý režim) se ukládá jen ve tvém prohlížeči.
+      Výklad, úlohy i kalkulačky na tomto webu vznikly převážně s pomocí umělé inteligence (AI). Výpočty v kalkulačkách
+      a generátorech úloh kontrolují automatické testy. Přesto se může objevit chyba. Když na nějakou
+      narazíš, <a href={`${base}kontakt/`}>dej vědět</a>.
+    </p>
+
+    <h2>Soukromí a kontakt</h2>
+    <p>
+      Co web ukládá, najdeš na stránce <a href={`${base}soukromi/`}>Soukromí</a>. Kdo web provozuje, je na
+      stránce <a href={`${base}kontakt/`}>Kontakt</a>.
     </p>
   </div>
 </Base>
 <style>
-  .o-webu {
-    max-width: calc(var(--prose) + 32px);
-    padding-top: 32px;
-  }
-  .perex {
-    font-size: 1.15rem;
-    color: var(--ink-2);
-  }
   .chip-novy {
     background: var(--accent-soft);
     color: var(--accent);

@@ -19,7 +19,9 @@ const pocetHotovych = temata.filter((t) => hotova.has(t.id)).length;
         a kalkulačku, která ukáže celý postup.
       </p>
       <p class="hero-stav">
-        Hotová témata: <strong>{pocetHotovych}</strong> z {temata.length}. Další přibývají.
+        {pocetHotovych === temata.length
+          ? <Fragment>Všech <strong>{temata.length}</strong> témat 2. stupně je hotových.</Fragment>
+          : <Fragment>Hotová témata: <strong>{pocetHotovych}</strong> z {temata.length}. Další přibývají.</Fragment>}
       </p>
     </div>
   </section>

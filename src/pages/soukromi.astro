@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { provozovatel as p } from '../data/provozovatel';
+import { reklamyZapnute } from '../data/reklama';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Soukromí" description="Jaké údaje web ukládá, k čemu slouží a jaká máš práva.">
+  <div class="wrap textova">
+    <h1>Soukromí</h1>
+    <p class="perex">
+      Na webu se neregistruješ a nikde nevyplňuješ jméno ani e-mail. Tady najdeš, co se přesto ukládá a proč.
+    </p>
+
+    <h2>Kdo za údaje odpovídá</h2>
+    <p>Správcem údajů je provozovatel webu: {p.jmeno}. Všechny údaje o něm jsou na stránce <a href={`${base}kontakt/`}>Kontakt</a>.</p>
+
+    <h2>Co se ukládá ve tvém prohlížeči</h2>
+    <ul>
+      <li>tvoje skóre v procvičování,</li>
+      <li>vybraný ročník a filtr hotových témat,</li>
+      <li>světlý nebo tmavý režim.</li>
+    </ul>
+    <p>
+      Tyhle údaje zůstávají jen v tvém zařízení a web je nikam neposílá. Smažeš je v nastavení prohlížeče tím,
+      že vymažeš data webu.
+    </p>
+
+    <h2>Co zaznamenává hosting</h2>
+    <p>
+      Stránky jsou uložené ve službě GitHub Pages. Ta při návštěvě z bezpečnostních důvodů zaznamená tvoji IP adresu.
+      Podrobnosti popisuje <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">prohlášení GitHubu o soukromí</a> (anglicky).
+    </p>
+
+    {reklamyZapnute ? (
+      <Fragment>
+        <h2>Reklamy a cookies</h2>
+        <p>
+          Web je zdarma a jeho provoz platí reklamy. Dodává je společnost Seznam.cz, a. s., přes službu Seznam Partner
+          a další reklamní systémy, které jsou do ní zapojené. Reklamní systémy můžou s tvým souhlasem ukládat cookies
+          a zpracovávat třeba IP adresu, údaje o zařízení a navštívené stránky, aby vybraly a změřily reklamu.
+        </p>
+        <p>
+          O souhlasu rozhoduješ v okně, které se ukáže při první návštěvě. Je v něm i seznam všech firem a účelů.
+          Souhlas je dobrovolný a web ti bude fungovat stejně, i když ho nedáš.
+        </p>
+        <p>
+          <strong>Ještě ti nebylo 15 let?</strong> Pak o souhlasu nemůžeš podle zákona rozhodnout sám/sama. Zavolej k tomu
+          rodiče, nebo souhlas odmítni.
+        </p>
+        <p>
+          Rozhodnutí můžeš kdykoli změnit: <a href="?cmpscreen" class="cmpfooterlink cmpfooterlinkcmp">otevřít nastavení souhlasů</a>.
+          Jak s údaji zachází Seznam.cz, popisuje jeho stránka o <a href="https://o.seznam.cz/ochrana-udaju/">ochraně údajů</a>.
+        </p>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <h2>Reklamy a cookies</h2>
+        <p>Web teď nezobrazuje reklamy, nepoužívá cookies ani nástroje na měření návštěvnosti.</p>
+      </Fragment>
+    )}
+
+    <h2>Tvoje práva</h2>
+    <p>
+      Můžeš se zeptat, jaké údaje o tobě provozovatel má, a chtít jejich opravu, výmaz nebo omezení zpracování.
+      Můžeš proti zpracování vznést námitku a udělený souhlas kdykoli odvolat. Stačí napsat na
+      adresu ze stránky <a href={`${base}kontakt/`}>Kontakt</a>. Když se ti zdá, že se s údaji zachází špatně, můžeš podat stížnost
+      u <a href="https://uoou.gov.cz/">Úřadu pro ochranu osobních údajů</a>.
+    </p>
+  </div>
+</Base>
