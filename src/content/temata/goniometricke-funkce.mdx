@@ -1,0 +1,314 @@
+---
+tema: "2.39"
+nazev: Goniometrické funkce ostrého úhlu
+popis: Poznáš protilehlou a přilehlou odvěsnu, naučíš se sinus, kosinus a tangens jako poměry stran a pomocí kalkulačky vypočítáš strany i úhly pravoúhlého trojúhelníku. Využiješ to u stínu, žebříku, střechy i stoupání silnice.
+---
+import ModelGoniometrie from '../../components/ModelGoniometrie';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaGoniometrie from '../../components/KalkulackaGoniometrie';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>pojmenovat strany pravoúhlého trojúhelníku podle úhlu: <strong>protilehlá</strong> a <strong>přilehlá odvěsna</strong>, <strong>přepona</strong>,</li>
+    <li>zapsat <strong>sinus, kosinus</strong> a <strong>tangens</strong> ostrého úhlu jako poměr dvou stran,</li>
+    <li>vypočítat <strong>stranu</strong>, když znáš úhel a jednu stranu,</li>
+    <li>vypočítat <strong>úhel</strong>, když znáš dvě strany,</li>
+    <li>použít to u stínu, žebříku, střechy nebo stoupání silnice.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/pythagorova-veta/`}>Pythagorovu větu</a> (téma 2.24) a <a href={`${base}temata/podobnost/`}>podobnost trojúhelníků</a> (téma 2.38). Budeš potřebovat kalkulačku s tlačítky sin, cos a tan. Téma je <strong>rozšíření</strong>: nové RVP ho na základní škole výslovně nepožaduje, některé školy ho ale v 9. ročníku učí a na střední škole ho využiješ.</p>
+</div>
+
+## Strany podle úhlu
+
+Slunce svítí pod úhlem $35^\circ$ a strom má stín dlouhý 12 m. Jak je strom vysoký? Strom, stín a paprsek tvoří pravoúhlý trojúhelník. Znáš v něm jen jednu stranu, takže Pythagorova věta nepomůže. Znáš ale **úhel**, a ten rozhoduje o tom, v jakém poměru strany jsou.
+
+Nejdřív se domluvíme, jak strany pojmenovat. Vyber si jeden ostrý úhel, třeba $\alpha$:
+
+- **přepona** leží naproti pravému úhlu, je to nejdelší strana,
+- **protilehlá odvěsna** leží naproti úhlu $\alpha$,
+- **přilehlá odvěsna** se úhlu $\alpha$ dotýká: spolu s přeponou tvoří jeho ramena.
+
+<ModelGoniometrie client:visible vychozi="strany" />
+
+Jména odvěsen záleží na tom, **ze kterého úhlu se díváš**. Odvěsna protilehlá k $\alpha$ je přilehlá k $\beta$ a naopak.
+
+## Sinus, kosinus a tangens
+
+Všechny pravoúhlé trojúhelníky, které mají stejný ostrý úhel, jsou si **podobné** (věta uu). Jejich strany jsou proto ve stejném poměru, ať je trojúhelník malý, nebo velký. Vyzkoušej si to: měň přeponu a sleduj čísla vpravo, potom změň úhel.
+
+<ModelGoniometrie client:visible vychozi="pomery" />
+
+Poměr dvou stran závisí **jen na úhlu**. Tři takové poměry mají svá jména:
+
+<div class="tabulka-obal">
+
+| Funkce | Poměr | V trojúhelníku $ABC$ s pravým úhlem u $C$ |
+| --- | --- | --- |
+| **sinus** | protilehlá odvěsna : přepona | $\sin \alpha = \frac{a}{c}$ |
+| **kosinus** | přilehlá odvěsna : přepona | $\cos \alpha = \frac{b}{c}$ |
+| **tangens** | protilehlá odvěsna : přilehlá odvěsna | $\tg \alpha = \frac{a}{b}$ |
+
+</div>
+
+Říká se jim **goniometrické funkce**: každému ostrému úhlu přiřadí jedno číslo. Zápis $\sin \alpha$ čteme „sinus alfa“. Není to násobení, slovo $\sin$ bez úhlu nic neznamená. Tangens se na kalkulačkách a v angličtině píše $\tan$.
+
+Když znáš délky stran, hodnoty prostě vypočítáš jako zlomek:
+
+<ResenyPriklad goniometrie={{ typ: 'hodnota', fce: 'sin', strany: { prot: '3', pril: '4', prep: '5' }, jednotka: 'cm' }} />
+
+Kosinus stejného úhlu je $\frac{4}{5} = 0{,}8$ a tangens $\frac{3}{4} = 0{,}75$. Když strana, kterou potřebuješ, chybí, dopočítej ji Pythagorovou větou:
+
+<ResenyPriklad goniometrie={{ typ: 'hodnota', fce: 'tg', strany: { prot: '5', prep: '13' }, jednotka: 'cm' }} />
+
+### Jak velká čísla vycházejí
+
+Odvěsna je vždy kratší než přepona. Proto je **sinus i kosinus ostrého úhlu mezi 0 a 1**. Tangens porovnává dvě odvěsny a může být i větší než 1. Posouvej úhel a sleduj, co roste a co klesá:
+
+<ModelGoniometrie client:visible vychozi="prubeh" />
+
+<div class="tabulka-obal">
+
+| Úhel | sin | cos | tg |
+| --- | --- | --- | --- |
+| 10° | 0,17 | 0,98 | 0,18 |
+| 20° | 0,34 | 0,94 | 0,36 |
+| 30° | 0,50 | 0,87 | 0,58 |
+| 40° | 0,64 | 0,77 | 0,84 |
+| 50° | 0,77 | 0,64 | 1,19 |
+| 60° | 0,87 | 0,50 | 1,73 |
+| 70° | 0,94 | 0,34 | 2,75 |
+| 80° | 0,98 | 0,17 | 5,67 |
+
+</div>
+
+Sloupec pro kosinus je sloupec pro sinus čtený odspodu. Protilehlá odvěsna k jednomu ostrému úhlu je totiž přilehlá ke druhému a oba úhly mají dohromady $90^\circ$:
+
+$$
+\sin \alpha = \cos (90^\circ - \alpha)
+$$
+
+Třeba $\sin 20^\circ = \cos 70^\circ$.
+
+### Tři hodnoty k zapamatování
+
+- $\sin 30^\circ = 0{,}5$: rozděl rovnostranný trojúhelník výškou. Proti úhlu $30^\circ$ leží **polovina** strany a přeponou je celá strana.
+- $\cos 60^\circ = 0{,}5$: je to stejný trojúhelník, jen se díváš z druhého úhlu.
+- $\tg 45^\circ = 1$: pravoúhlý trojúhelník s úhlem $45^\circ$ má obě odvěsny stejně dlouhé.
+
+## Počítání na kalkulačce
+
+Úhly se dají měřit i v jiných jednotkách než ve stupních, a proto nejdřív zkontroluj, že je kalkulačka nastavená na **stupně**. Na displeji má být **D** nebo **DEG**, ne R (RAD) ani G (GRAD).
+
+**Rychlá zkouška:** zadej $\sin 30^\circ$. Musí vyjít přesně $0{,}5$. Když vyjde $-0{,}988$, počítá kalkulačka v radiánech.
+
+- **Z úhlu na hodnotu:** tlačítka sin, cos, tan. Na některých kalkulačkách se úhel píše až za funkci, na jiných před ni.
+- **Z hodnoty na úhel:** opačná tlačítka **sin⁻¹, cos⁻¹, tan⁻¹**. Obvykle se zapínají klávesou SHIFT, 2nd nebo INV.
+
+<ResenyPriklad goniometrie={{ typ: 'kalkulacka', fce: 'sin', uhel: '37', mist: 4 }} />
+
+<ResenyPriklad goniometrie={{ typ: 'zpet', fce: 'cos', hodnota: '0,8' }} />
+
+## Výpočet strany
+
+Když znáš **ostrý úhel a jednu stranu**, dopočítáš obě zbývající. Rozhodni se podle toho, které dvě strany jsou ve hře (známá a hledaná):
+
+- protilehlá odvěsna a přepona → **sinus**,
+- přilehlá odvěsna a přepona → **kosinus**,
+- obě odvěsny → **tangens**.
+
+### Neznámá v čitateli: násobíš
+
+<ResenyPriklad goniometrie={{ typ: 'strana', uhel: '35', znam: 'prep', x: '8', hledam: 'prot', jednotka: 'cm' }} />
+
+### Neznámá ve jmenovateli: dělíš
+
+Když hledáš přeponu nebo přilehlou odvěsnu pomocí tangens, vyjde neznámá ve jmenovateli. Nejdřív rovnici neznámou vynásob, pak vyděl hodnotou funkce:
+
+<ResenyPriklad goniometrie={{ typ: 'strana', uhel: '50', znam: 'pril', x: '6', hledam: 'prep', jednotka: 'cm' }} />
+
+<ResenyPriklad goniometrie={{ typ: 'strana', uhel: '40', znam: 'prot', x: '12', hledam: 'pril', jednotka: 'cm', v: 'BAC' }} />
+
+Zaokrouhluj **až výsledek**. Dokud počítáš, nech v kalkulačce celou hodnotu funkce.
+
+## Výpočet úhlu
+
+Když znáš **dvě strany**, vypočítej jejich poměr a na kalkulačce najdi úhel, který k němu patří:
+
+<ResenyPriklad goniometrie={{ typ: 'uhel', strany: { prot: '4', pril: '7' }, jednotka: 'cm' }} />
+
+Přesnější výsledek můžeš zapsat na desetiny stupně nebo na minuty. Kalkulačka ukáže desetinné číslo, na minuty ho převedeš stejně jako v tématu <a href={`${base}temata/uhly/`}>Úhly</a>: desetinnou část vynásobíš 60.
+
+<ResenyPriklad goniometrie={{ typ: 'uhel', strany: { prot: '6', prep: '10' }, presnost: 'minuty', jednotka: 'cm' }} />
+
+## Celý trojúhelník
+
+Ze dvou údajů, z nichž aspoň jeden je strana, vypočítáš v pravoúhlém trojúhelníku všechno. Druhý ostrý úhel je nejsnazší: oba ostré úhly mají dohromady $90^\circ$.
+
+<ResenyPriklad goniometrie={{ typ: 'trojuhelnik', c: '10', alfa: '40', jednotka: 'cm' }} />
+
+Obě odvěsny jsme počítali ze **zadané** přepony, ne jednu z druhé. Zaokrouhlení první strany tak nepokazí tu druhou. Pythagorova věta se hodí jako kontrola: $6{,}4^2 + 7{,}7^2 = 100{,}25$, a to je skoro přesně $10^2 = 100$.
+
+## Když trojúhelník není pravoúhlý
+
+Sinus, kosinus a tangens jako poměry stran platí **jen v pravoúhlém trojúhelníku**. Jiný trojúhelník si nejdřív rozděl výškou na dva pravoúhlé. U rovnoramenného jsou oba shodné a výška půlí základnu:
+
+<ResenyPriklad goniometrie={{ typ: 'rovnoramenny', zaklad: '10', rameno: '8', hledam: 'uhel', jednotka: 'cm' }} />
+
+Výška pomůže i k obsahu. Stačí znát dvě strany a úhel, který svírají:
+
+<ResenyPriklad goniometrie={{ typ: 'obsah', b: '8', c: '10', uhel: '40', jednotka: 'cm' }} />
+
+## Stoupání v procentech
+
+Dopravní značka „stoupání 12 %“ říká, že silnice vystoupá o 12 m na každých 100 m **vodorovně**. Výška a vodorovná vzdálenost jsou odvěsny, a proto je stoupání vlastně **tangens** úhlu silnice:
+
+<ResenyPriklad goniometrie={{ typ: 'stoupani', procenta: '12' }} />
+
+Procenta a stupně tedy nejsou totéž. Stoupání 100 % není svislá stěna: na 100 m vodorovně vystoupáš o 100 m, a to je úhel $45^\circ$.
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Hledám stranu</div>
+  <ol>
+    <li><strong>Nakresli</strong> pravoúhlý trojúhelník, vyznač pravý úhel a známý ostrý úhel.</li>
+    <li><strong>Pojmenuj</strong> známou a hledanou stranu: protilehlá, přilehlá, přepona.</li>
+    <li><strong>Vyber funkci</strong>, která je spojuje: sinus, kosinus, nebo tangens.</li>
+    <li><strong>Vyjádři</strong> neznámou: je v čitateli → násob, je ve jmenovateli → děl.</li>
+    <li>Vypočítej ve stupních (DEG), <strong>zaokrouhli až výsledek</strong> a zkontroluj, že přepona vyšla nejdelší.</li>
+  </ol>
+</div>
+
+<div class="box box-postup">
+  <div class="box-title">Hledám úhel</div>
+  <ol>
+    <li>Pojmenuj dvě známé strany vzhledem k hledanému úhlu a vyber funkci.</li>
+    <li>Vypočítej <strong>poměr</strong> stran.</li>
+    <li>Použij <strong>sin⁻¹, cos⁻¹</strong> nebo <strong>tan⁻¹</strong> a zaokrouhli.</li>
+    <li>Druhý ostrý úhel dopočítej do $90^\circ$.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Než se podíváš na řešení, zkus každou úlohu vyřešit sám/sama. Vždy si nakresli pravoúhlý trojúhelník a zapiš do něj, co znáš.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Stín stromu"
+  uloha="Slunce svítí pod úhlem $35^\circ$ a strom vrhá na rovnou zem stín dlouhý 12 m. Jak je strom vysoký?"
+  uvaha="Výška stromu $v$ leží naproti úhlu, stín $s$ se ho dotýká. Obě strany jsou odvěsny."
+  goniometrie={{ typ: 'strana', uhel: '35', znam: 'pril', x: '12', hledam: 'prot', jmena: { prot: 'v', pril: 's' }, jednotka: 'm' }}
+  odpoved="Strom je vysoký asi 8,4 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Bezpečný žebřík"
+  uloha="Podle předpisů o bezpečnosti práce nesmí být sklon opřeného žebříku menší než $2{,}5 : 1$. Na 1 m od zdi tedy musí připadat aspoň 2,5 m výšky. Jaký nejmenší úhel může žebřík svírat se zemí?"
+  uvaha="Výška $v$ je protilehlá odvěsna, vzdálenost od zdi $x$ přilehlá."
+  goniometrie={{ typ: 'uhel', strany: { prot: '2,5', pril: '1' }, jmena: { prot: 'v', pril: 'x' }, jednotka: 'm', presnost: 'desetiny' }}
+  odpoved="Žebřík musí se zemí svírat úhel aspoň asi 68,2°."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Jak vysoká je věž"
+  uloha="Stojíš 30 m od věže a oči máš ve výšce 1,6 m. Vrchol věže vidíš pod úhlem $40^\circ$ nad vodorovným směrem (výškový úhel). Jak vysoká je věž?"
+  uvaha="Pravoúhlý trojúhelník začíná ve výšce očí. Nejdřív vypočítáš část věže nad očima $x$ ze vzdálenosti $d$."
+  goniometrie={{ typ: 'strana', uhel: '40', znam: 'pril', x: '30', hledam: 'prot', jmena: { prot: 'x', pril: 'd' }, jednotka: 'm', oci: '1,6 m' }}
+  odpoved="Část nad očima má asi 25,2 m. Věž je vysoká $25{,}2 + 1{,}6 = 26{,}8\ \text{m}$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Loď a maják"
+  uloha="Z vrcholu majáku 45 m nad hladinou je vidět loď pod úhlem $15^\circ$ pod vodorovným směrem (hloubkový úhel). Jak daleko je loď od paty majáku? Zaokrouhli na metry."
+  uvaha="Vodorovný směr a hladina jsou rovnoběžné, proto je u lodě stejný úhel (střídavé úhly). Výška majáku $v$ leží naproti němu, vzdálenost $d$ je přilehlá odvěsna."
+  goniometrie={{ typ: 'strana', uhel: '15', znam: 'prot', x: '45', hledam: 'pril', jmena: { prot: 'v', pril: 'd' }, jednotka: 'm', mist: 0, hloubkovy: true }}
+  odpoved="Loď je od paty majáku asi 168 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Sjezdovka"
+  uloha="Sjezdovka je dlouhá 1 200 m a její horní konec je o 300 m výš než dolní. Pod jakým úhlem průměrně klesá?"
+  uvaha="Délka sjezdovky $l$ se měří po svahu, je to přepona. Převýšení $h$ je protilehlá odvěsna."
+  goniometrie={{ typ: 'uhel', strany: { prot: '300', prep: '1200' }, jmena: { prot: 'h', prep: 'l' }, jednotka: 'm' }}
+  odpoved="Sjezdovka klesá průměrně pod úhlem asi 14°."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Střecha"
+  uloha="Dům je široký 10 m a jeho sedlová střecha má na obou stranách sklon $35^\circ$. Jak dlouhá je šikmá hrana střechy od okapu k hřebeni?"
+  uvaha="Štít střechy je rovnoramenný trojúhelník. Základna je šířka domu, rameno je hledaná hrana."
+  goniometrie={{ typ: 'rovnoramenny', zaklad: '10', uhel: '35', hledam: 'r', jednotka: 'm' }}
+  odpoved="Hrana střechy měří asi 6,1 m."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 7: Pozemek"
+  uloha="Trojúhelníkový pozemek má dvě strany dlouhé 40 m a 55 m a svírají úhel $62^\circ$. Jaký má obsah? Zaokrouhli na metry čtvereční."
+  uvaha="Výšku na delší stranu vypočítáš z pravoúhlého trojúhelníku, ve kterém je strana 40 m přeponou."
+  goniometrie={{ typ: 'obsah', b: '40', c: '55', uhel: '62', jednotka: 'm', mist: 0 }}
+  odpoved="Pozemek má obsah asi 971 m²."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Přepona musí být vždy nejdelší. Odvěsny porovnej podle úhlu: když je menší než $45^\circ$, je protilehlá odvěsna kratší než přilehlá, když je větší, je delší. Stín stromu při slunci $35^\circ$ tedy musí být delší než strom. Pomůže i náčrtek ve správném poměru.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Prohozené odvěsny.** &nbsp; Odvěsna $a$ leží naproti úhlu $\alpha$ a já píšu, že $\frac{a}{c}$ je kosinus ✗<br />
+Protilehlá odvěsna patří k sinu: $\sin \alpha = \frac{a}{c}$. U úhlu $\beta$ je to obráceně, tam je $a$ přilehlá ✓
+
+**2. Kalkulačka v radiánech.** &nbsp; Sinus 30° mi vyšel záporně, asi −0,988, a počítám s tím dál ✗<br />
+Sinus ostrého úhlu je vždy mezi 0 a 1. Přepni kalkulačku na stupně (DEG), pak vyjde $\sin 30^\circ = 0{,}5$ ✓
+
+**3. Násobení místo dělení.** &nbsp; Ze vztahu $\sin 30^\circ = \frac{5}{c}$ počítám $5 \cdot 0{,}5 = 2{,}5$ a mám délku přepony ✗<br />
+Neznámá je ve jmenovateli: $c = \frac{5}{\sin 30^\circ} = \frac{5}{0{,}5} = 10$. Přepona musí být delší než odvěsna 5 ✓
+
+**4. Předčasné zaokrouhlení.** &nbsp; $\sin 12^\circ$ zaokrouhlím na $0{,}2$ a sjezdovce dlouhé 1 500 m vypočítám převýšení $1\,500 \cdot 0{,}2 = 300\ \text{m}$, a to je málo ✗<br />
+S celou hodnotou v kalkulačce vyjde $1\,500 \cdot \sin 12^\circ \doteq 312\ \text{m}$. Zaokrouhluje se až výsledek ✓
+
+**5. Tlačítko sin místo sin⁻¹.** &nbsp; Vím, že $\sin \alpha = 0{,}6$, a tak zadám sin 0,6 ✗<br />
+Hledáš úhel, a proto potřebuješ opačné tlačítko sin⁻¹. Vyjde $\alpha \doteq 37^\circ$ a zkouška sedí: $\sin 37^\circ \doteq 0{,}602$ ✓
+
+**6. Dvojnásobný úhel, dvojnásobný sinus.** &nbsp; Sinus 30° je 0,5, a tak je sinus 60° dvakrát větší, tedy 1 ✗<br />
+Sinus není přímo úměrný úhlu. Správně je $\sin 60^\circ \doteq 0{,}866$ ✓
+
+**7. Trojúhelník, který není pravoúhlý.** &nbsp; V trojúhelníku se stranami 8, 8 a 10 cm počítám kosinus úhlu u základny jako $\frac{10}{8}$, tedy základna děleno rameno ✗<br />
+Nejdřív trojúhelník rozděl výškou. Přilehlá odvěsna je jen polovina základny: $\cos \alpha = \frac{5}{8} = 0{,}625$ ✓
+
+**8. Procenta místo stupňů.** &nbsp; Silnice se stoupáním 12 % svírá s vodorovnou rovinou úhel 12° ✗<br />
+Procenta jsou tangens úhlu: $\tg \alpha = 0{,}12$, a tak je $\alpha \doteq 6{,}8^\circ$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Kalkulačka vypočítá stranu, úhel i celý pravoúhlý trojúhelník, hodnoty funkcí, stoupání, rovnoramenný trojúhelník a obsah. Nejdřív počítej sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaGoniometrie client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně mají stejná jména jako u ostatních témat: *Na začátku*, *Na cestě* a *Splněno*. Připrav si kalkulačku nastavenou na stupně. Délky a úhly piš bez jednotky a zaokrouhli je tak, jak říká zadání.
+
+<Procvicovani client:visible sada="goniometrie" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od poměru stran po slovní úlohu.
+
+<KontrolniTest client:visible sada="goniometrie" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), <a href={`${base}temata/podobnost/`}>podobnost</a> (téma 2.38) a <a href={`${base}temata/uhly/`}>úhly</a> (téma 2.27).
+- **Potom:** <a href={`${base}temata/jehlan-kuzel-koule/`}>jehlan a kužel</a> (téma 2.26), kde ze sklonu stěny vypočítáš výšku tělesa. Na střední škole se sinus, kosinus a tangens rozšíří i na úhly větší než $90^\circ$.
+- **Souvisí:** <a href={`${base}temata/procenta/`}>procenta</a> (téma 2.47), která potřebuješ u stoupání, a <a href={`${base}temata/uhly/`}>převod desetinných stupňů na minuty</a> (téma 2.27).

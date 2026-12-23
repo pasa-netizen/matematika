@@ -3,12 +3,14 @@
 import assert from 'node:assert/strict';
 import { postupSediSOdpovedi, prostyText, texSpravne, zkontrolujOdpoved, type Priklad } from './priklad.ts';
 import { zkontrolujTex } from './overeni-tex.ts';
-import { rozloz, STUPEN } from './uhly.ts';
+import { rozloz, STUPEN, type TvarUhlu } from './uhly.ts';
 import type { Zlomek } from './zlomky.ts';
 
 export const json = (x: unknown) => JSON.stringify(x, (_k, v) => (typeof v === 'bigint' ? String(v) : v));
 
 const zlomekText = (z: Zlomek) => (z.j === 1 ? String(z.c) : `${z.c}/${z.j}`);
+
+const napisUhel = (s: number, tvar: TvarUhlu) => (tvar === 'desetinne' ? String(s / STUPEN).replace('.', ',') : `${rozloz(s).d}°`);
 
 export function napisOdpoved(p: Priklad): string {
   const o = p.odpoved;
@@ -17,7 +19,8 @@ export function napisOdpoved(p: Priklad): string {
   if (o.typ === 'velicina') return o.hodnota.replace('.', ',');
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'mrizka') return o.vzor;
-  if (o.typ === 'uhel') return `${rozloz(o.s).d}°`;
+  if (o.typ === 'desetinne') return (o.hodnota.n / 10 ** o.hodnota.d).toFixed(o.mist ?? o.hodnota.d).replace('.', ',');
+  if (o.typ === 'uhel') return napisUhel(o.s, o.tvar);
   if (o.typ === 'bodSite') return `${o.x};${o.y}`;
   if (o.typ === 'bod') return `[${zlomekText(o.x)}; ${zlomekText(o.y)}]`;
   if (o.typ === 'hodnota') return zlomekText(o.hodnota);
@@ -64,7 +67,7 @@ export function overPriklad(p: Priklad) {
   }
   if (o.typ === 'uhel') {
     assert.ok(o.s > 0 && o.s < 180 * STUPEN, p.id);
-    for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, `${rozloz(rd.s).d}°`).zprava, rd.zprava, p.id);
+    for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, napisUhel(rd.s, o.tvar)).zprava, rd.zprava, p.id);
   }
   if (o.typ === 'velicina') {
     const x = Number(o.hodnota);
@@ -72,7 +75,7 @@ export function overPriklad(p: Priklad) {
     assert.ok(x > 0, p.id);
     const f = (y: number) => zkontrolujOdpoved(o, String(Math.round(y * 1000) / 1000).replace('.', ',')).stav;
     if (tol) for (const s of [-1, 1]) assert.equal(f(x + s * tol), 'spravne', `${p.id}: mez ${s}`);
-    for (const s of [-1, 1]) if (x + s * 1.5 * tol - 0.01 > 0) assert.equal(f(x + s * (1.5 * tol + 0.01)), 'spatne', `${p.id}: za mezí ${s}`);
+    for (const s of [-1, 1]) if (x + s * 1.5 * tol - 0.01 > 0) assert.ok(['spatne', ...(o.zaokrouhleno ? ['zkratit'] : [])].includes(f(x + s * (1.5 * tol + 0.01))), `${p.id}: za mezí ${s}`);
     for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, rd.hodnota.replace('.', ',')).zprava, rd.zprava, p.id);
   }
 }

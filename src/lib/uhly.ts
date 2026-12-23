@@ -178,7 +178,7 @@ export interface RadaUhlu {
 const SPRAVNE: Hodnoceni = { stav: 'spravne', zprava: 'Správně!' };
 const SPATNE = 'To není správně. Zkus to znovu, nebo si nech poradit.';
 
-export function zkontrolujUhel(spravne: number, tvar: TvarUhlu, vstup: string, rady: RadaUhlu[] = []): Hodnoceni {
+export function zkontrolujUhel(spravne: number, tvar: TvarUhlu, vstup: string, rady: RadaUhlu[] = [], zaokrouhleno?: { cele: number; krok: number }): Hodnoceni {
   const p = prectiUhel(vstup, tvar === 'minuty' ? 'minuty' : 'stupne');
   if (!p) {
     return {
@@ -188,7 +188,14 @@ export function zkontrolujUhel(spravne: number, tvar: TvarUhlu, vstup: string, r
   }
   if (Math.abs(p.s - spravne) > 1e-6) {
     const rada = rady.find((x) => Math.abs(x.s - p.s) < 1e-6);
-    return { stav: 'spatne', zprava: rada ? rada.zprava : SPATNE };
+    if (rada) return { stav: 'spatne', zprava: rada.zprava };
+    if (zaokrouhleno) {
+      const { cele, krok } = zaokrouhleno;
+      const naco = krok === STUPEN ? 'na celé stupně' : krok === STUPEN / 10 ? 'na desetiny stupně' : 'na minuty';
+      if (Math.abs(p.s % krok) > 1e-6 && Math.abs(p.s - cele) <= krok / 10) return { stav: 'zkratit', zprava: `Hodnota sedí, ale úhel ještě zaokrouhli ${naco}.` };
+      if (Math.abs(p.s - spravne) <= krok * 1.0001) return { stav: 'spatne', zprava: `Jsi blízko, ale zaokrouhlení ${naco} nesedí. Zkontroluj první číslici, kterou vynecháváš.` };
+    }
+    return { stav: 'spatne', zprava: SPATNE };
   }
   if (tvar === 'minuty') {
     return p.zapis === 'minuty' ? SPRAVNE : { stav: 'zkratit', zprava: 'Hodnota sedí, ale napiš ji jen v minutách: 1° = 60′.' };

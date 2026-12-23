@@ -32,12 +32,16 @@ const krat = (a: Q, b: Q) => q(a.c * b.c, a.j * b.j);
 const deleno = (a: Q, b: Q) => q(a.c * b.j, a.j * b.c);
 const naCislo = (a: Q) => Number(a.c) / Number(a.j);
 
+/** Goniometrické funkce úhlu ve stupních (téma 2.39). */
+type Fce = 'sin' | 'cos' | 'tg';
+
 type Token =
   | { t: 'num'; v: Q }
   | { t: 'op'; v: string }
   | { t: 'frac' }
   | { t: 'sqrt'; k: number }
   | { t: 'pi' }
+  | { t: 'fce'; v: Fce }
   | { t: '^' }
   | { t: '(' }
   | { t: ')' }
@@ -76,6 +80,13 @@ function tokenizuj(s: string): Token[] {
     if (/^\\pi(?![a-zA-Z])/.test(s.slice(i))) {
       out.push({ t: 'pi' });
       i += 3;
+      continue;
+    }
+    // sinus, kosinus a tangens (téma 2.39): úhel je ve stupních, hodnota se počítá přibližně
+    const fce = /^\\(sin|cos|tg)(?![a-zA-Z])/.exec(s.slice(i));
+    if (fce) {
+      out.push({ t: 'fce', v: fce[1] as Fce });
+      i += fce[0].length;
       continue;
     }
     if (s.startsWith('\\cdot', i)) {
@@ -124,6 +135,8 @@ interface Aritmetika<T> {
   odmocnina: (a: T, k: number) => T;
   /** číslo π */
   pi: () => T;
+  /** goniometrická funkce úhlu ve stupních */
+  gon: (f: Fce, a: T) => T;
 }
 
 /** k-tá odmocnina z nezáporného celého čísla, když je celá, jinak null. */
@@ -163,6 +176,12 @@ const PRESNE: Aritmetika<Q> = {
   pi: () => {
     throw new Iracionalni();
   },
+  gon: (f, a) => {
+    // jediné ostré úhly s racionální hodnotou i velikostí ve stupních: sin 30° = cos 60° = 1/2, tg 45° = 1
+    if (a.j === 1n && ((f === 'sin' && a.c === 30n) || (f === 'cos' && a.c === 60n))) return q(1, 2);
+    if (a.j === 1n && f === 'tg' && a.c === 45n) return q(1);
+    throw new Iracionalni();
+  },
 };
 
 const PRIBLIZNE: Aritmetika<number> = {
@@ -182,6 +201,11 @@ const PRIBLIZNE: Aritmetika<number> = {
     return k === 2 ? Math.sqrt(a) : k === 3 ? Math.cbrt(a) : Math.sign(a) * Math.abs(a) ** (1 / k);
   },
   pi: () => Math.PI,
+  gon: (f, a) => {
+    const x = (a * Math.PI) / 180;
+    if (f === 'tg' && Math.abs(Math.cos(x)) < 1e-12) throw new Neexistuje();
+    return f === 'sin' ? Math.sin(x) : f === 'cos' ? Math.cos(x) : Math.tan(x);
+  },
 };
 
 function vyhodnotTokeny<T>(tok: Token[], A: Aritmetika<T>): T {
@@ -271,10 +295,21 @@ function vyhodnotTokeny<T>(tok: Token[], A: Aritmetika<T>): T {
         return A.plus(A.cislo(x.v), zlomek());
       }
       // 2\sqrt{3} i 10\pi jsou součiny
-      if (peek()?.t === 'sqrt' || peek()?.t === 'pi') return A.krat(A.cislo(x.v), mocnina());
+      if (peek()?.t === 'sqrt' || peek()?.t === 'pi' || peek()?.t === 'fce') return A.krat(A.cislo(x.v), mocnina());
       return A.cislo(x.v);
     }
     if (x.t === 'pi') return A.pi();
+    if (x.t === 'fce') {
+      // \sin^2 35^\circ je (\sin 35^\circ)^2; jiný exponent (sin^{-1}) se neověřuje
+      let n = 1;
+      if (peek()?.t === '^') {
+        ber();
+        const e = ber();
+        if (e?.t !== 'num' || e.v.j !== 1n || e.v.c !== 2n) throw new NelzeVyhodnotit('exponent funkce');
+        n = 2;
+      }
+      return A.mocnina(A.gon(x.v, zaklad()), n);
+    }
     if (x.t === 'frac') return zlomek();
     if (x.t === 'sqrt') {
       const y = peek();
@@ -444,7 +479,7 @@ function normalizuj(s: string): string {
   return prepisUhly(s)
     .replace(/\\begin\{[a-z]+\}(\{[^}]*\})?|\\end\{[a-z]+\}/g, ' ')
     // stupně (téma 2.40): 90^\circ je číslo 90, úhly se porovnávají jako čísla (°C zůstává jednotkou)
-    .replace(/\^\s*\{?\s*\\circ\s*\}?(?!\s*\\?\s*\\text\{\s*C)|°(?!\s*C)/g, ' ')
+    .replace(/\^\s*(?:\{\s*\\circ\s*\}|\\circ)(?!\s*\\?\s*\\text\{\s*C)|°(?!\s*C)/g, ' ')
     // zalomený řetěz rovností (aligned): „a &= b \\ &= c“ je pořád jeden řetěz a = b = c
     .replace(/\\\\\s*&\s*(?=[=<>≐]|\\doteq|\\le|\\ge|\\ne)/g, ' ')
     .replace(/&\s*(?=[=<>≐]|\\doteq|\\le|\\ge|\\ne)/g, '')
@@ -479,7 +514,7 @@ function normalizuj(s: string): string {
  */
 function prepisUhly(s: string): string {
   const MEZ = String.raw`(?:\\[,;:!]|\\ |\s)*`;
-  const STUPNE = String.raw`(\d+)\s*\^\s*\{?\s*\\circ\s*\}?`;
+  const STUPNE = String.raw`(\d+)\s*\^\s*(?:\{\s*\\circ\s*\}|\\circ)`;
   const MIN = String.raw`(\d+)\s*'(?!')`;
   const VT = String.raw`(\d+)\s*''`;
   return s

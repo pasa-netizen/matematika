@@ -1390,6 +1390,58 @@ p {
   stroke: var(--ink-2);
   stroke-width: 1.5;
 }
+/* goniometrické funkce: strany podle úhlu (ObrazekGonio.tsx, ModelGoniometrie.tsx, téma 2.39) */
+.og-plocha {
+  fill: var(--frac-a-soft);
+  fill-opacity: 0.45;
+}
+.og-obrys {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.og-zvyrazneni {
+  fill: var(--frac-a-soft);
+}
+.og-strana {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.og-prot {
+  stroke: var(--frac-b);
+  stroke-width: 4;
+}
+.og-pril {
+  stroke: var(--frac-a);
+  stroke-width: 4;
+}
+.og-prep {
+  stroke: var(--frac-c);
+  stroke-width: 4;
+}
+.og-uhel {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.og-pravy {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+.og-pomocna {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.og-popisek-uhlu {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
 /* shodnost trojúhelníků: dva trojúhelníky, čárky a oblouky shodných prvků (ObrazekShodnost.tsx, téma 2.32) */
 .obrazek-shodnost-rada {
   display: flex;

@@ -85,6 +85,8 @@ import { resKP, type ZadaniKP } from '../lib/kruznice-poloha';
 import { resPT, type ZadaniPT } from '../lib/promitani';
 import { resSou as resSour, type ZadaniSou as ZadaniSour } from '../lib/souradnice';
 import ObrazekShodnost from './ObrazekShodnost';
+import ObrazekGonio from './ObrazekGonio';
+import { resGon, type ObrazekG, type ZadaniG as ZadaniGon } from '../lib/goniometrie';
 import ObrazekPodobnost from './ObrazekPodobnost';
 import { resP as resPodob, type ObrazekPd, type ZadaniP as ZadaniPodob } from '../lib/podobnost';
 import { resS as resShod, type ObrazekS, type ZadaniS as ZadaniShod } from '../lib/shodnost';
@@ -278,6 +280,10 @@ interface Props {
   podobnost?: ZadaniPodob;
   /** u podobnosti: obrázek místo výchozího, nebo false (bez obrázku) */
   obrazekPodobnost?: ObrazekPd | false;
+  /** goniometrické funkce (téma 2.39), např. {{ typ: 'strana', uhel: '35', znam: 'prep', x: '8', hledam: 'prot', jednotka: 'cm' }}, {{ typ: 'uhel', strany: { prot: '3', pril: '4' } }}, {{ typ: 'stoupani', procenta: '12' }} */
+  goniometrie?: ZadaniGon;
+  /** u goniometrických funkcí: obrázek místo výchozího, nebo false (bez obrázku) */
+  obrazekGon?: ObrazekG | false;
   /** konstrukce (téma 2.33), např. {{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '6', AC: '4' }, u: { A: '50' } }}, {{ typ: 'osaUsecky', delka: '6' }} */
   konstrukce?: ZadaniKon;
   /** množiny bodů a Thaletova kružnice (téma 2.34), např. {{ typ: 'mnozina', druh: 'thalet', delka: '6' }}, {{ typ: 'spolecne', ab: '6', podminky: [{ stejne: true }, { pravy: true }] }} */
@@ -334,6 +340,7 @@ export default function ResenyPriklad(props: Props) {
   let obrazekC: ObrazekC | undefined;
   let obrazekS: ObrazekS | undefined;
   let obrazekPd: ObrazekPd | undefined;
+  let obrazekGon: ObrazekG | undefined;
   if (props.konstrukce) {
     const x = resKon(props.konstrukce);
     r = x.r;
@@ -356,6 +363,11 @@ export default function ResenyPriklad(props: Props) {
     r = x.r;
     titulek = x.titulek;
     obrazekZ = props.obrazekZobrazeni === false ? undefined : props.obrazekZobrazeni ?? x.obrazek;
+  } else if (props.goniometrie) {
+    const x = resGon(props.goniometrie);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekGon = props.obrazekGon === false ? undefined : props.obrazekGon ?? x.obrazek;
   } else if (props.podobnost) {
     const x = resPodob(props.podobnost);
     r = x.r;
@@ -747,6 +759,7 @@ export default function ResenyPriklad(props: Props) {
       {obrazekC && <ObrazekCtyruhelnik o={obrazekC} />}
       {obrazekS && <ObrazekShodnost o={obrazekS} />}
       {obrazekPd && <ObrazekPodobnost o={obrazekPd} />}
+      {obrazekGon && <ObrazekGonio o={obrazekGon} />}
       {props.jizdniRad && <JizdniRad j={props.jizdniRad} />}
       {dilky && <Dilky d={dilky} ukazDilek />}
       {graf && <GrafUmernosti g={graf} />}

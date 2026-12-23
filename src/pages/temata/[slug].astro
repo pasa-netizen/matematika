@@ -46,14 +46,20 @@ const ovuTexty = rvpTexty as Record<string, string>;
 
         <section class="rvp-vazba">
           <h2 id="rvp">Co o tom říká RVP</h2>
-          <p>Téma naplňuje tento očekávaný výsledek učení z revidovaného RVP ZV:</p>
-          <ul>
-            {tema.ovu.map((k) => (
-              <li>
-                <a href={rvpOdkaz(k)} rel="noopener" target="_blank">{k}</a>: {ovuTexty[k]}
-              </li>
-            ))}
-          </ul>
+          {tema.ovu.length > 0 ? (
+            <Fragment>
+              <p>Téma naplňuje tento očekávaný výsledek učení z revidovaného RVP ZV:</p>
+              <ul>
+                {tema.ovu.map((k) => (
+                  <li>
+                    <a href={rvpOdkaz(k)} rel="noopener" target="_blank">{k}</a>: {ovuTexty[k]}
+                  </li>
+                ))}
+              </ul>
+            </Fragment>
+          ) : (
+            <p>Tohle téma je rozšíření. Revidovaný RVP ZV ho mezi povinnými výsledky učení výslovně nemá, některé školy ho ale učí.</p>
+          )}
         </section>
       </article>
     </div>

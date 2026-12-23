@@ -17,6 +17,7 @@ import ObrazekZobrazeni from './ObrazekZobrazeni';
 import ObrazekCtyruhelnik from './ObrazekCtyruhelnik';
 import ObrazekShodnost from './ObrazekShodnost';
 import ObrazekPodobnost from './ObrazekPodobnost';
+import ObrazekGonio from './ObrazekGonio';
 import ObrazekKonstrukce from './ObrazekKonstrukce';
 import ZapisKonstrukce from './ZapisKonstrukce';
 import VolbaBodu from './VolbaBodu';
@@ -117,6 +118,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.obrazekCtyruhelnik && <ObrazekCtyruhelnik o={p.obrazekCtyruhelnik} />}
         {p.obrazekShodnost && <ObrazekShodnost o={p.obrazekShodnost} />}
         {p.obrazekPodobnost && <ObrazekPodobnost o={p.obrazekPodobnost} />}
+        {p.obrazekGon && <ObrazekGonio o={p.obrazekGon} />}
         {p.zapisKonstrukce && <ZapisKonstrukce z={p.zapisKonstrukce} />}
         {p.obrazekKonstrukce && <ObrazekKonstrukce o={p.obrazekKonstrukce} />}
         {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
@@ -154,6 +156,7 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.obrazekCtyruhelnik && <ObrazekCtyruhelnik o={p.obrazekCtyruhelnik} />}
         {p.obrazekShodnost && <ObrazekShodnost o={p.obrazekShodnost} />}
         {p.obrazekPodobnost && <ObrazekPodobnost o={p.obrazekPodobnost} />}
+        {p.obrazekGon && <ObrazekGonio o={p.obrazekGon} />}
         {p.zapisKonstrukce && <ZapisKonstrukce z={p.zapisKonstrukce} />}
         {p.obrazekKonstrukce && <ObrazekKonstrukce o={p.obrazekKonstrukce} />}
       {p.jizdniRad && <JizdniRad j={p.jizdniRad} />}
@@ -299,7 +302,7 @@ export function PoleOdpovedi({
         zakazano={zakazano}
         stitek={stitek}
         cteni={o.tvar === 'minuty' ? 'uhelMin' : 'uhel'}
-        placeholder={o.tvar === 'minuty' ? "např. 420'" : o.tvar === 'desetinne' ? 'např. 12,75' : "např. 37° 25' nebo 37 25"}
+        placeholder={o.tvar === 'minuty' ? "např. 420'" : o.tvar === 'desetinne' ? 'např. 12,75' : o.zaokrouhleno ? 'např. 52' : "např. 37° 25' nebo 37 25"}
       />
     );
   }
