@@ -107,7 +107,8 @@ function kresli(t: TrojObr, P: Trojice<Bod>, w: number, klic: string, legenda: s
       const M = stred(X, Y);
       let nn: Bod = jedn([-(Y[1] - X[1]), Y[0] - X[0]]);
       if (nn[0] * (M[0] - G[0]) + nn[1] * (M[1] - G[1]) < 0) nn = krat(nn, -1);
-      const pos = plus(M, krat(nn, n ? 17 : 13));
+      // u svislých stran posuň popisek o půl šířky textu, aby nešel přes čáru
+      const pos = plus(M, krat(nn, (n ? 17 : 13) + Math.abs(nn[0]) * Math.max(0, pop.length * 4 - 8)));
       nad.push(<Text key={`${klic}st${i}`} p={pos} t={pop} cls={pop.includes('?') ? 'otr-popisek otr-nezname' : 'otr-popisek'} w={w} />);
     }
   }
@@ -130,7 +131,7 @@ function kresli(t: TrojObr, P: Trojice<Bod>, w: number, klic: string, legenda: s
         kratky = m[2].includes('?') ? `${m[1]} = ?` : m[1];
       }
       const b = jedn(plus(jedn(minus(X, V)), jedn(minus(Y, V))));
-      nad.push(<Text key={`${klic}ut${i}`} p={plus(V, krat(b, kratky.length > 3 ? 40 : 32))} t={kratky} cls={kratky.includes('?') ? 'otr-popisek otr-nezname' : 'otr-jmeno-uhlu'} w={w} />);
+      nad.push(<Text key={`${klic}ut${i}`} p={plus(V, krat(b, Math.min(kratky.length > 3 ? 40 : 32, Math.max(20, 0.42 * Math.min(delka(minus(X, V)), delka(minus(Y, V)))))))} t={kratky} cls={kratky.includes('?') ? 'otr-popisek otr-nezname' : 'otr-jmeno-uhlu'} w={w} />);
     }
   }
   for (let i = 0; i < 3; i++) {
@@ -148,14 +149,25 @@ function kresli(t: TrojObr, P: Trojice<Bod>, w: number, klic: string, legenda: s
 }
 
 const OKRAJ = 34;
+/** Rámeček jednoho trojúhelníku u podobných trojúhelníků: vejde se na šířku telefonu bez zmenšení. */
+const [PEVNA_S, PEVNA_V] = [236, 210];
+/** Okraj vlevo a vpravo u nich: vejde se tam popisek svislé strany. */
+const OKRAJ_X = 46;
 
 /** Měřítko, aby se body vešly do rámečku sirka × vyska. */
-function prizpusob(body: Bod[], maxS: number, maxV: number) {
+function prizpusob(body: Bod[], maxS: number, maxV: number, okrajX = OKRAJ) {
   const xs = body.map((p) => p[0]);
   const ys = body.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const m = Math.min((maxS - 2 * OKRAJ) / Math.max(x1 - x0, 1e-9), (maxV - 2 * OKRAJ) / Math.max(y1 - y0, 1e-9));
+  const m = Math.min((maxS - 2 * okrajX) / Math.max(x1 - x0, 1e-9), (maxV - 2 * OKRAJ) / Math.max(y1 - y0, 1e-9));
   return { x0, x1, y0, y1, m };
+}
+
+/** Ze směrů nahoru, vlevo, vpravo, dolů ten, který je nejdál od všech ramen (směrů stran) ve vrcholu. */
+function volnySmer(ramena: Bod[]): Bod {
+  const blizko = (d: Bod) => Math.max(...ramena.map((u) => u[0] * d[0] + u[1] * d[1]));
+  const smery: Bod[] = [[0, -1], [-1, 0], [1, 0], [0, 1]];
+  return smery.reduce((a, b) => (blizko(b) < blizko(a) - 0.05 ? b : a));
 }
 
 interface Props {
@@ -189,17 +201,19 @@ export default function ObrazekShodnost({ o, popis, meritko, pod }: Props) {
     const uz = new Set<string>();
     const prvky: JSX.Element[] = [];
     const nad: JSX.Element[] = [];
-    // společný vrchol více trojúhelníků: popisek směrem od všech, u vrcholu uprostřed nahoru
+    // společný vrchol více trojúhelníků: popisek směrem od všech, u vrcholu uprostřed do nejvolnějšího směru
     const soucty = new Map<string, Bod>();
+    const ramena = new Map<string, Bod[]>();
     for (const t of o.troj) {
       const P = t.body.map(S);
       const G = tez(P);
       P.forEach((p, i) => {
         const k = `${t.v[i]}@${f(p[0])},${f(p[1])}`;
         soucty.set(k, plus(soucty.get(k) ?? [0, 0], jedn(minus(p, G))));
+        ramena.set(k, [...(ramena.get(k) ?? []), ...P.filter((_, j) => j !== i).map((q) => jedn(minus(q, p)))]);
       });
     }
-    const smery = new Map<string, Bod>([...soucty].map(([k, v]) => [k, delka(v) < 0.5 ? [0, -1] : jedn(v)]));
+    const smery = new Map<string, Bod>([...soucty].map(([k, v]) => [k, delka(v) < 0.5 ? volnySmer(ramena.get(k)!) : jedn(v)]));
     o.troj.forEach((t, k) => {
       const x = kresli(t, t.body.map(S) as Trojice<Bod>, M.sirka, `t${k}`, legenda, uz, smery);
       prvky.push(...x.prvky);
@@ -213,22 +227,25 @@ export default function ObrazekShodnost({ o, popis, meritko, pod }: Props) {
           {nad}
         </svg>
         <Legenda l={legenda} />
+        {o.poznamka && <p class="obrazek-poznamka">{o.poznamka}</p>}
       </div>
     );
   }
   // vedle sebe, každý ve svém obrázku, ale ve stejném měřítku
-  const m = Math.min(...o.troj.map((t) => prizpusob(t.body, 290, 210).m));
-  return (
-    <div class="obrazek-shodnost-rada" role="img" aria-label={popis ?? aria(o)}>
+  const [maxS, maxV] = o.stejneMeritko ? [PEVNA_S, PEVNA_V] : [290, 210];
+  const ox = o.stejneMeritko ? OKRAJ_X : OKRAJ;
+  const m = Math.min(...o.troj.map((t) => prizpusob(t.body, maxS, maxV, ox).m));
+  const rada = (
+    <div class={`obrazek-shodnost-rada${o.stejneMeritko ? ' obrazek-rada-pevna' : ''}`} role="img" aria-label={popis ?? aria(o)}>
       {o.troj.map((t, k) => {
-        const z = prizpusob(t.body, 290, 210);
-        const sirka = (z.x1 - z.x0) * m + 2 * OKRAJ;
+        const z = prizpusob(t.body, maxS, maxV, ox);
+        const sirka = (z.x1 - z.x0) * m + 2 * ox;
         const vyska = (z.y1 - z.y0) * m + 2 * OKRAJ;
-        const S = (p: Bod): Bod => [(p[0] - z.x0) * m + OKRAJ, vyska - ((p[1] - z.y0) * m + OKRAJ)];
+        const S = (p: Bod): Bod => [(p[0] - z.x0) * m + ox, vyska - ((p[1] - z.y0) * m + OKRAJ)];
         const l: string[] = [];
         const x = kresli(t, t.body.map(S) as Trojice<Bod>, sirka, `t${k}`, l, new Set());
         return (
-          <figure key={k} class="obrazek-trojuhelnik obrazek-shodnost" style={{ maxWidth: `${Math.round(sirka)}px` }}>
+          <figure key={k} class="obrazek-trojuhelnik obrazek-shodnost" style={o.stejneMeritko ? { width: `${Math.round(sirka)}px` } : { maxWidth: `${Math.round(sirka)}px` }}>
             <svg viewBox={`0 0 ${f(sirka)} ${f(vyska)}`} aria-hidden="true">
               {x.prvky}
               {x.nad}
@@ -239,6 +256,13 @@ export default function ObrazekShodnost({ o, popis, meritko, pod }: Props) {
         );
       })}
     </div>
+  );
+  if (!o.poznamka) return rada;
+  return (
+    <>
+      {rada}
+      <p class="obrazek-poznamka">{o.poznamka}</p>
+    </>
   );
 }
 

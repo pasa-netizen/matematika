@@ -1348,6 +1348,48 @@ p {
   fill-opacity: 0.55;
   stroke: none;
 }
+/* podobnost: obdélníky, stín a zrcadlo, útvary v síti (ObrazekPodobnost.tsx, téma 2.38) */
+.opd-obdelnik {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.opd-sit {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.opd-a {
+  fill: var(--frac-a-soft);
+}
+.opd-b {
+  fill: var(--frac-b-soft);
+}
+.opd-zeme {
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+}
+.opd-predmet {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.opd-stin {
+  stroke: var(--ink-3);
+  stroke-width: 6;
+}
+.opd-paprsek {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 4;
+}
+.opd-zrcadlo {
+  stroke: var(--frac-a);
+  stroke-width: 6;
+}
+.opd-uhel {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
 /* shodnost trojúhelníků: dva trojúhelníky, čárky a oblouky shodných prvků (ObrazekShodnost.tsx, téma 2.32) */
 .obrazek-shodnost-rada {
   display: flex;
@@ -1360,6 +1402,16 @@ p {
 .obrazek-shodnost-rada .obrazek-trojuhelnik {
   flex: 1 1 140px;
   margin: 0;
+}
+.obrazek-rada-pevna .obrazek-trojuhelnik {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+.obrazek-poznamka {
+  margin: 2px 0 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-2);
 }
 .obrazek-shodnost figcaption {
   font-weight: 700;

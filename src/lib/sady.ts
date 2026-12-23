@@ -49,6 +49,7 @@ import { generuj as genOsova } from './generator-osova.ts';
 import { generuj as genShodnosti } from './generator-shodnosti.ts';
 import { generuj as genCtyruhelniky } from './generator-ctyruhelniky.ts';
 import { generuj as genShodnost } from './generator-shodnost.ts';
+import { generuj as genPodobnost } from './generator-podobnost.ts';
 import { generuj as genKonstrukce } from './generator-konstrukce.ts';
 import { generuj as genMnoziny } from './generator-mnoziny.ts';
 import { generuj as genPolohaKruznic } from './generator-poloha-kruznic.ts';
@@ -1245,6 +1246,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vezmi si čtverečkovaný papír a kresli si. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Souřadnice piš v hranaté závorce, třeba [2; -3].',
+  },
+  podobnost: {
+    generuj: genPodobnost,
+    popisUrovni: {
+      1: 'Podobný útvar ve čtvercové síti, které útvary jsou podobné vždycky, poměr podobnosti, odpovídající strany a vrcholy, délka z poměru.',
+      2: 'Jsou trojúhelníky podobné a podle které věty (uu, sus, sss)?, zápis podobnosti, strana a úhel z podobnosti, obdélníky, měřítko modelu a plánu.',
+      3: 'Věta Ssu a kdy podobnost nejde rozhodnout, obvod a obsah, trojúhelník proťatý rovnoběžkou, tvrzení, slovní úlohy: stín, zrcadlo, pyramida, plán, rybník.',
+    },
+    klic: 'procvicovani-podobnost',
+    dovednost: 'Podobnost ovládáš: poznáš podobné útvary, rozhodneš podle vět uu, sus, sss a Ssu, dopočítáš délky i obsahy a změříš výšku podle stínu.',
+    test: [
+      { u: 1, typ: 'sit' },
+      { u: 1, typ: 'pomer' },
+      { u: 1, typ: 'odpovidajici' },
+      { u: 2, typ: 'rozhodni' },
+      { u: 2, typ: 'strana' },
+      { u: 2, typ: 'meritko' },
+      { u: 3, typ: 'obsah' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vezmi si papír na náčrtky a kalkulačku. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky a obsahy piš bez jednotky.',
   },
 } satisfies Record<string, Sada>;
 
