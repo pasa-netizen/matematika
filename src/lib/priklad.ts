@@ -19,6 +19,7 @@ import { zkontrolujHodnoty, type GrafZadani, type HlaskyHodnot } from './umernos
 import { zkontrolujVyraz, type DruhVzoru } from './vyrazy.ts';
 import { zkontrolujMnohoclen, type ChybaOdpovedi, type DlazdiceZadani } from './mnohocleny.ts';
 import { zkontrolujSoucin } from './rozklad.ts';
+import { zkontrolujKorenL, zkontrolujLom } from './lomene-vyrazy.ts';
 import { zkontrolujKoren, zkontrolujVzorec, type VahyZadani } from './rovnice.ts';
 import type { PohybObrazek } from './slovni-rovnice.ts';
 import { zkontrolujNer, type FormaNer, type Mnozina, type OsaNer } from './nerovnice.ts';
@@ -112,6 +113,10 @@ export type Odpoved =
   | { typ: 'soucin'; vyraz: string; tex: string; vzorce?: boolean; chyby?: ChybaOdpovedi[] }
   /** kořen lineární rovnice, např. „3“ nebo „x = 3“; rovnice je zápis zadání (u špatné odpovědi ukáže zkoušku); tex je „x = 3“ (téma 2.52) */
   | { typ: 'koren'; rovnice: string; hodnota: Zlomek; tex: string }
+  /** lomený výraz (téma 2.56): jeden zlomek v základním tvaru */
+  | { typ: 'lomeny'; vyraz: string; tex: string; chyby?: ChybaOdpovedi[] }
+  /** řešení rovnice s neznámou ve jmenovateli (téma 2.56); null = rovnice nemá řešení */
+  | { typ: 'korenL'; rovnice: string; hodnota: Zlomek | null; tex: string }
   /** veličina vyjádřená ze vzorce, např. „s/t“ nebo „v = s/t“; musí se rovnat výrazu vyraz pro všechna čísla; tex je „v = \frac{s}{t}“ (téma 2.52) */
   | { typ: 'vzorec'; nezname: string; vyraz: string; tex: string; chyby?: ChybaOdpovedi[] }
   /** řešení nerovnice: nerovnost „x < 3“, interval „(-∞; 3)“, ℝ nebo ∅; forma říká, v jakém tvaru má být; u formy osa žák vyznačí řešení na ose v rozsahu osa; nerovnice je zadání (u špatné odpovědi ukáže dosazení); tex je správný zápis (téma 2.54) */
@@ -282,6 +287,8 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'vyraz') return zkontrolujVyraz(o.vyraz, s);
   if (o.typ === 'mnohoclen') return zkontrolujMnohoclen(o.vyraz, s, o.chyby);
   if (o.typ === 'soucin') return zkontrolujSoucin(o.vyraz, s, { vzorce: o.vzorce, chyby: o.chyby });
+  if (o.typ === 'lomeny') return zkontrolujLom(o.vyraz, s, o.chyby);
+  if (o.typ === 'korenL') return zkontrolujKorenL(o.rovnice, o.hodnota, s);
   if (o.typ === 'koren') return zkontrolujKoren(o.rovnice, o.hodnota, s);
   if (o.typ === 'vzorec') return zkontrolujVzorec(o.nezname, o.vyraz, s, o.chyby);
   if (o.typ === 'nerovnice') return zkontrolujNer(o, s);
@@ -610,7 +617,7 @@ export function texSpravne(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'anoNe') return o.ano ? '\\text{ano}' : '\\text{ne}';
   if (o.typ === 'volba') return `\\text{${o.moznosti[o.spravne]}}`;
-  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod' || o.typ === 'predpisNK' || o.typ === 'vypis' || o.typ === 'pst' || o.typ === 'uhel' || o.typ === 'mrizka' || o.typ === 'bodSite') return o.tex;
+  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'lomeny' || o.typ === 'korenL' || o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'bod' || o.typ === 'predpisNK' || o.typ === 'vypis' || o.typ === 'pst' || o.typ === 'uhel' || o.typ === 'mrizka' || o.typ === 'bodSite') return o.tex;
   if (o.typ === 'seznam') return o.hodnoty.join(', ');
   if (o.typ === 'celaSeznam' || o.typ === 'poradi') return seznamTex(o.hodnoty);
   if (o.typ === 'poradiQ') return o.tex ?? o.hodnoty.map((z) => tex(z)).join(';\\; ');
@@ -638,8 +645,8 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'porovnani') return !!r.zaverTex && r.zaverTex.includes(` ${o.znak} `);
   if (o.typ === 'anoNe') return !!r.zaverTex && r.zaverTex.startsWith(o.ano ? '\\text{Ano' : '\\text{Ne');
   if (o.typ === 'volba') return !!r.zaverTex && r.zaverTex.startsWith(`\\text{${o.moznosti[o.spravne]}`);
-  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
-  if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'predpisNK') return r.zaverTex === o.tex;
+  if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin' || o.typ === 'lomeny') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
+  if (o.typ === 'koren' || o.typ === 'korenL' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'predpisNK') return r.zaverTex === o.tex;
   if (o.typ === 'bod' || o.typ === 'vypis') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
   if (o.typ === 'uhel' && o.zaokrouhleno) return !!r.zaverTex && r.zaverTex.endsWith(`\\doteq ${o.tex}`);
   if (o.typ === 'pst' || o.typ === 'uhel') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.tex}`);

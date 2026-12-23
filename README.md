@@ -63,6 +63,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.53 Slovní úlohy řešené rovnicí (pohyb, společná práce, směsi) | hotovo |
 | 2.54 Lineární nerovnice, řešení na číselné ose | hotovo |
 | 2.55 Soustavy dvou lineárních rovnic (dosazovací, sčítací, grafická metoda) | hotovo |
+| 2.56 Lomené výrazy a rovnice s neznámou ve jmenovateli | hotovo |
 | 2.57 Funkce: závislost dvou veličin, tabulka, graf, čtení z grafu | hotovo |
 | 2.58 Lineární funkce, přímá úměrnost jako lineární funkce | hotovo |
 | 2.59 Nepřímá úměrnost a kvadratická funkce y = ax² jako funkce | hotovo |

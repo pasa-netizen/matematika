@@ -1,0 +1,313 @@
+---
+tema: "2.56"
+nazev: "Lomené výrazy a rovnice s neznámou ve jmenovateli"
+popis: Naučíš se určit, kdy má lomený výraz smysl, krátit ho, sčítat, násobit a dělit. Pak vyřešíš rovnici, ve které je neznámá ve jmenovateli, a poznáš, kdy řešení nemá.
+---
+import ModelLomene from '../../components/ModelLomene';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaLomene from '../../components/KalkulackaLomene';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>poznat <strong>lomený výraz</strong> a určit <strong>podmínky</strong>, za kterých má smysl,</li>
+    <li><strong>krátit</strong> a rozšiřovat lomené výrazy pomocí rozkladu na součin,</li>
+    <li><strong>sčítat, odčítat, násobit a dělit</strong> lomené výrazy,</li>
+    <li>řešit <strong>rovnice s neznámou ve jmenovateli</strong> a porovnat výsledek s podmínkami,</li>
+    <li>vyřešit takovou rovnicí slovní úlohu, třeba o společné práci nebo o plavbě po proudu.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/vytykani-a-vzorce/`}>vytýkání a vzorce</a> (téma 2.51), <a href={`${base}temata/linearni-rovnice/`}>lineární rovnice</a> (téma 2.52) a počítání se zlomky (témata <a href={`${base}temata/scitani-a-odcitani-zlomku/`}>2.06</a> a <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>2.07</a>).</p>
+</div>
+
+## Co je lomený výraz
+
+Autobus na výlet stojí 4 800 Kč a účastníci si cenu rozdělí rovným dílem. Kolik zaplatí jeden? Záleží na tom, kolik jich pojede. Počet účastníků označ $x$. Každý zaplatí $\frac{4800}{x}$ korun.
+
+<div class="tabulka-obal">
+  <table>
+    <thead>
+      <tr><th>počet účastníků $x$</th><th>cena pro jednoho v Kč</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>20</td><td>$4800 : 20 = 240$</td></tr>
+      <tr><td>24</td><td>$4800 : 24 = 200$</td></tr>
+      <tr><td>30</td><td>$4800 : 30 = 160$</td></tr>
+      <tr><td>40</td><td>$4800 : 40 = 120$</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Za $x$ můžeš dosadit skoro cokoli, jen ne nulu. Když nejede nikdo, není mezi koho cenu dělit: výraz $\frac{4800}{x}$ pro $x = 0$ nemá smysl.
+
+<div class="box box-postup">
+  <div class="box-title">Lomený výraz</div>
+  <p><strong>Lomený výraz</strong> je zlomek, který má proměnnou <strong>ve jmenovateli</strong>, třeba $\frac{5}{x}$, $\frac{x + 2}{x - 3}$ nebo $\frac{2a}{a^2 - 1}$.</p>
+  <p>Počítá se s ním jako s obyčejným zlomkem, protože po dosazení čísla obyčejný zlomek vznikne. Navíc musíš hlídat jediné: <strong>jmenovatel nesmí být nula</strong>.</p>
+</div>
+
+Výraz $\frac{x + 2}{3}$ má proměnnou jen v čitateli. Není to lomený výraz, je to mnohočlen $\frac{1}{3}x + \frac{2}{3}$ a smysl má vždycky.
+
+Hodnotu lomeného výrazu vypočítáš dosazením. Zlomková čára funguje jako závorky: nejdřív dopočítej čitatele i jmenovatele, pak děl.
+
+<ResenyPriklad vyrazy={{ typ: 'hodnota', vyraz: '(x + 5)/(2x - 1)', hodnoty: { x: '-2' } }} />
+
+## Kdy má lomený výraz smysl
+
+Najdi čísla, pro která je jmenovatel nula, a vyluč je. Říká se tomu **určit podmínky**. Znak $\neq$ čti „nerovná se“.
+
+U jednoduchého jmenovatele je číslo vidět hned: výraz $\frac{1}{x - 1}$ má smysl pro $x \neq 1$. Na čitateli nezáleží, ten nulový být může.
+
+Když je jmenovatel **součin**, pomůže pravidlo: **součin je nula, právě když je nula aspoň jeden činitel.**
+
+<ResenyPriklad lomene={{ typ: 'smysl', zapis: '(x + 2)/((x - 1)(x + 4))' }} />
+
+Když jmenovatel součin není, nejdřív ho na součin **rozlož**: vytkni, nebo použij vzorec.
+
+<ResenyPriklad lomene={{ typ: 'smysl', zapis: '5/(x^2 - 9)' }} />
+
+<ResenyPriklad lomene={{ typ: 'smysl', zapis: '(a + 1)/(2a^2 - 6a)' }} />
+
+Některé jmenovatele nejsou nula nikdy. Pak žádnou podmínku nepotřebuješ:
+
+<ResenyPriklad lomene={{ typ: 'smysl', zapis: '1/(x^2 + 4)' }} />
+
+## Krácení
+
+Zlomek $\frac{6}{8}$ zkrátíš dvojkou, protože $\frac{6}{8} = \frac{2 \cdot 3}{2 \cdot 4} = \frac{3}{4}$. Dvojka je nahoře i dole **činitelem součinu**. S proměnnou je to stejné: vydělíš čitatele i jmenovatele stejným nenulovým výrazem.
+
+U jednočlenů vidíš činitele hned. Mocninu si můžeš rozepsat, třeba $x^2 = x \cdot x$:
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '15xy/(6x^2y^2)' }} />
+
+U mnohočlenů musíš činitele nejdřív vyrobit: čitatele i jmenovatele **rozlož na součin**.
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '(3x + 6)/(x^2 + 2x)', zkouska: true }} />
+
+Proč nesmíš škrtnout $x$ ve výrazu $\frac{x + 6}{x + 2}$? Vyzkoušej si to dosazením. Model ukazuje čtyři úpravy, dvě jsou správně a dvě špatně.
+
+<ModelLomene client:visible />
+
+<div class="box box-pozor">
+  <div class="box-title">Krátí se jen činitelé</div>
+  <p>Krátit smíš jen <strong>činitele součinu</strong>, nikdy členy součtu nebo rozdílu. Ve výrazu $\frac{x + 6}{x + 2}$ je $x$ sčítanec, a tak zkrátit nejde. Pro $x = 2$ má hodnotu $\frac{8}{4} = 2$, a ne 3.</p>
+</div>
+
+Podmínky urči vždycky **ze zadání, ještě před krácením**. Výraz $\frac{3x + 6}{x^2 + 2x}$ se rovná výrazu $\frac{3}{x}$, ale jen pro čísla, pro která smysl mají oba. Číslo $-2$ musíš vyloučit, i když ve výsledku $\frac{3}{x}$ už žádný problém nedělá.
+
+Při rozkladu často pomůžou vzorce $a^2 - b^2 = (a + b)(a - b)$ a $a^2 \pm 2ab + b^2 = (a \pm b)^2$:
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '(3a^2 + 30a + 75)/(2a^2 - 50)' }} />
+
+### Opačné závorky
+
+Závorky $3 - x$ a $x - 3$ jsou opačné: $3 - x = -(x - 3)$. Vytkni z jedné $-1$ a pak krať. Celý čitatel se zkrátí, zůstane po něm 1 a před ní minus:
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '(3 - x)/(x - 3)', zkouska: true }} />
+
+## Rozšiřování
+
+Rozšířit zlomek znamená vynásobit **čitatele i jmenovatele** stejným nenulovým výrazem. Hodnota se nezmění. Potřebuješ to, když chceš zlomky sečíst.
+
+<ResenyPriklad lomene={{ typ: 'rozsir', zapis: '3/(x - 2)', jmenovatel: 'x^2 - 4' }} />
+
+## Sčítání a odčítání
+
+Stejně jako u čísel: se **stejným jmenovatelem** sečteš nebo odečteš čitatele a jmenovatele opíšeš.
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '(3x - 2)/(x - 1) + (1 - 2x)/(x - 1)' }} />
+
+Když jsou jmenovatelé **různí**, najdi společného. Musí obsahovat všechny činitele obou jmenovatelů. U zlomků $\frac{r}{r + 2}$ a $\frac{3}{r}$ je to součin $r(r + 2)$:
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: 'r/(r + 2) - 3/r', zkouska: true }} />
+
+Pozor na **minus před zlomkem**. Platí pro celého čitatele, proto ho dej do závorky: $-(3r + 6) = -3r - 6$.
+
+Jmenovatele nejdřív rozlož. Společný jmenovatel pak bude jednodušší a někdy se zlomek dá zkrátit ještě před sčítáním:
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '5/(x - 3) - (2x + 6)/(x^2 - 9)' }} />
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '7a/(2a + 4) - 3a/(a + 2) + (a - 1)/(a^2 - 4)' }} />
+
+## Násobení a dělení
+
+Násobíš čitatele čitatelem a jmenovatele jmenovatelem. Než začneš roznásobovat, všechno **rozlož a zkrať**. Ušetříš si spoustu práce.
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '(x^2 - 4)/(3x) * 6x^2/(x + 2)' }} />
+
+Dělit zlomkem znamená **násobit převráceným zlomkem**. K podmínkám pak patří i to, že nula nesmí být celý dělitel, tedy ani jeho čitatel:
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '(x + 1)/(4x) : ((x^2 - 1)/(6x^2))', zkouska: true }} />
+
+### Složený zlomek
+
+Když je zlomek i v čitateli nebo ve jmenovateli, uprav je zvlášť na jeden zlomek. Hlavní zlomková čára pak znamená dělení.
+
+<ResenyPriklad lomene={{ typ: 'uprav', zapis: '(1 + 1/x)/(1 - 1/x^2)' }} />
+
+## Rovnice s neznámou ve jmenovateli
+
+Autobus na výlet stojí 4 800 Kč a každý zaplatil 150 Kč. Kolik jelo účastníků? Rovnice $\frac{4800}{x} = 150$ má neznámou ve jmenovateli. Zlomku se zbavíš, když obě strany vynásobíš neznámou $x$: $4800 = 150x$, a tak $x = 32$. Účastníků bylo 32.
+
+Postup je pořád stejný: **podmínky, vynásobit společným jmenovatelem, vyřešit, porovnat s podmínkami**.
+
+<ResenyPriklad lomene={{ typ: 'rovnice', zapis: '1/x + 1/3 = 5/6', zkouska: true }} />
+
+Společným jmenovatelem násobíš **každý člen** rovnice. Čitatele, který má víc členů, a každý výraz, kterým násobíš, piš do závorky:
+
+<ResenyPriklad lomene={{ typ: 'rovnice', zapis: '5/(3u - 2) = 3/(2u)', zkouska: true }} />
+
+<ResenyPriklad lomene={{ typ: 'rovnice', zapis: '2/(p + 2) + 4/(p - 2) = (p - 1)/(p^2 - 4)', zkouska: true }} />
+
+### Když výsledek zakazují podmínky
+
+<ResenyPriklad lomene={{ typ: 'rovnice', zapis: 'x/(x - 2) = 2/(x - 2) + 3' }} />
+
+Jak je možné, že počítáš správně, a přitom vyjde číslo, které řešením není? Rovnici jsi násobil/a výrazem $x - 2$. Pro $x = 2$ je to násobení nulou a to ekvivalentní úprava není: z neplatné rovnosti udělá platnou, třeba $5 \cdot 0 = 7 \cdot 0$. Podmínky takové číslo zachytí. Zkouška také: po dosazení čísla 2 by se dělilo nulou.
+
+<div class="box box-pozor">
+  <div class="box-title">Bez podmínek to nejde</div>
+  <p>U lineárních rovnic byla zkouška kontrolou, že ses nespletl/a. U rovnic s neznámou ve jmenovateli je porovnání s podmínkami <strong>nutná část řešení</strong>.</p>
+</div>
+
+### Když rovnici splní skoro každé číslo
+
+Někdy se neznámá odečte a zbude platná rovnost. Rovnici pak splní každé číslo, **kromě těch, která zakazují podmínky**:
+
+<ResenyPriklad lomene={{ typ: 'rovnice', zapis: '(9x + 3)/(3x + 1) = 3' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Úprava lomeného výrazu krok za krokem</div>
+  <ol>
+    <li>Všechny <strong>jmenovatele rozlož na součin</strong> a urči <strong>podmínky</strong>: žádný činitel jmenovatele nesmí být nula. Při dělení nesmí být nula ani dělitel.</li>
+    <li><strong>Krácení:</strong> rozlož i čitatele a zkrať společné činitele.</li>
+    <li><strong>Sčítání a odčítání:</strong> převeď na společného jmenovatele, čitatele sečti nebo odečti (pozor na minus před závorkou), jmenovatele opiš.</li>
+    <li><strong>Násobení:</strong> na jednu zlomkovou čáru, krátit, vynásobit. <strong>Dělení:</strong> násob převráceným zlomkem.</li>
+    <li>Zkus výsledek ještě zkrátit a ověř ho <strong>dosazením</strong> povoleného čísla.</li>
+  </ol>
+</div>
+
+<div class="box box-postup">
+  <div class="box-title">Rovnice s neznámou ve jmenovateli krok za krokem</div>
+  <ol>
+    <li>Urči <strong>podmínky</strong>.</li>
+    <li>Najdi <strong>společného jmenovatele</strong> a vynásob jím <strong>každý člen</strong> na obou stranách. Zlomky zmizí.</li>
+    <li>Vyřeš rovnici, která zbyla.</li>
+    <li><strong>Porovnej výsledek s podmínkami.</strong> Zakázané číslo řešením není.</li>
+    <li>Udělej <strong>zkoušku</strong> v původní rovnici.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Dvě čerpadla"
+  uloha="První čerpadlo vyprázdní nádrž za 3 hodiny. Obě čerpadla dohromady ji vyprázdní za 2 hodiny. Za jak dlouho by ji vyprázdnilo druhé čerpadlo samo?"
+  uvaha="Dobu druhého čerpadla v hodinách označíme $x$. Za hodinu vyčerpá první čerpadlo $\frac{1}{3}$ nádrže, druhé $\frac{1}{x}$ a společně $\frac{1}{2}$."
+  lomene={{ typ: 'rovnice', zapis: '1/3 + 1/x = 1/2', zkouska: true }}
+  odpoved="Druhé čerpadlo by nádrž vyprázdnilo za 6 hodin."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Dražší autobus"
+  uloha="Autobus na školní výlet stál loni 3 600 Kč, letos stojí 4 800 Kč. Jede stejný počet dětí a každé letos zaplatí o 30 Kč víc než loni. Kolik dětí jede?"
+  uvaha="Počet dětí označíme $x$. Loni platilo každé dítě $\frac{3600}{x}$ Kč, letos $\frac{4800}{x}$ Kč. Rozdíl je 30 Kč."
+  lomene={{ typ: 'rovnice', zapis: '4800/x - 3600/x = 30', zkouska: true }}
+  odpoved="Jede 40 dětí. Loni platily $3600 : 40 = 90$ Kč, letos $4800 : 40 = 120$ Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Loď na řece"
+  uloha="Loď urazí po proudu 30 km za stejnou dobu jako proti proudu 18 km. Řeka teče rychlostí 3 km/h. Jakou rychlostí by loď plula na klidné vodě?"
+  uvaha="Rychlost lodi na klidné vodě označíme $v$ (v km/h). Po proudu pluje rychlostí $v + 3$, proti proudu $v - 3$. Čas je dráha dělená rychlostí a oba časy jsou stejné."
+  lomene={{ typ: 'rovnice', zapis: '30/(v + 3) = 18/(v - 3)', zkouska: true }}
+  odpoved="Na klidné vodě by loď plula rychlostí 12 km/h. Po proudu pluje $30 : 15 = 2$ h, proti proudu $18 : 9 = 2$ h."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Ředění roztoku"
+  uloha="Ve 200 g roztoku je rozpuštěno 24 g soli. Kolik gramů vody musíš přilít, aby sůl tvořila 8 % roztoku?"
+  uvaha="Hmotnost přilité vody v gramech označíme $x$. Soli je pořád 24 g, roztoku bude $200 + x$ gramů a podíl soli má být $\frac{8}{100}$."
+  lomene={{ typ: 'rovnice', zapis: '24/(200 + x) = 8/100', zkouska: true }}
+  odpoved="Je potřeba přilít 100 g vody. Kontrola: z 300 g roztoku je 8 % právě $0{,}08 \cdot 300 = 24$ g."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Neznámý zlomek"
+  uloha="Čitatel zlomku je o 5 menší než jmenovatel. Když čitatele i jmenovatele zvětšíš o 1, bude se zlomek rovnat $\frac{2}{3}$. Který zlomek to je?"
+  uvaha="Jmenovatele označíme $x$, čitatel je $x - 5$. Po zvětšení je čitatel $x - 5 + 1 = x - 4$ a jmenovatel $x + 1$."
+  lomene={{ typ: 'rovnice', zapis: '(x - 4)/(x + 1) = 2/3', zkouska: true }}
+  odpoved="Jmenovatel je 14 a čitatel $14 - 5 = 9$. Hledaný zlomek je $\frac{9}{14}$. Kontrola: $\frac{9 + 1}{14 + 1} = \frac{10}{15} = \frac{2}{3}$."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Cesta tam a zpátky"
+  uloha="Cyklistka jela do sousední vesnice $s$ kilometrů rychlostí 20 km/h a stejnou cestou zpátky rychlostí 30 km/h. Jaká byla její průměrná rychlost?"
+  uvaha="Průměrná rychlost je celá dráha dělená celým časem. Dráha je $2s$, čas $\frac{s}{20} + \frac{s}{30}$. Vyjde složený zlomek."
+  lomene={{ typ: 'uprav', zapis: '(2s)/(s/20 + s/30)' }}
+  odpoved="Průměrná rychlost byla 24 km/h, ať je vesnice jakkoli daleko. Pozor, není to 25 km/h: pomalejší cestou strávila víc času."
+/>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Krácení sčítanců.** &nbsp; $\frac{x + 6}{x + 2} = 3$ &nbsp;✗<br />
+Krátit smíš jen činitele součinu. Tenhle výraz zkrátit nejde. Zkus dosadit $x = 2$: vyjde $\frac{8}{4} = 2$.
+
+**2. Vydělený jen jeden člen čitatele.** &nbsp; $\frac{2x + 4}{2} = x + 4$ &nbsp;✗<br />
+Nejdřív vytkni, pak krať: $\frac{2x + 4}{2} = \frac{2(x + 2)}{2} = x + 2$ ✓
+
+**3. Zapomenutá jednička.** &nbsp; $\frac{x + 1}{3(x + 1)} = 3$ &nbsp;✗<br />
+Když zkrátíš celého čitatele, zůstane po něm 1: $\frac{x + 1}{3(x + 1)} = \frac{1}{3}$ ✓
+
+**4. Sečtení jmenovatelů.** &nbsp; $\frac{2}{x} + \frac{3}{x + 1} = \frac{5}{2x + 1}$ &nbsp;✗<br />
+Převeď zlomky na společného jmenovatele: $\frac{2}{x} + \frac{3}{x + 1} = \frac{2(x + 1) + 3x}{x(x + 1)} = \frac{5x + 2}{x(x + 1)}$ ✓
+
+**5. Minus jen u prvního členu.** &nbsp; $\frac{5x}{x + 1} - \frac{2x - 3}{x + 1} = \frac{3x - 3}{x + 1}$ &nbsp;✗<br />
+Minus platí pro celého čitatele: $\frac{5x}{x + 1} - \frac{2x - 3}{x + 1} = \frac{5x - (2x - 3)}{x + 1} = \frac{3x + 3}{x + 1} = 3$ ✓
+
+**6. Opačné závorky brané jako stejné.** &nbsp; $\frac{3 - x}{x - 3} = 1$ &nbsp;✗<br />
+Závorky jsou opačné, a tak $\frac{3 - x}{x - 3} = -1$ ✓
+
+**7. Dělení bez převrácení.** &nbsp; $\frac{2}{x} : \frac{4}{x^2} = \frac{8}{x^3}$ &nbsp;✗<br />
+Násob převráceným zlomkem: $\frac{2}{x} : \frac{4}{x^2} = \frac{2}{x} \cdot \frac{x^2}{4} = \frac{x}{2}$ ✓
+
+**8. Podmínky až z výsledku.** &nbsp; Výraz $\frac{x^2 - 9}{x - 3} = x + 3$ vypadá po zkrácení, že má smysl vždycky. Zadání ale pro $x = 3$ smysl nemá, a tak k výsledku patří podmínka $x \neq 3$.
+
+**9. Nevynásobený člen bez zlomku.** &nbsp; Z rovnice $\frac{x}{x - 1} = \frac{5}{x - 1} + 2$ vznikne chybně $x = 5 + 2$. Společným jmenovatelem násob i dvojku. Správně $x = 5 + 2(x - 1)$, a tak $x = -3$.
+
+**10. Zakázané číslo napsané jako řešení.** &nbsp; Rovnice $\frac{x^2 - 6x + 9}{x - 3} = 0$ po zkrácení dá $x - 3 = 0$, tedy $x = 3$. Pro $x = 3$ se ale dělí nulou, a tak rovnice řešení nemá.
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní výraz nebo rovnici, třeba z domácího úkolu. V režimu *Úprava* kalkulačka určí podmínky, výraz upraví a výsledek ověří dosazením. V režimu *Podmínky* najde čísla, pro která výraz nemá smysl. V režimu *Rovnice* vyřeší rovnici s neznámou ve jmenovateli. Nejvíc se naučíš, když příklad nejdřív vyřešíš sám/sama a kalkulačkou si ho jen zkontroluješ.
+
+<KalkulackaLomene client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň: *Na začátku* (podmínky, krácení hotových činitelů, stejní jmenovatelé), *Na cestě* (vytknutí a krácení, násobení, dělení, různí jmenovatelé, rovnice se dvěma zlomky) a *Splněno* (vzorce, rozklad jmenovatelů, rovnice, které nemusí mít řešení, a slovní úlohy). Zlomek piš lomítkem a čitatele i jmenovatele s více členy dej do závorky, třeba `(x + 3)/(2x)`. Pole pod odpovědí ukáže, jak ji web čte.
+
+<Procvicovani client:visible sada="lomene" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od podmínek přes krácení, dělení a sčítání po rovnice.
+
+<KontrolniTest client:visible sada="lomene" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/vytykani-a-vzorce/`}>Vytýkání a vzorce</a> (téma 2.51), bez kterých se krátit nedá, <a href={`${base}temata/linearni-rovnice/`}>lineární rovnice</a> (téma 2.52) a <a href={`${base}temata/nasobeni-a-deleni-zlomku/`}>násobení a dělení zlomků</a> (téma 2.07).
+- **Souvisí:** <a href={`${base}temata/slovni-ulohy-resene-rovnici/`}>slovní úlohy řešené rovnicí</a> (téma 2.53), kde najdeš další úlohy o společné práci, pohybu a směsích, a <a href={`${base}temata/neprima-umernost-a-kvadraticka-funkce/`}>nepřímá úměrnost</a> (téma 2.59), jejíž předpis je lomený výraz $\frac{k}{x}$.
+- **Potom:** na střední škole přijdou <strong>kvadratické rovnice</strong>. Občas vyjdou i po odstranění zlomků, když se neznámá násobí sama sebou.
