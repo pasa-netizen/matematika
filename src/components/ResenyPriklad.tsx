@@ -80,6 +80,8 @@ import { resZ, type ObrazekZ, type ZadaniZ } from '../lib/zobrazeni';
 import ObrazekCtyruhelnik from './ObrazekCtyruhelnik';
 import { resC as resCtyr, type ObrazekC, type ZadaniC as ZadaniCtyr } from '../lib/ctyruhelniky';
 import { resKon, type ZadaniKon } from '../lib/konstrukce';
+import { resMB, type ZadaniMB } from '../lib/mnoziny-bodu';
+import { resKP, type ZadaniKP } from '../lib/kruznice-poloha';
 import ObrazekShodnost from './ObrazekShodnost';
 import { resS as resShod, type ObrazekS, type ZadaniS as ZadaniShod } from '../lib/shodnost';
 import type { ReseniZobrazeni } from '../lib/priklad';
@@ -270,6 +272,10 @@ interface Props {
   obrazekShodnost?: ObrazekS | false;
   /** konstrukce (téma 2.33), např. {{ typ: 'trojuhelnik', v: 'ABC', s: { AB: '6', AC: '4' }, u: { A: '50' } }}, {{ typ: 'osaUsecky', delka: '6' }} */
   konstrukce?: ZadaniKon;
+  /** množiny bodů a Thaletova kružnice (téma 2.34), např. {{ typ: 'mnozina', druh: 'thalet', delka: '6' }}, {{ typ: 'spolecne', ab: '6', podminky: [{ stejne: true }, { pravy: true }] }} */
+  mnozinaBodu?: ZadaniMB;
+  /** vzájemná poloha kružnice a přímky, dvou kružnic, tečna (téma 2.35), např. {{ typ: 'primka', r: '5', v: '3' }}, {{ typ: 'tecnyZBodu', r: '2,5', d: '6' }} */
+  polohaKruznice?: ZadaniKP;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -317,6 +323,14 @@ export default function ResenyPriklad(props: Props) {
   let obrazekS: ObrazekS | undefined;
   if (props.konstrukce) {
     const x = resKon(props.konstrukce);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.mnozinaBodu) {
+    const x = resMB(props.mnozinaBodu);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.polohaKruznice) {
+    const x = resKP(props.polohaKruznice);
     r = x.r;
     titulek = x.titulek;
   } else if (props.shodnost) {

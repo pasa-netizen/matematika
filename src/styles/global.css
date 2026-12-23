@@ -2197,6 +2197,21 @@ circle.okn-novy:not(.okn-bod) {
 .okn-bod.okn-novy {
   fill: var(--accent);
 }
+.okn-mnozina {
+  stroke: var(--frac-b);
+  stroke-width: 3.4;
+}
+.okn-bod.okn-prazdny,
+.okn-bod.okn-prazdny.okn-novy {
+  fill: var(--bg-elev);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.okn-delka {
+  fill: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
 .okn-jmeno {
   fill: var(--ink);
   font-size: 16px;

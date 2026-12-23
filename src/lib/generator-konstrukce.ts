@@ -30,13 +30,13 @@ import { r, strR, texR } from './mocniny-deseti.ts';
 import type { Odpoved, Priklad, RadaOdpovedi, ReseniZobrazeni, Uroven } from './priklad.ts';
 import { rng } from './generator-zlomky.ts';
 
-type Rng = ReturnType<typeof rng>;
-type Gen = (rr: Rng, id: string, u: Uroven) => Priklad;
+export type Rng = ReturnType<typeof rng>;
+export type Gen = (rr: Rng, id: string, u: Uroven) => Priklad;
 
 // ---------------------------------------------------------------------------
 // Pomocné
 
-function vyberTyp<T extends string>(rr: Rng, vahy: [T, number][]): T {
+export function vyberTyp<T extends string>(rr: Rng, vahy: [T, number][]): T {
   const t = rr.dalsi();
   let s = 0;
   for (const [k, v] of vahy) {
@@ -46,7 +46,7 @@ function vyberTyp<T extends string>(rr: Rng, vahy: [T, number][]): T {
   return vahy[vahy.length - 1][0];
 }
 
-function zamichej<T>(rr: Rng, x: readonly T[]): T[] {
+export function zamichej<T>(rr: Rng, x: readonly T[]): T[] {
   const a = [...x];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rr.dalsi() * (i + 1));
@@ -55,27 +55,27 @@ function zamichej<T>(rr: Rng, x: readonly T[]): T[] {
   return a;
 }
 
-function volba(moznosti: readonly string[], spravne: string): Odpoved {
+export function volba(moznosti: readonly string[], spravne: string): Odpoved {
   const i = moznosti.indexOf(spravne);
   if (i < 0) throw new Error(`volba: ${spravne} není mezi ${moznosti.join(', ')}`);
   return { typ: 'volba', moznosti: [...moznosti], spravne: i };
 }
 
 /** Správná možnost a tři různé chybné, zamíchané. */
-function ctyri(rr: Rng, spravne: string, spatne: string[]): Odpoved {
+export function ctyri(rr: Rng, spravne: string, spatne: string[]): Odpoved {
   const s = [...new Set(spatne)].filter((x) => x !== spravne);
   return volba(zamichej(rr, [spravne, ...zamichej(rr, s).slice(0, 3)]), spravne);
 }
 
 /** Délka s krokem 0,5: text pro zadání do knihovny („4,5“). */
-const pulky = (rr: Rng, od: number, doo: number) => rr.cislo(od * 2, doo * 2) / 2;
-const t = (x: number) => String(x).replace('.', ',');
-const cm = (x: number) => `${t(x).replace(',', '{,}')}\\ \\text{cm}`;
+export const pulky = (rr: Rng, od: number, doo: number) => rr.cislo(od * 2, doo * 2) / 2;
+export const t = (x: number) => String(x).replace('.', ',');
+export const cm = (x: number) => `${t(x).replace(',', '{,}')}\\ \\text{cm}`;
 
 const TROJICE = ['ABC', 'ABC', 'KLM'];
 
 /** Naměřená délka: zaokrouhlená na milimetry, uzná se odchylka 2 mm. */
-function odpMereni(x: number, jednotka: string, rady: [number, string][] = [], nasobek = 1): { o: Odpoved; tex: string } {
+export function odpMereni(x: number, jednotka: string, rady: [number, string][] = [], nasobek = 1): { o: Odpoved; tex: string } {
   const na = (y: number) => (nasobek === 1 ? r(Math.round(y * 10), 10) : r(Math.round(y * nasobek)));
   const h = na(x);
   const tol = 0.2 * nasobek;
@@ -84,21 +84,21 @@ function odpMereni(x: number, jednotka: string, rady: [number, string][] = [], n
   return { o: { typ: 'velicina', hodnota: strR(h), jednotka, tex, tolerance: strR(nasobek === 1 ? r(2, 10) : r(Math.round(tol))), rady: rd.length ? rd : undefined }, tex };
 }
 
-function odpU(s: number, rady: RadaUhlu[] = []): Odpoved {
+export function odpU(s: number, rady: RadaUhlu[] = []): Odpoved {
   const ok = rady.filter((x) => x.s !== s && x.s > 0);
   const unik = ok.filter((x, i) => ok.findIndex((y) => y.s === x.s) === i);
   return { typ: 'uhel', s, tvar: 'stupne', tex: texU(s), rady: unik.length ? unik : undefined };
 }
 
-const vlastni = (kroky: Krok[], zaverTex: string): ReseniZobrazeni => ({ kroky, zadaniTex: '', zaverTex });
+export const vlastni = (kroky: Krok[], zaverTex: string): ReseniZobrazeni => ({ kroky, zadaniTex: '', zaverTex });
 /** Postup z knihovny s vlastním závěrem. */
 const zKnihovny = (z: ZadaniKon, zaverTex: string, v = sestroj(z)): ReseniZobrazeni => naReseni(v, jeZakladni(z), zaverTex);
 
-function priklad(id: string, u: Uroven, res: ReseniZobrazeni, pokyn: string, odpoved: Odpoved, napoveda: string, dalsi: Partial<Priklad> = {}): Priklad {
+export function priklad(id: string, u: Uroven, res: ReseniZobrazeni, pokyn: string, odpoved: Odpoved, napoveda: string, dalsi: Partial<Priklad> = {}): Priklad {
   return { id, uroven: u, pokyn, zadaniTex: '', zobrazeniTex: '', odpoved, reseni: [{ reseni: res }], napoveda, ...dalsi };
 }
 
-function slovniP(id: string, u: Uroven, text: string, res: ReseniZobrazeni, odpoved: Odpoved, napoveda: string, dalsi: Partial<Priklad> = {}): Priklad {
+export function slovniP(id: string, u: Uroven, text: string, res: ReseniZobrazeni, odpoved: Odpoved, napoveda: string, dalsi: Partial<Priklad> = {}): Priklad {
   return { id, uroven: u, slovni: text, zadaniTex: '', odpoved, reseni: [{ reseni: res }], napoveda, ...dalsi };
 }
 
@@ -443,7 +443,7 @@ const tretiUhel: Gen = (rr, id, u) => {
   );
 };
 
-const POZN_MERENI = 'Výsledek zapiš na jedno desetinné místo, odchylka do 2 mm nevadí.';
+export const POZN_MERENI = 'Výsledek zapiš na jedno desetinné místo, odchylka do 2 mm nevadí.';
 
 const zmerT: Gen = (rr, id, u) => {
   const { v, z } = nahodnyT(rr, vyberTyp<DruhT>(rr, [['sus', 0.5], ['usu', 0.3], ['Ssu', 0.2]]));

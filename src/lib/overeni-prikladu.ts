@@ -1,0 +1,59 @@
+// Společná kontrola vygenerovaných příkladů pro testy generátorů (témata 2.34 a 2.35).
+
+import assert from 'node:assert/strict';
+import { postupSediSOdpovedi, prostyText, texSpravne, zkontrolujOdpoved, type Priklad } from './priklad.ts';
+import { zkontrolujTex } from './overeni-tex.ts';
+import { rozloz, STUPEN } from './uhly.ts';
+
+export const json = (x: unknown) => JSON.stringify(x, (_k, v) => (typeof v === 'bigint' ? String(v) : v));
+
+export function napisOdpoved(p: Priklad): string {
+  const o = p.odpoved;
+  if (o.typ === 'volba') return String(o.spravne);
+  if (o.typ === 'anoNe') return o.ano ? 'ano' : 'ne';
+  if (o.typ === 'velicina') return o.hodnota.replace('.', ',');
+  if (o.typ === 'uhel') return `${rozloz(o.s).d}°`;
+  throw new Error(`neočekávaný typ odpovědi ${o.typ}`);
+}
+
+/** Vše, co se u příkladu žákovi ukáže jako text s $…$. */
+const texty = (p: Priklad) => [p.pokyn ?? '', p.slovni ?? '', p.napoveda ?? '', ...p.reseni.flatMap(({ reseni: r }) => [...r.kroky.map((k) => k.popis), ...(r.uvod ?? []).map((x) => x.text), ...(r.dodatky ?? []).map((x) => x.text)])];
+const latexy = (p: Priklad) => [...p.reseni.flatMap(({ reseni: r }) => [...r.kroky.map((k) => k.latex ?? ''), r.zaverTex ?? '']), ...(p.zapisKonstrukce ?? []).map((x) => x ?? '')];
+
+/** Postup vede k odpovědi, výpočty platí, odpověď i rady k chybám fungují, možnosti se neopakují. */
+export function overPriklad(p: Priklad) {
+  assert.ok(postupSediSOdpovedi(p), `${p.id}: postup nesedí (${p.reseni.at(-1)!.reseni.zaverTex})`);
+  const h = zkontrolujOdpoved(p.odpoved, napisOdpoved(p));
+  assert.equal(h.stav, 'spravne', `${p.id}: ${h.zprava}`);
+  for (const t of texty(p)) {
+    assert.ok(!/NaN|undefined|Infinity|null/.test(t), `${p.id}: ${t}`);
+    assert.equal((t.match(/\$/g) ?? []).length % 2, 0, `${p.id}: lichý počet $: ${t}`);
+    for (const m of t.match(/\$[^$]+\$/g) ?? []) for (const k of zkontrolujTex(m.slice(1, -1))) assert.ok(k.plati, `${p.id}: neplatí ${m}`);
+  }
+  for (const t of latexy(p)) for (const k of zkontrolujTex(t)) assert.ok(k.plati, `${p.id}: neplatí ${t}`);
+  assert.ok(!/NaN|Infinity/.test(json(p)), p.id);
+  assert.ok(texSpravne(p).length > 0);
+  const o = p.odpoved;
+  if (o.typ === 'volba') {
+    assert.ok(o.moznosti.length >= 3, `${p.id}: ${o.moznosti}`);
+    assert.equal(new Set(o.moznosti).size, o.moznosti.length, `${p.id}: stejné možnosti`);
+    for (const m of o.moznosti) {
+      assert.ok(!/[\\{}$]/.test(m), `${p.id}: LaTeX v možnosti ${m}`);
+      // značky, které KaTeX v \text{} neumí, se vypíšou jako obyčejný text
+      if (/[∈∩∪∥⊥∢↦↔△₀-₉]/.test(m)) assert.equal(prostyText(`\\text{${m}}`, 99), m, p.id);
+    }
+  }
+  if (o.typ === 'uhel') {
+    assert.ok(o.s > 0 && o.s < 180 * STUPEN, p.id);
+    for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, `${rozloz(rd.s).d}°`).zprava, rd.zprava, p.id);
+  }
+  if (o.typ === 'velicina') {
+    const x = Number(o.hodnota);
+    const tol = Number(o.tolerance ?? 0);
+    assert.ok(x > 0, p.id);
+    const f = (y: number) => zkontrolujOdpoved(o, String(Math.round(y * 1000) / 1000).replace('.', ',')).stav;
+    if (tol) for (const s of [-1, 1]) assert.equal(f(x + s * tol), 'spravne', `${p.id}: mez ${s}`);
+    for (const s of [-1, 1]) if (x + s * 1.5 * tol - 0.01 > 0) assert.equal(f(x + s * (1.5 * tol + 0.01)), 'spatne', `${p.id}: za mezí ${s}`);
+    for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, rd.hodnota.replace('.', ',')).zprava, rd.zprava, p.id);
+  }
+}

@@ -59,16 +59,18 @@ interface Props {
   /** největší šířka a výška v bodech */
   sirka?: number;
   vyska?: number;
+  /** pevný výřez [x od, x do, y od, y do], aby obrázek při posouvání posuvníku neměnil měřítko */
+  vyrez?: [number, number, number, number];
 }
 
-export default function ObrazekKonstrukce({ o, krok, popis, sirka = 380, vyska = 330 }: Props) {
+export default function ObrazekKonstrukce({ o, krok, popis, sirka = 380, vyska = 330, vyrez }: Props) {
   const vse = o.kroky.flat();
   let body = vse.flatMap(bodyPrvku);
   let [x0, x1, y0, y1] = rozsah(body);
   const L = Math.hypot(x1 - x0, y1 - y0) || 1;
   // konce oblouků
   body = body.concat(vse.flatMap((p) => (p.t === 'kruznice' ? (useky(p, L) ?? []).flatMap(([a, b]) => [naK(p.s, p.r, a), naK(p.s, p.r, (a + b) / 2), naK(p.s, p.r, b)]) : [])));
-  [x0, x1, y0, y1] = rozsah(body);
+  [x0, x1, y0, y1] = vyrez ?? rozsah(body);
   const m = Math.min((sirka - 2 * OKRAJ) / Math.max(x1 - x0, 1e-6), (vyska - 2 * OKRAJ) / Math.max(y1 - y0, 1e-6));
   const W = Math.max(200, (x1 - x0) * m + 2 * OKRAJ);
   const H = Math.max(110, (y1 - y0) * m + 2 * OKRAJ);
@@ -104,11 +106,16 @@ export default function ObrazekKonstrukce({ o, krok, popis, sirka = 380, vyska =
         case 'usecka': {
           const [a, b] = [S(p.a), S(p.b)];
           if (videt) cary.push(<line key={key} x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} class={`${p.pomocna ? 'okn-pomocna' : 'okn-strana'}${novy}`} />);
+          if (p.popis) {
+            const u = smerU(p.a, p.b);
+            if (p.dolu) text(i, `t${key}`, [0.72 * p.a[0] + 0.28 * p.b[0], 0.72 * p.a[1] + 0.28 * p.b[1]], 0, -16, p.popis, `okn-delka${novy}`);
+            else text(i, `t${key}`, [(p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2], -Math.abs(u[1]) * (10 + p.popis.length * 3.2) * (u[0] * u[1] < 0 ? -1 : 1), 12 * Math.abs(u[0]) + 2, p.popis, `okn-delka${novy}`);
+          }
           break;
         }
         case 'primka': {
           const [a, b] = [S(p.a), S(p.b)];
-          if (videt) cary.push(<line key={key} x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} class={`okn-pomocna${p.osa ? ' okn-osa' : ''}${novy}`} />);
+          if (videt) cary.push(<line key={key} x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} class={`okn-pomocna${p.osa ? ' okn-osa' : ''}${p.mnozina ? ' okn-mnozina' : ''}${novy}`} />);
           if (p.jm) {
             const u = smerU(p.a, p.b);
             // popisek vedle konce přímky, kolmo ke směru
@@ -131,13 +138,13 @@ export default function ObrazekKonstrukce({ o, krok, popis, sirka = 380, vyska =
           const R = p.r * m;
           const us = useky(p, L);
           if (!us) {
-            if (videt) cary.push(<circle key={key} cx={f(s[0])} cy={f(s[1])} r={f(R)} class={`okn-kruznice${novy}`} />);
+            if (videt) cary.push(<circle key={key} cx={f(s[0])} cy={f(s[1])} r={f(R)} class={`okn-kruznice${p.mnozina ? ' okn-mnozina' : ''}${novy}`} />);
             if (p.jm) text(i, `t${key}`, naK(p.s, p.r, p.jm === 'l' ? 0.9 : 2.2), p.jm === 'l' ? 9 : -9, 8, p.jm, `okn-jmeno-cary${novy}`);
             break;
           }
           us.forEach(([a, b], n) => {
             const [P, Q] = [S(naK(p.s, p.r, a)), S(naK(p.s, p.r, b))];
-            if (videt) cary.push(<path key={`${key}-${n}`} d={`M ${f(P[0])} ${f(P[1])} A ${f(R)} ${f(R)} 0 ${b - a > Math.PI ? 1 : 0} 0 ${f(Q[0])} ${f(Q[1])}`} class={`okn-kruznice${novy}`} />);
+            if (videt) cary.push(<path key={`${key}-${n}`} d={`M ${f(P[0])} ${f(P[1])} A ${f(R)} ${f(R)} 0 ${b - a > Math.PI ? 1 : 0} 0 ${f(Q[0])} ${f(Q[1])}`} class={`okn-kruznice${p.mnozina ? ' okn-mnozina' : ''}${novy}`} />);
           });
           if (p.jm) {
             // jméno u horního konce prvního oblouku, vně kružnice
@@ -170,7 +177,7 @@ export default function ObrazekKonstrukce({ o, krok, popis, sirka = 380, vyska =
         }
         case 'bod': {
           const q = S(p.p);
-          if (videt) nad.push(<circle key={key} cx={f(q[0])} cy={f(q[1])} r={novy ? 4 : 3} class={`okn-bod${novy}`} />);
+          if (videt) nad.push(<circle key={key} cx={f(q[0])} cy={f(q[1])} r={p.prazdny ? 4.5 : novy ? 4 : 3} class={`okn-bod${p.prazdny ? ' okn-prazdny' : ''}${novy}`} />);
           const s = p.smer ?? [0, 1];
           const dd = Math.hypot(s[0], s[1]) || 1;
           text(i, `t${key}`, p.p, (15 * s[0]) / dd, (15 * s[1]) / dd, p.jm, `okn-jmeno${novy}`);

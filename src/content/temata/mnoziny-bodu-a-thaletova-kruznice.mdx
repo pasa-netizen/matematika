@@ -1,0 +1,262 @@
+---
+tema: "2.34"
+nazev: Množiny bodů dané vlastnosti, Thaletova kružnice
+popis: Zjistíš, jakou čáru tvoří všechny body se stejnou vlastností (kružnice, osa úsečky, rovnoběžky, osa pásu, osy úhlů), najdeš body se dvěma vlastnostmi a naučíš se používat Thaletovu kružnici.
+---
+import ModelMnoziny from '../../components/ModelMnoziny';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaMnoziny from '../../components/KalkulackaMnoziny';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>co je <strong>množina všech bodů dané vlastnosti</strong>,</li>
+    <li>poznat a sestrojit <strong>šest základních množin</strong>: kružnici, osu úsečky, dvě rovnoběžky, osu pásu, osy úhlů a Thaletovu kružnici,</li>
+    <li>najít body, které mají <strong>dvě vlastnosti najednou</strong>, a zjistit, kolik jich je,</li>
+    <li>vysvětlit a použít <strong>Thaletovu větu</strong>,</li>
+    <li>sestrojit <strong>pravoúhlý trojúhelník</strong>, když znáš přeponu.</li>
+  </ul>
+  <p>Budeš potřebovat kružítko, pravítko, trojúhelník s ryskou a úhloměr. Měl/a bys znát <a href={`${base}temata/konstrukce/`}>základní konstrukce a zápis postupu</a> (téma 2.33) a <a href={`${base}temata/trojuhelnik/`}>součet úhlů v trojúhelníku</a> (téma 2.28).</p>
+</div>
+
+## Kde všude může být
+
+Pes je uvázaný ke kůlu na vodítku dlouhém 3 metry. Vodítko má pořád napnuté a běhá dokola. Kde všude může být? Vždycky je od kůlu přesně 3 metry daleko. Když si jeho polohy zakreslíš, vznikne **kružnice**.
+
+Takhle se ptáme i v geometrii: **kde všude leží body, které mají danou vlastnost?** V modelu posouvej bod $X$ a hledej místa, která úkolu vyhovují. Trefená místa se označí tečkou. Najdi jich aspoň osm a tipni si, jakou čáru tvoří. Pak si vyber další vlastnost.
+
+<ModelMnoziny client:visible druh="kruznice" />
+
+<div class="box box-postup">
+  <div class="box-title">Množina všech bodů dané vlastnosti</div>
+  <p>Musí platit dvě věci zároveň:</p>
+  <ol>
+    <li><strong>Každý bod</strong> množiny vlastnost má.</li>
+    <li><strong>Žádný jiný bod</strong> v rovině vlastnost nemá.</li>
+  </ol>
+</div>
+
+## Základní množiny bodů
+
+<div class="tabulka-obal">
+
+| Vlastnost bodu $X$ | Množina všech takových bodů |
+|---|---|
+| má od bodu $S$ vzdálenost $r$ | **kružnice** $k(S;\ r)$ |
+| je stejně daleko od bodů $A$ a $B$ | **osa úsečky** $AB$ |
+| má od přímky $p$ vzdálenost $v$ | **dvě rovnoběžky** s přímkou $p$, každá na jedné straně |
+| je stejně daleko od dvou rovnoběžek | **osa pásu**, rovnoběžka uprostřed mezi nimi |
+| je stejně daleko od dvou různoběžek | **dvě osy úhlů**, jsou na sebe kolmé |
+| je z něj úsečka $AB$ vidět pod pravým úhlem | **Thaletova kružnice** nad průměrem $AB$ bez bodů $A$ a $B$ |
+
+</div>
+
+Když vlastnost zní „má od bodu $S$ vzdálenost **nejvýš** $r$“, patří do množiny i všechny bližší body. Vznikne celý **kruh**.
+
+### Stejně daleko od dvou bodů
+
+<ResenyPriklad mnozinaBodu={{ typ: 'mnozina', druh: 'osaUsecky', delka: '6' }} />
+
+### Daná vzdálenost od přímky
+
+Vzdálenost bodu od přímky je délka **kolmice** z bodu na přímku. Jinou cestou bys naměřil/a víc.
+
+<ResenyPriklad mnozinaBodu={{ typ: 'mnozina', druh: 'rovnobezky', delka: '2' }} />
+
+### Stejně daleko od dvou přímek
+
+Záleží na tom, jestli jsou přímky **rovnoběžné**, nebo se **protínají**.
+
+<ResenyPriklad mnozinaBodu={{ typ: 'mnozina', druh: 'osaPasu', delka: '3' }} />
+
+<ResenyPriklad mnozinaBodu={{ typ: 'mnozina', druh: 'osyUhlu', uhel: '60' }} />
+
+## Dvě vlastnosti najednou
+
+Když má mít bod dvě vlastnosti zároveň, musí ležet v **obou množinách**. Je to tedy jejich **průsečík**. Přesně takhle jsi v minulém tématu hledal/a třetí vrchol trojúhelníku.
+
+<ResenyPriklad mnozinaBodu={{ typ: 'spolecne', ab: '6', podminky: [{ od: 'A', d: '5' }, { od: 'B', d: '4' }] }} />
+
+V modelu měň vzdálenosti a sleduj, kolik společných bodů množiny mají. Najdeš zadání, které má čtyři řešení?
+
+<ModelMnoziny client:visible rezim="dve" par="ao" />
+
+<div class="box box-pozor">
+  <div class="box-title">Hledej v celé rovině</div>
+  <p>Když zadání nemluví o jedné polorovině, počítej řešení na <strong>obou stranách</strong> přímky $AB$. Kružnice $k(A;\ 4\ \text{cm})$ a dvě rovnoběžky ve vzdálenosti 2 cm od $AB$ mají společné čtyři body.</p>
+</div>
+
+<ResenyPriklad mnozinaBodu={{ typ: 'spolecne', ab: '6', podminky: [{ od: 'A', d: '4' }, { primka: '2' }] }} />
+
+### Kolik bodů vyjde u dvou kružnic
+
+Kolik řešení úloha má, poznáš někdy i bez rýsování. Bod $X$ má mít danou vzdálenost od bodu $A$ i od bodu $B$ a úsečka $AB$ měří 6 cm:
+
+<div class="tabulka-obal">
+
+| $\lvert XA\rvert$ | $\lvert XB\rvert$ | Porovnání se 6 cm | Počet bodů |
+|---|---|---|---|
+| 5 cm | 4 cm | $5 + 4 = 9$ a $9 > 6$ | 2 |
+| 4 cm | 2 cm | $4 + 2 = 6$ a $6 = 6$ | 1 (leží na úsečce $AB$) |
+| 3 cm | 2 cm | $3 + 2 = 5$ a $5 < 6$ | 0 (kružnice na sebe nedosáhnou) |
+| 8 cm | 1 cm | $8 - 1 = 7$ a $7 > 6$ | 0 (malá kružnice je celá uvnitř velké) |
+
+</div>
+
+Je to stejné pravidlo jako trojúhelníková nerovnost: dva body vyjdou, když je $|AB|$ kratší než součet obou vzdáleností a delší než jejich rozdíl.
+
+## Thaletova kružnice
+
+Vezmi trojúhelník s ryskou a přilož ho k úsečce $AB$ tak, aby jedna strana pravého úhlu procházela bodem $A$ a druhá bodem $B$. Vrchol pravého úhlu označ tečkou. Trojúhelník trochu pootoč a zkus to znovu. Co tečky vytvoří? Vyzkoušej to v modelu.
+
+<ModelMnoziny client:visible druh="thalet" jen />
+
+<div class="box box-postup">
+  <div class="box-title">Thaletova věta</div>
+  <p>Když je $AB$ průměr kružnice a $C$ je její další bod, má trojúhelník $ABC$ u vrcholu $C$ <strong>pravý úhel</strong>.</p>
+  <p>Platí to i <strong>obráceně</strong>: vrchol pravého úhlu každého pravoúhlého trojúhelníku s přeponou $AB$ leží na kružnici s průměrem $AB$.</p>
+</div>
+
+Věta se jmenuje po řeckém matematikovi Thalétovi z Milétu, který žil asi před 2 600 lety.
+
+Úsečku $AB$ vidíš z bodů **na** kružnici pod úhlem $90^\circ$, z bodů **uvnitř** pod větším úhlem a z bodů **vně** pod menším.
+
+### Jak kružnici sestrojit
+
+<ResenyPriklad mnozinaBodu={{ typ: 'mnozina', druh: 'thalet', delka: '6' }} />
+
+### Proč to platí
+
+Vysvětlíme si to na úhlu $40^\circ$. Stejný postup funguje pro jakýkoli ostrý úhel. Stačí vědět, že **rovnoramenný trojúhelník** má u základny dva shodné úhly.
+
+<ResenyPriklad mnozinaBodu={{ typ: 'dukaz', alfa: '40' }} />
+
+### Výpočet úhlů
+
+Pravý úhel u vrcholu $C$ máš zadarmo. Na zbylé dva úhly proto zbývá dohromady $180^\circ - 90^\circ = 90^\circ$.
+
+<ResenyPriklad mnozinaBodu={{ typ: 'uhel', alfa: '35' }} />
+
+### Pravoúhlý trojúhelník z přepony
+
+Když znáš přeponu, začni jí. Vrchol pravého úhlu leží na Thaletově kružnici. Druhou čáru ti dá další údaj: odvěsna (kružnice), ostrý úhel (polopřímka), nebo výška (rovnoběžka).
+
+<ResenyPriklad mnozinaBodu={{ typ: 'trojuhelnik', c: '7', a: '4' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak najít body s danými vlastnostmi</div>
+  <ol>
+    <li><strong>Rozděl zadání</strong> na jednotlivé vlastnosti.</li>
+    <li>Ke každé vlastnosti <strong>najdi množinu bodů</strong>: vzdálenost od bodu je kružnice, stejná vzdálenost od dvou bodů je osa úsečky, vzdálenost od přímky jsou dvě rovnoběžky, pravý úhel je Thaletova kružnice.</li>
+    <li>Obě množiny <strong>narýsuj</strong>.</li>
+    <li><strong>Vyznač průsečíky.</strong> To jsou hledané body.</li>
+    <li><strong>Spočítej řešení</strong> v celé rovině, nebo jen tam, kde to zadání dovoluje.</li>
+    <li><strong>Změř</strong>, jestli nalezené body obě vlastnosti opravdu mají.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Nejdřív si větu ze zadání přelož: od čeho se vzdálenost měří? Od bodu, od dvou bodů, nebo od přímky? Pak zkus úlohu narýsovat sám/sama.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Poklad mezi stromy"
+  uloha="Na mapě stojí: „Poklad je stejně daleko od dubu $A$ i od buku $B$ a přesně 40 m od dubu.“ Stromy jsou od sebe 60 m. Na kolika místech musíš kopat?"
+  uvaha="V plánku, kde 1 cm znamená 10 m, je $|AB| = 6\ \text{cm}$. Stejně daleko od obou stromů leží body osy úsečky $AB$, 40 m od dubu leží body kružnice $k(A;\ 4\ \text{cm})$."
+  mnozinaBodu={{ typ: 'spolecne', ab: '6', podminky: [{ od: 'A', d: '4' }, { stejne: true }] }}
+  odpoved="Místa jsou dvě, každé na jedné straně spojnice stromů."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Vysílač"
+  uloha="Obce $A$ a $B$ jsou od sebe 7 km. Vysílač má stát 5 km od obce $A$ a 4 km od obce $B$. Kde může být?"
+  uvaha="V plánku, kde 1 cm znamená 1 km, leží vysílač na dvou kružnicích: $k(A;\ 5\ \text{cm})$ a $l(B;\ 4\ \text{cm})$."
+  mnozinaBodu={{ typ: 'spolecne', ab: '7', podminky: [{ od: 'A', d: '5' }, { od: 'B', d: '4' }] }}
+  odpoved="Vhodná jsou dvě místa, souměrná podle spojnice obou obcí."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Kamera před jevištěm"
+  uloha="Jeviště je široké 8 m. Kamera se zorným úhlem přesně $90^\circ$ jezdí po kolejnici rovnoběžné s okrajem jeviště, 3 m před ním. Ze kterých míst na kolejnici zabere přesně celou šířku jeviště?"
+  uvaha="V plánku, kde 1 cm znamená 1 m, je okraj jeviště úsečka $AB$ dlouhá 8 cm. Kamera leží na Thaletově kružnici nad $AB$ a zároveň 3 cm od přímky $AB$."
+  mnozinaBodu={{ typ: 'spolecne', ab: '8', podminky: [{ pravy: true }, { primka: '3' }] }}
+  odpoved="Body jsou v rovině čtyři, ale dva z nich leží za okrajem na jevišti. Na kolejnici před jevištěm vyhovují dvě místa."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Vejde se malba na fotku?"
+  uloha="Nástěnná malba je dlouhá 8 m. Klára stojí přímo proti jejímu středu, 5 m od něj. Zorný úhel jejího fotoaparátu je $90^\circ$. Vejde se jí na snímek celá šířka malby?"
+  uvaha="Malba je úsečka $AB$, Klára je bod $X$. Vejde se jí tam, když úsečku vidí pod úhlem nejvýš $90^\circ$."
+  mnozinaBodu={{ typ: 'uhelZBodu', ab: '8', xs: '5' }}
+  odpoved="Ano. Klára stojí vně Thaletovy kružnice, malbu vidí pod ostrým úhlem. V obrázku je 1 m nakreslený jako 1 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Kruhové náměstí"
+  uloha="Kruhové náměstí má střed $S$. Brány $A$ a $B$ stojí na jeho okraji přesně naproti sobě, na okraji je i kašna $C$. Úhel $ASC$ měří $100^\circ$. Jaký úhel svírají u brány $A$ přímé cesty k bráně $B$ a ke kašně?"
+  uvaha="$AB$ je průměr, bod $C$ leží na Thaletově kružnici. Úsečky $SA$ a $SC$ jsou poloměry, trojúhelník $ASC$ je tedy rovnoramenný. Hledáš úhel $CAB$."
+  mnozinaBodu={{ typ: 'uhelZeStredu', asc: '100' }}
+  odpoved="Cesty svírají u brány $A$ úhel $40^\circ$."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Zvol si na narýsované čáře ještě jeden bod a změř, jestli danou vlastnost má. Pak zkus bod kousek vedle, ten ji mít nesmí. A u pravoúhlého trojúhelníku je přepona vždycky nejdelší strana.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Průměr místo poloměru.** &nbsp; Úsečka $AB$ měří 6 cm, rýsuji Thaletovu kružnici s poloměrem 6 cm ✗<br />
+$AB$ je průměr, poloměr je $6 : 2 = 3$, tedy 3 cm. Střed je ve středu úsečky ✓
+
+**2. Kružnice se středem v bodě $A$.** &nbsp; Kružítko zapíchnu do krajního bodu úsečky ✗<br />
+Střed Thaletovy kružnice je bod $S$ uprostřed úsečky $AB$. Kružnice prochází body $A$ i $B$ ✓
+
+**3. Jen jedna rovnoběžka.** &nbsp; Body 2 cm od přímky $p$ narýsuji jen nad ní ✗<br />
+Rovnoběžky jsou dvě, jedna na každé straně přímky ✓
+
+**4. Zapomenuté řešení pod úsečkou.** &nbsp; Kružnice se protnou nad $AB$, napíšu jedno řešení ✗<br />
+V celé rovině mají kružnice dva průsečíky. Polorovinu můžeš použít, jen když ji zadání uvádí ✓
+
+**5. Body $A$ a $B$ v množině.** &nbsp; Celá Thaletova kružnice je množina vrcholů pravých úhlů ✗<br />
+Body $A$ a $B$ do ní nepatří, trojúhelník by v nich nevznikl. Vyznač je prázdným kroužkem ✓
+
+**6. Pravý úhel u špatného vrcholu.** &nbsp; $AB$ je průměr, a tak pravý úhel vyznačím u vrcholu $A$ místo u $C$ na kružnici ✗<br />
+Pravý úhel leží proti průměru, tedy u vrcholu $C$ na kružnici. Průměr je přepona ✓
+
+**7. Jen jedna osa u různoběžek.** &nbsp; Body stejně vzdálené od dvou různoběžek jsou jedna přímka ✗<br />
+Různoběžky svírají dvě dvojice shodných úhlů, osy jsou dvě a jsou na sebe kolmé ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Vyber, co hledáš, a zadej údaje. Kalkulačka ukáže rozbor, konstrukci po krocích, zápis i počet řešení. Nejdřív to zkus sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaMnoziny client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. V některých úlohách budeš rýsovat a měřit, připrav si papír a kružítko.
+
+<Procvicovani client:visible sada="mnozinyBodu" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od poznávání množin bodů po úlohy se dvěma vlastnostmi.
+
+<KontrolniTest client:visible sada="mnozinyBodu" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/konstrukce/`}>konstrukce trojúhelníků a čtyřúhelníků</a> (téma 2.33), <a href={`${base}temata/trojuhelnik/`}>trojúhelník</a> (téma 2.28) a <a href={`${base}temata/kruh-a-kruznice/`}>kruh a kružnice</a> (téma 2.23).
+- **Potom:** <a href={`${base}temata/poloha-kruznice-a-primky/`}>vzájemná poloha kružnice a přímky, tečna</a> (téma 2.35), kde Thaletovou kružnicí sestrojíš tečnu z bodu.
+- **Souvisí:** <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24), kterou délky v pravoúhlém trojúhelníku spočítáš přesně, a <a href={`${base}temata/uhly/`}>úhly</a> (téma 2.27).

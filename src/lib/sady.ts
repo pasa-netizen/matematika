@@ -50,6 +50,8 @@ import { generuj as genShodnosti } from './generator-shodnosti.ts';
 import { generuj as genCtyruhelniky } from './generator-ctyruhelniky.ts';
 import { generuj as genShodnost } from './generator-shodnost.ts';
 import { generuj as genKonstrukce } from './generator-konstrukce.ts';
+import { generuj as genMnoziny } from './generator-mnoziny.ts';
+import { generuj as genPolohaKruznic } from './generator-poloha-kruznic.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1157,6 +1159,48 @@ export const SADY = {
       { u: 3, typ: 'zapisC' },
     ],
     pokynTestu: 'Připrav si papír, kružítko, pravítko a úhloměr. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky piš bez jednotky, úhly ve stupních (třeba 65).',
+  },
+  mnozinyBodu: {
+    generuj: genMnoziny,
+    popisUrovni: {
+      1: 'Jakou množinu tvoří body s danou vlastností, slovy i na obrázku, patří do ní daný bod, poloměr Thaletovy kružnice.',
+      2: 'Zápis a rýsování pravoúhlého trojúhelníku, úhly v Thaletově kružnici, kolik bodů má dvě vlastnosti najednou, úlohy ze života.',
+      3: 'Až čtyři řešení, hledání chyby v zápisu, úhly přes střed kružnice, rýsování průniku, tvrzení, slovní úlohy s plánkem.',
+    },
+    klic: 'procvicovani-mnoziny-bodu',
+    dovednost: 'Množiny bodů ovládáš: poznáš, co tvoří body s danou vlastností, najdeš body se dvěma vlastnostmi a využiješ Thaletovu kružnici.',
+    test: [
+      { u: 1, typ: 'poznej' },
+      { u: 1, typ: 'obrazek' },
+      { u: 1, typ: 'polomer' },
+      { u: 2, typ: 'uhel' },
+      { u: 2, typ: 'zapis' },
+      { u: 2, typ: 'zmer' },
+      { u: 3, typ: 'pocet' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Připrav si papír, kružítko, pravítko a úhloměr. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky piš bez jednotky, úhly ve stupních (třeba 65).',
+  },
+  polohaKruznic: {
+    generuj: genPolohaKruznic,
+    popisUrovni: {
+      1: 'Sečna, tečna, nebo vnější přímka, poloha dvou kružnic na obrázku, počet společných bodů, názvy, vzdálenost tečny od středu.',
+      2: 'Poloha dvou kružnic podle středné, vnější a vnitřní dotyk, úhel u tečny, délka tětivy, zápis a rýsování tečen z bodu.',
+      3: 'Tětiva a tečna Pythagorovou větou ve všech směrech, vhodná středná, úhel dvou tečen, tvrzení, slovní úlohy: maják, potrubí, obzor.',
+    },
+    klic: 'procvicovani-poloha-kruznic',
+    dovednost: 'Vzájemnou polohu ovládáš: určíš polohu přímky i dvou kružnic, sestrojíš tečnu a vypočítáš tětivu i délku tečny.',
+    test: [
+      { u: 1, typ: 'poloha' },
+      { u: 1, typ: 'obrazek' },
+      { u: 1, typ: 'vzdTecny' },
+      { u: 2, typ: 'kruznice' },
+      { u: 2, typ: 'dotyk' },
+      { u: 2, typ: 'uhel' },
+      { u: 3, typ: 'tetiva' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vezmi si papír na náčrtky a kalkulačku na odmocniny. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky piš bez jednotky, úhly ve stupních (třeba 65).',
   },
 } satisfies Record<string, Sada>;
 

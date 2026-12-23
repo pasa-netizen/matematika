@@ -1,0 +1,249 @@
+---
+tema: "2.35"
+nazev: "Kružnice: vzájemná poloha kružnice a přímky a dvou kružnic, tečna"
+popis: Poznáš sečnu, tečnu a vnější přímku, určíš vzájemnou polohu dvou kružnic podle jejich středů a poloměrů, sestrojíš tečnu v bodě kružnice i z bodu vně a vypočítáš délku tětivy a tečny.
+---
+import ModelPolohaKruznic from '../../components/ModelPolohaKruznic';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaPolohaKruznic from '../../components/KalkulackaPolohaKruznic';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>rozlišit <strong>sečnu, tečnu a vnější přímku</strong> a rozhodnout o nich jen z čísel,</li>
+    <li>určit <strong>vzájemnou polohu dvou kružnic</strong> podle vzdálenosti jejich středů,</li>
+    <li>použít to, že <strong>tečna je kolmá k poloměru</strong> v bodě dotyku,</li>
+    <li>sestrojit <strong>tečnu</strong> v bodě kružnice i z bodu, který leží vně,</li>
+    <li>vypočítat <strong>délku tětivy</strong> a <strong>délku tečny</strong> Pythagorovou větou.</li>
+  </ul>
+  <p>Měl/a bys znát <a href={`${base}temata/kruh-a-kruznice/`}>poloměr, průměr a tětivu</a> (téma 2.23), <a href={`${base}temata/mnoziny-bodu-a-thaletova-kruznice/`}>Thaletovu kružnici</a> (téma 2.34) a na výpočty <a href={`${base}temata/pythagorova-veta/`}>Pythagorovu větu</a> (téma 2.24).</p>
+</div>
+
+## Západ slunce nad mořem
+
+Slunce zapadá do moře. Nejdřív je celé nad obzorem, pak se obzoru spodním okrajem právě dotkne a nakonec ho obzor rozdělí. Slunce je kružnice, obzor je přímka. Jiné polohy než tyhle tři kružnice a přímka mít nemůžou.
+
+<div class="tabulka-obal">
+
+| Přímka | Společné body s kružnicí | Vzdálenost $v$ od středu |
+|---|---|---|
+| **vnější přímka** | žádný | $v > r$ |
+| **tečna** | jeden, bod dotyku $T$ | $v = r$ |
+| **sečna** | dva, $A$ a $B$ | $v < r$ |
+
+</div>
+
+Rozhoduje jen jedno: je přímka od středu dál, než je poloměr? Vzdálenost $v$ se měří po **kolmici** ze středu na přímku. Vyzkoušej si to v modelu.
+
+<ModelPolohaKruznic client:visible vychozi="primka" />
+
+Úsečka $AB$ mezi průsečíky sečny s kružnicí je **tětiva**. Sečna je celá přímka, tětiva jen její část.
+
+<ResenyPriklad polohaKruznice={{ typ: 'primka', r: '5', v: '3' }} />
+
+<div class="box box-pozor">
+  <div class="box-title">Pozor na průměr</div>
+  <p>Vzdálenost přímky vždy porovnávej s <strong>poloměrem</strong>. Přímka 6 cm od středu kružnice s průměrem 10 cm je vnější přímka, protože poloměr je $10 : 2 = 5$ a $6 > 5$.</p>
+</div>
+
+## Dvě kružnice
+
+Dvě mince na stole můžou ležet vedle sebe, dotýkat se, nebo se překrývat. Kružnice umí ještě víc, menší může ležet celá uvnitř větší. Úsečka $S_1S_2$, která spojuje středy, se jmenuje **středná**. Její délku značíme $s$.
+
+Stačí spočítat **součet** a **rozdíl** poloměrů a podívat se, kde mezi nimi leží středná. V modelu posouvej střednou a sleduj ukazatel na ose.
+
+<ModelPolohaKruznic client:visible vychozi="dve" />
+
+<div class="tabulka-obal">
+
+| Poloha | Společné body | Středná (pro $r_1 > r_2$) |
+|---|---|---|
+| kružnice leží **vně sebe** | 0 | $s > r_1 + r_2$ |
+| **vnější dotyk** | 1 | $s = r_1 + r_2$ |
+| kružnice se **protínají** | 2 | $r_1 - r_2 < s < r_1 + r_2$ |
+| **vnitřní dotyk** | 1 | $s = r_1 - r_2$ |
+| menší leží **uvnitř** větší | 0 | $s < r_1 - r_2$ |
+
+</div>
+
+Když mají kružnice společný střed ($s = 0$), jsou **soustředné**, třeba letokruhy nebo terč. Mají-li navíc stejný poloměr, splynou v jednu.
+
+<ResenyPriklad polohaKruznice={{ typ: 'dve', r1: '4', r2: '2,5', s: '5' }} />
+
+<ResenyPriklad polohaKruznice={{ typ: 'dve', r1: '6', r2: '2', s: '3' }} />
+
+### Kdy se kružnice dotýkají
+
+<ResenyPriklad polohaKruznice={{ typ: 'dotyk', r1: '5', r2: '3' }} />
+
+## Tečna
+
+Kolo na rovné silnici se jí dotýká v jednom bodě. Špice, která vede z osy kola k tomuto bodu, stojí na silnici kolmo.
+
+<div class="box box-postup">
+  <div class="box-title">Nejdůležitější vlastnost tečny</div>
+  <p>Tečna je <strong>kolmá k poloměru</strong> vedenému do bodu dotyku.</p>
+</div>
+
+**Proč?** Všechny ostatní body tečny leží vně kružnice, jsou tedy od středu dál než bod dotyku $T$. Bod $T$ je ze všech bodů tečny středu nejblíž, a nejkratší cesta od bodu k přímce vede po kolmici.
+
+### Tečna v bodě kružnice
+
+<ResenyPriklad polohaKruznice={{ typ: 'tecnaVBode', r: '3' }} />
+
+### Tečny z bodu vně kružnice
+
+Teď znáš bod $M$ mimo kružnici, ale bod dotyku $T$ ne. Víš ale, že úhel $STM$ je pravý. A všechny vrcholy pravých úhlů nad úsečkou $SM$ leží na **Thaletově kružnici**.
+
+<ResenyPriklad polohaKruznice={{ typ: 'tecnyZBodu', r: '2,5', d: '6' }} />
+
+Kolik tečen bodem $M$ prochází, záleží na tom, kde leží: **vně** kružnice dvě, **na** ní jedna, **uvnitř** žádná. Vyzkoušej to.
+
+<ModelPolohaKruznic client:visible vychozi="tecny" />
+
+### Úhly u tečny
+
+Trojúhelník $STM$ má u bodu dotyku pravý úhel. Oba ostré úhly mají dohromady $90^\circ$.
+
+<ResenyPriklad polohaKruznice={{ typ: 'uhly', smt: '35' }} />
+
+## Výpočet délky tětivy a tečny
+
+Pravý úhel znamená, že můžeš použít **Pythagorovu větu**. Přepona je vždy strana proti pravému úhlu.
+
+### Tětiva
+
+Kolmice ze středu tětivu **půlí**. Vznikne pravoúhlý trojúhelník, jehož přepona je poloměr a odvěsny jsou vzdálenost od středu a **polovina** tětivy.
+
+<ResenyPriklad polohaKruznice={{ typ: 'tetiva', r: '10', v: '6' }} />
+
+### Délka tečny
+
+U tečny z bodu $M$ je přepona úsečka $SM$. Poloměr a úsečka $MT$ jsou odvěsny.
+
+<ResenyPriklad polohaKruznice={{ typ: 'delkaTecny', r: '5', d: '13' }} />
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak určit polohu a co s tečnou</div>
+  <ol>
+    <li><strong>Zjisti poloměr.</strong> Když je zadaný průměr, vyděl ho dvěma.</li>
+    <li><strong>Kružnice a přímka:</strong> porovnej vzdálenost $v$ od středu s poloměrem $r$. Menší znamená sečna, stejná tečna, větší vnější přímka.</li>
+    <li><strong>Dvě kružnice:</strong> spočítej součet a rozdíl poloměrů a porovnej je se střednou $s$.</li>
+    <li><strong>Tečna:</strong> do obrázku doplň poloměr do bodu dotyku a vyznač pravý úhel.</li>
+    <li><strong>Tečna z bodu:</strong> bod dotyku najdeš Thaletovou kružnicí nad úsečkou $SM$.</li>
+    <li><strong>Délky:</strong> najdi pravoúhlý trojúhelník, urči přeponu a použij Pythagorovu větu. U tětivy počítej s polovinou.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Ke každé úloze si nakresli kružnici a zapiš, co je střed, poloměr, přímka nebo druhá kružnice. Teprve pak počítej.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Loď a maják"
+  uloha="Světlo majáku je vidět do vzdálenosti 13 km. Loď pluje rovně a nejblíž k majáku je ve vzdálenosti 5 km. Kolik kilometrů pluje na dohled od majáku?"
+  uvaha="Hranice dohledu je kružnice s poloměrem 13 km, trasa lodi je sečna ve vzdálenosti 5 km od středu. Hledáš délku tětivy."
+  polohaKruznice={{ typ: 'tetiva', r: '13', v: '5', jednotka: 'km' }}
+  odpoved="Loď pluje na dohled od majáku 24 km."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Dva zavlažovače"
+  uloha="Zavlažovače stojí 9 m od sebe. Jeden dostříkne do vzdálenosti 6 m, druhý do 5 m. Bude se některá část trávníku zalévat z obou?"
+  uvaha="Dosahy zavlažovačů ohraničují kružnice, středná je 9 m."
+  polohaKruznice={{ typ: 'dve', r1: '6', r2: '5', s: '9', jednotka: 'm' }}
+  odpoved="Ano. Kružnice se protínají, kruhy se tedy překrývají a jejich společná část se zalévá dvakrát."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Ozubená kola"
+  uloha="Dvě kola v převodovce se dotýkají zvenku. Jejich průměry jsou 60 mm a 36 mm. Jak daleko od sebe jsou jejich osy?"
+  uvaha="Průměry vyděl dvěma: $60 : 2 = 30$ a $36 : 2 = 18$. Osy kol jsou středy kružnic s poloměry 30 mm a 18 mm."
+  polohaKruznice={{ typ: 'dotyk', r1: '30', r2: '18', jednotka: 'mm' }}
+  odpoved="Kola se dotýkají zvenku, platí tedy vnější dotyk. Osy jsou od sebe 48 mm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Voda v potrubí"
+  uloha="Potrubí s kruhovým průřezem o poloměru 25 cm je zaplněné méně než z poloviny. Hladina vody je široká 48 cm. Jak je voda uprostřed hluboká?"
+  uvaha="Hladina je tětiva $AB$ dlouhá 48 cm. Nejdřív spočítej její vzdálenost od středu, pak ji odečti od poloměru."
+  polohaKruznice={{ typ: 'tetiva', r: '25', t: '48' }}
+  odpoved="Hladina je 7 cm pod středem. Voda je hluboká $25 - 7 = 18$, tedy 18 cm."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Jak daleko je obzor"
+  uloha="Letadlo letí 10 km nad mořem. Jak daleko z něj pilot dohlédne? Zemi považuj za kouli s poloměrem 6 371 km."
+  uvaha="Pohled k obzoru je tečna k povrchu Země. Letadlo je od středu Země vzdálené $6371 + 10 = 6381$ kilometrů."
+  polohaKruznice={{ typ: 'delkaTecny', r: '6371', d: '6381', jednotka: 'km' }}
+  odpoved="Pilot dohlédne asi 357 km daleko."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Kopeček zmrzliny"
+  uloha="Kulatý kopeček zmrzliny sedí v kornoutu, jehož stěny svírají úhel $40^\circ$. Poloměry vedené k místům, kde se zmrzlina kornoutu dotýká, svírají úhel. Jak je velký?"
+  uvaha="V průřezu jsou stěny kornoutu dvě tečny z bodu $M$ (špička kornoutu)."
+  polohaKruznice={{ typ: 'uhly', tecny: '40' }}
+  odpoved="Poloměry svírají úhel $140^\circ$."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Dává výsledek smysl?</div>
+  <p>Tětiva nemůže být delší než průměr. Úsečka $MT$ je kratší než $SM$, protože $SM$ je přepona. A u vnějšího dotyku je středná vždy delší než oba poloměry.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Porovnání s průměrem.** &nbsp; Kružnice má průměr 8 cm, přímka je od středu 6 cm, a protože $6 < 8$, je to sečna ✗<br />
+Poloměr je $8 : 2 = 4$ a $6 > 4$. Je to vnější přímka ✓
+
+**2. Vzdálenost změřená šikmo.** &nbsp; Vzdálenost přímky od středu měřím k libovolnému bodu přímky ✗<br />
+Měř po kolmici ze středu na přímku. Jinak vyjde víc a z tečny ti vznikne vnější přímka ✓
+
+**3. Žádný společný bod znamená vedle sebe.** &nbsp; Kružnice se neprotínají, leží tedy vně sebe ✗<br />
+Menší může ležet i celá uvnitř větší. Rozhodne až porovnání středné s rozdílem poloměrů ✓
+
+**4. Vnitřní a vnější dotyk naopak.** &nbsp; Poloměry 5 cm a 3 cm, vnitřní dotyk, a tak $5 + 3 = 8$ a středná měří 8 cm ✗<br />
+Součet patří k vnějšímu dotyku. U vnitřního je $s = 5 - 3 = 2$, tedy 2 cm ✓
+
+**5. Tečna od oka.** &nbsp; Přiložím pravítko, aby se kružnice jen dotýkalo, a čáru narýsuji ✗<br />
+Nejdřív najdi bod dotyku. V něm má tečna svírat s poloměrem přesně $90^\circ$ ✓
+
+**6. Zapomenutá polovina tětivy.** &nbsp; Poloměr je 10 cm, vzdálenost 6 cm, $10^2 - 6^2 = 64$, tětiva měří 8 cm ✗<br />
+8 cm je jen polovina. Celá tětiva měří $2 \cdot 8 = 16$, tedy 16 cm ✓
+
+**7. Špatná přepona u tečny.** &nbsp; Znám $|SM| = 13\ \text{cm}$ a $r = 5\ \text{cm}$, tak druhé mocniny sečtu a odmocním ✗<br />
+Přepona je $SM$, leží proti pravému úhlu u bodu $T$. Druhé mocniny proto odečti: $|MT|^2 = 13^2 - 5^2 = 144$ ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Vyber, co hledáš, a zadej údaje. Kalkulačka určí polohu, dopočítá délky i úhly a u konstrukcí ukáže každý krok. Nejdřív to zkus sám/sama, kalkulačkou se jen zkontroluj.
+
+<KalkulackaPolohaKruznic client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně odpovídají metodice nového RVP: *Na začátku*, *Na cestě* a *Splněno*. Na odmocniny si vezmi kalkulačku.
+
+<Procvicovani client:visible sada="polohaKruznic" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od sečny a tečny po slovní úlohu.
+
+<KontrolniTest client:visible sada="polohaKruznic" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/mnoziny-bodu-a-thaletova-kruznice/`}>množiny bodů a Thaletova kružnice</a> (téma 2.34), <a href={`${base}temata/kruh-a-kruznice/`}>kruh a kružnice</a> (téma 2.23) a <a href={`${base}temata/pythagorova-veta/`}>Pythagorova věta</a> (téma 2.24).
+- **Souvisí:** <a href={`${base}temata/konstrukce/`}>konstrukce trojúhelníků a čtyřúhelníků</a> (téma 2.33) a <a href={`${base}temata/trojuhelnik/`}>kružnice opsaná a vepsaná trojúhelníku</a> (téma 2.28). Strany trojúhelníku jsou tečnami kružnice vepsané.
