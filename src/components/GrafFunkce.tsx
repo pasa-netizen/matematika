@@ -9,6 +9,7 @@
 import { useId } from 'preact/hooks';
 import Tex from './Tex';
 import type { CaraG, GrafFunkceZadani, KrivkaG } from '../lib/linearni-funkce';
+import { textBezTex } from '../lib/priklad';
 
 const W = 300;
 const BARVY = ['var(--frac-a)', 'var(--frac-b)', 'var(--frac-c)'];
@@ -47,7 +48,7 @@ function JmenoBodu({ t, x, y, anchor = 'start' }: { t: string; x: number; y: num
 
 /** Popis grafu pro čtečku obrazovky. */
 export function popisGrafuFunkce(g: GrafFunkceZadani): string {
-  const prepis = (t: string) => t.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '$1/$2').replace(/\{,\}/g, ',').replace(/-/g, 'minus ').replace(/\\[a-z]+/g, '');
+  const prepis = (t: string) => textBezTex(t).replace(/-/g, 'minus ');
   const cary = g.cary
     .map((c, i) => {
       const jm = c.jmeno ? `${c.jmeno}: ` : '';

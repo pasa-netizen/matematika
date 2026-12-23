@@ -477,7 +477,11 @@ export default function Procvicovani({ vychoziUroven = 1, sada = 'scitani' }: { 
             </button>
           )}
         </div>
-        {napoveda && !vyreseno && <div class="box box-tip">{p.napoveda}</div>}
+        {napoveda && !vyreseno && (
+          <div class="box box-tip">
+            <TextSMat text={p.napoveda} />
+          </div>
+        )}
         {postup && <ZobrazReseni p={p} />}
       </div>
 

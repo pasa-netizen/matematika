@@ -610,6 +610,29 @@ export function prostyText(t: string, delka: number): string | null {
   return m && (m[1].length >= delka || /[∈∩∥⊥∢↦↔△₀-₉≠■□]/.test(m[1])) ? m[1] : null;
 }
 
+const ZNACKY_TEX: Record<string, string> = {
+  cdot: '·', circ: '°', doteq: '≐', dots: '…', neq: '≠', in: '∈', notin: '∉', cap: '∩', cup: '∪', parallel: '∥', perp: '⊥',
+  sphericalangle: '∢', triangle: '△', leftrightarrow: '↔', mapsto: '↦', pi: 'π', le: '≤', ge: '≥',
+};
+
+/**
+ * Matematika v LaTeXu (i text s $…$) přepsaná do obyčejných znaků. Jen pro místa, kam se vzorec
+ * vysázet nedá, hlavně popisy obrázků pro čtečku obrazovky (aria-label).
+ */
+export function textBezTex(t: string): string {
+  return t
+    .replace(/\$/g, '')
+    .replace(/\{,\}/g, ',')
+    .replace(/\\text\{([^{}]*)\}/g, '$1')
+    .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
+    .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
+    .replace(/\\[ ,;]/g, ' ')
+    .replace(/\\([a-zA-Z]+)/g, (_, p: string) => ZNACKY_TEX[p] ?? '')
+    .replace(/\^\{?([°23])\}?/g, (_, m: string) => ({ '2': '²', '3': '³' })[m] ?? m)
+    .replace(/[{}]/g, '')
+    .replace(/ {2,}/g, ' ');
+}
+
 /** Správná odpověď v LaTeXu (pro vyhodnocení testu). */
 export function texSpravne(p: Priklad): string {
   const o = p.odpoved;

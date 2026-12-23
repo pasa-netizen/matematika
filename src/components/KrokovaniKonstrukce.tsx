@@ -3,6 +3,7 @@ import ObrazekKonstrukce from './ObrazekKonstrukce';
 import TextSMat from './TextSMat';
 import ZapisKonstrukce from './ZapisKonstrukce';
 import { obrazekKonstrukce, type VysledekK } from '../lib/konstrukce';
+import { textBezTex } from '../lib/priklad';
 
 interface Props {
   v: VysledekK;
@@ -21,7 +22,7 @@ export default function KrokovaniKonstrukce({ v, hotova }: Props) {
     <div class="krokovani">
       <div class="krokovani-obsah">
         <div>
-          <ObrazekKonstrukce o={o} krok={krok} popis={`${v.nazev}, krok ${krok + 1} z ${n}: ${v.kroky[krok].popis.replace(/\$/g, '')}`} />
+          <ObrazekKonstrukce o={o} krok={krok} popis={`${v.nazev}, krok ${krok + 1} z ${n}: ${textBezTex(v.kroky[krok].popis)}`} />
           <div class="krokovani-tlacitka">
             <button type="button" class="btn btn-ghost" disabled={krok === 0} onClick={() => setK(0)} aria-label="Na začátek">
               ⏮

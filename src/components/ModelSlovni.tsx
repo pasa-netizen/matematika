@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import Tex from './Tex';
 import { secti, tex, zl, zkrat } from '../lib/zlomky';
+import { textBezTex } from '../lib/priklad';
 
 type Rezim = 'pohyb' | 'prace' | 'smes';
 type Smer = 'proti' | 'zaSebou';
@@ -193,7 +194,7 @@ function Prace() {
   return (
     <>
       <p class="ms-komentar">Táta by sám vymaloval pokoj za 4 h, syn za 6 h. Malují spolu. Celý pokoj je 1.</p>
-      <svg class="ms-svg" viewBox={`0 0 ${W} 76`} role="img" aria-label={`Hotovo ${tex(sum)} pokoje.`}>
+      <svg class="ms-svg" viewBox={`0 0 ${W} 76`} role="img" aria-label={`Hotovo ${textBezTex(tex(sum))} pokoje.`}>
         <rect x={L} y={14} width={D} height={34} rx={4} fill="var(--bg-sunk)" stroke="var(--line-strong)" stroke-width={1.5} />
         <rect x={L} y={14} width={w1} height={34} fill="var(--frac-a)" />
         <rect x={L + w1} y={14} width={Math.max(0, w2)} height={34} fill="var(--frac-b)" />
