@@ -1,11 +1,14 @@
-// Společná kontrola vygenerovaných příkladů pro testy generátorů (témata 2.34 až 2.36).
+// Společná kontrola vygenerovaných příkladů pro testy generátorů (témata 2.34 až 2.37).
 
 import assert from 'node:assert/strict';
 import { postupSediSOdpovedi, prostyText, texSpravne, zkontrolujOdpoved, type Priklad } from './priklad.ts';
 import { zkontrolujTex } from './overeni-tex.ts';
 import { rozloz, STUPEN } from './uhly.ts';
+import type { Zlomek } from './zlomky.ts';
 
 export const json = (x: unknown) => JSON.stringify(x, (_k, v) => (typeof v === 'bigint' ? String(v) : v));
+
+const zlomekText = (z: Zlomek) => (z.j === 1 ? String(z.c) : `${z.c}/${z.j}`);
 
 export function napisOdpoved(p: Priklad): string {
   const o = p.odpoved;
@@ -15,6 +18,9 @@ export function napisOdpoved(p: Priklad): string {
   if (o.typ === 'cislo') return String(o.hodnota);
   if (o.typ === 'mrizka') return o.vzor;
   if (o.typ === 'uhel') return `${rozloz(o.s).d}°`;
+  if (o.typ === 'bodSite') return `${o.x};${o.y}`;
+  if (o.typ === 'bod') return `[${zlomekText(o.x)}; ${zlomekText(o.y)}]`;
+  if (o.typ === 'hodnota') return zlomekText(o.hodnota);
   throw new Error(`neočekávaný typ odpovědi ${o.typ}`);
 }
 
@@ -49,6 +55,12 @@ export function overPriklad(p: Priklad) {
     const [v, w] = [o.vzor.split('/').length, o.vzor.split('/')[0].length];
     assert.ok(v <= o.vyska && w <= o.sirka, `${p.id}: vzor se nevejde do sítě`);
     for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, rd.vzor).zprava, rd.zprava, p.id);
+  }
+  if (o.typ === 'bodSite' || o.typ === 'bod') {
+    for (const rd of o.rady ?? []) {
+      const v = zkontrolujOdpoved(o, o.typ === 'bod' ? `[${String(rd.x).replace('.', ',')}; ${String(rd.y).replace('.', ',')}]` : `${rd.x};${rd.y}`);
+      assert.deepEqual([v.stav, v.zprava], ['spatne', rd.zprava], p.id);
+    }
   }
   if (o.typ === 'uhel') {
     assert.ok(o.s > 0 && o.s < 180 * STUPEN, p.id);

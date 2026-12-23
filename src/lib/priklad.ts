@@ -117,8 +117,8 @@ export type Odpoved =
   | { typ: 'dvojice'; x: Zlomek; y: Zlomek; nez: [string, string]; soustava?: [string, string]; popisky?: [string, string]; tex: string }
   /** předpis lineární funkce, např. „y = -x + 5“ nebo jen „5 - x“; správně je každý zápis se stejnými k a q; body jsou body grafu (rada u špatné odpovědi); tex je „y = -x + 5“ (téma 2.58) */
   | { typ: 'predpis'; k: Zlomek; q: Zlomek; x: string; y: string; body?: [[Zlomek, Zlomek], [Zlomek, Zlomek]]; tex: string }
-  /** bod [x; y], např. průsečík s osou; osa radí u prohozených souřadnic; tex je „[5;\\ 0]“ (téma 2.58) */
-  | { typ: 'bod'; x: Zlomek; y: Zlomek; osa?: 'x' | 'y'; tex: string }
+  /** bod [x; y], např. průsečík s osou; osa radí u prohozených souřadnic, rady k typickým chybným bodům (téma 2.37); tex je „[5;\\ 0]“ (téma 2.58) */
+  | { typ: 'bod'; x: Zlomek; y: Zlomek; osa?: 'x' | 'y'; rady?: RadaBodu[]; tex: string }
   /** předpis nepřímé úměrnosti y = k/x (a = k), nebo kvadratické funkce y = ax² + c, např. „y = 12/x“, „2x^2 - 3“; správně je každý zápis stejné funkce; text je správná odpověď tak, jak ji žák napíše; tex je „y = \frac{12}{x}“ (téma 2.59) */
   | { typ: 'predpisNK'; druh: 'neprima' | 'kvadraticka'; a: Zlomek; c: Zlomek; x: string; y: string; text: string; tex: string }
   /** pravděpodobnost: zlomek v základním tvaru, přesné desetinné číslo, nebo procenta, např. „3/8“, „0,375“, „37,5 %“; tex je zápis, kterým končí postup (téma 2.44) */
@@ -127,7 +127,7 @@ export type Odpoved =
   | { typ: 'vypis'; vysledky: string[]; symboly: string[]; poradi: boolean; tex: string }
   /** velikost úhlu ve vteřinách; tvar: stupně a minuty (normované), jen minuty, nebo desetinné stupně; rady k typickým chybám; tex je výsledek, jak ho ukáže postup (téma 2.27) */
   | { typ: 'uhel'; s: number; tvar: TvarUhlu; tex: string; rady?: RadaUhlu[] }
-  /** bod čtvercové sítě, na který žák klikne v obrázku (x; y); rady k typickým chybným bodům; tex je poloha výsledku slovy (témata 2.29, 2.30) */
+  /** bod čtvercové sítě, na který žák klikne v obrázku (x; y); rady k typickým chybným bodům; tex je poloha výsledku slovy (témata 2.29, 2.30, 2.37) */
   | { typ: 'bodSite'; x: number; y: number; obrazek: ObrazekSit; jmeno: string; tex: string; rady?: RadaBodu[] }
   /** pohled ve čtvercové síti, který žák vybarví; vzor jsou řádky shora („01/11“), na umístění v síti nezáleží; rady k typickým chybám; tex je popis výsledku slovy (téma 2.36) */
   | { typ: 'mrizka'; vzor: string; sirka: number; vyska: number; smer: Smer; tex: string; rady?: RadaMrize[] };

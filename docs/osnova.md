@@ -71,7 +71,7 @@ Plné znění všech OVU je v [rvp-matematika-ovu.md](rvp-matematika-ovu.md). K�
 | 2.34 | Množiny bodů dané vlastnosti, Thaletova kružnice | **8.** | 8. | 8. | 8. | ZV9-009 | K, G, I |
 | 2.35 | Kružnice: vzájemná poloha kružnice a přímky a dvou kružnic, tečna | **8.** | – | 8. | 8. | ZV9-007 | K, G, I |
 | 2.36 | Tělesa: sítě, nárys/půdorys/bokorys, volné rovnoběžné promítání, ★ řezy těles | **6.–7.** | 7. | 6.–7. | 6.–7. | ZV9-008 | K, G, I (3D) |
-| 2.37 | Kartézská soustava souřadnic, zobrazení útvarů v soustavě souřadnic | **7.** | 7. | 7. | (9.) | ZV9-010 | I, G |
+| 2.37 | Kartézská soustava souřadnic, zobrazení útvarů v soustavě souřadnic | **7.** | 7. | 7. | (9.) | ZV9-010 | K, G, I |
 | 2.38 | Podobnost, věty o podobnosti trojúhelníků, měřítko | **9.** | 7. (rozpozná) | 9. | 9. | ZV9-007 | I, K |
 | 2.39 | ⊕ Goniometrické funkce ostrého úhlu (sin, cos, tg) | **9.** | – | 9. | – | rozšíření | K, G |
 
