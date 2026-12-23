@@ -34,6 +34,7 @@ import type { ObrazekTr } from './trojuhelnik.ts';
 import type { ObrazekC } from './ctyruhelniky.ts';
 import type { ObrazekS } from './shodnost.ts';
 import type { ObrazekPd } from './podobnost.ts';
+import type { ObrazekG } from './goniometrie.ts';
 import type { ObrazekKon } from './konstrukce.ts';
 import { zkontrolujBodSite, type ObrazekSit, type ObrazekZ, type RadaBodu } from './zobrazeni.ts';
 import { jeNormovany, minusR, mocR, plusR, porovnejR, prectiCislo, prectiMocninu, prectiVed, r, rovnaR, texMocB, texR, textR, texVed, vedHodnota, type R } from './mocniny-deseti.ts';
@@ -84,12 +85,12 @@ export type Odpoved =
   | { typ: 'vedecky'; a: string; n: number }
   /** jedna mocnina s daným základem, např. 2⁷ (téma 2.14) */
   | { typ: 'mocnina'; zaklad: number; n: number }
-  /** číslo v jakémkoli zápisu: celé, desetinné, zlomek v základním tvaru, smíšené číslo; tex je výsledek, jak ho ukáže postup (téma 2.15) */
-  | { typ: 'hodnota'; hodnota: Zlomek; tex: string }
+  /** číslo v jakémkoli zápisu: celé, desetinné, zlomek v základním tvaru, smíšené číslo; tex je výsledek, jak ho ukáže postup (téma 2.15); rady k typickým chybným hodnotám (téma 2.39) */
+  | { typ: 'hodnota'; hodnota: Zlomek; tex: string; rady?: RadaHodnoty[] }
   /** doplnění závorek do zadání tak, aby vyšel cíl; tex je jedno správné řešení (téma 2.15) */
   | { typ: 'zavorky'; zadani: string; cil: Zlomek; tex: string }
-  /** údaj v dané jednotce, např. „3500“ (cm); jednotka je id z jednotky.ts, nebo jen text (°C, g); tex je výsledek s jednotkou, jak ho ukáže postup (téma 2.16); tolerance: žák měří na vlastním narýsovaném obrázku, uzná se odchylka do této hodnoty (téma 2.33) */
-  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string; rady?: RadaOdpovedi[]; tolerance?: string }
+  /** údaj v dané jednotce, např. „3500“ (cm); jednotka je id z jednotky.ts, nebo jen text (°C, g); tex je výsledek s jednotkou, jak ho ukáže postup (téma 2.16); tolerance: žák měří na vlastním narýsovaném obrázku, uzná se odchylka do této hodnoty (téma 2.33); zaokrouhleno: hodnota vznikla zaokrouhlením na daný počet míst, nezaokrouhlená odpověď dostane radu zaokrouhlit (téma 2.39) */
+  | { typ: 'velicina'; hodnota: string; jednotka: string; tex: string; rady?: RadaOdpovedi[]; tolerance?: string; zaokrouhleno?: Zaokrouhleno }
   /** denní doba v minutách od půlnoci, např. 17.25 (téma 2.17) */
   | { typ: 'cas'; min: number; tex: string }
   /** doba v daných jednotkách času; hodnota je v sekundách (u roků a měsíců v měsících), např. 2 h 35 min (téma 2.17) */
@@ -126,8 +127,8 @@ export type Odpoved =
   | { typ: 'pst'; hodnota: Zlomek; tex: string }
   /** výpis všech výsledků, např. „AB, AC, BC“; symboly jsou jednotlivé znaky; poradi: záleží-li na pořadí uvnitř výsledku; tex je správný výpis (téma 2.43) */
   | { typ: 'vypis'; vysledky: string[]; symboly: string[]; poradi: boolean; tex: string }
-  /** velikost úhlu ve vteřinách; tvar: stupně a minuty (normované), jen minuty, nebo desetinné stupně; rady k typickým chybám; tex je výsledek, jak ho ukáže postup (téma 2.27) */
-  | { typ: 'uhel'; s: number; tvar: TvarUhlu; tex: string; rady?: RadaUhlu[] }
+  /** velikost úhlu ve vteřinách; tvar: stupně a minuty (normované), jen minuty, nebo desetinné stupně; rady k typickým chybám; tex je výsledek, jak ho ukáže postup (téma 2.27); zaokrouhleno: nezaokrouhlený úhel a krok zaokrouhlení ve vteřinách (téma 2.39) */
+  | { typ: 'uhel'; s: number; tvar: TvarUhlu; tex: string; rady?: RadaUhlu[]; zaokrouhleno?: { cele: number; krok: number } }
   /** bod čtvercové sítě, na který žák klikne v obrázku (x; y); rady k typickým chybným bodům; tex je poloha výsledku slovy (témata 2.29, 2.30, 2.37) */
   | { typ: 'bodSite'; x: number; y: number; obrazek: ObrazekSit; jmeno: string; tex: string; rady?: RadaBodu[] }
   /** pohled ve čtvercové síti, který žák vybarví; vzor jsou řádky shora („01/11“), na umístění v síti nezáleží; rady k typickým chybám; tex je popis výsledku slovy (téma 2.36) */
@@ -141,6 +142,17 @@ export interface RadaOdpovedi {
   hodnota: string;
   zprava: string;
   tolerance?: string;
+}
+
+/** Typická chybná hodnota s radou (téma 2.39). */
+export interface RadaHodnoty extends Zlomek {
+  zprava: string;
+}
+
+/** Nezaokrouhlený výsledek a počet desetinných míst, na který se má zaokrouhlit (téma 2.39). */
+export interface Zaokrouhleno {
+  cele: number;
+  mist: number;
 }
 
 /** Postup, jak ho umí zobrazit komponenta Postup. */
@@ -227,6 +239,8 @@ export interface Priklad {
   obrazekShodnost?: ObrazekS;
   /** podobné trojúhelníky, obdélníky, stín nebo zrcadlo, útvary ve čtvercové síti (téma 2.38) */
   obrazekPodobnost?: ObrazekPd;
+  /** pravoúhlý trojúhelník s úhlem a popisky stran, nebo trojúhelník s výškou (téma 2.39) */
+  obrazekGon?: ObrazekG;
   /** konstrukce kružítkem a pravítkem u zadání (téma 2.33) */
   obrazekKonstrukce?: ObrazekKon;
   /** zápis konstrukce u zadání: očíslované kroky v LaTeXu, null = chybějící krok (téma 2.33) */
@@ -272,7 +286,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'predpisNK') return zkontrolujPredpisNK(o, s);
   if (o.typ === 'pst') return zkontrolujPst(o.hodnota, s);
   if (o.typ === 'vypis') return zkontrolujVypis(o.vysledky, o.symboly, o.poradi, s);
-  if (o.typ === 'uhel') return zkontrolujUhel(o.s, o.tvar, s, o.rady);
+  if (o.typ === 'uhel') return zkontrolujUhel(o.s, o.tvar, s, o.rady, o.zaokrouhleno);
   if (o.typ === 'bodSite') return zkontrolujBodSite([o.x, o.y], s, o.rady);
   if (o.typ === 'mrizka') return zkontrolujMriz(o.vzor, s, o.rady);
   if (o.typ === 'seznam') return zkontrolujSeznam(o.hodnoty, s);
@@ -283,9 +297,9 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
   if (o.typ === 'presne') return zkontrolujPresne(o.hodnota, s);
   if (o.typ === 'vedecky') return zkontrolujVedecky(o.a, o.n, s);
   if (o.typ === 'mocnina') return zkontrolujMocninu(o.zaklad, o.n, s);
-  if (o.typ === 'hodnota') return zkontrolujHodnotu(o.hodnota, s);
+  if (o.typ === 'hodnota') return zkontrolujHodnotu(o.hodnota, s, o.rady);
   if (o.typ === 'zavorky') return zkontrolujZavorky(o.zadani, o.cil, s);
-  if (o.typ === 'velicina') return zkontrolujVelicinu(o.hodnota, o.jednotka, s, o.rady, o.tolerance);
+  if (o.typ === 'velicina') return zkontrolujVelicinu(o.hodnota, o.jednotka, s, o.rady, o.tolerance, o.zaokrouhleno);
   if (o.typ === 'cas') return zkontrolujCas(o.min, s);
   if (o.typ === 'doba') return zkontrolujDobu(o.hodnota, o.jednotky, s);
   if (o.typ === 'pomer') return zkontrolujPomer(o.hodnoty, s, o.meritko);
@@ -494,10 +508,10 @@ function zkontrolujMocninu(zaklad: number, n: number, vstup: string): Hodnoceni 
 }
 
 /** Číslo v jakémkoli zápisu; zlomek musí být v základním tvaru. */
-function zkontrolujHodnotu(spravne: Zlomek, vstup: string): Hodnoceni {
+function zkontrolujHodnotu(spravne: Zlomek, vstup: string, rady: RadaHodnoty[] = []): Hodnoceni {
   const p = precti(vstup);
   if (!p) return { stav: 'neplatne', zprava: 'Napiš jedno číslo: celé (12), desetinné (0,25), zlomek (3/4) nebo smíšené číslo (1 1/2).' };
-  if (!rovnaSe(p.hodnota, spravne)) return { stav: 'spatne', zprava: SPATNE };
+  if (!rovnaSe(p.hodnota, spravne)) return { stav: 'spatne', zprava: rady.find((x) => rovnaSe(p.hodnota, x))?.zprava ?? SPATNE };
   if (p.zapis === 'smisene' && p.zlomkovaCast) {
     if (p.zlomkovaCast.c >= p.zlomkovaCast.j) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale ve smíšeném čísle musí být zlomek menší než 1.' };
     if (!jeZakladniTvar(p.zlomkovaCast)) return { stav: 'zkratit', zprava: 'Hodnota sedí, ale zlomek ve smíšeném čísle ještě zkrať.' };
@@ -508,7 +522,6 @@ function zkontrolujHodnotu(spravne: Zlomek, vstup: string): Hodnoceni {
   return SPRAVNE;
 }
 
-/** Údaj v jednotce: stačí číslo, jednotku žák může připsat (3500, 3 500 cm). */
 /** Rada k typické chybné odpovědi x (v jednotce úlohy), nebo null. */
 function radaK(x: R, rady: RadaOdpovedi[]): Hodnoceni | null {
   for (const rd of rady) {
@@ -522,7 +535,22 @@ function radaK(x: R, rady: RadaOdpovedi[]): Hodnoceni | null {
   return null;
 }
 
-function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string, rady: RadaOdpovedi[] = [], tolerance?: string): Hodnoceni {
+/** Výsledek, který se měl zaokrouhlit: víc míst dostane „zaokrouhli“, malá odchylka radu k předčasnému zaokrouhlení. */
+function radaZaokrouhleni(x: R, h: R, z: Zaokrouhleno): Hodnoceni | null {
+  const v = Number(x.c) / Number(x.j);
+  let mist = 0;
+  while (mist < 6 && (x.c * 10n ** BigInt(mist)) % x.j !== 0n) mist++;
+  if ((x.c * 10n ** BigInt(z.mist)) % x.j !== 0n && Math.abs(v - z.cele) <= 10 ** -mist) {
+    return { stav: 'zkratit', zprava: `Hodnota sedí, ale výsledek ještě zaokrouhli ${naRad(z.mist)}.` };
+  }
+  if (Math.abs(v - Number(h.c) / Number(h.j)) <= Math.max(10 ** -z.mist, z.cele * 0.015) * 1.0001) {
+    return { stav: 'spatne', zprava: 'Jsi blízko, ale zaokrouhlení nesedí. Počítej s nezaokrouhlenou hodnotou na kalkulačce a zaokrouhli až výsledek.' };
+  }
+  return null;
+}
+
+/** Údaj v jednotce: stačí číslo, jednotku žák může připsat (3500, 3 500 cm). */
+function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string, rady: RadaOdpovedi[] = [], tolerance?: string, zaokrouhleno?: Zaokrouhleno): Hodnoceni {
   const h = prectiCislo(spravne)!;
   const j = prectiJednotku(jednotka);
   const nazev = j ? j.text : jednotka;
@@ -534,7 +562,7 @@ function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string, ra
   }
   if (x) {
     if (rovnaR(x, h)) return SPRAVNE;
-    const rada = radaK(x, rady);
+    const rada = radaK(x, rady) ?? (zaokrouhleno ? radaZaokrouhleni(x, h, zaokrouhleno) : null);
     if (rada) return rada;
     // počet procent napsaný desetinným číslem (0,25 místo 25 %, téma 2.47)
     const D = jednotka === '%' ? 100n : jednotka === '‰' ? 1000n : 0n;
@@ -543,7 +571,7 @@ function zkontrolujVelicinu(spravne: string, jednotka: string, vstup: string, ra
   }
   const u = prectiUdaj(vstup);
   if (!u) return { stav: 'neplatne', zprava: `Napiš číslo, třeba 3 500 nebo 0,25. Jednotku ${nazev} psát nemusíš.` };
-  if (j && u.j.id === j.id) return rovnaR(u.x, h) ? SPRAVNE : (radaK(u.x, rady) ?? { stav: 'spatne', zprava: SPATNE });
+  if (j && u.j.id === j.id) return rovnaR(u.x, h) ? SPRAVNE : (radaK(u.x, rady) ?? (zaokrouhleno ? radaZaokrouhleni(u.x, h, zaokrouhleno) : null) ?? { stav: 'spatne', zprava: SPATNE });
   if (j && u.j.druh === j.druh && rovnaR(r(u.x.c * u.j.f.c * j.f.j, u.x.j * u.j.f.j * j.f.c), h)) {
     return { stav: 'zkratit', zprava: `Hodnota sedí, ale výsledek napiš v ${j.text}.` };
   }
@@ -608,6 +636,7 @@ export function postupSediSOdpovedi(p: Priklad): boolean {
   if (o.typ === 'hodnoty' || o.typ === 'vyraz' || o.typ === 'mnohoclen' || o.typ === 'soucin') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
   if (o.typ === 'koren' || o.typ === 'vzorec' || o.typ === 'nerovnice' || o.typ === 'dvojice' || o.typ === 'predpis' || o.typ === 'predpisNK') return r.zaverTex === o.tex;
   if (o.typ === 'bod' || o.typ === 'vypis') return !!r.zaverTex && r.zaverTex.endsWith(o.tex);
+  if (o.typ === 'uhel' && o.zaokrouhleno) return !!r.zaverTex && r.zaverTex.endsWith(`\\doteq ${o.tex}`);
   if (o.typ === 'pst' || o.typ === 'uhel') return !!r.zaverTex && r.zaverTex.endsWith(`= ${o.tex}`);
   if (o.typ === 'bodSite' || o.typ === 'mrizka') return r.zaverTex === o.tex;
   if (o.typ === 'seznam') return !!r.zaverTex && r.zaverTex.endsWith(` ${o.hodnoty.join(', ')}`);

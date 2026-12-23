@@ -50,6 +50,7 @@ import { generuj as genShodnosti } from './generator-shodnosti.ts';
 import { generuj as genCtyruhelniky } from './generator-ctyruhelniky.ts';
 import { generuj as genShodnost } from './generator-shodnost.ts';
 import { generuj as genPodobnost } from './generator-podobnost.ts';
+import { generuj as genGoniometrie } from './generator-goniometrie.ts';
 import { generuj as genKonstrukce } from './generator-konstrukce.ts';
 import { generuj as genMnoziny } from './generator-mnoziny.ts';
 import { generuj as genPolohaKruznic } from './generator-poloha-kruznic.ts';
@@ -1267,6 +1268,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vezmi si papír na náčrtky a kalkulačku. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky a obsahy piš bez jednotky.',
+  },
+  goniometrie: {
+    generuj: genGoniometrie,
+    popisUrovni: {
+      1: 'Protilehlá a přilehlá odvěsna, sinus, kosinus a tangens jako poměr stran, hodnota z délek stran, volba funkce, hodnota na kalkulačce.',
+      2: 'Strana z úhlu násobením i dělením, úhel ze dvou stran, úhel z hodnoty na kalkulačce, druhý ostrý úhel.',
+      3: 'Rovnoramenný trojúhelník, obsah ze dvou stran a úhlu, stoupání v procentech, tvrzení, slovní úlohy: stín, věž, žebřík, sjezdovka, maják, střecha.',
+    },
+    klic: 'procvicovani-goniometrie',
+    dovednost: 'Sinus, kosinus a tangens ovládáš: pojmenuješ strany podle úhlu, vybereš funkci, dopočítáš stranu i úhel a použiješ to ve slovní úloze.',
+    test: [
+      { u: 1, typ: 'pomer' },
+      { u: 1, typ: 'hodnota' },
+      { u: 1, typ: 'funkce' },
+      { u: 2, typ: 'nasobeni' },
+      { u: 2, typ: 'deleni' },
+      { u: 2, typ: 'uhel' },
+      { u: 3, typ: 'rovnoramenny' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vezmi si papír na náčrtky a kalkulačku přepnutou na stupně (DEG). Vyřeš všechny příklady, pak klikni na Vyhodnotit. Zaokrouhluj až výsledek, a to tak, jak říká zadání.',
   },
 } satisfies Record<string, Sada>;
 

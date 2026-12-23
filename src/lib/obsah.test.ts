@@ -150,6 +150,21 @@ test('ověřovač: vyhodnocení výrazů', () => {
   assert.equal(plati('\\frac{1}{6} \\doteq 16{,}7\\,\\%'), true);
   assert.equal(plati('\\frac{1}{6} \\doteq 16{,}6\\,\\%'), false);
   assert.equal(plati('\\frac{1}{7} \\cdot 360^\\circ \\doteq 51{,}4^\\circ'), true);
+  // goniometrické funkce (téma 2.39): úhel ve stupních
+  assert.equal(plati('\\sin 30^\\circ = \\frac{1}{2} = 0{,}5'), true);
+  assert.equal(plati('\\cos 30^\\circ = \\frac{\\sqrt{3}}{2} \\doteq 0{,}866'), true);
+  assert.equal(plati('\\tg 45^\\circ = 1'), true);
+  assert.equal(plati('\\tg 60^\\circ = \\sqrt{3}'), true);
+  assert.equal(plati('\\tg 60^\\circ = \\sqrt{2}'), false);
+  assert.equal(plati('8 \\cdot \\sin 35^\\circ \\doteq 4{,}6\\ \\text{cm}'), true);
+  assert.equal(plati('8 \\cdot \\cos 35^\\circ \\doteq 4{,}6\\ \\text{cm}'), false);
+  assert.equal(plati('\\frac{12}{\\tg 40^\\circ} \\doteq 14{,}3'), true);
+  assert.equal(plati("\\sin 36^\\circ\\,52' \\doteq 0{,}6"), true);
+  assert.equal(plati('\\sin 60^\\circ = 2 \\cdot \\sin 30^\\circ'), false);
+  assert.equal(plati('\\sin^2 25^\\circ + \\cos^2 25^\\circ = 1'), true);
+  assert.equal(plati('\\sin 25^\\circ = \\cos 65^\\circ'), true);
+  assert.equal(plati('\\sin 20^\\circ < \\sin 40^\\circ'), true);
+  assert.equal(zkontrolujTex('\\sin \\alpha = \\frac{3}{5} = 0{,}6').every((k) => k.plati), true);
 });
 
 /** Témata, kde rovnost výrazů s proměnnými znamená úpravu (ověřuje se i ona), ne rovnici nebo vzorec. */
