@@ -18,7 +18,7 @@ Zdroje, ověřeno 23. 12. 2026:
 | Údaje o provozovateli na webu | **doplnit** skutečné údaje v `src/data/provozovatel.ts` (teď zástupný text) |
 | Funkční okno pro souhlasy (CMP), nejlépe podle TCF 2.2 | **doplnit** kód v `src/data/reklama.ts`; web je na něj připravený |
 | Možnost souhlas změnit nebo odvolat | připraveno: odkaz v patičce a na stránce Soukromí se ukáže po vložení CMP |
-| Viditelné upozornění, že obsah vytvořila převážně AI | splněno: patička každé stránky a O webu |
+| Viditelné upozornění, pokud obsah vytvořila převážně AI | patička každé stránky a O webu uvádějí, že obsah vznikl s pomocí AI a zkontroloval ho učitel; slovo „převážně“ tam není, kdyby ho Seznam chtěl, doplň ho |
 | HTTPS a přesměrování všech variant (http, www, bez www) | http funguje; varianta s www na adrese `github.io` ne, vyřeší ji **vlastní doména** |
 | `ads.txt` v kořeni domény (doporučeno, ne povinné) | soubor je v `public/ads.txt`; platit začne až na **vlastní doméně** |
 | Čeština, zobrazení na mobilu, smysluplný obsah, web není ve výstavbě | splněno |
