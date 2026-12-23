@@ -29,6 +29,7 @@ import { generuj as genPomer } from './generator-pomer.ts';
 import { generuj as genUmernost } from './generator-umernost.ts';
 import { generuj as genProcenta } from './generator-procenta.ts';
 import { generuj as genFinance } from './generator-finance.ts';
+import { generuj as genRady } from './generator-rady.ts';
 import { generuj as genVyrazy } from './generator-vyrazy.ts';
 import { generuj as genMnohocleny } from './generator-mnohocleny.ts';
 import { generuj as genRozklad } from './generator-rozklad.ts';
@@ -712,6 +713,27 @@ export const SADY = {
       { u: 3, typ: 'slozene' },
     ],
     pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Klidně používej kalkulačku. Jednotku (Kč, %) psát nemusíš, stačí číslo. Desetinnou čárku piš normálně (2,5).',
+  },
+  rady: {
+    generuj: genRady,
+    popisUrovni: {
+      1: 'Řada podle pravidla, kontrola hotové řady, další členy při stálém rozdílu a násobení, opakující se vzor.',
+      2: 'Rostoucí obrázky, řady s druhou mocninou, chybějící číslo a rozlišení lineární a nelineární řady.',
+      3: 'Náročnější řady bez obrázku, vetřelec, výraz pro n-tý člen, daleký člen, poslední číslice mocniny a slovní úlohy.',
+    },
+    klic: 'procvicovani-rady',
+    dovednost: 'V číselných řadách umíš najít pravidlo a pokračovat v nich, i když je v něm druhá mocnina.',
+    test: [
+      { u: 1, typ: 'tvor' },
+      { u: 1, typ: 'posud' },
+      { u: 1, typ: 'dalsi1' },
+      { u: 2, typ: 'obrazec' },
+      { u: 2, typ: 'dalsi2' },
+      { u: 2, typ: 'chybi' },
+      { u: 3, typ: 'dalsi3' },
+      { u: 3, typ: 'vyraz' },
+    ],
+    pokynTestu: 'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Víc čísel odděl středníkem (25; 36). Druhou mocninu napiš n² nebo n^2.',
   },
   vyrazy: {
     generuj: genVyrazy,

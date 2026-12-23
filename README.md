@@ -66,6 +66,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.57 Funkce: závislost dvou veličin, tabulka, graf, čtení z grafu | hotovo |
 | 2.58 Lineární funkce, přímá úměrnost jako lineární funkce | hotovo |
 | 2.59 Nepřímá úměrnost a kvadratická funkce y = ax² jako funkce | hotovo |
+| 2.60 Číselné řady a pravidelnosti (i nelineární, s druhými mocninami) | hotovo |
 | ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura

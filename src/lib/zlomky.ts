@@ -8,6 +8,7 @@ import type { GrafFunkceZadani } from './linearni-funkce.ts';
 import type { ObrazekT } from './telesa.ts';
 import type { ObrazekKruhu } from './kruh.ts';
 import type { DiagramZadani } from './grafy.ts';
+import type { RozdilyZadani } from './rady.ts';
 
 export interface Zlomek {
   /** čitatel (může být záporný) */
@@ -37,6 +38,10 @@ export interface Krok {
   kruh?: ObrazekKruhu;
   /** diagram nebo tabulka dat: sloupcový, kruhový, spojnicový, bodový, Vennův (téma 2.40) */
   diagram?: DiagramZadani;
+  /** členy číselné řady s obloučky rozdílů (téma 2.60) */
+  rozdily?: RozdilyZadani;
+  /** výpočty oddělené \qquad se na úzké obrazovce zalomí pod sebe (téma 2.60) */
+  lamat?: boolean;
 }
 
 // ---------------------------------------------------------------------------

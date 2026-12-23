@@ -7,6 +7,7 @@ import GrafFunkce from './GrafFunkce';
 import ObrazekTeleso from './ObrazekTeleso';
 import ObrazekKruh from './ObrazekKruh';
 import Diagram from './Diagram';
+import RadaRozdily from './RadaRozdily';
 import { popisOsy } from '../lib/nerovnice';
 import { tex } from '../lib/zlomky';
 import ObrazekKonstrukce from './ObrazekKonstrukce';
@@ -47,13 +48,22 @@ export default function Postup({ reseni, sVysledkem = true, smisene = true }: Pr
               <TextSMat text={k.popis} />
             </div>
             {k.mrizka && <PisemnyVypocet m={k.mrizka} />}
-            {k.latex && <Tex class="krok-latex" t={k.latex} blok />}
+            {k.latex && k.lamat ? (
+              <div class="krok-lamat">
+                {k.latex.split(' \\qquad ').map((t, j) => (
+                  <Tex key={j} class="krok-latex" t={t} blok />
+                ))}
+              </div>
+            ) : (
+              k.latex && <Tex class="krok-latex" t={k.latex} blok />
+            )}
             {k.osaNer && <OsaNerovnice od={k.osaNer.od} do={k.osaNer.do} m={k.osaNer.m} obor={k.osaNer.obor} popis={popisOsy(k.osaNer)} />}
             {k.grafSoustavy && <GrafSoustavy g={k.grafSoustavy} />}
             {k.grafFunkce && <GrafFunkce g={k.grafFunkce} />}
             {k.teleso && <ObrazekTeleso o={k.teleso} />}
             {k.kruh && <ObrazekKruh o={k.kruh} />}
             {k.diagram && <Diagram d={k.diagram} />}
+            {k.rozdily && <RadaRozdily o={k.rozdily} />}
           </li>
         ))}
       </ol>

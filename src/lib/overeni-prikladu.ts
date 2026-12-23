@@ -24,6 +24,8 @@ export function napisOdpoved(p: Priklad): string {
   if (o.typ === 'bodSite') return `${o.x};${o.y}`;
   if (o.typ === 'bod') return `[${zlomekText(o.x)}; ${zlomekText(o.y)}]`;
   if (o.typ === 'hodnota') return zlomekText(o.hodnota);
+  if (o.typ === 'hodnoty') return o.hodnoty.join('; ').replace(/\./g, ',');
+  if (o.typ === 'vyraz') return o.vyraz;
   throw new Error(`neočekávaný typ odpovědi ${o.typ}`);
 }
 
@@ -69,6 +71,8 @@ export function overPriklad(p: Priklad) {
     assert.ok(o.s > 0 && o.s < 180 * STUPEN, p.id);
     for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, napisUhel(rd.s, o.tvar)).zprava, rd.zprava, p.id);
   }
+  if (o.typ === 'hodnoty') for (const c of o.hlasky?.chyby ?? []) assert.equal(zkontrolujOdpoved(o, c.hodnoty.join('; ')).zprava, c.zprava, p.id);
+  if (o.typ === 'hodnota') for (const c of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, zlomekText(c)).zprava, c.zprava, p.id);
   if (o.typ === 'velicina') {
     const x = Number(o.hodnota);
     const tol = Number(o.tolerance ?? 0);
