@@ -19,6 +19,7 @@ import ObrazekShodnost from './ObrazekShodnost';
 import ObrazekKonstrukce from './ObrazekKonstrukce';
 import ZapisKonstrukce from './ZapisKonstrukce';
 import VolbaBodu from './VolbaBodu';
+import VolbaMrizky from './VolbaMrizky';
 import JizdniRad from './JizdniRad';
 import Dilky from './Dilky';
 import VolbaMoznosti from './VolbaMoznosti';
@@ -191,6 +192,7 @@ export function PoleOdpovedi({
   }
   if (o.typ === 'anoNe') return <VolbaAnoNe hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
   if (o.typ === 'bodSite') return <VolbaBodu obrazek={o.obrazek} jmeno={o.jmeno} hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
+  if (o.typ === 'mrizka') return <VolbaMrizky sirka={o.sirka} vyska={o.vyska} smer={o.smer} hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
   if (o.typ === 'volba') return <VolbaMoznosti moznosti={o.moznosti} hodnota={hodnota} onZmena={onZmena} zakazano={zakazano} stitek={stitek} />;
   if (o.typ === 'hodnoty') {
     return (

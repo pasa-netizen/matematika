@@ -82,6 +82,7 @@ import { resC as resCtyr, type ObrazekC, type ZadaniC as ZadaniCtyr } from '../l
 import { resKon, type ZadaniKon } from '../lib/konstrukce';
 import { resMB, type ZadaniMB } from '../lib/mnoziny-bodu';
 import { resKP, type ZadaniKP } from '../lib/kruznice-poloha';
+import { resPT, type ZadaniPT } from '../lib/promitani';
 import ObrazekShodnost from './ObrazekShodnost';
 import { resS as resShod, type ObrazekS, type ZadaniS as ZadaniShod } from '../lib/shodnost';
 import type { ReseniZobrazeni } from '../lib/priklad';
@@ -276,6 +277,8 @@ interface Props {
   mnozinaBodu?: ZadaniMB;
   /** vzájemná poloha kružnice a přímky, dvou kružnic, tečna (téma 2.35), např. {{ typ: 'primka', r: '5', v: '3' }}, {{ typ: 'tecnyZBodu', r: '2,5', d: '6' }} */
   polohaKruznice?: ZadaniKP;
+  /** pohledy, volné rovnoběžné promítání, sítě a řezy (téma 2.36), např. {{ typ: 'pohledy', plan: '210/110' }}, {{ typ: 'vrp', teleso: 'krychle', a: '4' }}, {{ typ: 'rez', teleso: 'valec', r: '3', v: '8', rez: 'osa' }}; obrázek přes obrazekTeleso */
+  promitani?: ZadaniPT;
   /** algebraické dlaždice nakreslené u zadání (téma 2.50) */
   dlazdice?: DlazdiceZadani;
   /** u procent: procentový pruh (výchozí ano, když ho typ úlohy má), nebo false */
@@ -333,6 +336,11 @@ export default function ResenyPriklad(props: Props) {
     const x = resKP(props.polohaKruznice);
     r = x.r;
     titulek = x.titulek;
+  } else if (props.promitani) {
+    const x = resPT(props.promitani);
+    r = x.r;
+    titulek = x.titulek;
+    obrazekT = props.obrazekTeleso === false ? undefined : props.obrazekTeleso ?? x.obrazek;
   } else if (props.shodnost) {
     const x = resShod(props.shodnost);
     r = x.r;

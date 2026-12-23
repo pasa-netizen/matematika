@@ -32,6 +32,8 @@
 //     a jeho síť.“, „Vytvoří síť krychle a kvádru.“
 // Výsledky testy porovnávají s příklady ze zdrojů (telesa.test.ts).
 
+import type { ObrazekPohledu, ObrazekPohleduTelesa, ObrazekRezu, ObrazekSite3, ObrazekStavby, ObrazekVrp } from './promitani.ts';
+import type { Plan } from './pohledy.ts';
 import type { Krok } from './zlomky.ts';
 import { delR, kratR, P10, plusR, porovnejR, prectiCislo, r, rozvoj, texR, zalom, type R } from './mocniny-deseti.ts';
 import { jednotka, prectiUdaj, zaokrouhli, type Jednotka } from './jednotky.ts';
@@ -586,6 +588,22 @@ export interface ObrazekT {
   sitKuzele?: ObrazekSiteKuzele;
   /** koule nebo polokoule (téma 2.26) */
   koule?: ObrazekKoule;
+  /** stavba z krychlí ve volném rovnoběžném promítání (téma 2.36) */
+  stavba?: ObrazekStavby;
+  /** plán stavby s výškami sloupců (téma 2.36) */
+  plan?: Plan;
+  /** nárys, půdorys a bokorys stavby (téma 2.36) */
+  pohledy?: ObrazekPohledu;
+  /** nárys, půdorys a bokorys základního tělesa (téma 2.36) */
+  pohledyTelesa?: ObrazekPohleduTelesa;
+  /** těleso v prostoru, případně s řezem a jeho skutečným tvarem (téma 2.36) */
+  rez?: ObrazekRezu;
+  /** rýsování ve volném rovnoběžném promítání po krocích (téma 2.36) */
+  vrp?: ObrazekVrp;
+  /** síť libovolného tělesa, i chybná (téma 2.36) */
+  sit3?: ObrazekSite3;
+  /** obrázky A, B, C, D k výběru (téma 2.36) */
+  nabidka?: ObrazekT[];
 }
 
 const fmt = (x: R, j: Jednotka | null) => textL(x, j);

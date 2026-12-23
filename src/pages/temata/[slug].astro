@@ -26,7 +26,8 @@ const ovuTexty = rvpTexty as Record<string, string>;
     </nav>
     <header class="tema-hlavicka">
       <p class="tema-kicker">Téma {tema.id} · {tema.rocnik} ročník</p>
-      <h1>{entry.data.nazev}</h1>
+      {/* Za lomítkem se smí zalomit, jinak dlouhé názvy na telefonu přetečou. */}
+      <h1>{entry.data.nazev.split('/').map((c, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{c}</Fragment>)}</h1>
       <p class="tema-perex">{entry.data.popis}</p>
       <div class="tema-chipy">
         {tema.nastroje.map((n) => <span class="chip">{NASTROJE[n]}</span>)}

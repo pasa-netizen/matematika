@@ -1,4 +1,4 @@
-// Společná kontrola vygenerovaných příkladů pro testy generátorů (témata 2.34 a 2.35).
+// Společná kontrola vygenerovaných příkladů pro testy generátorů (témata 2.34 až 2.36).
 
 import assert from 'node:assert/strict';
 import { postupSediSOdpovedi, prostyText, texSpravne, zkontrolujOdpoved, type Priklad } from './priklad.ts';
@@ -12,6 +12,8 @@ export function napisOdpoved(p: Priklad): string {
   if (o.typ === 'volba') return String(o.spravne);
   if (o.typ === 'anoNe') return o.ano ? 'ano' : 'ne';
   if (o.typ === 'velicina') return o.hodnota.replace('.', ',');
+  if (o.typ === 'cislo') return String(o.hodnota);
+  if (o.typ === 'mrizka') return o.vzor;
   if (o.typ === 'uhel') return `${rozloz(o.s).d}°`;
   throw new Error(`neočekávaný typ odpovědi ${o.typ}`);
 }
@@ -42,6 +44,11 @@ export function overPriklad(p: Priklad) {
       // značky, které KaTeX v \text{} neumí, se vypíšou jako obyčejný text
       if (/[∈∩∪∥⊥∢↦↔△₀-₉]/.test(m)) assert.equal(prostyText(`\\text{${m}}`, 99), m, p.id);
     }
+  }
+  if (o.typ === 'mrizka') {
+    const [v, w] = [o.vzor.split('/').length, o.vzor.split('/')[0].length];
+    assert.ok(v <= o.vyska && w <= o.sirka, `${p.id}: vzor se nevejde do sítě`);
+    for (const rd of o.rady ?? []) assert.equal(zkontrolujOdpoved(o, rd.vzor).zprava, rd.zprava, p.id);
   }
   if (o.typ === 'uhel') {
     assert.ok(o.s > 0 && o.s < 180 * STUPEN, p.id);

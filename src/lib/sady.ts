@@ -52,6 +52,7 @@ import { generuj as genShodnost } from './generator-shodnost.ts';
 import { generuj as genKonstrukce } from './generator-konstrukce.ts';
 import { generuj as genMnoziny } from './generator-mnoziny.ts';
 import { generuj as genPolohaKruznic } from './generator-poloha-kruznic.ts';
+import { generuj as genPromitani } from './generator-promitani.ts';
 import type { Priklad, Uroven } from './priklad.ts';
 
 export interface Sada {
@@ -1201,6 +1202,27 @@ export const SADY = {
       { u: 3, typ: 'slovni' },
     ],
     pokynTestu: 'Vezmi si papír na náčrtky a kalkulačku na odmocniny. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky piš bez jednotky, úhly ve stupních (třeba 65).',
+  },
+  promitani: {
+    generuj: genPromitani,
+    popisUrovni: {
+      1: 'Které těleso patří k síti, je to síť krychle, tvar nárysu, půdorysu a bokorysu, pohled na stavbu z krychlí, počet krychlí.',
+      2: 'Kreslení pohledů do čtvercové sítě, délka šikmých hran, chyba v obrázku, neviditelné hrany, protější stěny, chybné sítě, počty stěn a hran.',
+      3: 'Tvar a rozměry řezu, rozměry sítě válce, kužele a hranolu, nejmenší a největší stavba podle pohledů, tvrzení, slovní úlohy.',
+    },
+    klic: 'procvicovani-promitani',
+    dovednost: 'Tělesa v prostoru ovládáš: poznáš jejich síť, nakreslíš pohledy i obrázek ve volném rovnoběžném promítání a určíš tvar řezu.',
+    test: [
+      { u: 1, typ: 'telesoSit' },
+      { u: 1, typ: 'pohledTeleso' },
+      { u: 1, typ: 'ktery' },
+      { u: 2, typ: 'nakresli' },
+      { u: 2, typ: 'hloubka' },
+      { u: 2, typ: 'sitVada' },
+      { u: 3, typ: 'rezTvar' },
+      { u: 3, typ: 'slovni' },
+    ],
+    pokynTestu: 'Vezmi si papír na náčrtky a kalkulačku. Vyřeš všechny příklady, pak klikni na Vyhodnotit. Délky a obsahy piš bez jednotky.',
   },
 } satisfies Record<string, Sada>;
 

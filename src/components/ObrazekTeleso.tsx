@@ -3,6 +3,7 @@
 // stěnách, voda v nádobě, nádoba bez víka, síť kvádru se stěnami obarvenými po dvojicích a síť
 // krychle ze čtverců; hranol s libovolnou podstavou (ležící, nebo stojící) a jeho síť (téma 2.22).
 // Válec a jeho síť (téma 2.25), jehlan, kužel, koule a sítě jehlanu a kužele (téma 2.26).
+// Stavby, pohledy, řezy a promítání z tématu 2.36 kreslí ObrazekPromitani.tsx.
 // Rozměry a popisky počítají knihovny telesa.ts, hranoly.ts, valec.ts a jehlan-kuzel-koule.ts, tady se jen kreslí.
 
 import type { VNode } from 'preact';
@@ -12,6 +13,7 @@ import type { ObrazekHranolu, ObrazekSiteHranolu } from '../lib/hranoly';
 import type { ObrazekSiteValce, ObrazekValce } from '../lib/valec';
 import type { ObrazekJehlanu, ObrazekKoule, ObrazekKuzele, ObrazekSiteJehlanu, ObrazekSiteKuzele } from '../lib/jehlan-kuzel-koule';
 import { Popisek } from './ObrazekObsah';
+import ObrazekPromitani, { jeObrazekPromitani } from './ObrazekPromitani';
 
 const f = (x: number) => x.toFixed(1);
 const body = (b: Bod[]) => b.map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
@@ -897,6 +899,7 @@ export default function ObrazekTeleso({ o }: { o: ObrazekT }) {
       {o.kuzel && <Kuzel o={o.kuzel} />}
       {o.sitKuzele && <SitKuzele o={o.sitKuzele} />}
       {o.koule && <Koule o={o.koule} />}
+      {jeObrazekPromitani(o) && <ObrazekPromitani o={o} />}
     </figure>
   );
 }

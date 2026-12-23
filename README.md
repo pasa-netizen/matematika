@@ -43,6 +43,7 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.33 Základní konstrukce, konstrukce trojúhelníků a čtyřúhelníků, zápis postupu | hotovo |
 | 2.34 Množiny bodů dané vlastnosti, Thaletova kružnice | hotovo |
 | 2.35 Kružnice: vzájemná poloha kružnice a přímky a dvou kružnic, tečna | hotovo |
+| 2.36 Tělesa: sítě, nárys/půdorys/bokorys, volné rovnoběžné promítání, řezy těles | hotovo |
 | 2.40 Grafy a diagramy: sloupcový, kruhový, spojnicový, bodový; Vennovy diagramy | hotovo |
 | 2.41 Aritmetický průměr | hotovo |
 | 2.42 Medián, modus, odlehlé hodnoty, výběr vzorku | hotovo |
