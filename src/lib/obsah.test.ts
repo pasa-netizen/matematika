@@ -168,14 +168,23 @@ test('ověřovač: vyhodnocení výrazů', () => {
 });
 
 /** Témata, kde rovnost výrazů s proměnnými znamená úpravu (ověřuje se i ona), ne rovnici nebo vzorec. */
-const S_PROMENNYMI = new Set(['mnohocleny.mdx', 'vytykani-a-vzorce.mdx']);
+const S_PROMENNYMI = new Set(['mnohocleny.mdx', 'vytykani-a-vzorce.mdx', 'lomene-vyrazy.mdx']);
+/** Rovnice s neznámou v těchto tématech: neplatí pro každé číslo, a tak se jako úprava neověřují (jejich řešení ověřují testy knihovny). */
+const ROVNICE: Record<string, Set<string>> = {
+  'lomene-vyrazy.mdx': new Set([
+    '\\frac{4800}{x} = 150',
+    '\\frac{x}{x - 1} = \\frac{5}{x - 1} + 2',
+    'x = 5 + 2(x - 1)',
+    '\\frac{x^2 - 6x + 9}{x - 3} = 0',
+  ]),
+};
 
 for (const soubor of readdirSync(ADRESAR).filter((f) => f.endsWith('.mdx'))) {
   test(`výklad ${soubor}: všechny výpočty platí`, () => {
     const mdx = readFileSync(join(ADRESAR, soubor), 'utf8');
     let overeno = 0;
     for (const m of najdiMatematiku(mdx)) {
-      const kontroly = zkontrolujTex(m.latex, { promenne: S_PROMENNYMI.has(soubor) });
+      const kontroly = zkontrolujTex(m.latex, { promenne: S_PROMENNYMI.has(soubor) && !ROVNICE[soubor]?.has(m.latex.trim()) });
       const zaTim = mdx.slice(m.konec, m.konec + 40).replace(/&nbsp;|<[^>]+>|[\s„“”"]/g, '');
       const chyba = zaTim.startsWith('✗');
       if (chyba) {

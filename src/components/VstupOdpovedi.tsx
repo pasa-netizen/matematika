@@ -12,6 +12,7 @@ import { nahledPom } from '../lib/pomer';
 import { prectiHodnoty, texHodnoty } from '../lib/umernost';
 import { nahledV } from '../lib/vyrazy';
 import { nahledMn } from '../lib/mnohocleny';
+import { jeNemaReseni, nahledL } from '../lib/lomene-vyrazy';
 import { nahledKoren, nahledVzorec } from '../lib/rovnice';
 import { nahledNer } from '../lib/nerovnice';
 import { nahledDvojice } from '../lib/soustavy';
@@ -31,7 +32,7 @@ interface Props {
   autoFocus?: boolean;
   placeholder?: string;
   /** jak vstup číst: číslo nebo zlomek (výchozí), seznam čísel, nebo rozklad na součin */
-  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'koren' | 'vzorec' | 'nerovnice' | 'dvojice' | 'dvojiceS' | 'predpis' | 'bod' | 'predpisNK' | 'vypis' | 'pst' | 'uhel' | 'uhelMin';
+  cteni?: 'zlomek' | 'seznam' | 'rozklad' | 'cela' | 'q' | 'md' | 'vyraz' | 'jednotky' | 'cas' | 'doba' | 'pomer' | 'casti' | 'hodnoty' | 'promenna' | 'mnohoclen' | 'lomeny' | 'korenL' | 'koren' | 'vzorec' | 'nerovnice' | 'dvojice' | 'dvojiceS' | 'predpis' | 'bod' | 'predpisNK' | 'vypis' | 'pst' | 'uhel' | 'uhelMin';
   /** u výpisu výsledků (téma 2.43): povolené znaky a počet znaků jednoho výsledku */
   vypis?: { symboly: string[]; k: number };
 }
@@ -108,6 +109,24 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
       </span>
     ) : (
       <span>Zatím nerozumím zápisu… Piš třeba 3x^2 - x + 2, mocninu se stříškou: a^5.</span>
+    );
+  } else if (hodnota.trim() && cteni === 'lomeny') {
+    const t = nahledL(hodnota);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={t} />
+      </span>
+    ) : (
+      <span>Zatím nerozumím zápisu… Zlomkovou čáru piš jako /, čitatele i jmenovatele s více členy dej do závorky: (x + 3)/(x - 2).</span>
+    );
+  } else if (hodnota.trim() && cteni === 'korenL') {
+    const t = jeNemaReseni(hodnota) ? '\\text{rovnice nemá řešení}' : nahledKoren(hodnota);
+    nahled = t ? (
+      <span>
+        Čtu: <Tex t={t} />
+      </span>
+    ) : (
+      <span>Zatím nerozumím zápisu… Piš třeba x = 3, x = -2/3, nebo „nemá řešení“.</span>
     );
   } else if (hodnota.trim() && (cteni === 'koren' || cteni === 'vzorec')) {
     const t = cteni === 'koren' ? nahledKoren(hodnota) : nahledVzorec(hodnota);
@@ -247,6 +266,11 @@ export default function VstupOdpovedi({ hodnota, onZmena, onOdeslat, stitek = 'T
         </div>
       ) : (
         pole
+      )}
+      {cteni === 'korenL' && !zakazano && (
+        <button type="button" class="btn btn-ghost" style="margin-top:.4rem" aria-pressed={jeNemaReseni(hodnota)} onClick={() => onZmena(jeNemaReseni(hodnota) ? '' : 'nemá řešení')}>
+          Rovnice nemá řešení
+        </button>
       )}
       <div class="nahled" aria-live="polite">
         {nahled}

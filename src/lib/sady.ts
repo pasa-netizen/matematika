@@ -32,6 +32,7 @@ import { generuj as genFinance } from './generator-finance.ts';
 import { generuj as genVyrazy } from './generator-vyrazy.ts';
 import { generuj as genMnohocleny } from './generator-mnohocleny.ts';
 import { generuj as genRozklad } from './generator-rozklad.ts';
+import { generuj as genLomene } from './generator-lomene.ts';
 import { generuj as genRovnice } from './generator-rovnice.ts';
 import { generuj as genSlovniRovnice } from './generator-slovni-rovnice.ts';
 import { generuj as genNerovnice } from './generator-nerovnice.ts';
@@ -756,6 +757,28 @@ export const SADY = {
     ],
     pokynTestu:
       'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Výsledek napiš upravený, bez závorek a se sečtenými podobnými členy. Mocninu piš se stříškou: 3x^2 - x + 2, a^5. Násobení můžeš vynechat (6ab).',
+  },
+  lomene: {
+    generuj: genLomene,
+    popisUrovni: {
+      1: 'Kdy má výraz smysl, hodnota po dosazení, krácení jednočlenů a hotových činitelů, sčítání se stejnými jmenovateli, je úprava správně? a rovnice typu 12/x = 3.',
+      2: 'Podmínky po rozkladu jmenovatele, krácení po vytknutí, násobení a dělení, rozšiřování, sčítání s různými jmenovateli a rovnice se dvěma zlomky.',
+      3: 'Krácení podle vzorců, sčítání, násobení a dělení s rozkladem na součin, složený zlomek, rovnice, u kterých musíš výsledek porovnat s podmínkami, a slovní úlohy.',
+    },
+    klic: 'procvicovani-lomene',
+    dovednost: 'Lomené výrazy ovládáš: umíš určit podmínky, krátit, počítat se zlomky s proměnnou a vyřešit rovnici s neznámou ve jmenovateli.',
+    test: [
+      { u: 1, typ: 'smysl' },
+      { u: 1, typ: 'cinitele' },
+      { u: 2, typ: 'vytkni' },
+      { u: 2, typ: 'podil' },
+      { u: 2, typ: 'ruzni' },
+      { u: 2, typ: 'rovnice2' },
+      { u: 3, typ: 'vzorce' },
+      { u: 3, typ: 'rovnice3' },
+    ],
+    pokynTestu:
+      'Vyřeš všechny příklady, pak klikni na Vyhodnotit. Lomený výraz napiš jako jeden zkrácený zlomek, čitatele i jmenovatele s více členy dej do závorky: (x + 3)/(2x). Když rovnice nemá řešení, klikni na tlačítko pod polem.',
   },
   rozklad: {
     generuj: genRozklad,

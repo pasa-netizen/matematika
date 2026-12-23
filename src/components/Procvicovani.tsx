@@ -3,6 +3,7 @@ import Postup from './Postup';
 import Tex from './Tex';
 import TextSMat from './TextSMat';
 import VstupOdpovedi from './VstupOdpovedi';
+import { prectiLomRovnici } from '../lib/lomene-vyrazy';
 import VolbaZnaku from './VolbaZnaku';
 import VolbaAnoNe from './VolbaAnoNe';
 import OsaCelych from './OsaCelych';
@@ -233,6 +234,12 @@ export function PoleOdpovedi({
   }
   if (o.typ === 'soucin') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="mnohoclen" placeholder="např. 4x(3x - 2)" />;
+  }
+  if (o.typ === 'lomeny') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="lomeny" placeholder="např. (x + 3)/(2x)" />;
+  }
+  if (o.typ === 'korenL') {
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="korenL" placeholder={`např. ${prectiLomRovnici(o.rovnice).x} = 3`} />;
   }
   if (o.typ === 'koren') {
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="koren" placeholder={`např. ${o.tex.split(' = ')[0]} = 3`} />;

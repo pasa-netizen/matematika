@@ -56,6 +56,7 @@ import VzorObrazek from './VzorObrazek';
 import { resMn, type DlazdiceZadani, type ZadaniMn } from '../lib/mnohocleny';
 import DlazdiceObrazek from './Dlazdice';
 import { resR, type ZadaniR } from '../lib/rozklad';
+import { resL, type ZadaniL } from '../lib/lomene-vyrazy';
 import { resRov, type ZadaniRov } from '../lib/rovnice';
 import Vahy from './Vahy';
 import { resSl, type ReseniSl, type ZadaniSl } from '../lib/slovni-rovnice';
@@ -235,6 +236,8 @@ interface Props {
   mnohocleny?: ZadaniMn;
   /** vytýkání a vzorce (téma 2.51), např. {{ typ: 'rozloz', zapis: '12x^2 - 8x', vytkni: true }} nebo {{ typ: 'vzorec', zapis: '(3x + 2)^2' }} */
   vytykani?: ZadaniR;
+  /** lomené výrazy a rovnice s neznámou ve jmenovateli (téma 2.56), např. {{ typ: 'uprav', zapis: 'x/(x - 5) + 2/x' }} nebo {{ typ: 'rovnice', zapis: '3/(x - 1) = 2/x', zkouska: true }} */
+  lomene?: ZadaniL;
   /** lineární rovnice, zkouška a vzorce (téma 2.52), např. {{ typ: 'rovnice', zapis: '4(x + 1) = 3x + 7', zkouska: true }}; u typu 'vahy' se nakreslí i váhy */
   rovnice?: ZadaniRov;
   /** slovní úloha řešená rovnicí (téma 2.53), např. {{ typ: 'protiSobe', s: 90, v: [70, 50] }}; zadání a odpověď se vezmou z knihovny, u pohybu se nakreslí trasa */
@@ -454,6 +457,10 @@ export default function ResenyPriklad(props: Props) {
     titulek = x.titulek;
   } else if (props.rovnice) {
     const x = resRov(props.rovnice);
+    r = x.r;
+    titulek = x.titulek;
+  } else if (props.lomene) {
+    const x = resL(props.lomene);
     r = x.r;
     titulek = x.titulek;
   } else if (props.vytykani) {
