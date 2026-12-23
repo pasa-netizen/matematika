@@ -1,0 +1,365 @@
+---
+tema: "2.48"
+nazev: "Finanční matematika: úrok, jednoduché úročení, úvěr, inflace, převody měn"
+popis: Spočítáš úrok za rok, měsíce i dny, poznáš, kolik doopravdy stojí půjčka, pochopíš, co dělá inflace s úsporami, a ve směnárně si vybereš správný kurz.
+---
+import ModelFinance from '../../components/ModelFinance';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaFinance from '../../components/KalkulackaFinance';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+import Diagram from '../../components/Diagram';
+import { INFLACE_CR, LISTEK, tabulkaListku } from '../../lib/finance';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>rozlišit <strong>jistinu</strong>, <strong>úrok</strong> a <strong>úrokovou sazbu</strong> a poznat, kdo je dlužník a kdo věřitel,</li>
+    <li>spočítat <strong>úrok</strong> za rok, za několik měsíců i za několik dní a odečíst z něj daň,</li>
+    <li>najít jistinu, sazbu nebo dobu, když znáš úrok,</li>
+    <li>zjistit, kolik zaplatíš za <strong>úvěr</strong> celkem, a porovnat nabídky,</li>
+    <li>vysvětlit, co je <strong>inflace</strong> a proč peníze v obálce ztrácejí hodnotu,</li>
+    <li>přečíst kurzovní lístek a <strong>převést peníze</strong> na cizí měnu a zpátky.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/procenta/`}>procenta</a> (téma 2.47). Celá tahle stránka je vlastně procentová část, základ a počet procent v převleku.</p>
+</div>
+
+## Úrok: cena za půjčené peníze
+
+Tereza uložila do banky 20 000 Kč. Za rok jí banka připsala 600 Kč navíc. Proč? Uložit peníze do banky znamená **půjčit je bance**. A kdo si peníze půjčí, zaplatí za to. Když si naopak půjčíš od banky ty, platíš ty jí. Téhle ceně za půjčení se říká **úrok**.
+
+<div class="box box-postup">
+  <div class="box-title">Slovníček</div>
+  <ul>
+    <li><strong>Jistina</strong> ($j$) je vložená nebo půjčená částka. U Terezy je to 20 000 Kč.</li>
+    <li><strong>Úrok</strong> ($u$) je částka v korunách, která se platí navíc. U Terezy je to 600 Kč.</li>
+    <li><strong>Úroková sazba</strong> ($p$) říká, kolik procent z jistiny je úrok za <strong>jeden rok</strong>. U Terezy je to $\frac{600}{20\,000} = 0{,}03 = 3\,\%$. Zkratka <em>p. a.</em> u sazby znamená „ročně“ (latinsky <em>per annum</em>). Místo sazba se říká i <em>úroková míra</em>.</li>
+    <li><strong>Dlužník</strong> si peníze půjčil, <strong>věřitel</strong> je půjčil jemu. U vkladu je dlužníkem banka a věřitelem ty, u půjčky je to naopak.</li>
+  </ul>
+</div>
+
+### Úrok za jeden rok
+
+Úrok za rok je procentová část z jistiny. Jistina je základ, tedy 100 %. Kolik je úrok z 5 000 Kč při sazbě 9 % ročně?
+
+<ResenyPriklad finance={{ typ: 'urok', j: '5 000 Kč', p: '9', doba: '1 rok', uver: true }} />
+
+### Úrok za měsíce a dny
+
+Sazba je za celý rok. Když si půjčíš jen na půl roku, zaplatíš polovinu ročního úroku. Obecně: **za jakou část roku, takovou část ročního úroku.** Úrok je přímo úměrný době.
+
+- Rok má 12 měsíců, a tak 6 měsíců je $\frac{6}{12}$ roku.
+- Dny se v bankovních úlohách počítají zjednodušeně: každý měsíc má 30 dní a rok $12 \cdot 30 = 360$ dní. Proto 161 dní je $\frac{161}{360}$ roku.
+
+<ResenyPriklad finance={{ typ: 'urok', j: '12 000 Kč', p: '13', doba: '6 měsíců', uver: true }} />
+
+<ResenyPriklad finance={{ typ: 'urok', j: '20 000 Kč', p: '14', doba: '161 dní', ptam: 'celkem', uver: true }} />
+
+<div class="box box-postup">
+  <div class="box-title">Jednoduché úročení</div>
+  <p>Úrok se počítá pořád jen z původní jistiny. Dobu $t$ dosadíš v rocích:</p>
+  <p>$$u = j \cdot \frac{p}{100} \cdot t$$</p>
+  <ul>
+    <li>měsíce: $t = \frac{\text{počet měsíců}}{12}$</li>
+    <li>dny: $t = \frac{\text{počet dní}}{360}$</li>
+    <li>Nakonec se vrací jistina i úrok: $c = j + u$.</li>
+  </ul>
+</div>
+
+### Kolik je to dní
+
+Kolik dní trvala půjčka od 14. března do 25. srpna? Každý měsíc bereme jako 30 dní, a tak nemusíš počítat v kalendáři:
+
+<ResenyPriklad finance={{ typ: 'dny', od: '14. 3.', do: '25. 8.' }} />
+
+Když je druhý den v měsíci dřív než první, rozdíl dnů odečteš. Od 15. ledna do 5. března jsou to dva měsíce bez deseti dní: $2 \cdot 30 - 10 = 50$ dní.
+
+<div class="box box-tip">
+  <div class="box-title">💡 Banky počítají různě</div>
+  <p>Měsíc se 30 dny a rok s 360 dny je jen jedna z možných dohod. Některé banky počítají skutečné dny, případně rok s 365 dny. Rozdíl bývá malý. Ve školních úlohách se drž zadání, a když nic neříká, počítej s rokem o 360 dnech.</p>
+</div>
+
+### Daň z úroku
+
+Z úroku, který vydělají tvoje peníze na účtu, se platí daň **15 %**. Banka ji strhne sama a tobě připíše zbytek, takzvaný **čistý úrok**. Daň je jen z úroku, ne z vložených peněz. Po dani ti tedy zůstane $100\,\% - 15\,\% = 85\,\%$ úroku.
+
+<ResenyPriklad finance={{ typ: 'urok', j: '300 000 Kč', p: '3,2', doba: '1 rok', dan: true }} />
+
+## Když hledáš jistinu, sazbu nebo dobu
+
+Úrok, jistina, sazba a doba patří k sobě. Když znáš tři z nich, čtvrtou dopočítáš. Vždycky pomůže stejný trik: **nejdřív převeď úrok na celý rok.** Pak už jde o obyčejnou úlohu na procenta.
+
+### Jistina
+
+Kolik peněz musíš mít uloženo, aby úrok za rok byl 2 450 Kč při sazbě 7 %? Úrok je 7 %, jistina je 100 %.
+
+<ResenyPriklad finance={{ typ: 'jistina', urok: '2 450 Kč', p: '7', doba: '1 rok' }} />
+
+Těžší je úloha, ve které znáš jen celou vrácenou částku. Pozor, ta není 100 %, ale 100 % **a k tomu úrok**:
+
+<ResenyPriklad finance={{ typ: 'jistina', celkem: '445 000 Kč', p: '15', doba: '270 dní' }} />
+
+### Úroková sazba
+
+<ResenyPriklad finance={{ typ: 'sazba', j: '250 000 Kč', urok: '3 750 Kč', doba: '90 dní' }} />
+
+### Doba
+
+<ResenyPriklad finance={{ typ: 'doba', j: '12 000 Kč', p: '13', urok: '780 Kč', v: 'mesic' }} />
+
+## Úroky z úroků: složené úročení
+
+Co se stane, když úrok z účtu nevybereš? Na konci roku ti ho banka připíše a **další rok úročí i jeho**. Vkladu pak každý rok přibude o něco víc než ten předchozí. Říká se tomu **složené úročení**. Spočítáš ho i bez vzorce, stačí jít rok po roce:
+
+<ResenyPriklad finance={{ typ: 'slozene', j: '12 000 Kč', p: '5', roky: 3 }} />
+
+Za tři roky je rozdíl jen 91,50 Kč. Co ale za dvacet let? Vyzkoušej si to v modelu. Nejdřív zkus odhadnout, o kolik se obě čáry rozejdou.
+
+<ModelFinance client:visible />
+
+Stejně rostou i dluhy, na které se nic neplatí. Proto se dluh nevyplácí odkládat.
+
+## Úvěr: kolik tě půjčka stojí
+
+**Úvěr** je půjčka od banky nebo jiné společnosti. Většinou se nevrací najednou, ale po **splátkách**. V každé splátce je kus dluhu a k tomu úrok. K úvěru můžou patřit i **poplatky**. Co tě půjčka stojí, zjistíš jednoduše: sečti všechno, co zaplatíš, a odečti, co sis půjčil/a. Rozdíl je **přeplatek**.
+
+Rodina si půjčila 20 000 Kč. Zaplatí 12 splátek po 1 900 Kč a na začátku poplatek 500 Kč. O kolik procent přeplatí?
+
+<ResenyPriklad finance={{ typ: 'uver', pujceno: '20 000 Kč', splatka: '1 900 Kč', pocet: 12, poplatek: '500 Kč', ptam: 'procenta' }} />
+
+### Porovnání nabídek
+
+Nízká splátka vypadá lákavě. Jenže když ji platíš déle, zaplatíš nakonec víc. Porovnávej proto **celkovou částku**, ne splátku:
+
+<ResenyPriklad
+  finance={{
+    typ: 'nabidky',
+    pujceno: '30 000 Kč',
+    nabidky: [
+      { nazev: 'Banka A', splatka: '2 800 Kč', pocet: 12, poplatek: '0' },
+      { nazev: 'Banka B', splatka: '1 480 Kč', pocet: 24, poplatek: '900 Kč' },
+      { nazev: 'Banka C', splatka: '1 060 Kč', pocet: 36, poplatek: '0' },
+    ],
+  }}
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Co je RPSN</div>
+  <p>U každé nabídky spotřebitelského úvěru najdeš zkratku <strong>RPSN</strong>, roční procentní sazbu nákladů. Na rozdíl od úrokové sazby zahrnuje i poplatky, třeba za vyřízení nebo povinné pojištění. Půjčka „s úrokem 0 %“ tak může mít RPSN vysoké. Když srovnáváš podobné úvěry se stejnou dobou splácení, je lepší ten s nižším RPSN.</p>
+</div>
+
+### Proč úrok při splácení klesá
+
+Každou splátkou se dluh zmenší. Úrok se počítá jen z toho, co ještě zbývá, a tak je měsíc od měsíce menší. Ze stejné splátky pak jde víc na dluh. Podívej se na první tři měsíce úvěru 60 000 Kč se sazbou 12 % ročně a splátkou 5 600 Kč:
+
+<ResenyPriklad finance={{ typ: 'splaceni', dluh: '60 000 Kč', p: '12', splatka: '5 600 Kč', mesicu: 3 }} />
+
+<div class="box box-pozor">
+  <div class="box-title">⚠️ Než si někdo půjčí</div>
+  <ul>
+    <li>Je to opravdu potřeba, nebo se dá počkat a našetřit? Na dárky nebo dovolenou se podle České národní banky půjčovat nevyplatí.</li>
+    <li>Kolik zaplatím celkem i s poplatky?</li>
+    <li>Zvládnu splátky, i když přijde nečekaný výdaj?</li>
+    <li>Co se stane, když se se splátkou opozdím?</li>
+  </ul>
+</div>
+
+## Inflace: když ceny rostou
+
+Nákup, který loni stál 1 000 Kč, stojí letos 1 030 Kč. Když rostou ceny skoro všeho, mluvíme o **inflaci**. Inflace je všeobecný růst cen v čase. Udává se v procentech za rok, tady jsou to 3 %.
+
+Opačně se dá říct, že inflace snižuje **kupní sílu** peněz: za stejnou částku koupíš méně zboží než dřív.
+
+<ResenyPriklad finance={{ typ: 'inflace', cena: '1 000 Kč', miry: ['3'] }} />
+
+Inflace není každý rok stejná. Česká národní banka se snaží, aby byla kolem 2 %. V letech 2022 a 2023 ale ceny v Česku vyskočily mnohem víc:
+
+<Diagram d={{ druh: 'sloupcovy', kategorie: INFLACE_CR.map(([x]) => String(x)), rady: [{ nazev: 'inflace', hodnoty: INFLACE_CR.map(([, x]) => x) }], osa: [0, 16, 2], hodnotyNad: true, popisY: 'průměrná roční inflace v ČR (%)' }} />
+
+Zdroj dat: Český statistický úřad.
+
+### Víc let za sebou
+
+O kolik podražil za roky 2022 a 2023 nákup, který předtím stál 100 Kč? Procenta nejde jen tak sečíst. Druhý rok se zdražuje už zdražená cena, úplně stejně jako u složeného úročení:
+
+<ResenyPriklad finance={{ typ: 'inflace', cena: '100 Kč', miry: ['15,1', '10,7'], roky: ['2022', '2023'] }} />
+
+### Peníze v obálce a peníze na účtu
+
+V modelu si zkus, co udělá inflace s penězi, které leží doma v obálce. Bankovky zůstanou stejné, ale koupíš za ně čím dál méně.
+
+<ModelFinance client:visible vychozi="inflace" />
+
+Účet s úrokem tenhle pokles zmírní, nebo i překoná. Záleží na tom, co je větší: úrok po zdanění, nebo inflace. Uložíš 50 000 Kč na rok s úrokem 2 %, ale ceny vzrostou o 6 %:
+
+<ResenyPriklad finance={{ typ: 'vkladInflace', castka: '50 000 Kč', p: '2', inflace: '6', dan: true }} />
+
+Peněz na účtu je víc, a přesto si za ně koupíš méně. Rychlý odhad: odečti inflaci od úrokové sazby. Tady je to $2 - 6 = -4$, tedy kupní síla klesne přibližně o 4 %, s daní ještě o trochu víc.
+
+## Převody měn
+
+Jedeš do Itálie a potřebuješ 200 eur. Kolik je to korun? Řekne ti to **kurz**: cena jedné měny v jiné měně. Když 1 EUR stojí 25,96 Kč, zaplatíš za 200 EUR dvěstěkrát víc. Směna je obyčejná přímá úměrnost.
+
+Na kurzovním lístku ale najdeš **dva** kurzy. Tady jsou skutečné kurzy České národní banky pro směnu hotovosti z 23. 12. 2026:
+
+<Diagram d={tabulkaListku(LISTEK.meny)} />
+
+<div class="box box-postup">
+  <div class="box-title">Nákup, nebo prodej?</div>
+  <p>Názvy jsou z pohledu <strong>směnárny</strong>, ne z tvého.</p>
+  <ul>
+    <li><strong>Prodej</strong> (vyšší kurz): směnárna ti cizí měnu prodává. Platí, když si před cestou <strong>bereš eura</strong>.</li>
+    <li><strong>Nákup</strong> (nižší kurz): směnárna od tebe cizí měnu nakupuje. Platí, když po cestě <strong>vracíš eura</strong>.</li>
+  </ul>
+  <p>Pomůcka: pro tebe platí vždycky ten <strong>horší</strong> kurz. Z rozdílu směnárna žije.</p>
+</div>
+
+<ResenyPriklad finance={{ typ: 'smena', smer: 'kupuji', castka: '200 EUR', kurz: '25,96' }} />
+
+Z korun na eura se počítá opačně, dělením. Kolik eur dostaneš za 5 192 Kč? Vyjde těch samých $5\,192 : 25{,}96 = 200$ EUR.
+
+V modelu si vyzkoušej obě cesty. Všimni si, jak se mění použitý sloupec.
+
+<ModelFinance client:visible vychozi="smena" />
+
+### Kurz za 100 jednotek
+
+Japonský jen má malou hodnotu, a tak se kurz uvádí za 100 JPY. Prozradí to sloupec **Množství**. Kolik korun zaplatíš za 20 000 jenů?
+
+<ResenyPriklad finance={{ typ: 'smena', smer: 'kupuji', castka: '20 000 JPY', kurz: '15,02', mnozstvi: 100 }} />
+
+### Poplatek
+
+Některé směnárny účtují i poplatek, obvykle v procentech z vyměněné částky. Směnárna prodává eura za 26,40 Kč a chce poplatek 1 %. Kolik zaplatíš za 500 EUR?
+
+<ResenyPriklad finance={{ typ: 'smena', smer: 'kupuji', castka: '500 EUR', kurz: '26,40', poplatek: '1' }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Ve směnárně</div>
+  <p>Kurzy se mění každý den a každá směnárna má jiné. Zeptej se předem: „Kolik korun celkem zaplatím za 200 eur?“ Odpověď zahrne kurz i poplatek a dá se snadno porovnat. Peněz v hotovosti se říká <em>valuty</em>, penězům na účtu a při platbě kartou <em>devizy</em>. Kurz pro valuty a devizy bývá různý.</p>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Finanční matematika krok za krokem</div>
+  <ol>
+    <li><strong>Úrok za rok:</strong> jistinu vynásob sazbou zapsanou desetinným číslem ($3\,\% = 0{,}03$).</li>
+    <li><strong>Úrok za část roku:</strong> roční úrok vynásob částí roku, tedy počtem měsíců lomeno 12, nebo počtem dní lomeno 360.</li>
+    <li><strong>U vkladu daň:</strong> zůstane ti 85 % úroku.</li>
+    <li><strong>Hledáš jistinu, sazbu nebo dobu?</strong> Úrok nejdřív převeď na celý rok.</li>
+    <li><strong>Úvěr:</strong> splátka krát počet splátek plus poplatky je celková cena. Po odečtení půjčené částky dostaneš přeplatek.</li>
+    <li><strong>Inflace a složené úročení:</strong> každý rok se počítá z nové částky, procenta nesčítej.</li>
+    <li><strong>Měny:</strong> bereš cizí měnu, platí „prodej“. Vracíš ji, platí „nákup“. Z cizí měny na koruny násob, z korun na cizí měnu děl.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+Zkus každou úlohu nejdřív vyřešit sám/sama. Pak si rozbal postup a porovnej ho se svým.
+
+<ResenyPriklad
+  nadpis="Úloha 1: Půjčka pro truhláře"
+  uloha="Truhlář si půjčil 240 000 Kč na nový stroj. Vrátil je i s úrokem po 7 měsících, roční úroková sazba byla 11 %. Kolik korun zaplatil na úroku?"
+  uvaha="Doba je kratší než rok, a tak zaplatil jen část ročního úroku."
+  finance={{ typ: 'urok', j: '240 000 Kč', p: '11', doba: '7 měsíců', uver: true }}
+  odpoved="Na úroku zaplatil 15 400 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 2: Jaká byla sazba?"
+  uloha="Paní Veselá si uložila 84 600 Kč. Za rok jí banka spočítala úrok 7 191 Kč (před zdaněním). Jaká byla úroková sazba?"
+  uvaha="Úrok je za celý rok, a tak stačí zjistit, kolik procent z jistiny to je."
+  finance={{ typ: 'sazba', j: '84 600 Kč', urok: '7 191 Kč', doba: '1 rok' }}
+  odpoved="Úroková sazba byla 8,5 % ročně."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 3: Telefon na splátky"
+  uloha="Telefon stojí 12 000 Kč. Obchod ho nabízí na 12 splátek po 1 150 Kč a k tomu chce každý měsíc 40 Kč za vedení úvěru. O kolik korun přijde ten, kdo si nechce počkat a našetřit?"
+  uvaha="Přijde o přeplatek. Měsíční poplatek patří ke splátce."
+  finance={{ typ: 'uver', pujceno: '12 000 Kč', splatka: '1 150 Kč', pocet: 12, mesicne: '40 Kč' }}
+  odpoved="Na splátky přeplatí 2 280 Kč."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 4: Zrušená dovolená"
+  uloha="Rodina si koupila 500 EUR po 25,96 Kč. Dovolená se ale zrušila, a tak eura hned vrátila ve stejné bance, která je nakupuje po 22,92 Kč. O kolik korun rodina přišla?"
+  uvaha="Při koupi platí kurz „prodej“, při vrácení kurz „nákup“."
+  finance={{ typ: 'tamAZpet', castka: '500 EUR', prodej: '25,96', nakup: '22,92' }}
+  odpoved="Rodina přišla o 1 520 Kč, i když si za eura nic nekoupila."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 5: Úspory v obálce"
+  uloha="Dědeček měl doma v obálce 10 000 Kč. Za rok ceny vzrostly o 15,1 %, tak jako v Česku v roce 2022. Jaké částce z doby před zdražením odpovídá to, co si za ně po roce koupil?"
+  uvaha="Bankovek je stejně, ale všechno stojí 1,151krát víc. Hledáš cenu před zdražením."
+  finance={{ typ: 'kupniSila', castka: '10 000 Kč', p: '15,1' }}
+  odpoved="Koupil si za ně jen tolik, co dřív za 8 688,10 Kč. Obálka přišla o víc než 1 300 Kč hodnoty."
+/>
+
+<ResenyPriklad
+  nadpis="Úloha 6: Kolik eur za koruny"
+  uloha="Na školní výlet do Rakouska máš 3 000 Kč. Směnárna prodává eura za 25 Kč a účtuje poplatek 2 % z vyměněné částky. Kolik eur dostaneš, když všechno i s poplatkem zaplatíš z těch 3 000 Kč?"
+  uvaha="Část peněz padne na poplatek. Těch 3 000 Kč je 102 % vyměněné částky."
+  finance={{ typ: 'smena', smer: 'zaKc', castka: '3 000 Kč', kurz: '25', mena: 'EUR', poplatek: '2' }}
+  odpoved="Dostaneš přibližně 117,65 EUR. Když směnárna vydává jen celá eura, dostaneš jich 117 a zbytek v korunách."
+/>
+
+<div class="box box-tip">
+  <div class="box-title">💡 Nejdřív odhad</div>
+  <p>Než začneš počítat, odhadni výsledek. Úrok 11 % ze 240 000 Kč je o něco víc než desetina, tedy asi 26 000 Kč za rok. Sedm měsíců je o něco víc než půl roku, a tak čekej úrok kolem 15 000 Kč. U měn si pamatuj, že euro stojí přibližně 25 Kč: 200 EUR je tedy asi 5 000 Kč.</p>
+</div>
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Roční sazba na půl roku.** &nbsp; Z 12 000 Kč při 13 % je úrok za 6 měsíců $12\,000 \cdot 0{,}13 = 1\,560$ Kč, a to je úrok za celý rok, ne za půl.<br />
+Za 6 měsíců je to jen část: $12\,000 \cdot 0{,}13 \cdot \frac{6}{12} = 780$ Kč ✓
+
+**2. Měsíce dosazené místo roků.** &nbsp; Doba 6 měsíců není $t = 6$. Takhle by vyšel úrok za šest let: $12\,000 \cdot 0{,}13 \cdot 6 = 9\,360$ Kč.<br />
+Do vzorce patří roky: $\frac{6}{12} = 0{,}5$ ✓
+
+**3. Procenta z celé vrácené částky.** &nbsp; Po roce s úrokem 8,8 % se vrátilo 435 200 Kč. Kdo odečte 8,8 % ze 435 200, dostane špatnou jistinu. Úrok se počítal z jistiny, a ta je 100 %.<br />
+Vrácená částka je 108,8 % jistiny: $435\,200 : 1{,}088 = 400\,000$ Kč ✓
+
+**4. Den navíc.** &nbsp; Od 14. 3. do 25. 8. je $5 \cdot 30 + 11 + 1 = 162$ dní, a to je o den víc, než má být.<br />
+První den se počítá, poslední už ne: $5 \cdot 30 + 11 = 161$ ✓
+
+**5. Nižší splátka neznamená levnější půjčku.** &nbsp; Splátka 1 060 Kč je menší než 2 800 Kč. Jenže $1\,060 \cdot 36 = 38\,160$, kdežto $2\,800 \cdot 12 = 33\,600$. Rozhoduje celková částka ✓
+
+**6. Sečtená inflace.** &nbsp; Ceny rostly o 10 % a pak zase o 10 %, celkem tedy $1{,}1 \cdot 1{,}1 = 1{,}2$ ✗<br />
+Druhé zdražení je z vyšší ceny: $1{,}1 \cdot 1{,}1 = 1{,}21$, ceny vzrostly o 21 % ✓
+
+**7. Nižší inflace neznamená nižší ceny.** &nbsp; Inflace klesla z 10,7 % na 2,4 %. Ceny přesto dál rostly, jen pomaleji: ze 100 Kč na $100 \cdot 1{,}024 = 102{,}4$ Kč ✓
+
+**8. Opačný kurz.** &nbsp; „Eura kupuji, tak beru sloupec nákup.“ Názvy jsou ale z pohledu směnárny. Eura ti prodává, a tak platí „prodej“: $200 \cdot 25{,}96 = 5\,192$ Kč ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní příklad, třeba z domácího úkolu nebo z letáku banky. Kalkulačka spočítá úrok, jistinu, sazbu i dobu, počet dní, složené úročení, přeplatek a splácení úvěru, inflaci a směnu peněz. Ke každému výsledku ukáže postup.
+
+<KalkulackaFinance client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně mají stejná jména jako u ostatních témat: *Na začátku*, *Na cestě* a *Splněno*. Klidně si vezmi kalkulačku. Jednotku (Kč, %) psát nemusíš, stačí číslo. Kurzy a sazby v úlohách jsou vymyšlené, ale podobají se skutečným.
+
+<Procvicovani client:visible sada="finance" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od pojmů přes úrok, úvěr a kurzovní lístek po složené úročení.
+
+<KontrolniTest client:visible sada="finance" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/procenta/`}>Procenta</a> (téma 2.47) a <a href={`${base}temata/prima-a-neprima-umernost/`}>Přímá a nepřímá úměrnost, trojčlenka</a> (téma 2.46), protože směna peněz i úrok podle doby jsou přímé úměrnosti.
+- **Souvisí:** <a href={`${base}temata/grafy-a-diagramy/`}>Grafy a diagramy</a> (téma 2.40), ve kterých se inflace a kurzy nejčastěji ukazují, a <a href={`${base}temata/linearni-rovnice/`}>vyjádření neznámé ze vzorce</a> (téma 2.52), když chceš ze vzorce pro úrok dostat jistinu nebo sazbu.
+- **Potom:** <a href={`${base}temata/linearni-funkce/`}>Lineární funkce</a> (téma 2.58): jednoduché úročení je její příklad, graf je přímka. Na střední škole poznáš exponenciální funkci, která popisuje složené úročení a inflaci.
