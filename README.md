@@ -68,12 +68,13 @@ Web: https://pasa-netizen.github.io/matematika/
 | 2.58 Lineární funkce, přímá úměrnost jako lineární funkce | hotovo |
 | 2.59 Nepřímá úměrnost a kvadratická funkce y = ax² jako funkce | hotovo |
 | 2.60 Číselné řady a pravidelnosti (i nelineární, s druhými mocninami) | hotovo |
-| ostatní témata z osnovy (60 celkem) | připravujeme |
 
 ## Struktura
 
 - `docs/osnova.md`: osnova 2. stupně s vazbou na RVP a ročníky ze tří ŠVP (jediný zdroj pravdy o tématech)
 - `docs/rvp-matematika-ovu.md`: doslovný výpis očekávaných výsledků učení z RVP včetně úrovní
+- `docs/reklama-seznam.md`: podmínky sítě Seznam Partner (Sklik), co je splněné a co zbývá
+- `src/data/provozovatel.ts`: údaje o provozovateli (zatím zástupné), `src/data/reklama.ts`: kód pro souhlasy
 - `docs/osnova-1-stupen.md`: osnova 1. stupně (odloženo)
 - `src/content/temata/*.mdx`: výklad jednotlivých témat
 - `src/components/`: interaktivní nástroje (Preact): model, kalkulačka, procvičování, test

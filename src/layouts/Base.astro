@@ -1,6 +1,8 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
+import { provozovatel } from '../data/provozovatel';
+import { cmpKod, reklamyZapnute } from '../data/reklama';
 
 interface Props {
   title: string;
@@ -24,6 +26,7 @@ const fullTitle = title === 'Matika krok za krokem' ? title : `${title} | Matika
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch {}
     </script>
+    {reklamyZapnute && <Fragment set:html={cmpKod} />}
   </head>
   <body>
     <a class="visually-hidden" href="#obsah">Přejít na obsah</a>
@@ -48,6 +51,13 @@ const fullTitle = title === 'Matika krok za krokem' ? title : `${title} | Matika
     <footer class="site-footer">
       <div class="wrap">
         <p>Obsah vychází z revidovaného Rámcového vzdělávacího programu pro základní vzdělávání (RVP ZV 2025). <a href={`${base}o-webu/`}>Zdroje a informace o webu</a>.</p>
+        <p>Výklad a úlohy vznikly převážně s pomocí umělé inteligence (AI). <a href={`${base}o-webu/#ai`}>Jak web vzniká</a>.</p>
+        <p>Provozovatel: {provozovatel.jmeno}{provozovatel.ico && `, IČO: ${provozovatel.ico}`}</p>
+        <ul class="site-footer-odkazy">
+          <li><a href={`${base}kontakt/`}>Kontakt</a></li>
+          <li><a href={`${base}soukromi/`}>Soukromí</a></li>
+          {reklamyZapnute && <li><a href="?cmpscreen" class="cmpfooterlink cmpfooterlinkcmp">Nastavení souhlasů</a></li>}
+        </ul>
       </div>
     </footer>
     <script is:inline>

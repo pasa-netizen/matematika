@@ -286,6 +286,32 @@ p {
   font-size: 0.9rem;
   padding: 24px 0 40px;
 }
+.site-footer p {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.site-footer-odkazy {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.site-footer-odkazy a {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+/* Textové stránky: O webu, Kontakt, Soukromí */
+.textova {
+  max-width: calc(var(--prose) + 32px);
+  padding-top: 32px;
+}
+.textova .perex {
+  font-size: 1.15rem;
+  color: var(--ink-2);
+}
 
 /* ==========================================================================
    Ovládací prvky

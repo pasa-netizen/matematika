@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { nevyplneno, provozovatel as p } from '../data/provozovatel';
+
+if (nevyplneno.length > 0) {
+  console.warn(`[provozovatel] Zástupné údaje v src/data/provozovatel.ts: ${nevyplneno.join(', ')}`);
+}
+const odkaz = (pole: 'email' | 'telefon', schema: string) =>
+  nevyplneno.includes(pole) ? undefined : `${schema}:${p[pole].replace(/\s/g, '')}`;
+const udaje = [
+  { popis: 'Jméno', hodnota: p.jmeno },
+  { popis: 'IČO', hodnota: p.ico },
+  { popis: p.ico ? 'Místo podnikání' : 'Kontaktní adresa', hodnota: p.adresa },
+  { popis: 'Zápis', hodnota: p.zapis },
+  { popis: 'E-mail', hodnota: p.email, href: odkaz('email', 'mailto') },
+  { popis: 'Telefon', hodnota: p.telefon, href: odkaz('telefon', 'tel') },
+].filter((u) => u.hodnota);
+---
+<Base title="Kontakt" description="Kdo web provozuje a jak se mu ozvat.">
+  <div class="wrap textova">
+    <h1>Kontakt</h1>
+    <p class="perex">Našel/našla jsi chybu, nebo ti něco není jasné? Napiš.</p>
+
+    <h2>Provozovatel webu</h2>
+    <dl>
+      {udaje.map((u) => (
+        <div>
+          <dt>{u.popis}</dt>
+          <dd>{u.href ? <a href={u.href}>{u.hodnota}</a> : u.hodnota}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Base>
+<style>
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    color: var(--ink-2);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 480px) {
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
