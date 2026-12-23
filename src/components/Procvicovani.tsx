@@ -30,6 +30,7 @@ import GrafUmernosti from './GrafUmernosti';
 import SitProcent from './SitProcent';
 import ProcentovyPruh from './ProcentovyPruh';
 import VzorObrazek from './VzorObrazek';
+import ObrazekObrazce, { Koralky } from './ObrazekObrazce';
 import DlazdiceObrazek from './Dlazdice';
 import Vahy from './Vahy';
 import PohybObrazek from './PohybObrazek';
@@ -128,6 +129,8 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
         {p.sit && <SitProcent s={p.sit} />}
         {p.pruh && <ProcentovyPruh p={p.pruh} />}
         {p.vzor && <VzorObrazek druh={p.vzor} />}
+      {p.obrazce && <ObrazekObrazce {...p.obrazce} />}
+      {p.koralky && <Koralky {...p.koralky} />}
         {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
         {p.vahy && <Vahy v={p.vahy} />}
         {p.pohyb && <PohybObrazek o={p.pohyb} />}
@@ -166,6 +169,8 @@ export function ZadaniPrikladu({ p }: { p: Priklad }) {
       {p.sit && <SitProcent s={p.sit} />}
       {p.pruh && <ProcentovyPruh p={p.pruh} />}
       {p.vzor && <VzorObrazek druh={p.vzor} />}
+      {p.obrazce && <ObrazekObrazce {...p.obrazce} />}
+      {p.koralky && <Koralky {...p.koralky} />}
       {p.dlazdice && <DlazdiceObrazek d={p.dlazdice} />}
       {p.vahy && <Vahy v={p.vahy} />}
       {p.osaNer && <OsaNerovnice od={p.osaNer.od} do={p.osaNer.do} m={p.osaNer.m} obor={p.osaNer.obor} popis={popisOsy(p.osaNer)} />}
@@ -210,7 +215,7 @@ export function PoleOdpovedi({
         zakazano={zakazano}
         stitek={stitek}
         cteni="hodnoty"
-        placeholder={o.hodnoty.length === 1 ? 'např. 12 nebo 2,5' : o.hodnoty.length === 2 ? 'např. 48; 84' : 'např. 48; 84; 2,5'}
+        placeholder={o.priklad ?? (o.hodnoty.length === 1 ? 'např. 12 nebo 2,5' : o.hodnoty.length === 2 ? 'např. 48; 84' : 'např. 48; 84; 2,5')}
       />
     );
   }
@@ -284,7 +289,7 @@ export function PoleOdpovedi({
     return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="vzorec" placeholder={`${o.nezname} = …`} />;
   }
   if (o.typ === 'vyraz') {
-    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="promenna" placeholder="např. 2x - 3" />;
+    return <VstupOdpovedi hodnota={hodnota} onZmena={onZmena} onOdeslat={onOdeslat} zakazano={zakazano} stitek={stitek} cteni="promenna" placeholder={/n/.test(o.vyraz) && !/x/.test(o.vyraz) ? 'např. 2n - 3' : 'např. 2x - 3'} />;
   }
   if (o.typ === 'pomer' || o.typ === 'casti') {
     return (

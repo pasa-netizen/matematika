@@ -2220,6 +2220,76 @@ p {
   margin-top: 4px;
 }
 
+/* číselné řady (RadaRozdily.tsx, ObrazekObrazce.tsx, téma 2.60) */
+.rada-rozdily {
+  margin: 8px 0;
+}
+.rada-rozdily svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rada-rozdily text {
+  font-family: var(--font);
+  text-anchor: middle;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.rada-rozdily .rr-poradi {
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+.rada-rozdily .rr-clen {
+  font-size: 17px;
+  font-weight: 700;
+}
+.rada-rozdily .rr-skok {
+  font-size: 14px;
+  fill: var(--ink-2);
+  font-weight: 600;
+}
+.rada-rozdily .rr-skok2 {
+  fill: var(--accent);
+}
+.model .rada-rozdily svg {
+  margin: 0 auto;
+}
+.krok-lamat {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+}
+.krok-lamat > * {
+  max-width: 100%;
+}
+.obrazce-legenda {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+}
+.koralky {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+.koralek {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 26px;
+}
+.koralek small {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+.koralky-dal {
+  color: var(--ink-2);
+  align-self: flex-start;
+}
+
 /* Algebraické dlaždice (téma 2.50) */
 .dl-obr {
   margin: 10px 0;

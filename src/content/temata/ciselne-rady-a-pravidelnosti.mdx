@@ -1,0 +1,271 @@
+---
+tema: "2.60"
+nazev: "Číselné řady a pravidelnosti (i nelineární, s druhými mocninami)"
+popis: Najdeš pravidlo číselné řady, doplníš další i chybějící čísla, poznáš řadu, ve které se skrývá druhá mocnina, a spočítáš třeba její padesátý člen bez vypisování.
+---
+import ModelRady from '../../components/ModelRady';
+import ResenyPriklad from '../../components/ResenyPriklad';
+import KalkulackaRady from '../../components/KalkulackaRady';
+import Procvicovani from '../../components/Procvicovani';
+import KontrolniTest from '../../components/KontrolniTest';
+import RadaRozdily from '../../components/RadaRozdily';
+import ObrazekObrazce, { Koralky } from '../../components/ObrazekObrazce';
+
+export const base = import.meta.env.BASE_URL;
+
+<div class="box box-tip">
+  <div class="box-title">Co se naučíš</div>
+  <ul>
+    <li>vytvořit číselnou řadu podle pravidla a zkontrolovat, jestli je správně,</li>
+    <li>najít pravidlo řady a doplnit její <strong>další i chybějící členy</strong>,</li>
+    <li>rozlišit <strong>lineární</strong> a <strong>nelineární</strong> řadu,</li>
+    <li>poznat řadu, ve které se skrývá <strong>druhá mocnina</strong>, na obrázku i z čísel,</li>
+    <li>zapsat <strong>n-tý člen</strong> výrazem a spočítat třeba padesátý člen bez vypisování,</li>
+    <li>využít opakování: co bude na stém místě, jakou číslicí končí $2^{83}$.</li>
+  </ul>
+  <p>Měl/a bys umět <a href={`${base}temata/mocniny-a-odmocniny/`}>druhou mocninu</a> (téma 2.13) a dosadit do <a href={`${base}temata/vyrazy-s-promennou/`}>výrazu s proměnnou</a> (téma 2.49).</p>
+</div>
+
+## Co je číselná řada
+
+Stavíš z kostek dvojité schody. Na schody s jedním patrem stačí 1 kostka, na dvě patra jsou potřeba 4, na tři patra 9.
+
+<ObrazekObrazce druh="schody" pocet={4} />
+
+Když počty kostek zapíšeš za sebe, dostaneš **číselnou řadu**:
+
+$$1,\ 4,\ 9,\ 16,\ \ldots$$
+
+Každé číslo v řadě je její **člen**. Záleží na pořadí: 1. člen je 1, 2. člen je 4, 3. člen je 9. Tři tečky říkají, že řada pokračuje dál podle stejného **pravidla**. Na střední škole se číselné řadě říká *posloupnost*.
+
+### Řada podle pravidla
+
+Když pravidlo znáš, řadu vytvoříš snadno. Potřebuješ vědět, čím začít a jak z jednoho členu dostat další. Třeba: začni číslem 2, každé číslo vynásob třemi a odečti jedna.
+
+<ResenyPriklad rady={{ typ: 'pravidlo', prvni: '2', krat: '3', plus: '-1', pocet: 5 }} />
+
+Stejně zkontroluješ i cizí řadu: projdi ji člen po členu a u každého ověř, že z předchozího vznikl podle pravidla.
+
+## Lineární řady: pořád stejný krok
+
+Většinou je to naopak: máš několik čísel a pravidlo hledáš. První, co vyzkoušej, jsou **rozdíly sousedních členů**. Od druhého čísla odečti první, od třetího druhé a tak dál.
+
+<ResenyPriklad rady={{ typ: 'dalsi', rada: '4, 7, 10, 13, 16' }} />
+
+Když je rozdíl pořád stejný, řada je **lineární**. Kdybys její členy nakreslil/a jako body do grafu, ležely by na přímce, stejně jako u <a href={`${base}temata/linearni-funkce/`}>lineární funkce</a> (téma 2.58). Rozdíl může být i záporný, pak čísla klesají: 2, 0, −2, −4 pokračuje −6, −8.
+
+## Nelineární řady: krok se mění
+
+### Čísla se násobí
+
+<ResenyPriklad rady={{ typ: 'dalsi', rada: '3, 6, 12, 24' }} />
+
+Rozdíly tu stejné nejsou, stejný je **podíl** sousedních členů. Dělení se počítá stejně: v řadě 80, 40, 20, 10 je každý další člen polovina předchozího.
+
+### Druhé mocniny
+
+Vrať se ke schodům. Kolik kostek bude potřeba na pět pater? Podívej se na rozdíly a potom i na **rozdíly těchto rozdílů**:
+
+<ResenyPriklad rady={{ typ: 'dalsi', rada: '1, 4, 9, 16' }} />
+
+Řada 1, 4, 9, 16, 25 jsou druhé mocniny: $1^2$, $2^2$, $3^2$, $4^2$, $5^2$. Její rozdíly jsou lichá čísla 3, 5, 7, 9. Proč, to uvidíš na čtverci z teček:
+
+<ObrazekObrazce druh="ctverce" pocet={4} />
+
+Z jednoho čtverce uděláš větší tak, že přidáš řadu dole a sloupec vpravo. K $3 \cdot 3$ tečkám přidáš 3 dolů, 3 doprava a 1 do rohu, dohromady $3 + 3 + 1 = 7$ teček. A tak se druhá mocnina dá složit z lichých čísel:
+
+$$1 + 3 = 4 \qquad 1 + 3 + 5 = 9 \qquad 1 + 3 + 5 + 7 = 16$$
+
+<div class="box box-postup">
+  <div class="box-title">Jak poznáš druhou mocninu v řadě</div>
+  <ul>
+    <li>Rozdíly sousedních členů jsou <strong>stejné</strong>: řada je lineární.</li>
+    <li>Rozdíly stejné nejsou, ale <strong>mění se pořád o stejné číslo</strong>: řada není lineární a v jejím pravidle je druhá mocnina.</li>
+    <li>Změna rozdílů je <strong>dvojnásobek</strong> čísla před $n^2$. Když se rozdíly mění o 2, je v pravidle $n^2$, když o 4, je tam $2n^2$.</li>
+  </ul>
+</div>
+
+Vyzkoušej si to v modelu. V režimu *Obrázky* sleduj, co s každým krokem přibude. V režimu *Stavím řadu* si nastav vlastní řadu a hlídej, kdy se z lineární stane nelineární.
+
+<ModelRady client:visible />
+
+### Obdélníková a trojúhelníková čísla
+
+Některé řady mají jméno podle obrazců, do kterých se tečky dají poskládat. **Obdélníková čísla** jsou 2, 6, 12, 20: v každém obdélníku je o jeden sloupec víc než řad.
+
+<ObrazekObrazce druh="obdelniky" pocet={4} />
+
+**Trojúhelníková čísla** jsou 1, 3, 6, 10. Každá nová řada má o jednu tečku víc než ta předchozí.
+
+<ObrazekObrazce druh="trojuhelniky" pocet={4} />
+
+Srovnej obě řady: 1, 3, 6, 10 a 2, 6, 12, 20. Každé trojúhelníkové číslo je polovina obdélníkového, protože ze dvou stejných trojúhelníků složíš obdélník.
+
+### Další pravidla, která můžeš potkat
+
+- **Třetí mocniny:** 1, 8, 27, 64 a dál $5^3 = 125$. Rostou ještě rychleji než druhé.
+- **Vynásob a přičti:** v řadě 2, 5, 14, 41 se rozdíly 3, 9, 27 samy násobí třemi. Pravidlo je „krát 3 minus 1“.
+- **Součet dvou předchozích:** 1, 1, 2, 3, 5, 8 a dál $5 + 8 = 13$. Říká se jí Fibonacciho.
+
+## Chybějící číslo a vetřelec
+
+Když číslo chybí uprostřed, pomůžou rozdíly na obou stranách mezery. Pozor, u nelineární řady **neplatí**, že chybějící číslo leží přesně uprostřed mezi sousedy.
+
+<ResenyPriklad rady={{ typ: 'chybi', rada: '3, 6, 11, ?, 27, 38' }} />
+
+Někdy je naopak v řadě jedno číslo špatně. Takový **vetřelec** pokazí dva rozdíly najednou: ten před sebou a ten za sebou.
+
+<ResenyPriklad rady={{ typ: 'vetrelec', rada: '1, 4, 9, 15, 25, 36' }} />
+
+## Kolikátý, tolikátý: výraz pro n-tý člen
+
+Kolik kostek je na schody s 50 patry? Vypisovat padesát členů by bylo na dlouho. Lepší je najít, jak člen souvisí se svým **pořadím**. Pořadí značíme písmenem $n$. U schodů má $n$-tý člen hodnotu $n^2$, a tak na padesát pater potřebuješ $50^2 = 2\,500$ kostek.
+
+### Lineární řada
+
+Rozdíl 3 znamená, že řada roste stejně jako násobky tří, tedy jako $3n$. Zbývá porovnat, o kolik se od nich liší:
+
+<ResenyPriklad rady={{ typ: 'vyraz', rada: '4, 7, 10, 13' }} />
+
+### Řada s druhou mocninou
+
+Tady řadu porovnej s druhými mocninami 1, 4, 9, 16:
+
+<ResenyPriklad rady={{ typ: 'vyraz', rada: '3, 6, 11, 18, 27' }} />
+
+Když se rozdíly mění o 4, porovnávej s $2n^2$, tedy s čísly 2, 8, 18, 32. Tak najdeš třeba výraz $2n^2 + 1$ pro řadu 3, 9, 19, 33.
+
+### Daleký člen
+
+<ResenyPriklad rady={{ typ: 'daleky', rada: '1, 3, 6, 10, 15', n: 50 }} />
+
+### Patří číslo do řady?
+
+Výraz funguje i opačně. Polož ho rovný zadanému číslu a hledej $n$. Pořadí musí vyjít jako **přirozené číslo**, žádný člen není „jedenáctý a půl“.
+
+<ResenyPriklad rady={{ typ: 'patri', vyraz: 'n^2 + 2', cislo: '123' }} />
+
+<ResenyPriklad rady={{ typ: 'patri', vyraz: 'n^2 + 2', cislo: '100' }} />
+
+## Pravidelnosti, které se opakují
+
+Některé vzory nerostou, ale opakují se pořád dokola. Navlékáš korálky ve skupinách po čtyřech:
+
+<Koralky vzor={['kolečko', 'kolečko', 'čtvereček', 'trojúhelník']} pocet={9} />
+
+Jaký tvar bude na 50. místě? Stačí dělení se zbytkem:
+
+<ResenyPriklad rady={{ typ: 'opakovani', vzor: ['kolečko', 'kolečko', 'čtvereček', 'trojúhelník'], n: 50 }} />
+
+Opakují se i poslední číslice mocnin. Číslo $2^{83}$ má 25 číslic a na běžnou kalkulačku se nevejde. Jeho poslední číslici ale zjistíš z hlavy:
+
+<ResenyPriklad rady={{ typ: 'cislice', zaklad: 2, n: 83 }} />
+
+<div class="box box-tip">
+  <div class="box-title">💡 Pár čísel pravidlo ještě neurčí</div>
+  <p>Jak pokračuje 1, 2, 4? Může to být 8, když se čísla násobí dvěma. Ale i 7, když rozdíly rostou o jedna: 1, 2, 3. Proto se dávají aspoň čtyři nebo pět členů a hledá se <strong>nejjednodušší</strong> pravidlo.</p>
+  <p>Ani to není jistota. Na kružnici si udělej body a spoj každý s každým. Na nejvíc kolik částí se kruh rozdělí? Pro 1 až 5 bodů je to 1, 2, 4, 8, 16. Pro šest bodů ale ne 32, nýbrž jen <strong>31</strong>. Jistotu dá až vysvětlení, proč pravidlo platí, jako u čtverce z teček.</p>
+</div>
+
+## Shrnutí postupu
+
+<div class="box box-postup">
+  <div class="box-title">Jak najít pravidlo řady</div>
+  <ol>
+    <li><strong>Spočítej rozdíly</strong> sousedních členů. Jsou stejné? Řada je lineární, přičítej dál.</li>
+    <li>Nejsou? <strong>Spočítej rozdíly rozdílů.</strong> Jsou stejné? V pravidle je druhá mocnina, pokračuj nejdřív v rozdílech a pak v členech.</li>
+    <li>Pořád nic? <strong>Zkus podíly</strong> sousedních členů, třetí mocniny nebo součet dvou předchozích.</li>
+    <li><strong>Ověř pravidlo na všech členech</strong>, ne jen na první dvojici.</li>
+    <li><strong>Výraz pro n-tý člen:</strong> lineární řadu porovnej s násobky rozdílu ($3n$), řadu s druhou mocninou s čísly $n^2$ nebo $2n^2$. Pak přičti nebo odečti, co zbývá, a udělej zkoušku.</li>
+    <li><strong>Opakující se vzor:</strong> vyděl pořadí délkou skupiny a sleduj zbytek.</li>
+  </ol>
+</div>
+
+## Slovní úlohy
+
+**1. Jabloňový sad.** Sadař sází jabloně do čtverce a kolem sadu dává jehličnany, aby stromy chránily před větrem. Kolik jabloní a kolik jehličnanů bude v osmém sadu? A čeho bude dál přibývat rychleji? (Podle úlohy z mezinárodního testování PISA.)
+
+<ObrazekObrazce druh="jablone" pocet={3} />
+
+Jabloní je 1, 4, 9, tedy $n^2$. Jehličnanů je 8, 16, 24, tedy $8n$. Kdy je jich stejně?
+
+<ResenyPriklad rady={{ typ: 'stejne' }} />
+
+V osmém sadu je 64 jabloní a 64 jehličnanů. Dál už rychleji přibývá jabloní: v devátém je jich $9^2 = 81$, kdežto jehličnanů jen $8 \cdot 9 = 72$. Lineární řada přidává pořád stejně, druhé mocniny čím dál víc.
+
+**2. Rámeček z dlaždic.** Čtverec ze světlých dlaždic lemují dokola tmavé. Napiš výraz pro počet tmavých dlaždic v $n$-tém obrázku.
+
+<ObrazekObrazce druh="ramecek" pocet={3} />
+
+<ResenyPriklad rady={{ typ: 'obrazec', druh: 'ramecek' }} />
+
+**3. Podání rukou.** Na oslavu přijde 12 lidí a každý si podá ruku s každým. Kolik podání rukou to bude?
+
+Zkus to po jednom. První host nemá komu ruku podat. Druhý ji podá jednomu, třetí dvěma, čtvrtý třem. Celkový počet podání po příchodu dalších hostů tvoří řadu:
+
+<RadaRozdily o={{ cleny: ['0', '1', '3', '6', '10'], skoky: ['+1', '+2', '+3', '+4'] }} />
+
+Jsou to trojúhelníková čísla, jen o jedno místo posunutá. Rychlejší cesta: každý z 12 lidí podá ruku 11 ostatním. Tak ale započítáš každé podání dvakrát, a proto vyděl dvěma:
+
+$$12 \cdot 11 : 2 = 132 : 2 = 66$$
+
+Podání rukou bude 66.
+
+**4. Kulička na svahu.** Kulička se rozjela ze svahu. Za 1 sekundu urazila 3 cm, za 2 sekundy celkem 12 cm, za 3 sekundy 27 cm a za 4 sekundy 48 cm. Kolik urazí za 10 sekund, když bude zrychlovat pořád stejně?
+
+<ResenyPriklad rady={{ typ: 'daleky', rada: '3, 12, 27, 48', n: 10 }} />
+
+Za 10 sekund urazí 300 cm, tedy 3 metry. Podobná měření na nakloněné rovině dělal už Galileo Galilei.
+
+## Typické chyby
+
+<div class="chyby">
+
+**1. Poslední rozdíl se přičítá pořád dál.** &nbsp; Po 1, 4, 9, 16 nenásleduje $16 + 7 = 23$. Číslo 7 je jen poslední rozdíl a ten další je o 2 větší.<br />
+Správně: $16 + 9 = 25$ ✓
+
+**2. Druhá mocnina jako dvojnásobek.** &nbsp; Pátý člen řady $n^2$ je $5^2 = 10$ ✗<br />
+Umocnit znamená násobit číslo samo sebou: $5^2 = 5 \cdot 5 = 25$ ✓
+
+**3. Pravidlo ověřené jen na začátku.** &nbsp; V řadě 2, 5, 14, 41 vyhovuje „přičti 3“ jen první dvojici, dál už $5 + 3 = 8$, ne 14.<br />
+Pravidlo „krát 3 minus 1“ platí všude: $5 \cdot 3 - 1 = 14$, $14 \cdot 3 - 1 = 41$ ✓
+
+**4. O jeden skok víc.** &nbsp; Řada začíná 4 a roste o 3. Padesátý člen není $4 + 50 \cdot 3 = 154$, protože z prvního na padesátý je jen 49 skoků.<br />
+Správně: $4 + 49 \cdot 3 = 151$ ✓
+
+**5. Chybějící číslo uprostřed.** &nbsp; V řadě 1, 4, ?, 16 nechybí $(4 + 16) : 2 = 10$. Průměr sousedů funguje jen u lineárních řad.<br />
+Rozdíly jsou 3, 5, 7: $4 + 5 = 9$ ✓
+
+**6. Začátek od nuly.** &nbsp; První člen řady $3n + 1$ není $3 \cdot 0 + 1 = 1$. Pořadí prvního členu je 1.<br />
+Správně: $3 \cdot 1 + 1 = 4$ ✓
+
+**7. Umocní se i číslo před proměnnou.** &nbsp; Třetí člen řady $2n^2$ je $2 \cdot 3^2 = 6^2$ ✗<br />
+Na druhou je jen $n$: $2 \cdot 3^2 = 2 \cdot 9 = 18$ ✓
+
+**8. Zbytek nula.** &nbsp; Vzor má čtyři tvary a hledáš 48. místo: $48 : 4 = 12$, zbytek 0. Nula neznamená první tvar, ale **poslední**, skupina tam právě končí ✓
+
+</div>
+
+## Kalkulačka s postupem
+
+Zadej vlastní řadu, třeba z domácího úkolu. Kalkulačka najde pravidlo a ukáže postup. Umí další i chybějící členy, vetřelce, výraz pro n-tý člen, řadu podle pravidla i z výrazu, opakující se vzory a poslední číslici mocniny. Hledá nejjednodušší pravidlo, a tak se může stát, že autor úlohy myslel jiné.
+
+<KalkulackaRady client:visible />
+
+## Procvičování
+
+Příkladů je neomezeně. Začni na úrovni 1, a až ti půjde, přejdi na vyšší úroveň. Úrovně mají stejná jména jako u ostatních témat: *Na začátku*, *Na cestě* a *Splněno*. Když máš napsat víc čísel, odděl je středníkem, třeba 25; 36.
+
+<Procvicovani client:visible sada="rady" />
+
+## Kontrolní test
+
+Až budeš mít pocit, že to umíš, vyzkoušej si test. Má 8 úloh od řady podle pravidla přes obrázky a druhé mocniny až po výraz pro n-tý člen.
+
+<KontrolniTest client:visible sada="rady" />
+
+## Kam dál
+
+- **Předtím:** <a href={`${base}temata/mocniny-a-odmocniny/`}>Druhá a třetí mocnina</a> (téma 2.13) a <a href={`${base}temata/vyrazy-s-promennou/`}>Výrazy s proměnnou</a> (téma 2.49), kde jsou rostoucí vzory ze sirek a stolů.
+- **Souvisí:** <a href={`${base}temata/linearni-funkce/`}>Lineární funkce</a> (téma 2.58) a <a href={`${base}temata/neprima-umernost-a-kvadraticka-funkce/`}>kvadratická funkce</a> (téma 2.59): lineární řada a řada s druhou mocninou jsou jejich hodnoty pro $x = 1, 2, 3$ a tak dál. <a href={`${base}temata/delitelnost/`}>Dělitelnost</a> (téma 2.01) využiješ u opakujících se vzorů.
+- **Potom:** na střední škole přijdou posloupnosti. Lineární řadě se tam říká aritmetická posloupnost, řadě, ve které se násobí, geometrická.

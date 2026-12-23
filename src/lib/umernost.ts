@@ -486,7 +486,7 @@ export function prectiHodnoty(vstup: string): R[] | null {
   const s = vstup.trim().replace(/[−–]/g, '-');
   if (!s) return null;
   let casti = s.split(';');
-  if (casti.length === 1 && /\d,\s+\d/.test(s)) casti = s.split(/,\s+/);
+  if (casti.length === 1 && /\d,\s+-?\d/.test(s)) casti = s.split(/,\s+/);
   const out: R[] = [];
   for (const c of casti) {
     const u = prectiUdajUm(c.trim());
@@ -496,16 +496,28 @@ export function prectiHodnoty(vstup: string): R[] | null {
   return out;
 }
 
+/** Vlastní hlášky u hodnot v řadě (téma 2.60): poradi (správná čísla v jiném pořadí), cast (něco je správně), chyby (typické chybné odpovědi). */
+export interface HlaskyHodnot {
+  poradi?: string;
+  cast?: string;
+  chyby?: { hodnoty: string[]; zprava: string }[];
+}
+
 /** Hodnoty doplněné do tabulky v daném pořadí. */
-export function zkontrolujHodnoty(hodnoty: string[], vstup: string, obecne = false): Hodnoceni {
+export function zkontrolujHodnoty(hodnoty: string[], vstup: string, obecne = false, hlasky?: HlaskyHodnot): Hodnoceni {
   const sp = hodnoty.map((h) => prectiCislo(h) ?? prectiUdajUm(h)!.x);
   const x = prectiHodnoty(vstup);
+  if (!x && hlasky) return { stav: 'neplatne', zprava: `Napiš ${sp.length === 1 ? 'jedno číslo' : 'čísla oddělená středníkem, třeba 25; 36'}. Desetinnou čárku piš normálně: 1,5; 2,5.` };
   if (!x) return { stav: 'neplatne', zprava: `Napiš ${sp.length === 1 ? 'chybějící hodnotu' : 'chybějící hodnoty oddělené středníkem, třeba 48; 84'}. Desetinnou čárku piš normálně: 1,5; 2,5.` };
+  if (hlasky && x.length !== sp.length) return { stav: 'spatne', zprava: `Čísel má být ${sp.length}, ty jsi napsal/a ${x.length}. Odděl je středníkem.` };
   if (x.length !== sp.length) return { stav: 'spatne', zprava: `Chybějících hodnot je ${sp.length}, ty jsi napsal/a ${x.length}. Odděl je středníkem.` };
   if (x.every((c, i) => rovnaR(c, sp[i]))) return SPRAVNE;
-  const serad = (a: R[]) => a.map(strR).sort().join('|');
-  if (serad(x) === serad(sp)) return { stav: 'spatne', zprava: obecne ? 'Čísla jsou správná, ale v jiném pořadí. Piš je zleva doprava.' : 'Čísla jsou správná, ale v jiném pořadí. Piš je zleva doprava, nejdřív chybějící x, pak chybějící y.' };
+  const klic = (a: R) => `${a.c}/${a.j}`;
+  const rada = hlasky?.chyby?.find((h) => h.hodnoty.length === x.length && h.hodnoty.every((t, i) => rovnaR(prectiCislo(t) ?? prectiUdajUm(t)!.x, x[i])));
+  if (rada) return { stav: 'spatne', zprava: rada.zprava };
+  const serad = (a: R[]) => a.map(klic).sort().join('|');
+  if (serad(x) === serad(sp)) return { stav: 'spatne', zprava: hlasky ? hlasky.poradi ?? 'Čísla jsou správná, ale v jiném pořadí. Piš je tak, jak jdou v řadě za sebou.' : obecne ? 'Čísla jsou správná, ale v jiném pořadí. Piš je zleva doprava.' : 'Čísla jsou správná, ale v jiném pořadí. Piš je zleva doprava, nejdřív chybějící x, pak chybějící y.' };
   const dobre = x.filter((c, i) => sp[i] && rovnaR(c, sp[i])).length;
-  if (dobre) return { stav: 'spatne', zprava: `${dobre === 1 ? 'Jedna hodnota je správně' : `${dobre} hodnoty jsou správně`}, ostatní ne. ${obecne ? 'Dosaď znovu, záporná čísla do závorky, a počítej podle pořadí operací.' : 'Spočítej znovu koeficient k a dosaď do rovnice.'}` };
+  if (dobre) return { stav: 'spatne', zprava: `${dobre === 1 ? 'Jedna hodnota je správně' : `${dobre} hodnoty jsou správně`}, ostatní ne. ${hlasky ? hlasky.cast ?? 'Zkontroluj, jestli pravidlo platí mezi každými dvěma sousedy.' : obecne ? 'Dosaď znovu, záporná čísla do závorky, a počítej podle pořadí operací.' : 'Spočítej znovu koeficient k a dosaď do rovnice.'}` };
   return { stav: 'spatne', zprava: SPATNE };
 }

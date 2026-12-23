@@ -15,7 +15,7 @@ import { zkontrolujMriz, type RadaMrize, type Smer } from './pohledy.ts';
 import type { ObrazekKruhu } from './kruh.ts';
 import { textCas, zkontrolujCas, zkontrolujDobu, type JizdniRadZadani } from './cas.ts';
 import { zkontrolujCasti, zkontrolujPomer, type DilkyZadani } from './pomer.ts';
-import { zkontrolujHodnoty, type GrafZadani } from './umernost.ts';
+import { zkontrolujHodnoty, type GrafZadani, type HlaskyHodnot } from './umernost.ts';
 import { zkontrolujVyraz, type DruhVzoru } from './vyrazy.ts';
 import { zkontrolujMnohoclen, type ChybaOdpovedi, type DlazdiceZadani } from './mnohocleny.ts';
 import { zkontrolujSoucin } from './rozklad.ts';
@@ -28,6 +28,7 @@ import { zkontrolujBod, zkontrolujPredpis, type GrafFunkceZadani } from './linea
 import { zkontrolujPredpisNK } from './neprima-kvadraticka.ts';
 import type { PruhZadani, SitZadani } from './procenta.ts';
 import type { DiagramZadani } from './grafy.ts';
+import type { DruhObrazce } from './rady.ts';
 import { zkontrolujPst } from './pravdepodobnost.ts';
 import { zkontrolujVypis } from './kombinatorika.ts';
 import { zkontrolujUhel, type ObrazekU, type RadaUhlu, type TvarUhlu } from './uhly.ts';
@@ -102,8 +103,8 @@ export type Odpoved =
   | { typ: 'casti'; hodnoty: string[]; tex: string }
   /** výběr jedné z možností (tlačítka); odpověď je index možnosti (téma 2.46) */
   | { typ: 'volba'; moznosti: string[]; spravne: number }
-  /** chybějící hodnoty tabulky v daném pořadí oddělené středníkem, např. 48; 84 (téma 2.46) */
-  | { typ: 'hodnoty'; hodnoty: string[]; tex: string; obecne?: boolean }
+  /** chybějící hodnoty tabulky v daném pořadí oddělené středníkem, např. 48; 84 (téma 2.46); hlasky: vlastní rady k chybám, priklad: vzor zápisu v políčku (téma 2.60) */
+  | { typ: 'hodnoty'; hodnoty: string[]; tex: string; obecne?: boolean; hlasky?: HlaskyHodnot; priklad?: string }
   /** výraz s proměnnou, např. „2x - 3“; správně je každý výraz, který se mu rovná pro všechna čísla (téma 2.49) */
   | { typ: 'vyraz'; vyraz: string; tex: string }
   /** upravený mnohočlen, např. „3x^2 - x + 2“: musí se rovnat a být upravený (bez závorek a podobných členů); chyby jsou typické chybné výsledky s radou (téma 2.50) */
@@ -212,6 +213,10 @@ export interface Priklad {
   graf?: GrafZadani;
   /** rostoucí vzor (sirky, stoly) u zadání: první tři obrázky (téma 2.49) */
   vzor?: DruhVzoru;
+  /** rostoucí obrazce u zadání: tečky, schody, dlaždice, sad (téma 2.60) */
+  obrazce?: { druh: DruhObrazce; pocet?: number };
+  /** opakující se vzor tvarů u zadání (téma 2.60) */
+  koralky?: { vzor: string[]; pocet: number };
   /** rovnoramenné váhy u zadání: neznámá závaží a závaží 1 kg na obou miskách (téma 2.52) */
   vahy?: VahyZadani;
   /** algebraické dlaždice u zadání: mnohočleny nebo obdélník (téma 2.50) */
@@ -278,7 +283,7 @@ export function zkontrolujOdpoved(o: Odpoved, vstup: string): Hodnoceni {
     if (!s || !Number.isInteger(i) || i < 0 || i >= o.moznosti.length) return { stav: 'neplatne', zprava: 'Vyber jednu z možností.' };
     return i === o.spravne ? { stav: 'spravne', zprava: 'Správně!' } : { stav: 'spatne', zprava: 'To není správně. Zkus to znovu, nebo si nech poradit.' };
   }
-  if (o.typ === 'hodnoty') return zkontrolujHodnoty(o.hodnoty, s, o.obecne);
+  if (o.typ === 'hodnoty') return zkontrolujHodnoty(o.hodnoty, s, o.obecne, o.hlasky);
   if (o.typ === 'vyraz') return zkontrolujVyraz(o.vyraz, s);
   if (o.typ === 'mnohoclen') return zkontrolujMnohoclen(o.vyraz, s, o.chyby);
   if (o.typ === 'soucin') return zkontrolujSoucin(o.vyraz, s, { vzorce: o.vzorce, chyby: o.chyby });

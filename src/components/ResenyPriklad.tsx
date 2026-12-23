@@ -53,6 +53,8 @@ import ProcentovyPruh from './ProcentovyPruh';
 import { resPr, type PruhZadani, type ZadaniPr } from '../lib/procenta';
 import { resV, type DruhVzoru, type ZadaniV } from '../lib/vyrazy';
 import VzorObrazek from './VzorObrazek';
+import ObrazekObrazce, { Koralky } from './ObrazekObrazce';
+import { resRad, type DruhObrazce, type ZadaniRad } from '../lib/rady';
 import { resMn, type DlazdiceZadani, type ZadaniMn } from '../lib/mnohocleny';
 import DlazdiceObrazek from './Dlazdice';
 import { resR, type ZadaniR } from '../lib/rozklad';
@@ -286,6 +288,12 @@ interface Props {
   obrazekPodobnost?: ObrazekPd | false;
   /** finanční matematika (téma 2.48), např. {{ typ: 'urok', j: '12 000 Kč', p: '13', doba: '6 měsíců' }}, {{ typ: 'smena', smer: 'kupuji', castka: '200 EUR', kurz: '25,96' }}; u porovnání nabídek se tabulka ukáže nad postupem */
   finance?: ZadaniFin;
+  /** číselné řady (téma 2.60), např. {{ typ: 'dalsi', rada: '1, 4, 9, 16' }} nebo {{ typ: 'patri', vyraz: 'n^2 + 2', cislo: '123' }} */
+  rady?: ZadaniRad;
+  /** rostoucí obrazce nakreslené u zadání (téma 2.60), např. {{ druh: 'schody', pocet: 3 }} */
+  obrazce?: { druh: DruhObrazce; pocet?: number };
+  /** opakující se vzor tvarů u zadání (téma 2.60) */
+  koralky?: { vzor: string[]; pocet: number };
   /** goniometrické funkce (téma 2.39), např. {{ typ: 'strana', uhel: '35', znam: 'prep', x: '8', hledam: 'prot', jednotka: 'cm' }}, {{ typ: 'uhel', strany: { prot: '3', pril: '4' } }}, {{ typ: 'stoupani', procenta: '12' }} */
   goniometrie?: ZadaniGon;
   /** u goniometrických funkcí: obrázek místo výchozího, nebo false (bez obrázku) */
@@ -404,6 +412,10 @@ export default function ResenyPriklad(props: Props) {
     r = x.r;
     titulek = x.titulek;
     obrazekU = props.obrazekUhel === false ? undefined : props.obrazekUhel ?? x.obrazek;
+  } else if (props.rady) {
+    const x = resRad(props.rady);
+    r = x.r;
+    titulek = x.titulek;
   } else if (props.finance) {
     const x = resFin(props.finance);
     r = x.r;
@@ -780,6 +792,8 @@ export default function ResenyPriklad(props: Props) {
       {graf && <GrafUmernosti g={graf} />}
       {pruh && <ProcentovyPruh p={pruh} />}
       {props.vzor && <VzorObrazek druh={props.vzor} />}
+      {props.obrazce && <ObrazekObrazce {...props.obrazce} />}
+      {props.koralky && <Koralky {...props.koralky} />}
       {props.dlazdice && <DlazdiceObrazek d={props.dlazdice} />}
       {props.rovnice?.typ === 'vahy' && <Vahy v={props.rovnice.v} />}
       {sl?.obrazek && <PohybObrazek o={sl.obrazek} />}
