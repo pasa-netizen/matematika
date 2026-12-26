@@ -15,7 +15,7 @@ Zdroje, ověřeno 23. 12. 2026:
 
 | Podmínka | Stav |
 |---|---|
-| Údaje o provozovateli na webu | **doplnit** skutečné údaje v `src/data/provozovatel.ts` (teď zástupný text) |
+| Údaje o provozovateli na webu | jméno a e-mail doplněny; po založení živnosti (leden 2027) **doplnit** IČO, místo podnikání a zápis v `src/data/provozovatel.ts` |
 | Funkční okno pro souhlasy (CMP), nejlépe podle TCF 2.2 | **doplnit** kód v `src/data/reklama.ts`; web je na něj připravený |
 | Možnost souhlas změnit nebo odvolat | připraveno: odkaz v patičce a na stránce Soukromí se ukáže po vložení CMP |
 | Viditelné upozornění, pokud obsah vytvořila převážně AI | patička každé stránky a O webu uvádějí, že obsah vznikl s pomocí AI a zkontroloval ho učitel; slovo „převážně“ tam není, kdyby ho Seznam chtěl, doplň ho |
@@ -28,8 +28,8 @@ IČO není podmínka. Nepodnikající zletilá osoba uvádí jméno, kontaktní 
 
 ## Postup
 
-1. **Údaje o provozovateli:** přepiš `src/data/provozovatel.ts`. Dokud tam je zástupný text, sestavení webu vypíše varování.
-2. **Vlastní doména:** v `astro.config.mjs` změň `site` na novou adresu a `base` na `'/'`, doménu nastav v GitHubu (Settings → Pages). Pak ověř, že na `https://domena.cz/ads.txt` je vidět obsah souboru.
+1. **Údaje o provozovateli:** po založení živnosti doplň v `src/data/provozovatel.ts` IČO, místo podnikání a zápis.
+2. **Vlastní doména `matikuj.cz`:** nastav ji v GitHubu (Settings → Pages) a znovu spusť workflow „Nasazení na GitHub Pages“; adresu si převezme sám. Potom nastav DNS a po vydání certifikátu zapni Enforce HTTPS. Nakonec ověř, že na `https://matikuj.cz/ads.txt` je vidět obsah souboru.
 3. **Hosting:** GitHub Pages nesmí sloužit jako bezplatný hosting pro podnikání. Reklamy výslovně nezakazuje, ale výslovně ani nepovoluje. Před spuštěním reklam se zeptej podpory GitHubu, nebo web přesuň k jinému hostingu.
 4. **CMP:** vlastní CMP Seznam ukončil 31. 12. 2025 a partnerům nabízí consentmanager se zvýhodněnou cenou (odkaz na stránce CMP výše). V CMP nastav odkaz na stránku Soukromí a povol aspoň vendory 16, 32, 50, 76, 91, 621 a 755. Vygenerovaný kód vlož do `cmpKod` v `src/data/reklama.ts`. Odkaz „Nastavení souhlasů“ počítá s consentmanagerem; u jiného poskytovatele uprav `?cmpscreen` v `Base.astro` a `soukromi.astro`.
 5. **Žádost:** na partner.seznam.cz přidej web a u něj **vypni inzerci nevhodnou pro děti**. Posouzení trvá v pracovní dny do 24 hodin.

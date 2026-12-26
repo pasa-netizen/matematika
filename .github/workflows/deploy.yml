@@ -23,9 +23,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Adresa webu podle Settings → Pages (github.io, nebo vlastní doména).
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
