@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { provozovatel } from '../data/provozovatel';
 const base = import.meta.env.BASE_URL;
 ---
 <Base title="O webu" description="Jak web vznikl, z čeho vychází a jak ho používat.">
@@ -49,6 +50,14 @@ const base = import.meta.env.BASE_URL;
       matematiky a výpočty v kalkulačkách a generátorech úloh navíc hlídají automatické testy.
       Když přesto najdeš chybu, <a href={`${base}kontakt/`}>dej vědět</a>.
     </p>
+
+    <h2 id="prava">Autorská práva</h2>
+    <p>
+      © 2026 {provozovatel.jmeno}. Všechna práva vyhrazena. Učit se z webu, odkazovat na něj a vytisknout si stránku
+      pro vlastní potřebu můžeš volně. Kopírovat výklad, úlohy nebo kalkulačky na jiný web, šířit je dál nebo prodávat
+      smíš jen s předchozím souhlasem. Napiš si o něj na adresu ze stránky <a href={`${base}kontakt/`}>Kontakt</a>.
+    </p>
+    <p>Netýká se to citací z RVP a použitých knihoven a písem, ty mají vlastní pravidla.</p>
 
     <h2>Soukromí a kontakt</h2>
     <p>
