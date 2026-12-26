@@ -9,11 +9,25 @@ const hotova = new Map((await getCollection('temata')).map((e) => [e.data.tema, 
 const base = import.meta.env.BASE_URL;
 const pocetHotovych = temata.filter((t) => hotova.has(t.id)).length;
 ---
-<Base title="Matika krok za krokem">
+<Base
+  title="Matematika pro 2. stupeň ZŠ: výklad a příklady"
+  description="Matematika pro 6., 7., 8. a 9. třídu zdarma: výklad krok za krokem, příklady k procvičení s okamžitou kontrolou a kalkulačky, které ukážou celý postup."
+  strukturovanaData={[
+    {
+      '@type': 'WebSite',
+      name: 'Matika krok za krokem',
+      alternateName: ['Matikuj', 'Matikuj.cz'],
+      url: new URL(base, Astro.site).href,
+      inLanguage: 'cs',
+    },
+  ]}
+>
   <section class="hero">
     <div class="wrap">
-      <p class="hero-kicker">Matematika pro 2. stupeň ZŠ · podle nového RVP</p>
-      <h1>Pochop to krok za krokem.<br />Pak si to procvič.</h1>
+      <h1>
+        <span class="hero-kicker">Matematika pro 2. stupeň ZŠ · podle nového RVP</span>
+        Pochop to krok za krokem.<br />Pak si to procvič.
+      </h1>
       <p class="hero-lead">
         Ke každému tématu najdeš srozumitelný výklad, řešené příklady, neomezené procvičování s okamžitou kontrolou
         a kalkulačku, která ukáže celý postup.
@@ -132,9 +146,11 @@ const pocetHotovych = temata.filter((t) => hotova.has(t.id)).length;
       var(--bg);
   }
   .hero-kicker {
+    display: block;
     color: var(--accent);
     font-weight: 700;
     font-size: 0.9rem;
+    line-height: 1.6;
     letter-spacing: 0.02em;
     margin-bottom: 8px;
   }

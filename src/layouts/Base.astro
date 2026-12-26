@@ -3,14 +3,25 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import { provozovatel } from '../data/provozovatel';
 import { cmpKod, reklamyZapnute } from '../data/reklama';
+import { overeni } from '../data/vyhledavace';
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  /** typ stránky pro Open Graph */
+  typ?: 'website' | 'article';
+  /** objekty schema.org, vloží se do hlavičky jako JSON-LD */
+  strukturovanaData?: Record<string, unknown>[];
+  /** false = stránka nemá být ve vyhledávačích (404) */
+  indexovat?: boolean;
 }
-const { title, description = 'Matematika pro 2. stupeň ZŠ podle nového RVP: výklad krok za krokem, procvičování a kalkulačky s postupem.' } = Astro.props;
+const { title, description, typ = 'website', strukturovanaData, indexovat = true } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const fullTitle = title === 'Matika krok za krokem' ? title : `${title} | Matika krok za krokem`;
+const fullTitle = `${title} | Matikuj.cz`;
+const adresa = new URL(Astro.url.pathname, Astro.site).href;
+const obrazek = new URL(`${base}nahled.png`, Astro.site).href;
+// „<“ se escapuje, aby text nemohl předčasně ukončit značku <script>
+const jsonLd = strukturovanaData && JSON.stringify({ '@context': 'https://schema.org', '@graph': strukturovanaData }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="cs">
@@ -19,6 +30,29 @@ const fullTitle = title === 'Matika krok za krokem' ? title : `${title} | Matika
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={provozovatel.jmeno} />
+    {indexovat ? (
+      <Fragment>
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href={adresa} />
+      </Fragment>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <meta property="og:type" content={typ} />
+    <meta property="og:site_name" content="Matika krok za krokem" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresa} />
+    <meta property="og:image" content={obrazek} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Matika krok za krokem: matematika pro 2. stupeň ZŠ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {overeni.google && <meta name="google-site-verification" content={overeni.google} />}
+    {overeni.seznam && <meta name="seznam-wmt" content={overeni.seznam} />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <script is:inline>
       try {
