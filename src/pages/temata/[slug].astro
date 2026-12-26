@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import temataData from '../../data/temata.json';
 import { OKRUHY, NASTROJE, rvpOdkaz, type Tema } from '../../data/okruhy';
 import rvpTexty from '../../data/rvp-ovu.json';
+import { provozovatel } from '../../data/provozovatel';
 
 export async function getStaticPaths() {
   const entries = await getCollection('temata');
@@ -18,8 +19,31 @@ const okruh = OKRUHY.find((o) => o.id === tema.okruh)!;
 const base = import.meta.env.BASE_URL;
 const obsah = headings.filter((h) => h.depth === 2);
 const ovuTexty = rvpTexty as Record<string, string>;
+const popisHledani = entry.data.popisHledani ?? entry.data.popis;
+const adresa = new URL(Astro.url.pathname, Astro.site).href;
+const strukturovanaData = [
+  {
+    '@type': 'LearningResource',
+    name: entry.data.nazev,
+    description: popisHledani,
+    url: adresa,
+    inLanguage: 'cs',
+    isAccessibleForFree: true,
+    learningResourceType: ['výklad', 'řešené příklady', 'procvičování'],
+    educationalLevel: `${tema.rocnik} ročník ZŠ`,
+    about: { '@type': 'Thing', name: okruh.nazev },
+    author: { '@type': 'Person', name: provozovatel.jmeno },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Témata', item: new URL(base, Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: entry.data.nazev, item: adresa },
+    ],
+  },
+];
 ---
-<Base title={entry.data.nazev} description={entry.data.popis}>
+<Base title={entry.data.titulek} description={popisHledani} typ="article" strukturovanaData={strukturovanaData}>
   <div class="wrap tema-stranka" style={`--barva:${okruh.barva}`}>
     <nav class="drobecky" aria-label="Drobečková navigace">
       <a href={base}>Témata</a> <span aria-hidden="true">›</span> <span>{okruh.nazev}</span>

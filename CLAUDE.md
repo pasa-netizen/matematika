@@ -11,7 +11,7 @@ Web pro žáky 2. stupně ZŠ, kteří se učí matematiku **samostatně doma**.
 
 ## Struktura stránky tématu (`src/content/temata/<slug>.mdx`)
 
-Frontmatter `tema` musí odpovídat ID v osnově. Pořadí sekcí:
+Frontmatter `tema` musí odpovídat ID v osnově. `titulek` (max. 50 znaků) a `popisHledani` (max. 160) jsou texty do vyhledávačů: piš do nich slova, která lidé hledají, a u každého tématu jiná. Pořadí sekcí:
 
 1. box „Co se naučíš“
 2. výklad v krocích (příklad ze života → obecné pravidlo), s interaktivním modelem

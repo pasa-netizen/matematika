@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Stránka nenalezena" description="Tahle stránka na webu není." indexovat={false}>
+  <div class="wrap textova">
+    <h1>Tahle stránka tu není</h1>
+    <p class="perex">Odkaz je možná starý nebo je v adrese překlep.</p>
+    <p><a href={base}>Přejít na seznam témat</a></p>
+  </div>
+</Base>
