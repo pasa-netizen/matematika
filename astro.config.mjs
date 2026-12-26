@@ -6,9 +6,13 @@ import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+// Při nasazení adresu dodá workflow z nastavení GitHub Pages (deploy.yml), takže přechod
+// na vlastní doménu nevyžaduje změnu kódu. Na vlastní doméně je BASE_PATH prázdný = kořen webu.
+const { SITE_ORIGIN, BASE_PATH } = process.env;
+
 export default defineConfig({
-  site: 'https://pasa-netizen.github.io',
-  base: '/matematika',
+  site: SITE_ORIGIN || 'https://pasa-netizen.github.io',
+  base: BASE_PATH === undefined ? '/matematika' : BASE_PATH || '/',
   trailingSlash: 'always',
   integrations: [preact(), mdx()],
   markdown: {

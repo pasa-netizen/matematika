@@ -27,6 +27,6 @@ Frontmatter `tema` musí odpovídat ID v osnově. Pořadí sekcí:
 
 - Astro 7 + MDX + Preact. Matematika `$…$` / `$$…$$` přes KaTeX (remark-math, rehype-katex).
 - Matematika (výpočty, postupy, generátory) patří do `src/lib/*.ts` jako čisté funkce s testy `*.test.ts` (`node --test`). Generátory jsou deterministické podle semínka.
-- Odkazy v rámci webu vždy přes `import.meta.env.BASE_URL` (web běží na `/matematika/`).
+- Odkazy v rámci webu vždy přes `import.meta.env.BASE_URL` (základ adresy je `/matematika/` na github.io a `/` na vlastní doméně).
 - Barvy jen přes CSS proměnné z `src/styles/global.css`; světlý i tmavý režim. Kontroluj šířku telefonu (320 px), bez vodorovného posouvání.
 - Před commitem: `npm test` a `npm run build`.

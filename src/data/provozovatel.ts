@@ -1,19 +1,20 @@
 /**
  * Údaje o provozovateli webu. Zobrazují se v patičce a na stránkách Kontakt a Soukromí.
  *
- * TEĎ JSOU TU ZÁSTUPNÉ TEXTY. Před žádostí o zařazení do sítě Seznam Partner je přepiš
- * na skutečné: chybějící provozovatel je nejčastější důvod zamítnutí webu.
+ * Provozovatel je teď nepodnikající osoba. Po založení živnosti (plán: leden 2027) doplň
+ * ico, adresa a zapis. Udělej to před žádostí o zařazení do sítě Seznam Partner: chybějící
+ * provozovatel je nejčastější důvod zamítnutí webu.
  *
  * Prázdná hodnota ('') = řádek se na webu vůbec neukáže. Co Seznam vyžaduje:
  * - OSVČ: jméno, IČO, místo podnikání, zápis v živnostenském rejstříku, e-mail nebo telefon
  * - nepodnikající osoba: jméno, kontaktní adresa, e-mail (ico a zapis nech prázdné)
  */
 export const provozovatel = {
-  jmeno: 'Lorem Ipsum (doplnit jméno a příjmení)',
-  ico: '00000000 (doplnit)',
-  adresa: 'Dolor sit amet 123, 000 00 Lorem (doplnit)',
-  zapis: 'Fyzická osoba zapsaná v živnostenském rejstříku, úřad: Lorem ipsum (doplnit)',
-  email: 'lorem@ipsum.example (doplnit)',
+  jmeno: 'Patrik Reindl',
+  ico: '',
+  adresa: '',
+  zapis: '',
+  email: 'matikuj@seznam.cz',
   telefon: '',
 };
 
