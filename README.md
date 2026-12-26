@@ -96,3 +96,7 @@ Po pushi do větve `main` se web sám sestaví a nasadí na GitHub Pages (`.gith
 
 - [RVP ZV – Matematika a její aplikace](https://prohlednout.rvp.cz/zakladni-vzdelavani/vzdelavaci-oblasti/mat)
 - [Modelové ŠVP pro ZŠ (NPI ČR)](https://revize.rvp.cz/modelove-svp-pro-zs)
+
+## Autorská práva
+
+© 2026 Patrik Reindl. Všechna práva vyhrazena. Podrobnosti jsou v souboru [LICENSE](LICENSE).
